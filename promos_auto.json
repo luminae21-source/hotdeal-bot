@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-11-25 07:14",
+ "updated": "2026-11-29 06:12",
  "promos": [
   {
    "id": "au-efe0add46368",
@@ -51,6 +51,23 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261124_0003881638",
    "chk": "2026-11-25 07:14",
+   "kw": null
+  },
+  {
+   "id": "au-c796a0ea21d7",
+   "mall": "oliveyoung",
+   "mall_name": "올리브영",
+   "sub": null,
+   "name": "올영세일",
+   "start": "2026-11-29",
+   "end": "2026-12-05",
+   "pre": null,
+   "benefit": "어워즈 수상 상품 특가·반값·99특가",
+   "tag": null,
+   "url": "https://www.oliveyoung.co.kr",
+   "cta": null,
+   "src": "https://www.newsis.com/view/NISX20261127_0003886735",
+   "chk": "2026-11-29 06:12",
    "kw": null
   }
  ]
