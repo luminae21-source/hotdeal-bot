@@ -1,7 +1,32 @@
 {
  "google": {
-  "at": "2026-11-29 01:02",
+  "at": "2026-11-29 02:12",
   "items": [
+   {
+    "t": "비정규직",
+    "n": "100+",
+    "news": "또 급식 대신 빵‥10년째 파업에 학교 3곳 중 1곳 점심 멈췄다"
+   },
+   {
+    "t": "hamburg vs bayern",
+    "n": "100+",
+    "news": "Kim Min-jae starts as Bayern seek Bundesliga top spot; Lee…"
+   },
+   {
+    "t": "맨유 경기",
+    "n": "200+",
+    "news": ""
+   },
+   {
+    "t": "바이에른 뮌헨",
+    "n": "200+",
+    "news": "'키미히, 상대 머리채 콱' 충격 퇴장 바이에른, 함부르크 원정서 0-0 무승부...김민재 풀탕임에도 선두…"
+   },
+   {
+    "t": "black tv",
+    "n": "200+",
+    "news": "I test TVs for a living. Here are the 25 best Black Friday…"
+   },
    {
     "t": "쾰른 대 엘버스베르크",
     "n": "200+",
@@ -9,48 +34,23 @@
    },
    {
     "t": "man utd đấu với brentford",
-    "n": "200+",
-    "news": "Previa del partido Manchester United vs. Brentford: Un…"
-   },
-   {
-    "t": "정수빈",
-    "n": "2000+",
-    "news": "[엠빅뉴스] 예술구 계속 나온 천적의 8강전! 김가영 대 스롱 피아비"
+    "n": "500+",
+    "news": "Man United 0-2 Brentford: Lacey suýt có siêu phẩm"
    },
    {
     "t": "แมนยู พบ เบรนต์ฟอร์ด",
     "n": "500+",
-    "news": "ถ่ายทอดสด MU vs Brentford 0-0 (ครึ่งแรก): พลาด!!! MU…"
+    "news": "LIVE ดูบอลสด แมนยู พบ เบรนท์ฟอร์ด บอลวันนี้ (28 พ.ย. 69)…"
    },
    {
     "t": "웨스트 햄 대 스토크 시티",
     "n": "500+",
-    "news": "West Ham: Why Scott Parker is struggling to halt the slide…"
+    "news": "Championship: Build-up to 11 games starting with Blackburn…"
    },
    {
     "t": "파이낸셜뉴스",
-    "n": "200+",
+    "n": "500+",
     "news": ""
-   },
-   {
-    "t": "man utd vs brentford",
-    "n": "2000+",
-    "news": "Pochettino faces injury concerns ahead of Manchester United…"
-   },
-   {
-    "t": "맨유 대 브렌트퍼드",
-    "n": "10000+",
-    "news": "‘대위기’ 설마 천하의 맨유가 꼴찌 추락?→‘29일 운명의 브렌트퍼드전’"
-   },
-   {
-    "t": "마인츠 05 대 우니온 베를린",
-    "n": "1000+",
-    "news": "Mainz 05 vs Union Berlin: German Bundesliga stats &…"
-   },
-   {
-    "t": "betis vs rayo",
-    "n": "200+",
-    "news": "Real Betis vs Rayo Vallecano Confirmed Lineups"
    }
   ]
  },
