@@ -1,7 +1,32 @@
 {
  "google": {
-  "at": "2026-11-29 02:12",
+  "at": "2026-11-29 03:08",
   "items": [
+   {
+    "t": "입스위치 대 애스턴 빌라",
+    "n": "500+",
+    "news": "Ipswich Town v Aston Villa: Premier League – live"
+   },
+   {
+    "t": "맨체스터 유나이티드 fc",
+    "n": "100+",
+    "news": "‘독점·1급 공신력’ 맨유 결국 발동했다! ‘캡틴’ 브루노 페르난데스 끝없는 이적설 속 ‘1년 계약 연장…"
+   },
+   {
+    "t": "프리미어리그 경기",
+    "n": "100+",
+    "news": "세메뇨, 복귀 임박"
+   },
+   {
+    "t": "엘체 대 아틀레티코",
+    "n": "5000+",
+    "news": "'이강인 선발 출격' 아틀레티코, 레알 마드리드 제치고 2위 오를 기회...'16위' 엘체 잡고…"
+   },
+   {
+    "t": "분데스리가",
+    "n": "1000+",
+    "news": "묀헨글라트바흐, 브레멘과 3-3 비겨…옌스 2경기 연속 선발"
+   },
    {
     "t": "비정규직",
     "n": "100+",
@@ -10,7 +35,7 @@
    {
     "t": "hamburg vs bayern",
     "n": "100+",
-    "news": "Kim Min-jae starts as Bayern seek Bundesliga top spot; Lee…"
+    "news": "Licensable picture: SC Paderborn 07 vs. FC Schalke 04"
    },
    {
     "t": "맨유 경기",
@@ -24,33 +49,8 @@
    },
    {
     "t": "black tv",
-    "n": "200+",
+    "n": "500+",
     "news": "I test TVs for a living. Here are the 25 best Black Friday…"
-   },
-   {
-    "t": "쾰른 대 엘버스베르크",
-    "n": "200+",
-    "news": "German President Steinmeier arrives in Kenya for talks with…"
-   },
-   {
-    "t": "man utd đấu với brentford",
-    "n": "500+",
-    "news": "Man United 0-2 Brentford: Lacey suýt có siêu phẩm"
-   },
-   {
-    "t": "แมนยู พบ เบรนต์ฟอร์ด",
-    "n": "500+",
-    "news": "LIVE ดูบอลสด แมนยู พบ เบรนท์ฟอร์ด บอลวันนี้ (28 พ.ย. 69)…"
-   },
-   {
-    "t": "웨스트 햄 대 스토크 시티",
-    "n": "500+",
-    "news": "Championship: Build-up to 11 games starting with Blackburn…"
-   },
-   {
-    "t": "파이낸셜뉴스",
-    "n": "500+",
-    "news": ""
    }
   ]
  },
