@@ -1,36 +1,46 @@
 {
  "google": {
-  "at": "2026-11-28 23:08",
+  "at": "2026-11-29 00:04",
   "items": [
    {
+    "t": "맨유 대 브렌트퍼드",
+    "n": "10000+",
+    "news": "[공식발표] 포체티노, 하늘이 밉다...'19위 추락' 맨유 홈 데뷔전 앞두고 4명 이탈→브루노도 훈련…"
+   },
+   {
+    "t": "마인츠 05 대 우니온 베를린",
+    "n": "1000+",
+    "news": "Mainz 05 vs Union Berlin: German Bundesliga stats &…"
+   },
+   {
+    "t": "betis vs rayo",
+    "n": "200+",
+    "news": "Real Betis vs Rayo Vallecano: Lineups, Prediction, Odds &…"
+   },
+   {
     "t": "증여",
-    "n": "500+",
+    "n": "1000+",
     "news": "“집 줬더니 연락 끊겨”…증여한 집 다시 돌려받을 수 있나 [상속리포트]"
    },
    {
     "t": "굿파트너2",
-    "n": "200+",
-    "news": "‘굿파트너2’ 장나라의 역발상 통했다…시청률 9.8%로 자체 기록 경신"
+    "n": "500+",
+    "news": "‘굿파트너2’ 차은경·박태수, 법정서 격돌…재산 노린 결혼에 분노 폭발"
    },
    {
     "t": "sbs",
     "n": "100+",
-    "news": "Coast Guard Rescues Injured Foreign Crewman Off Dokdo Amid…"
+    "news": "Sushijaro Teams Flood Tsushima Over Drug Costs"
    },
    {
     "t": "persija jakarta vs garudayaksa fc",
     "n": "200+",
-    "news": "Persija Ulang Tahun Ke-98, Jakmania Diminta Jaga Ketertiban"
-   },
-   {
-    "t": "원자력 잠수함",
-    "n": "500+",
-    "news": "美 \"韓핵잠 검증협상은 IAEA 권한\"…中 '회원국 합의' 주장 반박"
+    "news": "Pawai HUT Persija Berujung Vandalisme, The Jakmania Siap…"
    },
    {
     "t": "al-hazem vs al-nassr",
     "n": "500+",
-    "news": "Licensable picture: Saudi Pro League - Al Hazem v Al Nassr"
+    "news": "Al Hazem Vs Al Nassr: Al-Nassr won 8 of last 10"
    },
    {
     "t": "뉴이스트",
@@ -41,16 +51,6 @@
     "t": "로또 당첨번호",
     "n": "1000+",
     "news": "제1252회 로또 1등 16명…당첨금 각 17억5909만원"
-   },
-   {
-    "t": "링컨 시티 대 울브스",
-    "n": "1000+",
-    "news": "Lincoln City v Wolverhampton Wanderers: Championship stats…"
-   },
-   {
-    "t": "알 하즘 대 알나스르",
-    "n": "1000+",
-    "news": "Video: historic record as Al-Nassr write their name in gold…"
    }
   ]
  },
