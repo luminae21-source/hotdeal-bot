@@ -1,23 +1,16 @@
 {
- "date": "2026-11-29",
- "updated": "2026-11-29 06:40 봇",
+ "date": "2026-11-30",
+ "updated": "2026-11-30 06:31 봇",
  "items": [
   {
-   "fact": "서울 아침 영하 3도",
+   "fact": "서울 아침 4도",
    "kind": "weather",
    "src": "https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&timezone=Asia%2FSeoul&daily=temperature_2m_min&hourly=temperature_2m",
    "fit": [
     "출퇴근 겨울템 2026",
-    "겨울 머플러",
     "핫초코·코코아",
     "율무차"
    ]
-  },
-  {
-   "fact": "가전·디지털 블랙프라이데이 11/29까지",
-   "kind": "cal",
-   "src": "",
-   "fit": []
   },
   {
    "fact": "블랙프라이데이 11/30까지",
@@ -26,6 +19,12 @@
    "fit": [
     "블랙프라이데이 2026"
    ]
+  },
+  {
+   "fact": "R.LUX 패션 블랙 프라이데이 12/1까지",
+   "kind": "cal",
+   "src": "",
+   "fit": []
   }
  ]
 }
