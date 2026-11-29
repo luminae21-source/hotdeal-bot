@@ -1,16 +1,36 @@
 {
  "google": {
-  "at": "2026-11-30 01:06",
+  "at": "2026-11-30 02:02",
   "items": [
    {
+    "t": "arsenal vs man city",
+    "n": "200+",
+    "news": "Arsenal v Man City: The title showdown that probably…"
+   },
+   {
+    "t": "피에르에므리크 오바메양",
+    "n": "200+",
+    "news": "Aubameyang escapes injury in car crash ahead of Barcelona…"
+   },
+   {
+    "t": "바르셀로나",
+    "n": "10000+",
+    "news": "이강인, 73일 만에 시즌 3호골…아틀레티코, 엘체에 3-2 승리"
+   },
+   {
+    "t": "크리스탈 팰리스",
+    "n": "100+",
+    "news": "프랑크 감독 부임 첫 승…크리스털 팰리스, 소시에다드 2-1 제압"
+   },
+   {
     "t": "프리미어리그 순위",
-    "n": "500+",
+    "n": "1000+",
     "news": "마레스카, \"우리는 발전과 미래를 만드는 데 집중하고 있다\""
    },
    {
     "t": "deportivo vs barcelona",
     "n": "1000+",
-    "news": "Pronóstico Deportivo vs Barcelona: probabilidades…"
+    "news": "Deportivo - Barcelona en directo | Cubarsí y Olmo vuelven…"
    },
    {
     "t": "프리미어리그 경기",
@@ -25,32 +45,12 @@
    {
     "t": "sunderland vs spurs",
     "n": "200+",
-    "news": "Sunderland hit by virus in their camp that could hand…"
+    "news": "Sunderland 0-2 Tottenham: Black Cats rue early red as Spurs…"
    },
    {
     "t": "100일의 거짓말 결말",
     "n": "1000+",
     "news": "‘100일의 거짓말’ 오늘 종영…김유정·박진영, 경성역서 마지막 작전"
-   },
-   {
-    "t": "토트넘",
-    "n": "2000+",
-    "news": "'손흥민 은혜' 입은 토트넘 충격! 매년 1000억 벌어줬는데 파급력 여전…계속되는 수익 \"팬들은 쏘니…"
-   },
-   {
-    "t": "불교",
-    "n": "200+",
-    "news": "故 명진 스님에 국민훈장 무궁화장 추서"
-   },
-   {
-    "t": "채권",
-    "n": "2000+",
-    "news": "건설매출 작년 7.3% 감소…매출채권 회수기간 5년째 증가"
-   },
-   {
-    "t": "크리스털 팰리스 대 헐 시티",
-    "n": "2000+",
-    "news": "Premier League: Hull put three past Palace, Spurs…"
    }
   ]
  },
