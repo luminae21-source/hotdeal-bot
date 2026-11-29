@@ -82,7 +82,7 @@
 {"date": "2026-11-28", "ch": "th", "id": "17877194217602179", "shop": "기타", "cat": "기타", "price": "", "at": "06:50", "views": null, "react": null, "kind": "repost", "repost": 1},
 {"date": "2026-11-28", "ch": "th", "id": "18354649327268648", "shop": "기타", "cat": "기타", "price": "", "at": "06:50", "views": null, "react": null, "kind": "repost", "repost": 1},
 {"date": "2026-11-28", "ch": "th", "id": "18104529515554870", "shop": "기타", "cat": "기타", "price": "", "at": "06:50", "views": null, "react": null, "kind": "repost", "repost": 1},
-{"date": "2026-11-28", "ch": "th", "id": "18121217401809253", "shop": "기타", "cat": "기타", "price": "", "at": "07:34", "views": 16, "react": 1, "likes": 0, "replies": 1, "kind": "etc", "topic": "오늘의 1개 값", "series": "one", "no": 28},
+{"date": "2026-11-28", "ch": "th", "id": "18121217401809253", "shop": "기타", "cat": "기타", "price": "", "at": "07:34", "views": 16, "react": 1, "likes": 0, "replies": 1, "kind": "etc", "topic": "오늘의 1개 값", "series": "one", "no": 28, "v48": 16, "r48": 1},
 {"date": "2026-11-28", "ch": "th", "id": "18142630921638177", "shop": "기타", "cat": "기타", "price": "", "at": "08:30", "views": 10, "react": 1, "likes": 0, "replies": 1, "kind": "etc", "topic": "주말 청소포"},
 {"date": "2026-11-28", "ch": "th", "id": "18120535643089018", "shop": "기타", "cat": "기타", "price": "", "at": "08:38", "views": null, "react": null, "kind": "repost", "repost": 1},
 {"date": "2026-11-28", "ch": "th", "id": "18094774565219476", "shop": "coupang", "cat": "기타", "price": "", "at": "08:58", "views": 13, "react": 0, "likes": 0, "replies": 0, "topic": "핫딜", "kind": "etc"},
