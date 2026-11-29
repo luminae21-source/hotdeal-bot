@@ -1,4 +1,4 @@
-{"d": "2026-11-29", "at": "2026-11-29 05:01", "days": 14, "rule": "Threads 개별 글 조회(v48, 없으면 views) 상위 20% + 답글(우리 링크 댓글 빼고) 상위 20%(1개↑), 상품(토스 = 상품 id·이름, 그 밖 = 링크)별 · 최고 조회 순", "posts": 55, "items": [
+{"d": "2026-11-30", "at": "2026-11-30 05:06", "days": 14, "rule": "Threads 개별 글 조회(v48, 없으면 views) 상위 20% + 답글(우리 링크 댓글 빼고) 상위 20%(1개↑), 상품(토스 = 상품 id·이름, 그 밖 = 링크)별 · 최고 조회 순", "posts": 50, "items": [
 {"key": "toss:2701652223", "name": "스타벅스 다크 로스트 홀리데이 스페셜팩, 50개입+홀리데이 머그, 1개", "url": "https://toss.shopping/_m/F8e9dYUw", "mall": "toss", "best": 139, "replies": 0, "n": 1, "last": "2026-11-24 05:00"},
 {"key": "toss:170485317", "name": "광천파도김 들기름으로 구워 더욱 고소한 광천김, 4g, 64개", "url": "https://toss.shopping/_m/pOdm773C", "mall": "toss", "best": 53, "replies": 0, "n": 1, "last": "2026-11-23 04:55"},
 {"key": "toss:110224187", "name": "베라 무해력 4ZERO 클래식, 3겹, 30롤, 25m, 2팩", "url": "https://toss.shopping/_m/jhy3SENk", "mall": "toss", "best": 48, "replies": 0, "n": 1, "last": "2026-11-23 01:09"},
@@ -9,7 +9,5 @@
 {"key": "toss:2653093475", "name": "수뜰리에 퍼퓸 고체 탈취제, 밤쉘향, 310g, 2개", "url": "https://toss.shopping/_m/3krhahFf", "mall": "toss", "best": 20, "replies": 0, "n": 1, "last": "2026-11-24 02:11"},
 {"key": "toss:2549049551", "name": "노랑 곱빼기 뼈없는 감자탕, 600g, 3봉", "url": "https://toss.shopping/_m/dGV7Xvre", "mall": "toss", "best": 18, "replies": 0, "n": 1, "last": "2026-11-18 14:10"},
 {"key": "toss:379824037", "name": "한예지 가든 플라워 롤 화장지, 3겹, 30m, 30롤, 2팩", "url": "https://toss.shopping/_m/bu4F4bnD", "mall": "toss", "best": 17, "replies": 0, "n": 1, "last": "2026-11-22 06:01"},
-{"key": "toss:559214405", "name": "쏘울너츠 100% 땅콩버터 스무스, 500g, 2개", "url": "https://toss.shopping/_m/7jBrHHMt", "mall": "toss", "best": 17, "replies": 0, "n": 1, "last": "2026-11-24 21:47"},
 {"key": "toss:2164156071", "name": "메르헨트 퍼퓸 대용량 바디워시, 피치블라썸, 1L, 2개", "url": "https://toss.shopping/_m/pjMK2rEz", "mall": "toss", "best": 14, "replies": 4, "n": 1, "last": "2026-11-23 21:56"},
-{"key": "toss:2164137449", "name": "메르헨트 퍼퓸 대용량 바디워시, 베이비파우더, 1L, 2개", "url": "https://toss.shopping/_m/VwM7nXRb", "mall": "toss", "best": 11, "replies": 2, "n": 2, "last": "2026-11-25 04:38"},
 {"key": "toss:1112440899", "name": "숨 시그니처 물티슈, 63gsm, 70매, 10팩", "url": "https://toss.shopping/_m/jVmOwjp4", "mall": "toss", "best": 4, "replies": 1, "n": 1, "last": "2026-11-23 06:05"}]}
