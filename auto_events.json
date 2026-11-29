@@ -4275,27 +4275,6 @@
 "auto": "shelf"
 },
 {
-"at": "2026-11-26 12:40",
-"curation": true,
-"topic": "자동차",
-"link": "https://hotdealpick.kr/c/s/20261126-1240-coupang-car.html",
-"set": "20261126-1240-coupang-car",
-"cat": "car",
-"urls": [
-"https://link.coupang.com/a/iVHvRHnxV6",
-"https://link.coupang.com/a/iadNbIKYHA",
-"https://link.coupang.com/a/itvEsuGygS"
-],
-"set_title": "쿠팡 상품 모음 · 자동차 (11/26)",
-"text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n🧺 다시 보는 쿠팡 자동차 3개 · 2,900~21,580원\n\n1️⃣ 🆕 발칸 사계절 에탄올 워셔액 1.8L × 9 · 13,900원 (11/24 11시 확인)\n↳ 사계절 쓰는 워셔액이 필요한 분께\n\n2️⃣ 킥스 G SN 합성 가솔린 엔진오일 5W30 4L · 21,580원 (11/25 1시 확인)\n↳ 5W30 규격이 맞는지 먼저 확인하세요\n\n3️⃣ 동계 자동차 유리 간편 성에제거 스프레이 420ml · 2,900원 (11/25 21시 확인)\n↳ 쌀쌀한 아침 출발 전에 쓰기 좋아요\n\n⚠️ 11/26 12:40 게시 시점 가격\n\n차 용품 중 쟁여두는 건 뭐예요?",
-"img": [
-"https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/0779/5e13847e1fcb59353be7598f381d029ae0c05bf93d02a64191e0323632b3.jpg",
-"https://ads-partners.coupang.com/image1/K4X0r5rXfR2nuWMuK9BeZy0qmIcHTG9iHuaD38K5iWi5lvyRSAOO8C-tIwUa8z_dBeS32JXEFZtcwzsewu6augLnah2ELqRVlID8kOVEyEDdSnJdJyidS_09DfXZQO7yTONJHacDTaIaSyButrtLppZWGEl8Ey7-Q_RH4LqMKgf92kXYudV1AJq4sc8cdWiaLzrqaH0fF2msxv0ijkDpZzocOZ8YkiH96EKwA6R0NK5Sj65KJjQBxD3Txey2ydZtwdWZFT8oKW2JdV-PFkuRt4ekK2EJkVGcD4DAulu_uQOotYbTVJWwd0nBI_8apE5HN_sCyAKdqPCtxn7raZ_bNUXyRqf2gn8p4L3IArdTKtG59gFBkIrJW6zbPIMN8GLgkDhaPoDnc2ip1w3vIkPke9-8zD4xjYGR_ubG8asWxH5CD6OJBst6p2G8V37FKSiGF1OqlXEKxhPGHkFRkxxjHe3wpvQHdwikt1PLEU8pwrLiP-dDDWQk_LcYYeXNyEjLRh3sF9NVd0-tZzj1D3TKg4jGvSNd40-h1TAnkibtE7s=",
-"https://ads-partners.coupang.com/image1/13EBcITBcht6SK2L15prG4lwDdrxdmcfsexf4pemT6goZwRItVyXcskOoBq2gIcrOf4z9hkRtCVZeXeSNGgfsFKVUKRNf3JpHNcky4knzPD7zO4vyFAurVxF-eKurpBkU2YHGLMuv9isEJh0DR2N8JmDtJKQEJ8qBjkM_DRBSzAprbpDxX-K1DLWRCVkCWIkxaMOuKQZnVC5m7YIC7BB8sDBNvsjMPWPqhODsJVKdfYovL8SCIr-OcbqZHo4HZEgU_c3Qqf3mQ9Ul54knNAD1AHwgt-sYGlgsrAb9iBjeBxSjCN1TXq--uChjmcRQN1Vucefm7_MovwIS6C3Wd9QL3Gu3txH4XYCxW0Co9s0tV6175ox1F0OpzRdHoyhEf8HyS6_PlHzit55UVlnivWV71PAxAdQUm9NhyH1HFB_1cLQ178We2BxmZ7_ZfPBW-RjZYQctt-ekLy3gAVM3uN5WoRq9qZKOq4uTOWVK0s_sULUr5KxWyZQXXwGIJZujv_txGmOtLWYGQXgQxYH8vn1-jfSpZqnuJuTAWjmqOAiCm2ZEVb0GVx0L74rtyZW95BgoUO0y665sfa0HJ9Rn_i86A7MUrwBqsMdDPOUEsPv"
-],
-"auto": "nset"
-},
-{
 "at": "2026-11-26 18:40",
 "curation": true,
 "topic": "가전",
@@ -4993,5 +4972,65 @@
 "https://img3a.coupangcdn.com/image/retail/images/869708588667489-6c847543-a0e4-4e81-bf58-0fd63f2076d7.jpg"
 ],
 "auto": "nset"
+},
+{
+"at": "2026-11-29 14:31",
+"button": "🛒 구매하러 가기",
+"url": "https://www.coupang.com/vp/products/9055193080?itemId=26580135849",
+"deal": true,
+"shelf": true,
+"tag": "물티슈",
+"pid": "9055193080",
+"item": "26580135849",
+"now": "12,900원",
+"chk": "2026-11-29 14:42",
+"img": "https://image15.coupangcdn.com/image/retail/images/113172057300973-a7a9019b-71b0-45e6-ab9b-96e592e5d79a.jpg",
+"text": "👍 <b>[쿠팡] 베베숲 오리지널 유아물티슈 캡형 (12,900원)</b>\n\n✔ 쿠팡 출산/유아동 베스트 8위 · 로켓배송\n💡 아기 손 닦을 때 뚜껑 탁, 한 손으로 쓱 꺼내요\n⚠️ 확인할 점: 매수·평량 · 결제 전 최종가 확인 (11/29 14시 가격)",
+"auto": "shelf"
+},
+{
+"at": "2026-11-29 14:31",
+"button": "🛒 구매하러 가기",
+"url": "https://www.coupang.com/vp/products/5643699119?itemId=17026999630",
+"deal": true,
+"shelf": true,
+"tag": "물티슈",
+"pid": "5643699119",
+"item": "17026999630",
+"now": "12,090원",
+"chk": "2026-11-29 14:42",
+"img": "https://ads-partners.coupang.com/image1/SD-_uWrnk4ERnnaaSD659kkWw39YpDHkYUUlhJ9947D04Z7BPNnsbNKOjWHqopL2sqC1agU88mgkPc5zwvOuxxW5R5MK_s352cSPMm2Cuhkkkf5ubZv5zuDIYTthYFg1BuI6GMrGVuBpCkTKR-i8dOhTFRZy4cPuQLntA-oi8ESdkZA5onkuMICSqLpN7R8H0AU-SsAeyfx9GNJsvsZDER4xE1uLeFvuYKmxzQHtM-PVv9KcBZ-Vqm-0YROATghVBbh58g8xl89RiJ4hFKD2Kb5X9WAU1JoaJyz_q4VSfToUXKbRHjIXpT_iH_WG-f3xJWYALTPatyvN9k7q9lONCP3c0Rvdhy-7jfteRahUTbm9872Rs_O1k8raiChcXbmeNrWLbBdiZ-C_PguqOOu3IMJTKeul6AXJuP6Dj_BN00fHtxVJn9nZeIZnPwF2EqdZWPXwimzCfNE4FhNpZ-4o3VEoxa2927UBLeu987uLePYxhAkTNOCGFvxx0dFviF9PvxLoaUV2z3FWK8yYMYW_J6WGyscw20-zpKeWztflxpDuI5G2F--eouKKA0FfQ7llcZ6FxT19yN1zby1qGRY8HVuyIPBq",
+"text": "👍 <b>[쿠팡] 숨 시그니처 물티슈 70매 x 10팩 고평량 63g, 70매, 10개, 63g (12,090원)</b>\n\n✔ 쿠팡 '물티슈' 검색 4위\n70매씩 10팩, 서랍장 한 칸이 물티슈 창고가 돼요\n💡 식구 많은 집이면 이 정도 양이 편해요\n⚠️ 확인할 점: 매수·평량 · 결제 전 최종가 확인 (11/29 14시 가격)",
+"auto": "shelf"
+},
+{
+"at": "2026-11-29 14:31",
+"button": "🛒 구매하러 가기",
+"url": "https://www.coupang.com/vp/products/8694766208?itemId=2427301930",
+"deal": true,
+"shelf": true,
+"tag": "물티슈",
+"pid": "8694766208",
+"item": "2427301930",
+"now": "11,400원",
+"chk": "2026-11-29 14:42",
+"img": "https://ads-partners.coupang.com/image1/w9K9s08TXqgRQ3zaw58kjVWj6OWLIzt0rDcnisXoKmYt1nkj4xagWf22EnkfhZ61SfbQez5cOyhBGoxb6vbAXnUbp8FLESCWnFCuZAfgLpVwyybvvxr0zB-BTYSujEFLC6S77gJVommquOF43DhwxOM0m6skZRwvETIstow6CYT97kbCWUDQkZtA0NURkBYPxVNRtTR3il_GVoiYpQo8HGApbBb2Mqt6OzQh5NyEOqUwg87AitycteuexLdQbFrtbmsBwUhSwAxmf7_kNzFGjxyvVRMo3-yxVz4zCLjz9B7hO5tn65Ss49OfcUdOAcZbDAbUGBnYUnnzu2YsgkUzKi_PxbYzmpmUZj1IkCt1KbWqJpemPXiK6gBpx_L2MpDk-eZgLosj9sdvQI1-C-DrM-cJX_HvV3Y6bPt-FRgG2A-U3s0HEkfUm8lzCH_Gwgw6P71N4h3ulxYzSxmS7gqlGqfilUfkOrzSnKuFLt-63VlrE-wqemMXtfxkMhYCza3HWwYDXqvqmGjt_SYG2-TVbcKbUKB1DmHlrSKC5q0lI9cwaZaiGiIMYHmd0LIPIZOJLqSCPIXd8Efpo0-Fxw==",
+"text": "👍 <b>[쿠팡] 깨끗한나라 페퍼민트 물티슈 캡형 (11,400원)</b>\n\n✔ 쿠팡 '물티슈' 검색 7위 · 로켓배송\n💡 페퍼민트라는 이름만 들어도 책상 위가 산뜻해져요 🌿\n⚠️ 확인할 점: 매수·평량 · 결제 전 최종가 확인 (11/29 14시 가격)",
+"auto": "shelf"
+},
+{
+"at": "2026-11-29 14:31",
+"button": "🛒 구매하러 가기",
+"url": "https://www.coupang.com/vp/products/8342279145?itemId=24016421537",
+"deal": true,
+"shelf": true,
+"tag": "물티슈",
+"pid": "8342279145",
+"item": "24016421537",
+"now": "13,050원",
+"chk": "2026-11-29 14:42",
+"img": "https://ads-partners.coupang.com/image1/HWpQob-ktpk9X8DyHZgOnkB1Kb7U7e8b9_5gi7mR-RshCaOv6SAX9mO8zSLaNG9v7C3T5SJGH8wD9bTmsNpakwHvHXP6L38mmWmOUxk9vsu9axpzR32JgUyf1MOcmcSq-g8zG2BjJsFeMO5-u9LCrX6B8w-6GpeJzGQpEhLDhdSOT0sMGOQkXazmZEt6X5p000pIcC5bTdo1n8rtJUxNSxRTGHWh9TVpyFDqmHfC0sbknlBfjkY4NtxGAOzqCW8e_J1v3tyzTgQ7sMN5WkRQfVtwTERTWTmJQOPd5qzMPh2qPm0b2HNV4NejqJpXKCy5Dx8h7_Oq24UC8JyTgc0v9iv-pbPb2FgLevXMySC9HCoT_l-_yr1oRbBu7OX2eIWAARM0yvTuRu-bVMBckIz8xrehc7a8_AzfhOLCaCFincthFpdn5DFUhGZN3VcOPB8PYy8LMpnTC623iUXa1xfKomTGLJogZtBH4KZ0yoOLIFYcz4yYFBFfafJqZH29eTV5mv12TJ-IY2RZFIqyv4FD3Vh7xYp7gLxR2NiH2zzQyT-NLqu7pUgM4J-dOkeVHRa7sr_Ino8oheRxsgrjmIshcML9eiFtEpczDcVblBCoTRTn",
+"text": "👍 <b>[쿠팡] 가드데이 프리미엄 정제수 휴대용 물티슈 캡형 (13,050원)</b>\n\n✔ 쿠팡 '물티슈' 검색 10위\n💡 정제수에 캡형이라 가방 속 자리 잡기도 쉬워요\n⚠️ 확인할 점: 캡 있는지 · 결제 전 최종가 확인 (11/29 14시 가격)",
+"auto": "shelf"
 }
 ]
