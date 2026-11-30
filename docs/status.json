@@ -1,10 +1,11 @@
 {
-"at": "2026-11-30 11:15",
-"posts": 6899,
-"site": 2320,
+"at": "2026-11-30 11:29",
+"posts": 6900,
+"site": 2321,
 "mall": {
 "coupang": 1643,
 "toss": 622,
+"": 1,
 "naver": 55
 },
 "cat": {
@@ -20,14 +21,14 @@
 "snack": 113,
 "home": 117,
 "fashion": 113,
-"season": 165,
+"season": 166,
 "car": 50,
 "sport": 19,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
-"cp_fail": 193,
+"cp_fail": 196,
 "sitemap": 1291,
 "days": {
 "2026-11-22": {
@@ -109,17 +110,18 @@
 }
 },
 "2026-11-30": {
-"site": 2320,
+"site": 2321,
 "sitemap": 1291,
 "mall": {
 "coupang": 1643,
 "toss": 622,
+"": 1,
 "naver": 55
 }
 }
 },
 "warn": [
-"쿠팡 변환 실패 193개(cp_fail.json)"
+"쿠팡 변환 실패 196개(cp_fail.json)"
 ],
 "nset": [
 {
