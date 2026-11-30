@@ -1748,8 +1748,13 @@ def lp_link(merchant, target):
     return f"https://click.linkprice.com/click.php?m={merchant}&a={LP_AID}&l=9999&l_cd1=3&l_cd2=0&tu={urllib.parse.quote(target, safe='')}"
 
 
+TOSS_DENY = "SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED"  # 11/25 16시쯤~ 토스 상품 정보 API 거절('인증된 거래처만' — 진우가 sharelink-biz@toss.im 문의)
+
+
 def toss(path, body=None):
     """쉐어링크 Open API -> success 본문. 토큰(1년)은 toss.json에 두고 만료 하루 전에만 재발급."""
+    if RUN.get("tdeny"):  # 11/30 상품 정보 API 거절(TOSS_DENY) = 이번 실행 남은 호출은 안 보냄(실행마다 첫 호출 1번만 물어봄 — 풀리면 바로 다시)
+        raise RuntimeError(RUN["tdeny"])
     t = load(TOSS_TOKEN, {})
     if t.get("exp", 0) < time.time() + 86400:
         form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": E["TOSS_ACCESS_KEY"],
@@ -1759,6 +1764,8 @@ def toss(path, body=None):
         json.dump(t, open(TOSS_TOKEN, "w"))
     r = json.loads(http(TOSS_API + path, body, {"Authorization": "Bearer " + t["token"]}))
     if r.get("resultType") != "SUCCESS":  # HTTP 200이어도 FAIL일 수 있음(IP 미등록·발급 제한 상품 등)
+        if isinstance(r.get("error"), dict) and r["error"].get("errorCode") == TOSS_DENY:
+            RUN["tdeny"] = r["error"]
         raise RuntimeError(r.get("error"))
     s = r["success"]
     if isinstance(s, dict) and isinstance(s.get("items"), list):  # 하루특가·베스트 목록 = 이름 막기
@@ -13151,6 +13158,12 @@ def step_alert(seen, step, e):
     ch = "ig" if name.startswith("ig_") or "instagram" in url or "facebook" in url else "th" if "threads" in url or name in ("threads", "threads_deals", "toss_reopen", "th_retry") else None
     kind = type(e).__name__ + (f" {e.code}" if isinstance(getattr(e, "code", None), int) else "") + "".join(f" {x}" for x in re.findall(r'"error_subcode":\s*(\d+)', getattr(e, "body", "") or "")[:1])
     label = ALERT_STEPS[name] + {"th": " (Threads)", "ig": "", None: ""}[ch]
+    if TOSS_DENY in str(e):  # 11/30 진우 '에러 떴다요' — 토스 API 거절은 단계마다 3시간에 1번(하루 수십 통) 대신 모든 토스 단계 합쳐 하루 1번
+        day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600))
+        if seen.get("tdeny_alert") != day:
+            seen["tdeny_alert"] = day
+            alert(seen, "alert_toss_deny", f"⚠️ 토스 상품 정보 API 거절 계속({TOSS_DENY} — '인증된 거래처만')\n토스 글·품절 확인·사이트 토스 상품이 멈춰 있어요. 실행마다 1번만 다시 물어보고, 풀리면 바로 원래대로 돌아가요 — 이 알림은 하루 1번\n풀려면 sharelink-biz@toss.im 문의 · 끄려면 TOSS_SITE·TOSS_API_SITE False")
+        return
     if RUN.get("treuse") and name.startswith("toss_") and not ch and (isinstance(e, RuntimeError) or "toss" in url):  # 토스 점검 중 토스 API 오류(FAIL·토스 주소) = 바로 안 알리고 하루 요약에(10/22 Cowork '알림 폭탄 X') — 그 밖(Claude·코드 오류 등)은 그대로 바로
         tnote(seen, "err", f"{label} {kind}")
         return
@@ -14862,7 +14875,7 @@ def main():
                 print("alert", repr(e))
             raise SystemExit(1)
         seen = {}
-    RUN.update(seen=seen, ok=set(), fail={}, failch=set(), th_last=0, th_why="", tg_err="", ch_last=0, treuse=False, tstop=False, thids=[], season=season_ctx(seen), rvw={},
+    RUN.update(seen=seen, ok=set(), fail={}, failch=set(), th_last=0, th_why="", tg_err="", ch_last=0, treuse=False, tstop=False, tdeny=None, thids=[], season=season_ctx(seen), rvw={},
                rvst=seen.setdefault(time.strftime("rvst_%Y%m%d", time.gmtime(time.time() + 9 * 3600)), {"t": 0}))  # Z: 오늘 계절 맥락(프롬프트마다 1줄·금지어·계절 상품) · 재검토 Claude 수 · 하루 기록(rv_report)
     if E.get("CARD_TEST") == "true":  # 11/12 진우 '지금 일찍 확인하자' = 게시 X · 파일·로그만
         try:

@@ -3110,6 +3110,24 @@ H.tg = tg7t; H.step_alert(s7c, H.toss_deals, TimeoutError("x")); assert "alert_t
 H.tg = lambda m, **p: al7.append(p.get("text")) or {"message_id": 1}
 H.RUN.update(ok={"th"}, failch=set()); H.watch(s7c); assert al7[-1] == "✅ 다시 올라감: Threads 개별 글 (Threads)" and not s7c["alert_open"]["v"]  # 다시 올라가면 1줄
 H.watch(s7c); assert al7[-1].startswith("✅") and len(al7) == 4  # 1번만
+dn7 = {"errorType": 0, "errorCode": H.TOSS_DENY, "reason": "상품 정보 API는 인증된 거래처만 사용할 수 있어요.", "data": {}, "title": None}
+n7 = len(al7); time.time = lambda: TK(f"{D7} 18:00")
+H.step_alert(s7c, H.toss_solo, RuntimeError(dn7)); H.step_alert(s7c, lambda s: H.toss_deals(s, "cat"), RuntimeError(dn7)); H.step_alert(s7c, H.toss_wait, RuntimeError(dn7))
+assert len(al7) == n7 + 1 and "토스 상품 정보 API 거절 계속" in al7[-1] and "하루 1번" in al7[-1], al7[n7:]  # 11/30 진우 '에러 떴다요' — 토스 API 거절 = 토스 단계 합쳐 하루 1번
+time.time = lambda: TK(f"{D7} 23:59"); H.step_alert(s7c, H.toss_solo, RuntimeError(dn7)); assert len(al7) == n7 + 1
+time.time = lambda: TK(f"{D7} 23:59") + 120; H.step_alert(s7c, H.toss_solo, RuntimeError(dn7)); assert len(al7) == n7 + 2  # 날 바뀌면 다시 1번
+c7d, h7d, tok7 = [], H.http, open(H.TOSS_TOKEN).read() if os.path.exists(H.TOSS_TOKEN) else None
+H.http = lambda url, *a, **k: c7d.append(url) or json.dumps({"resultType": "FAIL", "error": dn7})
+H.RUN["tdeny"] = None; json.dump({"token": "t", "exp": time.time() + 9e9}, open(H.TOSS_TOKEN, "w"))
+for _ in range(3):
+    try:
+        H.toss("/products/best-selling?size=100"); raise AssertionError("거절인데 통과")
+    except RuntimeError as x7d:
+        assert H.TOSS_DENY in str(x7d)
+assert len(c7d) == 1 and H.RUN["tdeny"]["errorCode"] == H.TOSS_DENY, c7d  # 거절 뒤 같은 실행 남은 토스 호출은 안 보냄
+H.RUN["tdeny"], H.http = None, h7d
+os.remove(H.TOSS_TOKEN) if tok7 is None else open(H.TOSS_TOKEN, "w").write(tok7)
+time.time = lambda: TK(f"{D7} 17:01")  # 아래 감시 시험은 낮 시각 기준
 def http7f(url, body=None, headers=None, method=None):
     e = urllib.error.HTTPError(url, 400, "x", None, None); e.body = '{"ok": false, "description": "Bad Request: message is too long"}'; raise e
 H.http, H.RUN["ok"] = http7f, set()
