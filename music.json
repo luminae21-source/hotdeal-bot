@@ -1,19 +1,5 @@
 [
  {
-  "name": "Happy Lofi — AtlasAudio",
-  "page": "https://pixabay.com/music/beats-happy-lofi-593048/",
-  "url": "https://cdn.pixabay.com/download/audio/2026/08/27/audio_287d530bef.mp3?filename=atlasaudio-happy-lofi-593048.mp3",
-  "fid": "CQACAgQAAxkDAAIHimsDm4Fcp13j25c4DZ--Rqs_R6OHAAJTDAACgDmtUvj2kIr9VaUWPQQ",
-  "sent": 1
- },
- {
-  "name": "Motivation Upbeat (Fun Day) — BombinSound",
-  "page": "https://pixabay.com/music/beats-motivation-upbeat-fun-day-594803/",
-  "url": "https://cdn.pixabay.com/download/audio/2026/08/31/audio_b2fe7bc2be.mp3?filename=bombinsound-motivation-upbeat-fun-day-594803.mp3",
-  "fid": "CQACAgQAAxkDAAIHi2sDm4I5R46O3JVsmIfVaAEtz-7RAAIwDAACjBCtUrRPJNku2Da-PQQ",
-  "sent": 1
- },
- {
   "name": "Summer Splash Lofi — Epicsongs",
   "page": "https://pixabay.com/music/folk-lofi-7-summer-splash-background-music-391679/",
   "url": "https://cdn.pixabay.com/download/audio/2025/08/26/audio_8967e37f35.mp3?filename=epicsongs-lofi-7-summer-splash-background-music-391679.mp3",
@@ -68,5 +54,15 @@
   "url": "https://cdn.pixabay.com/download/audio/2025/12/15/audio_82afa3684a.mp3?filename=turning_pages-sunny-snow-448295.mp3",
   "fid": "CQACAgQAAxkDAAIHk2sDm4lkhHF3NYBqa-PbsymBgSREAALLCwACIX4lUObpaaLZO45_PQQ",
   "sent": 1
+ },
+ {
+  "name": "Simple Birthday Beat — Turning_Pages",
+  "page": "https://pixabay.com/music/lofi-simple-birthday-beat-501745/",
+  "url": "https://cdn.pixabay.com/download/audio/2026/03/13/audio_72fdac2570.mp3?filename=turning_pages-simple-birthday-beat-501745.mp3"
+ },
+ {
+  "name": "Northern Wind — Turning_Pages",
+  "page": "https://pixabay.com/music/christmas-northern-wind-449160/",
+  "url": "https://cdn.pixabay.com/download/audio/2025/12/15/audio_b496564bd7.mp3?filename=turning_pages-northern-wind-449160.mp3"
  }
 ]
