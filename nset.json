@@ -1,4 +1,19 @@
 {
 "d": "2026-12-01",
-"items": []
+"items": [
+{
+"name": "생활",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
+},
+{
+"name": "주방",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
+}
+]
 }
