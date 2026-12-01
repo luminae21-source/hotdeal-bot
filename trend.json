@@ -1,7 +1,12 @@
 {
  "google": {
-  "at": "2026-12-02 02:13",
+  "at": "2026-12-02 03:10",
   "items": [
+   {
+    "t": "축산",
+    "n": "100+",
+    "news": "화순군, 전남광주 27개 시·군·구 축산 시책 평가서 대상"
+   },
    {
     "t": "이창동",
     "n": "200+",
@@ -9,7 +14,7 @@
    },
    {
     "t": "greece u-17 대 에콰도르 u-17",
-    "n": "100+",
+    "n": "200+",
     "news": "Greece U17 vs Ecuador U17 Live Stream – Where to Watch FIFA…"
    },
    {
@@ -20,7 +25,7 @@
    {
     "t": "spotify wrapped 2026",
     "n": "100+",
-    "news": "Spotify Says 2026 Wrapped Drops ‘Soon’—What We Know About…"
+    "news": "Welcome to ‘Wrapped’ season"
    },
    {
     "t": "금융 거래",
@@ -29,8 +34,8 @@
    },
    {
     "t": "youtube recap",
-    "n": "1000+",
-    "news": "Your YouTube Recap 2026 is here"
+    "n": "200+",
+    "news": "YouTube’s yearly video Recap lets you look all the way back…"
    },
    {
     "t": "옷",
@@ -45,12 +50,7 @@
    {
     "t": "fifa",
     "n": "200+",
-    "news": "Korean Sport & Olympic Committee and FIFA Clash Over…"
-   },
-   {
-    "t": "스페이스x",
-    "n": "200+",
-    "news": "스페이스X-테슬라 합병 추진...애먼 한국 테슬라 투자자 ‘세금폭탄’"
+    "news": "FIFA considers scrapping peace prize created a year ago and…"
    }
   ]
  },
