@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-11-29 06:12",
+ "updated": "2026-12-01 09:27",
  "promos": [
   {
    "id": "au-efe0add46368",
@@ -68,6 +68,23 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261127_0003886735",
    "chk": "2026-11-29 06:12",
+   "kw": null
+  },
+  {
+   "id": "au-5b4dce70629b",
+   "mall": "lotteon",
+   "mall_name": "롯데온",
+   "sub": null,
+   "name": "2026 뷰티어워즈",
+   "start": null,
+   "end": "2026-12-09",
+   "pre": null,
+   "benefit": "뷰티 최대 13~15% 쿠폰·최대 1만P 적립",
+   "tag": null,
+   "url": "https://www.lotteon.com",
+   "cta": null,
+   "src": "https://www.newsis.com/view/NISX20261130_0003889539",
+   "chk": "2026-12-01 09:27",
    "kw": null
   }
  ]
