@@ -135,7 +135,7 @@
 {"date": "2026-11-30", "ch": "th", "id": "18110624279573822", "shop": "기타", "cat": "기타", "price": "", "at": "08:21", "views": null, "react": null, "kind": "repost", "repost": 1},
 {"date": "2026-11-30", "ch": "th", "id": "18135535984808481", "shop": "기타", "cat": "기타", "price": "", "at": "08:21", "views": null, "react": null, "kind": "repost", "repost": 1},
 {"date": "2026-11-30", "ch": "th", "id": "17903179131610977", "shop": "기타", "cat": "기타", "price": "", "at": "08:22", "views": null, "react": null, "kind": "repost", "repost": 1},
-{"date": "2026-11-30", "ch": "th", "id": "18095048744302832", "shop": "기타", "cat": "기타", "price": "", "at": "08:26", "views": 8, "react": 1, "likes": 0, "replies": 1, "kind": "etc", "topic": "출근길 보조배터리"},
+{"date": "2026-11-30", "ch": "th", "id": "18095048744302832", "shop": "기타", "cat": "기타", "price": "", "at": "08:26", "views": 8, "react": 1, "likes": 0, "replies": 1, "kind": "etc", "topic": "출근길 보조배터리", "v48": 8, "r48": 1},
 {"date": "2026-11-30", "ch": "th", "id": "18095831462203720", "shop": "기타", "cat": "달력", "price": "", "at": "09:50", "views": 18, "react": 0, "likes": 0, "replies": 0, "topic": "핫딜", "kind": "etc"},
 {"date": "2026-11-30", "ch": "th", "id": "17997968034101419", "shop": "기타", "cat": "묶음", "price": "", "at": "10:32", "views": 9, "react": 0, "likes": 0, "replies": 0, "topic": "특가", "kind": "etc"},
 {"date": "2026-11-30", "ch": "th", "id": "18450027007177870", "shop": "coupang", "cat": "식품", "price": "", "at": "11:43", "views": 17, "react": 0, "likes": 0, "replies": 0, "topic": "핫딜", "kind": "list", "name": "우유 묶음 — 100ml당 가격 순", "urls": ["https://link.coupang.com/a/i5Fpyzu0qG", "https://link.coupang.com/a/h57SmEcuui", "https://link.coupang.com/a/i5FpyGyTKu"]},
