@@ -1,28 +1,16 @@
 {
- "date": "2026-12-01",
- "updated": "2026-12-01 06:36 봇",
+ "date": "2026-12-02",
+ "updated": "2026-12-02 06:43 봇",
  "items": [
   {
-   "fact": "서울 아침 6도",
+   "fact": "서울 아침 2도",
    "kind": "weather",
    "src": "https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&timezone=Asia%2FSeoul&daily=temperature_2m_min&hourly=temperature_2m",
    "fit": [
-    "율무차",
-    "둥굴레차·현미녹차",
-    "밀크티·라떼 스틱"
+    "출퇴근 겨울템 2026",
+    "핫초코·코코아",
+    "율무차"
    ]
-  },
-  {
-   "fact": "R.LUX 패션 블랙 프라이데이 12/1까지",
-   "kind": "cal",
-   "src": "",
-   "fit": []
-  },
-  {
-   "fact": "쿠블프(로켓직구 블랙프라이데이) 12/1까지",
-   "kind": "cal",
-   "src": "",
-   "fit": []
   }
  ]
 }
