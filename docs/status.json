@@ -1,9 +1,9 @@
 {
-"at": "2026-12-01 11:35",
-"posts": 6936,
-"site": 2343,
+"at": "2026-12-01 11:49",
+"posts": 6946,
+"site": 2353,
 "mall": {
-"coupang": 1665,
+"coupang": 1675,
 "toss": 622,
 "": 1,
 "naver": 55
@@ -14,12 +14,12 @@
 "laundry": 92,
 "coffee": 106,
 "beauty": 283,
-"kitchen": 187,
-"digital": 85,
+"kitchen": 189,
+"digital": 89,
 "pet": 44,
 "food": 444,
-"snack": 113,
-"home": 123,
+"snack": 114,
+"home": 126,
 "fashion": 115,
 "season": 169,
 "car": 50,
@@ -111,10 +111,10 @@
 }
 },
 "2026-12-01": {
-"site": 2343,
+"site": 2353,
 "sitemap": 1323,
 "mall": {
-"coupang": 1665,
+"coupang": 1675,
 "toss": 622,
 "": 1,
 "naver": 55
