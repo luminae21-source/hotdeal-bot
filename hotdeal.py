@@ -10372,8 +10372,8 @@ TH_DAYSLOT = {"dawn": ("01:00", "01:40", "새벽 핫딜 모음"), "noon": ("12:2
 TH_DS_GAP, TH_DS_SKIP = 30 * 60, 23 * 3600  # 큐레이션·힘 준 글(events power·urls — 07:30·08:20·19:10·20:30·23:40) 앞뒤 30분 = 다음 실행 · 앞 회차 상품 = 23시간 안 뺌(새벽 = 전날 밤·점심 · 밤 = 그날 새벽·점심)
 
 
-def ev_near(now, gap=TH_DS_GAP):
-    """지금이 Cowork 큐레이션·힘 준 글(events power 또는 urls 목록) 시각 앞뒤 gap 안이면 True."""
+def cur_near(now, gap=TH_DS_GAP):
+    """지금이 Cowork 큐레이션·힘 준 글(events power 또는 urls 목록) 시각 앞뒤 gap 안이면 True(ev_near = 진우 예약 모두·TOSS_EV_PAD와 다름)."""
     return any(abs(kst_ts(e["at"]) - now) < gap for e in ev_list(EVENTS) if isinstance(e, dict) and (e.get("power") or isinstance(e.get("urls"), list)) and re.match(AT_RX, str(e.get("at", ""))))
 
 
@@ -10422,7 +10422,7 @@ def day_slots(seen):
         key = f"thds_{today}_{slot}"
         if key in seen or not a <= hm < b:
             continue
-        if ev_near(now):
+        if cur_near(now):
             print(f"th dayslot {slot} 큐레이션·힘 준 글 30분 안 -> 다음 실행")
             continue
         seen[key] = now  # 그 회차 1번(3개 밑·카드 못 만듦도 그날 X)
@@ -10501,7 +10501,7 @@ def nolink_post(seen):
         t0, t1 = kst_ts(f"{today} {a}"), kst_ts(f"{today} {b}") - 15 * 60
         if now < t0 + random.Random(key).random() * max(0, t1 - t0):
             continue
-        if ev_near(now) or th_hold(seen):
+        if cur_near(now) or th_hold(seen):
             print(f"th nolink {slot} 큐레이션·힘 준 글 가까움 -> 다음 실행")
             continue
         seen[key] = now  # 그 칸 1번(재료 없음·실패도 그날 X)
