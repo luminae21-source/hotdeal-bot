@@ -16024,7 +16024,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 assert "thds_2026-12-04_noon" not in s218  # 칸 밖 = X
 src218 = inspect.getsource(H.metrics_rows)
 assert '"day_slot": seen["thslot"]["m"][x["id"]][0]' in src218 and '{"kind": "nolink"} if x["id"] in nl' in src218 and 'nl.get(x["id"], {}).get("r")' in src218
-assert "promo_alert, day_slots, nolink_post, th_reply_ok" in inspect.getsource(H.main) and {"day_slots", "nolink_post"} <= set(H.ALERT_STEPS)
+assert "promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok" in inspect.getsource(H.main) and {"day_slots", "nolink_post"} <= set(H.ALERT_STEPS)
 H.TH_DAYSLOT = {}; s218b = {}; time.time = lambda: TK("2026-12-05 12:30")
 H.day_slots(s218b); assert not s218b  # 끔 = 밤 1번만
 (H.TH_DAYSLOT, H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, H.series_card, time.time, E218, H.series_pick, H.EVENTS) = sv218
