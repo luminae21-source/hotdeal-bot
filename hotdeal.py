@@ -2622,7 +2622,7 @@ def publish_approved(seen=None):
     2) 봇에게 '제목 줄 + 링크' 새로 보내기 -> 제휴 링크면 Claude 코멘트 달아 채널에 바로(admin_deal, 10/10~), 아니면·실패면 그 딜 초안 생성
     3) ✅/❌ -> 채널 게시/패스 (답장하고 바로 ✅ 눌러도 교체된 링크로 게시)
     4) 음악 파일 보내기 -> 릴스 배경음악 목록(music.json)에 추가
-    5) '#일상 …'(사진 + 캡션) -> daily_in(사이트에 사진 저장 -> daily_post가 Threads에)"""
+    5) '#일상 …'(사진 + 캡션) -> daily_in(사이트에 사진 저장 -> daily_post가 Threads에) · 글만(12/3) -> daily_txt(다듬기 -> 'dt:' 버튼 -> 빈 시간)"""
     ups = tg("getUpdates", allowed_updates=["callback_query", "message"]) or []
     fixed = {}
     for u in ups:
@@ -2717,6 +2717,16 @@ def publish_approved(seen=None):
             c = v.get("c", [])[int(v["pick"])] if str(v.get("pick")).isdigit() and int(v["pick"]) < len(v.get("c", [])) else None
             tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
                reply_markup={"inline_keyboard": [[{"text": f"✅ {clip(c['n'], 30)} — 본문 링크" if c else "✅ 링크 없이 사진만" if v.get("pick") == "x" else "⚠️ 지난 버튼(기록 없음) — 새 버튼에서 골라줘", "callback_data": "-"}]]})
+            continue
+        if m and str(q["from"]["id"]) == ADMIN and str(q.get("data", "")).startswith("dt:") and m["message_id"] not in handled:  # 12/3 ③ #일상 글만 — 다듬은 글 ✅ / 원문 ✏️
+            handled.add(m["message_id"])
+            _, dm, pick = (q["data"].split(":") + ["", ""])[:3]
+            v = (seen or {}).get(f"dly_{dm}") or {}
+            v = v if v.get("kb") == m["message_id"] else {}  # 그 다듬은 글 메시지 버튼만
+            if v and "pick" not in v and pick in ("ok", "raw"):
+                v.update(pick=pick, pt=time.time())
+            tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
+               reply_markup={"inline_keyboard": [[{"text": "⚠️ 지난 버튼(기록 없음)" if not v.get("pick") else ("✅ 다듬은 글로" if v["pick"] == "ok" else "✏️ 원문대로") + (" — 올렸어요" if v.get("done") else " — 빈 시간에 올려요"), "callback_data": "-"}]]})
             continue
         if m and str(q["from"]["id"]) == ADMIN and str(q.get("data", "")).startswith("igr:") and m["message_id"] not in handled:  # L: 인스타 답글 초안 [보내기]
             handled.add(m["message_id"])
@@ -13104,6 +13114,16 @@ def daily_in(seen, m, cap):
     reply = lambda t: tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": m["message_id"]}, text=t)
     if k in seen:
         return
+    if not m.get("photo") and not m.get("document") and DTXT:  # 12/3 Cowork ③ 글만 = 다듬기 -> 버튼 -> 빈 칸(daily_txt)
+        body = re.sub(r"^\s*#일상\s*", "", cap).strip()
+        why = "'#일상' 뒤에 한 줄 써줘" if not body else "글만 올릴 땐 링크 없이 써줘(링크·상품 글은 사진과 같이)" if re.search(r"https?://|www\.", body) \
+            else f"글이 {th_len(body)}자라 길어요(400자까지) — 줄여서 다시 보내줘" if th_len(body) > 400 else ""
+        if why:
+            reply("✍️ " + why)
+            return
+        seen[k] = {"t": time.time(), "text": body, "txt": 1}
+        reply("📝 받았어요 — 다듬은 글이랑 버튼 보낼게요(30분 안 고르면 다듬은 글로 · 빈 시간에 올려요)")
+        return
     if not m.get("photo"):
         reply("📷 #일상은 사진으로 보내줘(파일로 보낸 원본엔 위치 정보가 남고, 글만은 안 올려요)" if m.get("document") else "📷 #일상은 사진과 같이 보내줘(글만은 안 올려요)")
         return
@@ -13178,7 +13198,7 @@ def daily_post(seen):
     """#일상(daily_in)이 사이트에 올라가면(사진 주소 HEAD) Threads에 1번 — daily_text(사진 + 캡션 그대로, 대가성 문구·게시 시점 줄) + 진우에게 '올렸어요'.
     묶음 글 간격(busy, 시간당 상한 X) 같이 셈. 1시간 넘게 사이트에 안 뜨면 진우에게 알리고 그만."""
     tok, now = E.get("THREADS_TOKEN"), time.time()
-    for k in [k for k in seen if k.startswith("dly_") and not seen[k].get("done")] if tok and not busy(seen, cap=False) and not th_hold(seen) else []:
+    for k in [k for k in seen if k.startswith("dly_") and not seen[k].get("done") and not seen[k].get("txt")] if tok and not busy(seen, cap=False) and not th_hold(seen) else []:
         v = seen[k]
         if v.get("ask") and "pick" not in v:  # P: 진우가 링크 후보를 고를 때까지(고르기 전엔 안 올림) · 하루 지나도 안 고름 = 사진만
             if now - v["t"] < 86400:
@@ -13203,12 +13223,93 @@ def daily_post(seen):
         if link and not why and th_len(body) > 500:  # 대가성 문구·게시 시점 줄·링크까지 500자 넘음 = 사진만
             why, body = "대가성 문구·링크까지 500자 넘음", daily_text(v["text"])
         rep = link and not why
-        th_post(tok, body, image=v["img"], tag=th_topic(seen, base="일상"))
+        dly_mark(seen, (th_post(tok, body, image=v["img"], tag=th_topic(seen, base="일상")) or {}).get("id"), 0)
         bundled(seen)
         tail = " (링크 = 본문)" if rep else f" (링크 없이 사진만: {why}" + (f" · 필요하면 앱에서 직접 댓글 {link}" if link else "") + ")" if why else " (하루 동안 안 골라서 사진만)" if v.get("late") else ""
         tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": int(k[4:])}, text="✅ Threads에 올렸어요" + tail)
         return  # 1번에 1개(묶음 간격)
 
+
+
+DTXT, DTXT_WAIT = True, 30 * 60  # 12/3 Cowork ③(진우 '개인 글도 써서 사람처럼 하자' → 재료 '진우 한 줄 메모'): '#일상 …' 글만 = Claude로 다듬기 → 진우에게 ✅ 올려 / ✏️ 원문대로(30분 답 없으면 다듬은 글) → 빈 시간에 Threads · False = 글만은 돌려보냄
+DTXT_BUSY = (("11:50", "13:20"), ("20:30", "22:40"))  # 점심·밤 하루 모음 칸 앞뒤 30분(새벽 칸은 0~7:40 미룸에 듦)
+DTXT_PROMPT = """진우(핫딜픽 운영자)가 쓴 짧은 일상 메모를 Threads 글로 조금만 다듬어 주세요.
+- 진우 말투: 짧게, 친근한 존댓말('~했어요'·'~네요'), 'ㅎㅎ'는 0~1번, 이모지 0~1개.
+- 2~3줄 + 마지막 줄 = 정답 없는 질문 1줄(물음표로 끝).
+- 메모에 있는 사실만: 장소·숫자·사람·감정·시간·날씨·계절을 새로 지어내지 않기(메모에 없는 숫자 X).
+- 상품 추천·링크·가격·할인·구매 말 X, 효능·건강 말 X, 해시태그 X.
+- 메모 낱말을 최대한 그대로 살리기(바꿔 말하기보다 줄 나누고 끝맺음만 다듬기).
+
+메모: {text}"""
+DTXT_BUY = r"할인|최저가|특가|핫딜|구매|구입|가격|쿠팡|토스|링크|추천|주문|세일|쿠폰|\d+\s*원"
+
+
+def dtxt_ok(raw, new):
+    """다듬은 #일상 글 점검 -> 걸린 이유(빈 문자열 = 통과): 원문에 없는 숫자·영문·가격·구매 말·효능 말 · 주소 · 무례 · ㅎㅎ 2번↑ · 2~4줄 · 끝 줄 질문 · 원문 한글 두 글자 절반↑ 남음 · 450자."""
+    lines, new_of = [l for l in new.split("\n") if l.strip()], lambda rx: set(re.findall(rx, new)) - set(re.findall(rx, raw))
+    bi = lambda t: {t[i:i + 2] for i in range(len(t) - 1) if re.fullmatch(r"[가-힣]{2}", t[i:i + 2])}
+    for why, bad in (("원문에 없는 숫자", new_of(r"\d+")), ("원문에 없는 영문", new_of(r"[A-Za-z]{2,}")), ("가격·구매 말", new_of(DTXT_BUY)), ("효능·건강 말", new_of(WU_HEALTH)),
+                     ("주소", re.search(r"https?://|www\.|\.(?:com|kr|net)\b", new)), ("무례", rude(new)), ("ㅎㅎ 2번↑", len(re.findall(r"ㅎ{2,}", new)) > 1),
+                     ("줄 수", not 2 <= len(lines) <= 4), ("끝 질문 없음", not (lines and lines[-1].rstrip().endswith("?"))),
+                     ("원문 낱말 절반↑ 바뀜", len(bi(raw) & bi(new)) * 2 < len(bi(raw))), ("길이", th_len(new) > 450)):
+        if bad:
+            return why
+    return ""
+
+
+def dly_mark(seen, rid, txt):
+    """#일상 Threads 글 id -> seen thdly {글 id: [날짜, 글만 1·사진 0]}(30일 · metrics kind daily · 글만 = dtxt 1 — 12/17 비교)."""
+    if not rid:
+        return
+    now = time.time()
+    day, cut = time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600)), time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600 - 30 * 86400))
+    seen["thdly"] = {"t": now, "m": {**{k: v for k, v in seen.get("thdly", {}).get("m", {}).items() if v[0] >= cut}, rid: [day, txt]}}
+
+
+def dt_free(seen, now):
+    """#일상 글만 올릴 빈 시간: 07:40↑(밤 0~7시 미룸) · 점심·밤 하루 모음 칸 앞뒤 30분 X(DTXT_BUSY) · 큐레이션·힘 준 글 앞뒤 30분 X(cur_near)
+    · 하루 모음 올린 뒤 30분 X(thslot t) · 줄에 하루 모음 카드 기다림 X · 묶음 간격(busy)·힘 준 글 20분(th_hold) X."""
+    hm = time.strftime("%H:%M", time.gmtime(now + 9 * 3600))
+    return hm >= "07:40" and not any(a <= hm <= b for a, b in DTXT_BUSY) and not cur_near(now) and now - seen.get("thslot", {}).get("t", 0) >= TH_DS_GAP \
+        and not any(x.get("slot") for x in seen.get("mcard", {}).get("q", [])) and not busy(seen, cap=False) and not th_hold(seen)
+
+
+def daily_txt(seen):
+    """12/3 Cowork ③ #일상 글만(daily_in txt): ① Claude 다듬기 1번(DTXT_PROMPT · dtxt_ok 걸림·키 없음·실패 = 원문 그대로, 버튼 X)
+    ② 진우에게 다듬은 글 + '✅ 올려 / ✏️ 원문대로'(publish_approved 'dt:' — 이 메시지 버튼만) · DTXT_WAIT 답 없으면 다듬은 글
+    ③ 빈 시간(dt_free)에 Threads 글만 1개(제휴 링크 X = 대가성 문구 X · 주제 일상) + 진우에게 '올렸어요' · metrics kind daily(dtxt 1). 실행마다 1개."""
+    tok, now = E.get("THREADS_TOKEN"), time.time()
+    for k in [k for k in seen if k.startswith("dly_") and seen[k].get("txt") and not seen[k].get("done")] if DTXT and tok else []:
+        v, mid = seen[k], int(k[4:])
+        say = lambda t, **kw: tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": mid, "allow_sending_without_reply": True}, text=t, **kw)
+        if "ai" not in v:
+            try:
+                new = ai_json(DTXT_PROMPT.format(text=v["text"]), {"text": {"type": "string"}})["text"].strip() if E.get("ANTHROPIC_API_KEY") else ""
+                why = dtxt_ok(v["text"], new) if new else "다듬기 키 없음"
+            except Exception as e:
+                new, why = "", "다듬기 실패 " + clip(repr(e), 60)
+            print("daily txt", mid, why or "다듬음")
+            v.update(ai=new if not why else "", st=now)
+            if why:  # 원문 그대로(버튼 X — 고를 게 없음)
+                v.update(pick="raw", pt=now, why=why)
+                say(f"✍️ 다듬은 글이 원문과 많이 달라서({why}) 원문 그대로 빈 시간에 올릴게요")
+            else:
+                r = say(f"✍️ 이렇게 다듬었어요 — 30분 안에 안 고르면 다듬은 글로 올려요\n\n{new}\n\n— 원문 —\n{v['text']}",
+                        reply_markup={"inline_keyboard": [[{"text": "✅ 올려", "callback_data": f"dt:{mid}:ok"}, {"text": "✏️ 원문대로", "callback_data": f"dt:{mid}:raw"}]]})
+                v["kb"] = (r or {}).get("message_id")
+            return
+        if "pick" not in v:
+            if now - v["st"] < DTXT_WAIT:
+                continue
+            v.update(pick="ok", pt=now, auto=1)
+        if not dt_free(seen, now):
+            continue
+        text = v["ai"] if v["pick"] == "ok" and v.get("ai") else v["text"]
+        v["done"] = now  # 먼저 표시: 실패해도 두 번 안 올림(실패는 main 알림)
+        dly_mark(seen, (th_post(tok, text, tag=th_topic(seen, base="일상")) or {}).get("id"), 1)
+        bundled(seen)
+        say("✅ Threads에 올렸어요 " + ("(다듬은 글" + (" — 30분 답 없어서" if v.get("auto") else "") + ")" if text != v["text"] else "(원문 그대로)"))
+        return
 
 REPORT_HOURS = (10, 14, 18, 22)  # 관리자에게 성과 리포트 보내는 시각(KST), 회차마다 1번 (10/8 진우 '토스 쉐어 정산금 들어오기 시작' → '1일 4회')
 
@@ -13298,7 +13399,7 @@ ALERT_STEPS = {"events": "텔레그램 예약 글", "preview": "22시 미리보�
                "digest": "21시 모아보기", "threads": "21시 Threads 카드", "threads_deals": "Threads 개별 글", "toss_reopen": "재오픈 글", "th_retry": "Threads 묶음 글 재시도",
                "ig_cards": "인스타 카드", "ig_reel": "인스타 릴스", "ig_publish": "인스타 게시",
                "weather_post": "아침 날씨 글", "snack_post": "간식 글", "daily_post": "#일상 Threads 글", "daily_log": "운영 일지", "poll_post": "Threads 가격 투표",
-               "day_slots": "Threads 새벽·점심 하루 모음", "nolink_post": "Threads 링크 없는 비교 글"}  # 업로드하는 단계(이 단계가 예외로 멈추면 알림)
+               "day_slots": "Threads 새벽·점심 하루 모음", "nolink_post": "Threads 링크 없는 비교 글", "daily_txt": "#일상 글만 Threads 글"}  # 업로드하는 단계(이 단계가 예외로 멈추면 알림)
 
 
 def err_brief(e):
@@ -15162,7 +15263,7 @@ def main():
     except Exception as e:
         print("focus_post", repr(e))
         step_alert(seen, focus_post, e)
-    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, th_reply_ok, th_verify, th_watch, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
+    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
         if RUN.get("tstop") and step in (toss_shelf, toss_site_preview, toss_ideas, toss_wait, toss_relink, toss_picks, toss_solo, toss_soldout, toss_takedown, toss_fix_channel, toss_reopen, toss_stock, toss_roster):
             continue  # CCC 토스 점검 = 토스 단계 쉼(점검 중엔 링크·API로 할 게 없음 — toss_deals는 lambda라 그 안에서)
         try:

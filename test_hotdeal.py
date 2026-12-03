@@ -44,7 +44,7 @@ pal0, H.PROMO_ALERT = H.PROMO_ALERT, False  # 11/16 행사 알림 글 = 9-198에
 jit0, H.IG_JIT2 = H.IG_JIT2, False
 rv20, H.REEL_V2 = H.REEL_V2, False  # 11/18 릴스 v2 장(켬) = 9-207에서만 — 예전 셀프체크 = 지금 장
 dcc0, H.DAYCARD_CHAR = H.DAYCARD_CHAR, False  # 11/18 하루 모음 캐릭터 카드 = 9-212에서만 — 예전 셀프체크 = 글자 카드 그대로
-dsl0, nl0, H.TH_DAYSLOT, H.TH_NOLINK = H.TH_DAYSLOT, H.TH_NOLINK, {}, {}  # 12/3 Threads 하루 모음 새벽·점심·링크 없는 비교 글 = 9-218·9-219에서만 — 예전 셀프체크 = 밤 모음만
+dsl0, nl0, dtx0, H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT = H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT, {}, {}, False  # 12/3 Threads 하루 모음 새벽·점심·링크 없는 비교 글·#일상 글만 = 9-218·9-219·9-220에서만 — 예전 셀프체크 = 밤 모음만·글만은 돌려보냄
 ram0, H.REEL_AM = H.REEL_AM, False  # 11/18 08시 릴스(하루 릴스 3개 · 핀 = 올라갈 때 · 릴스끼리 2시간) = 9-207에서만 — 예전 셀프체크 = 2개 그대로
 svol0, H.STEADY_VOL0 = H.STEADY_VOL0, 0  # 11/17 꾸준템 회차 기록 없음 = 1(실제) — 예전 셀프체크는 01부터 · 9-204에서 1
 sc0, H.SEEN_COLD = H.SEEN_COLD, True  # 예전 셀프체크는 seen.json 없이도 실행 — 캐시 못 받으면 건너뛰기(10/23)는 맨 아래 9-42에서
@@ -16080,3 +16080,75 @@ assert len(tp219) == 2 and s219["thabq_NL2"]["id"] == "NL2" and "핫팩" in s219
 assert '(seen.get("thnl", {}).get("m", {}).get(v["id"]) or seen.get("thab", {}).get("m", {}).get(v["id"], {}))["r"] = rid' in inspect.getsource(H.th_retry)
 (H.TH_NOLINK, H.th_post, H.th_reply, H.th_reply_ok, H.alert, time.time, E219, H.EVENTS) = sv219
 H.E.clear(); H.E.update(E219); os.chdir(cwd219)
+
+# 9-220 (12/3 Cowork ③): #일상 글만 — 받기(daily_in txt) · Claude 다듬기(dtxt_ok 걸리면 원문) · ✅ 올려 / ✏️ 원문대로('dt:' — 30분 답 없으면 다듬은 글)
+#   · 빈 시간(dt_free — 07:40↑·하루 모음 칸·큐레이션 앞뒤 30분 X)에 Threads 글만(대가성 X · 주제 일상) · metrics kind daily(dtxt 1)
+cwd220, sv220 = os.getcwd(), (H.DTXT, H.tg, H.th_post, H.ai_json, H.http, time.time, dict(H.E), H.EVENTS)
+os.chdir(tempfile.mkdtemp())
+H.DTXT, H.EVENTS = dtx0, "events.json"; json.dump([], open("events.json", "w")); json.dump([], open("posts.json", "w"))
+o220, tp220, AI220 = [], [], ["오늘 퇴근길에 붕어빵 샀어요 ㅎㅎ\n팥이랑 슈크림 하나씩요\n붕어빵은 어느 맛이 더 좋아요?"]
+H.E.update(THREADS_TOKEN="tk", ANTHROPIC_API_KEY="k")
+H.tg = lambda m, **p: o220.append((m, p)) or {"message_id": 500 + len(o220)}
+H.th_post = lambda tok, text, link=None, image=None, tag="핫딜", alt=None: tp220.append((text, link, image, tag)) or {"id": f"DY{len(tp220)}"}
+H.ai_json = lambda prompt, props, img=None: {"text": AI220[0]}
+M220, RAW220 = lambda mid, **kw: {"message_id": mid, "chat": {"id": 42}, "from": {"id": 42}, **kw}, "오늘 퇴근길에 붕어빵 샀어요 팥이랑 슈크림"
+s220 = {}; time.time = lambda: TK("2026-12-04 10:00")
+H.daily_in(s220, M220(91, text="#일상 " + RAW220), "#일상 " + RAW220)
+assert s220["dly_91"] == {"t": TK("2026-12-04 10:00"), "text": RAW220, "txt": 1} and "받았어요" in o220[-1][1]["text"] and o220[-1][1]["reply_parameters"] == {"message_id": 91}
+for mid, cap, want in ((92, "#일상", "한 줄 써줘"), (93, "#일상 이거 https://link.coupang.com/a/x", "링크 없이"), (94, "#일상 " + "가" * 401, "400자까지")):
+    H.daily_in(s220, M220(mid, text=cap), cap); assert f"dly_{mid}" not in s220 and want in o220[-1][1]["text"], o220[-1]
+H.daily_in(s220, M220(95, document={"file_id": "d"}, caption="#일상 원본"), "#일상 원본"); assert "dly_95" not in s220 and "사진으로 보내줘" in o220[-1][1]["text"]  # 파일 = 예전 그대로
+H.DTXT = False; H.daily_in(s220, M220(96, text="#일상 산책"), "#일상 산책"); assert "dly_96" not in s220 and "사진과 같이" in o220[-1][1]["text"]; H.DTXT = dtx0
+H.daily_post(s220); assert not tp220  # 사진 경로는 글만 X
+assert H.dtxt_ok(RAW220, AI220[0]) == ""
+for bad, why in (("오늘 퇴근길에 붕어빵 3개 샀어요\n팥이랑 슈크림\n어느 맛 좋아요?", "숫자"), ("오늘 퇴근길에 붕어빵 샀어요\n팥이랑 슈크림 할인하더라고요\n어느 맛 좋아요?", "구매"),
+                 ("오늘 퇴근길에 붕어빵 샀어요\n팥이랑 슈크림이요", "질문"), ("붕어빵 좋아요\n맛있는 거 뭐예요?", "절반"), ("오늘 퇴근길에 붕어빵 샀어요\n면역에 좋대요 팥이랑 슈크림\n어느 맛이요?", "효능"),
+                 ("오늘 퇴근길에 붕어빵 샀어요 ㅎㅎ\n팥이랑 슈크림 ㅎㅎ\n어느 맛이요?", "ㅎㅎ"), ("오늘 퇴근길에 붕어빵 샀어요\n팥이랑 슈크림 hotdealpick.kr\n어느 맛이요?", "영문")):
+    assert why in H.dtxt_ok(RAW220, bad), (bad, H.dtxt_ok(RAW220, bad))
+# 다듬기 -> 버튼(올리기 전) -> ✏️ 원문대로 -> 빈 시간에 원문
+time.time = lambda: TK("2026-12-04 10:01"); o220.clear()
+H.daily_txt(s220)
+p220 = o220[-1][1]; kb220 = p220["reply_markup"]["inline_keyboard"][0]; KB220 = s220["dly_91"]["kb"]
+assert not tp220 and len(o220) == 1 and AI220[0] in p220["text"] and "— 원문 —\n" + RAW220 in p220["text"] and KB220 == 501 and s220["dly_91"]["ai"] == AI220[0]
+assert [b["callback_data"] for b in kb220] == ["dt:91:ok", "dt:91:raw"] and [b["text"] for b in kb220] == ["✅ 올려", "✏️ 원문대로"]
+UP220 = [{"update_id": 1, "callback_query": {"from": {"id": 42}, "data": "dt:91:raw", "message": {"message_id": KB220, "chat": {"id": 42}}}},
+         {"update_id": 2, "callback_query": {"from": {"id": 42}, "data": "dt:91:ok", "message": {"message_id": KB220, "chat": {"id": 42}}}},
+         {"update_id": 3, "callback_query": {"from": {"id": 42}, "data": "dt:91:ok", "message": {"message_id": 499, "chat": {"id": 42}}}},
+         {"update_id": 4, "callback_query": {"from": {"id": 7}, "data": "dt:91:ok", "message": {"message_id": 498, "chat": {"id": 7}}}}]
+H.tg = lambda m, **p: o220.append((m, p)) or (UP220 if m == "getUpdates" and "offset" not in p else {"message_id": 1}); o220.clear()
+H.publish_approved(s220)
+ed220 = [p["reply_markup"]["inline_keyboard"][0][0]["text"] for m, p in o220 if m == "editMessageReplyMarkup"]
+assert s220["dly_91"]["pick"] == "raw" and ed220 == ["✏️ 원문대로 — 빈 시간에 올려요", "⚠️ 지난 버튼(기록 없음)"], ed220  # 첫 고름만 · 지난 메시지 버튼 X · 관리자 말고 X
+H.tg = lambda m, **p: o220.append((m, p)) or {"message_id": 600 + len(o220)}
+for hm in ("2026-12-04 12:00", "2026-12-04 21:30", "2026-12-05 03:00", "2026-12-05 07:35"):  # 점심·밤 모음 칸 앞뒤 30분 · 밤 0~7:40 = 미룸
+    time.time = lambda: TK(hm); H.daily_txt(s220); assert not tp220, hm
+json.dump([{"at": "2026-12-05 08:20", "power": True, "urls": ["x"], "text": "x"}], open("events.json", "w"))
+time.time = lambda: TK("2026-12-05 08:00"); H.daily_txt(s220); assert not tp220  # 힘 준 글 앞뒤 30분
+json.dump([], open("events.json", "w")); s220["thslot"] = {"t": TK("2026-12-05 07:50"), "m": {}}
+H.daily_txt(s220); assert not tp220  # 하루 모음 올린 뒤 30분
+s220["thslot"]["t"] = 0; s220["mcard"] = {"t": 0, "q": [{"t": 0, "kind": "card_noon", "slot": "noon"}]}
+H.daily_txt(s220); assert not tp220  # 하루 모음 카드가 줄에서 기다림
+s220["mcard"]["q"] = []; o220.clear()
+H.daily_txt(s220)
+assert tp220 == [(RAW220, None, None, "일상")] and s220["dly_91"]["done"] and s220["thdly"]["m"]["DY1"] == ["2026-12-05", 1] and "원문 그대로" in o220[-1][1]["text"], (tp220, o220)  # 대가성 X · 사진 X
+H.daily_txt(s220); assert len(tp220) == 1  # 1번만
+# 답 없음 30분 = 다듬은 글 · 다듬은 글이 원문과 다르면(숫자) = 원문(버튼 X)
+H.daily_in(s220, M220(97, text="#일상 " + RAW220), "#일상 " + RAW220); time.time = lambda: TK("2026-12-05 08:01"); H.daily_txt(s220)
+time.time = lambda: TK("2026-12-05 08:30"); H.daily_txt(s220); assert len(tp220) == 1  # 29분 = 기다림
+time.time = lambda: TK("2026-12-05 09:00"); o220.clear(); H.daily_txt(s220)
+assert tp220[-1] == (AI220[0], None, None, "일상") and s220["dly_97"]["auto"] and "30분 답 없어서" in o220[-1][1]["text"] and s220["thdly"]["m"]["DY2"] == ["2026-12-05", 1]
+AI220[0] = "오늘 퇴근길에 붕어빵 5개 샀어요\n팥이랑 슈크림\n어느 맛이 좋아요?"
+H.daily_in(s220, M220(98, text="#일상 " + RAW220), "#일상 " + RAW220); time.time = lambda: TK("2026-12-05 09:10"); o220.clear()
+with contextlib.redirect_stdout(io.StringIO()) as d220:
+    H.daily_txt(s220)
+assert s220["dly_98"]["pick"] == "raw" and "원문에 없는 숫자" in o220[-1][1]["text"] and "reply_markup" not in o220[-1][1] and "daily txt 98 원문에 없는 숫자" in d220.getvalue()
+time.time = lambda: TK("2026-12-05 09:40"); H.daily_txt(s220); assert tp220[-1][0] == RAW220
+# 사진 #일상도 글 id 기록(kind daily · dtxt X) · metrics 줄 kind 순서 · main·알림 이름
+s220["dly_99"] = {"t": TK("2026-12-05 09:00"), "text": "#일상 산책", "img": "https://hotdealpick.kr/daily/99.jpg"}
+H.http = lambda *a, **k: ""; time.time = lambda: TK("2026-12-05 10:30"); H.daily_post(s220)
+assert tp220[-1][2] == "https://hotdealpick.kr/daily/99.jpg" and s220["thdly"]["m"]["DY4"] == ["2026-12-05", 0]
+assert '{"kind": "daily", **({"dtxt": 1} if dl[x["id"]][1] else {})} if x["id"] in dl' in inspect.getsource(H.metrics_rows) and "ids, deal) if links is not None else {}), **more," in inspect.getsource(H.metrics_rows)
+assert "nolink_post, daily_txt, th_reply_ok" in inspect.getsource(H.main) and H.ALERT_STEPS["daily_txt"] and 'startswith("dt:")' in inspect.getsource(H.publish_approved)
+(H.DTXT, H.tg, H.th_post, H.ai_json, H.http, time.time, E220, H.EVENTS) = sv220
+H.E.clear(); H.E.update(E220); os.chdir(cwd220)
+print("9-220 OK")
