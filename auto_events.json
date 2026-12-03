@@ -4710,27 +4710,6 @@
 "auto": "shelf"
 },
 {
-"at": "2026-11-30 12:40",
-"curation": true,
-"topic": "화장품",
-"link": "https://hotdealpick.kr/c/s/20261130-1240-coupang-beauty.html",
-"set": "20261130-1240-coupang-beauty",
-"cat": "beauty",
-"urls": [
-"https://link.coupang.com/a/ik6BeJbunI",
-"https://link.coupang.com/a/h7jIsja6Oy",
-"https://link.coupang.com/a/itCJTfveeW"
-],
-"set_title": "쿠팡 상품 모음 · 화장품 (11/30)",
-"text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n🧺 다시 보는 쿠팡 화장품 3개 · 6,380~8,620원\n\n1️⃣ 일리윤 히알루론 모이스춰 수분크림 100ml · 7,970원 (11/29 18시 확인)\n↳ 100ml라 크기 보고 고르세요\n\n2️⃣ 티스 딥 오프 클렌징 오일 280ml · 8,620원 (11/28 18시 확인)\n↳ 280ml, 저녁 세안 첫 단계에 써요\n\n3️⃣ 히말라야 립 밤 무색 10g × 2 · 6,380원 (11/29 18시 확인)\n↳ 2개 구성, 가방과 책상에 나눠요\n\n⚠️ 11/30 12:40 게시 시점 가격\n\n요즘 제일 빨리 떨어지는 건 뭐예요?",
-"img": [
-"https://image2.coupangcdn.com/image/retail/images/17077244566249-ede486c3-fb73-4b6e-88bc-25f6660b9379.jpg",
-"https://ads-partners.coupang.com/image1/TEjzFzP-u4zQIWnLTDLFaG9NReplULo3Ub0shgY4xJNqei74MQnvnLxyRLnfoW2F1N8SYbPB_8AO0WidTAw_C0wbNT8LPEztmfKrUl_D76HiyJjDhvzAN7K5JhZFVS3TtlUEHFJcmjmQk87Q_uxtsVuYwAHTblZ3ZpSvhzGx6AxOCPUfOLDp4VOCJsyOnQl174AVNYWCBPe7nvIfR_5dBuVP65DXfVsCdlqz6gjP2OjC0CMn2QzAq44MqwM7Y36AICxaFkyoJ07POQH0X8qW0y_h33dqaQTZBfVM30lPwbHOnC6vRGj5-ge1TZfNqd8m1ZHR78gHzPXX41ibXdmlSGGhQRrR59MSQZG9pNxxwX6B71wPy2gMPOJGrAcYDPylEhBkQqjwYgr8lp5IXeu4RD8EVlhGVN9BE62pJKX-AD6jXBlnQtIgpMxqomlq1f8Lcw88cz4Er4NzPv0PwcFTT_jhpeZo8CEaRmUYtqeIfhkdytrk8YWrEwdbiWB3ciqsttiAAsSfNYKz-PQznQZ8FtHtxg4i5jA8uYhzUCqu9qRD",
-"https://image3.coupangcdn.com/image/retail/images/388129544321648-3201fbd8-abf5-481d-8ba7-1f5e34f9c1ba.jpg"
-],
-"auto": "nset"
-},
-{
 "at": "2026-11-30 18:40",
 "curation": true,
 "topic": "주방",
@@ -5376,5 +5355,18 @@
 "https://img2a.coupangcdn.com/image/retail/images/1957009326676-89bacc20-56db-4e0c-aae3-6256966f8e8a.jpg"
 ],
 "auto": "nset"
+},
+{
+"at": "2026-12-03 19:50",
+"url": "https://link.coupang.com/a/iaqaaNJeNM",
+"button": "🛒 구매하러 가기",
+"deal": true,
+"text": "🔥 <b>[쿠팡] 담터 호두 아몬드 율무차 18g 50개입 (12,200원)</b>\n\n✔ 리뷰 14.6만\n💡 율무차 모음: 고소한 한 잔이 당기는 계절 🌰\n⚠️ 확인할 점: 결제 전 최종가 확인 (12/3 11시 가격)",
+"now": "12,200원",
+"chk": "2026-12-03 11:06",
+"pid": "7835509725",
+"item": "18913841445",
+"tag": "율무차",
+"auto": "pick5"
 }
 ]
