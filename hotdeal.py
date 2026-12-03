@@ -10411,7 +10411,7 @@ def th_slot_mark(seen, rid, slot):
 
 def day_slots(seen):
     """12/3 Cowork ①: Threads 하루 모음 새벽(01:00~01:40)·점심(12:20~12:50) — 밤(threads 21~22시)과 같은 틀(캐릭터 카드 한 몰 + 본문 1~5 + 대가성 첫 줄)
-    · 재료 = 그날 카드 후보 + 최근 24시간 딜(ds_pool) · 앞 회차 상품 X(ds_used) · 3개 밑·카드 못 만듦 = 그 회차 X · 큐레이션·힘 준 글 앞뒤 30분 = 다음 실행(칸 끝나면 그날 X)
+    · 재료 = 그날 카드 후보 + 최근 24시간 딜(ds_pool) · 앞 회차 상품 X(ds_used)·3시간 안 묶음 상품 X · 3개 밑·카드 못 만듦 = 그 회차 X · 큐레이션·힘 준 글 앞뒤 30분 = 다음 실행(칸 끝나면 그날 X)
     · 카드가 사이트에 뜨면 사진 글(mall_card_post — kind card_noon·card_dawn · metrics day_slot)."""
     if not (TH_DAYSLOT and DAYCARD_CHAR and E.get("THREADS_TOKEN")):
         return
@@ -10427,7 +10427,8 @@ def day_slots(seen):
             continue
         seen[key] = now  # 그 회차 1번(3개 밑·카드 못 만듦도 그날 X)
         posts = load(POSTS, [])
-        mall, ps = day_char_pick(posts, today, now, seen, ds_used(seen, now), ds_pool(posts, now))
+        bun = {u for h in seen.get("thlist", {}).get("h", []) if now - h[0] < 3 * 3600 for u in h[1]}  # 방금(3시간 안) 01·12시 묶음 상품도 X(연달아 같은 상품 X)
+        mall, ps = day_char_pick(posts, today, now, seen, ds_used(seen, now) | bun, ds_pool(posts, now))
         img, ck, meta = day_char_card(seen, today, mall, ps, now, f"day{slot}") if len(ps) >= 3 else (None, "", {})
         if not img:
             print(f"th dayslot {slot} 건너뜀 — " + (f"{mall or '몰 없음'} {len(ps)}개(3개 밑)" if len(ps) < 3 else "카드 못 만듦"))

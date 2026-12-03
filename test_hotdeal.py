@@ -15991,12 +15991,13 @@ with contextlib.redirect_stdout(io.StringIO()) as o218:
     H.day_slots(s218)
 assert "mcard" not in s218 and "thds_2026-12-03_noon" not in s218 and "30분 안" in o218.getvalue(), o218.getvalue()  # 12:40 힘 준 글 15분 앞 = 다음 실행
 json.dump([{"at": "2026-12-03 13:30", "power": True, "urls": [CL218(0)], "text": "x"}], open("events.json", "w"))
+s218["thlist"] = {"t": 0, "h": [[TK("2026-12-03 12:05"), [CL218(5)], 12, []], [TK("2026-12-03 08:00"), [CL218(6)], 1, []]]}  # 12시 묶음(20분 전) 상품 = X · 3시간 넘은 묶음 = 그대로
 with contextlib.redirect_stdout(io.StringIO()) as o218:
     H.day_slots(s218)
 q218 = s218["mcard"]["q"][-1]; noon218 = s218["thds"]["h"][-1][2]
 assert q218["kind"] == "card_noon" and q218["slot"] == "noon" and q218["ck"] == "series" and sc218[-1][0] == "daynoon" and sc218[-1][1] == H.DAYCARD_TITLE and len(noon218) == 5 and noon218 == sc218[-1][2], (q218, sc218)
 assert q218["text"].startswith(H.DISCLOSURE + "\n\n📋 12/3 점심 핫딜 모음\n\n1. ") and "\n5. " in q218["text"] and "\n6. " not in q218["text"] and "?ref=th" in q218["text"], q218["text"]
-assert not {CL218(8), CL218(9)} <= set(noon218) and s218["thds_2026-12-03_noon"]  # 같은 진열 tag 둘 다 X
+assert not {CL218(8), CL218(9)} <= set(noon218) and CL218(5) not in noon218 and CL218(6) in noon218 and s218["thds_2026-12-03_noon"]  # 같은 진열 tag 둘 다 X
 with contextlib.redirect_stdout(io.StringIO()):
     H.day_slots(s218)
 assert len(s218["mcard"]["q"]) == 1  # 회차 1번
