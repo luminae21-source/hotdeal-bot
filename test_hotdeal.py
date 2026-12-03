@@ -44,6 +44,7 @@ pal0, H.PROMO_ALERT = H.PROMO_ALERT, False  # 11/16 행사 알림 글 = 9-198에
 jit0, H.IG_JIT2 = H.IG_JIT2, False
 rv20, H.REEL_V2 = H.REEL_V2, False  # 11/18 릴스 v2 장(켬) = 9-207에서만 — 예전 셀프체크 = 지금 장
 dcc0, H.DAYCARD_CHAR = H.DAYCARD_CHAR, False  # 11/18 하루 모음 캐릭터 카드 = 9-212에서만 — 예전 셀프체크 = 글자 카드 그대로
+dsl0, nl0, H.TH_DAYSLOT, H.TH_NOLINK = H.TH_DAYSLOT, H.TH_NOLINK, {}, {}  # 12/3 Threads 하루 모음 새벽·점심·링크 없는 비교 글 = 9-218·9-219에서만 — 예전 셀프체크 = 밤 모음만
 ram0, H.REEL_AM = H.REEL_AM, False  # 11/18 08시 릴스(하루 릴스 3개 · 핀 = 올라갈 때 · 릴스끼리 2시간) = 9-207에서만 — 예전 셀프체크 = 2개 그대로
 svol0, H.STEADY_VOL0 = H.STEADY_VOL0, 0  # 11/17 꾸준템 회차 기록 없음 = 1(실제) — 예전 셀프체크는 01부터 · 9-204에서 1
 sc0, H.SEEN_COLD = H.SEEN_COLD, True  # 예전 셀프체크는 seen.json 없이도 실행 — 캐시 못 받으면 건너뛰기(10/23)는 맨 아래 9-42에서
@@ -15966,3 +15967,115 @@ assert all(x in S.SEARCH_JS for x in ("fetch('/suggest.json')", "data-gc='sugges
 assert ".sg div{display:flex;flex-wrap:wrap;gap:6px}" in S.CSS and "white-space:nowrap" in S.CSS.split(".sg button{")[1].split("}")[0] and "max-width:100%" in S.CSS.split(".sg button{")[1].split("}")[0]  # 줄 바꿈(가로 넘침 X)
 assert 'json.dump(suggest_words(it, idx, today), open(f"{out}/suggest.json", "w")' in inspect.getsource(S.build)
 os.chdir(cwd217)
+
+# 9-218 (12/3 Cowork ① — 진우 '이것들 모두 진행하자'): Threads 하루 모음 하루 3번 — 새벽 01:00~01:40·점심 12:20~12:50 + 밤(21~22시 그대로) · 같은 틀(캐릭터 카드 한 몰 + 본문 1~5 + 대가성 첫 줄)
+#   · 재료 = 그날 카드 후보 + 최근 24시간 딜(진열 tag 1개씩) · 앞 회차 상품 X(23시간) · 3개 밑 = 그 회차 X · 큐레이션·힘 준 글 앞뒤 30분 = 다음 실행 · metrics day_slot
+cwd218, sv218 = os.getcwd(), (H.TH_DAYSLOT, H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, H.series_card, time.time, dict(H.E), H.series_pick, H.EVENTS)
+os.chdir(tempfile.mkdtemp()); os.makedirs("docs/cards")
+H.TH_DAYSLOT, H.DAYCARD_CHAR, H.EVENTS = dsl0, True, "events.json"
+CL218 = lambda k: f"https://link.coupang.com/a/ds{k}"
+N218 = ["곰곰 햅쌀 10kg", "크리넥스 화장지 30롤", "다우니 섬유유연제 4L", "코멧 키친타올 6롤", "피죤 섬유유연제 3L", "탐사 베이킹소다 2kg", "해표 식용유 1.8L", "오뚜기 진라면 20개", "동원샘물 2L 12개", "듀라셀 AA 20개"]
+P218 = [{"t": f"2026-12-0{2 if k < 5 else 3} {'20' if k < 5 else f'{k:02d}'}:{k:02d}", "text": f"{H.DISCLOSURE}\n\n🔥 [쿠팡] {n} ({(k + 1) * 1000:,}원)", "url": CL218(k), "own": 1, "s": 10 - k,
+         "chkt": "2026-12-03 09:00", "now": f"{(k + 1) * 1000:,}원", "img": f"https://thumbnail.coupangcdn.com/thumbnails/remote/230x230ex/image/ds{k}.jpg"} for k, n in enumerate(N218)]
+P218[8].update(shelf=1, tag="생수 2026"); P218[9].update(shelf=1, tag="생수 2026", s=9)  # 같은 진열 tag = 1개만(같은 품목 몰림 X)
+json.dump(P218, open("posts.json", "w"), ensure_ascii=False)
+json.dump([{"at": "2026-12-03 12:40", "power": True, "urls": [CL218(0)], "text": "x"}], open("events.json", "w"))
+th218, sc218 = [], []
+H.E.update(THREADS_TOKEN="tk"); H.series_pick = lambda seen, key, theme: "a"
+H.http, H.tg = (lambda url, *a, **k: b""), (lambda *a, **k: {"message_id": 1})
+H.th_bundle = lambda seen, kind, text, link=None, image=None, topic=None, alt=None: th218.append((kind, text, image)) or {"id": f"R{len(th218)}"}
+H.series_card = lambda kind, title, pairs, episode="", theme="", topic="", pose=None, meta=None: sc218.append((kind, title, [p["url"] for p, _ in pairs])) or (meta.update(th="market", pose=pose) or f"https://hotdealpick.kr/cards/mall/x_{kind}.png")
+s218 = {}
+time.time = lambda: TK("2026-12-03 12:25")
+with contextlib.redirect_stdout(io.StringIO()) as o218:
+    H.day_slots(s218)
+assert "mcard" not in s218 and "thds_2026-12-03_noon" not in s218 and "30분 안" in o218.getvalue(), o218.getvalue()  # 12:40 힘 준 글 15분 앞 = 다음 실행
+json.dump([{"at": "2026-12-03 13:30", "power": True, "urls": [CL218(0)], "text": "x"}], open("events.json", "w"))
+with contextlib.redirect_stdout(io.StringIO()) as o218:
+    H.day_slots(s218)
+q218 = s218["mcard"]["q"][-1]; noon218 = s218["thds"]["h"][-1][2]
+assert q218["kind"] == "card_noon" and q218["slot"] == "noon" and q218["ck"] == "series" and sc218[-1][0] == "daynoon" and sc218[-1][1] == H.DAYCARD_TITLE and len(noon218) == 5 and noon218 == sc218[-1][2], (q218, sc218)
+assert q218["text"].startswith(H.DISCLOSURE + "\n\n📋 12/3 점심 핫딜 모음\n\n1. ") and "\n5. " in q218["text"] and "\n6. " not in q218["text"] and "?ref=th" in q218["text"], q218["text"]
+assert not {CL218(8), CL218(9)} <= set(noon218) and s218["thds_2026-12-03_noon"]  # 같은 진열 tag 둘 다 X
+with contextlib.redirect_stdout(io.StringIO()):
+    H.day_slots(s218)
+assert len(s218["mcard"]["q"]) == 1  # 회차 1번
+time.time = lambda: TK("2026-12-03 12:40")
+with contextlib.redirect_stdout(io.StringIO()):
+    H.mall_card_post(s218)
+assert th218[-1][0] == "card_noon" and th218[-1][2] == q218["img"] and s218["thslot"]["m"]["R1"] == ["noon", "2026-12-03"]  # 사이트에 뜸 = 사진 글 · metrics day_slot
+# 밤 = 앞 회차(점심) 상품 빼고(카드 후보 그대로 앞) · 3개 밑이면 최근 24시간 딜로 채움
+idx218 = {u: i for i, u in enumerate(p["url"] for p in P218)}
+json.dump([idx218[noon218[0]], idx218[noon218[1]]] + [i for i in range(len(P218)) if P218[i]["url"] not in noon218][:3], open("docs/cards/2026-12-03.json", "w")); open("docs/cards/2026-12-03.png", "wb").write(b"p")
+time.time = lambda: TK("2026-12-03 21:10")
+with contextlib.redirect_stdout(io.StringIO()):
+    H.threads(s218)
+q218n = s218["mcard"]["q"][-1]; night218 = s218["thds"]["h"][-1][2]
+assert q218n["kind"] == "card" and q218n["slot"] == "night" and sc218[-1][0] == "day" and len(night218) >= 3 and not set(night218) & set(noon218) and q218n["text"].startswith(H.DISCLOSURE + "\n\n📋 12/3 오늘의 핫딜 모음\n\n1. "), (night218, noon218)
+# 새벽 = 전날 밤·점심 상품 빼면 3개 밑 = 그 회차 X(로그)
+time.time = lambda: TK("2026-12-04 01:10"); n218 = len(s218["mcard"]["q"])
+with contextlib.redirect_stdout(io.StringIO()) as o218:
+    H.day_slots(s218)
+assert len(s218["mcard"]["q"]) == n218 and "th dayslot dawn 건너뜀" in o218.getvalue() and s218["thds_2026-12-04_dawn"], o218.getvalue()
+time.time = lambda: TK("2026-12-04 12:55")
+with contextlib.redirect_stdout(io.StringIO()):
+    H.day_slots(s218)
+assert "thds_2026-12-04_noon" not in s218  # 칸 밖 = X
+src218 = inspect.getsource(H.metrics_rows)
+assert '"day_slot": seen["thslot"]["m"][x["id"]][0]' in src218 and '{"kind": "nolink"} if x["id"] in nl' in src218 and 'nl.get(x["id"], {}).get("r")' in src218
+assert "promo_alert, day_slots, nolink_post, th_reply_ok" in inspect.getsource(H.main) and {"day_slots", "nolink_post"} <= set(H.ALERT_STEPS)
+H.TH_DAYSLOT = {}; s218b = {}; time.time = lambda: TK("2026-12-05 12:30")
+H.day_slots(s218b); assert not s218b  # 끔 = 밤 1번만
+(H.TH_DAYSLOT, H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, H.series_card, time.time, E218, H.series_pick, H.EVENTS) = sv218
+H.E.clear(); H.E.update(E218); os.chdir(cwd218)
+
+# 9-219 (12/3 Cowork ②): Threads 링크 없는 비교 글 하루 1~2개(10시대·15:20~17시 — 무작위 시각) · 본문 = 대가성 첫 줄 + 결론 + 이름·단위 값 3줄 + 확인 시각 + 👇 + 질문(주소 X)
+#   · 첫 댓글 = 대가성 첫 줄 + 링크(ref=thc) · 재료 = 최근 48시간 진열 같은 tag·같은 단위 3개↑(쿠팡 수수료 링크 · 1.1배↑ · 7일 안 쓴 tag X) · metrics kind nolink(rv)
+cwd219, sv219 = os.getcwd(), (H.TH_NOLINK, H.th_post, H.th_reply, H.th_reply_ok, H.alert, time.time, dict(H.E), H.EVENTS)
+os.chdir(tempfile.mkdtemp())
+H.TH_NOLINK, H.EVENTS = nl0, "events.json"; json.dump([], open("events.json", "w"))
+SH219 = lambda tag, k, name, pr, unit, v, url=None, chk="2026-12-03 11:00": {"t": "2026-12-03 11:48", "text": f"{H.DISCLOSURE}\n\n📦 쿠팡 🛒\n{name}\n{pr}\n💰 {unit}당 {v}원꼴\n✔ 리뷰 100",
+    "url": url or f"https://link.coupang.com/a/nl{k}", "own": 1, "shelf": 1, "tag": tag, "pid": str(9000 + k), "cat": "home", "now": pr, "chkt": chk, "chk": "12/3 11시"}
+P219 = [SH219("수건 2026", 0, "송월타월 호텔수건 150g × 5", "17,000원", "1개", "3,400"), SH219("수건 2026", 1, "Cottmi 호텔 수건 150g × 10", "19,800원", "1개", "1,980"),
+        SH219("수건 2026", 2, "코튼클라우드 호텔수건 200g × 10", "37,020원", "1개", "3,702"), SH219("수건 2026", 3, "무명 수건 130g × 8", "20,000원", "1개", "2,500"),
+        SH219("수건 2026", 4, "다른 단위 수건 1kg", "9,000원", "100g", "900"),
+        *[SH219("양말 2026", 10 + k, f"양말 {k}", "9,900원", "1켤레", f"{1980 + k * 300:,}", url=f"https://www.coupang.com/vp/products/{70 + k}") for k in range(3)],  # 수수료 링크 아님 = X
+        *[SH219("랩 2026", 20 + k, f"위생랩 {k}", "6,000원", "1m", f"{40 + k}") for k in range(3)]]  # 1.1배 밑 = X
+json.dump(P219, open("posts.json", "w"), ensure_ascii=False)
+tp219, rp219, al219 = [], [], []
+H.E.update(THREADS_TOKEN="tk"); H.th_reply_ok = lambda seen: True; H.alert = lambda seen, key, text: al219.append(text)
+H.th_post = lambda tok, text, link=None, image=None, tag="핫딜", alt=None: tp219.append((text, link, image, tag)) or {"id": f"NL{len(tp219)}"}
+H.th_reply = lambda tok, to, text, link=None, image=None: rp219.append((to, text)) or f"RP{len(rp219)}"
+s219 = {}
+time.time = lambda: TK("2026-12-03 15:10")
+H.nolink_post(s219); assert not tp219 and not s219  # 칸 앞
+time.time = lambda: TK("2026-12-03 16:50")
+with contextlib.redirect_stdout(io.StringIO()) as o219:
+    H.nolink_post(s219)
+b219, r219 = tp219[-1][0], rp219[-1][1]
+assert len(tp219) == 1 and tp219[-1][1:] == (None, None, "살림템") and "http" not in b219 and "link." not in b219 and b219.startswith(H.DISCLOSURE + "\n\n"), b219
+assert "\n1. Cottmi 호텔 수건 150g × 10 · 1개 1,980원\n2. 송월타월 호텔수건 150g × 5 · 1개 3,400원\n3. 코튼클라우드 호텔수건 200g × 10 · 1개 3,702원\n(쿠팡 12/3 11시 가격 · 결제 전 최종가 확인)\n" + H.TH_AB_MARK + "\n\n" in b219 \
+    and "2,500" not in b219 and "1kg" not in b219 and b219.rstrip().endswith("?") and "최저가" not in b219, b219  # 낮은·가운데·높은 3줄 · 다른 단위 X · 끝 = 질문
+h219 = b219.split("\n\n")[1]
+assert h219 in [x.format(n="수건", u="1개", lo="1,980", hi="3,702", r="1.9") for x in H.NL_HEADS], h219
+assert rp219[-1][0] == "NL1" and r219.startswith(H.DISCLOSURE + "\n\n1. Cottmi") and r219.count("👉 https://link.coupang.com/a/nl") == 3 and "t.me/hotdeal_pick" in r219 and "\n👉 https://link.coupang.com/a/nl1\n" in r219, r219
+assert s219["thnl"]["m"]["NL1"]["r"] == "RP1" and s219["thnl"]["m"]["NL1"]["n"] == "수건" and s219["thnl"]["h"][-1][1] == "수건 2026" and "th nolink pm 수건 1개 1,980~3,702원" in o219.getvalue(), o219.getvalue()
+H.nolink_post(s219); assert len(tp219) == 1  # 칸 1번
+time.time = lambda: TK("2026-12-04 10:58")
+with contextlib.redirect_stdout(io.StringIO()) as o219:
+    H.nolink_post(s219)
+assert len(tp219) == 1 and "재료 없음" in o219.getvalue() and s219["thnl_2026-12-04_am"]  # 수건 = 7일 안 씀 · 양말 = 수수료 링크 X · 랩 = 1.1배 밑
+# 큐레이션·힘 준 글 앞뒤 30분 = 다음 실행 · 링크 댓글 실패 = 다음 실행 1번 더(thabq — thnl에 r) + 알림
+P219 += [SH219("핫팩 2026", 30 + k, f"핫팩 {k}", "9,000원", "1개", f"{300 + k * 100}", chk="2026-12-04 11:00") for k in range(3)]
+json.dump(P219, open("posts.json", "w"), ensure_ascii=False); json.dump([{"at": "2026-12-04 16:40", "power": True, "urls": ["x"], "text": "x"}], open("events.json", "w"))
+time.time = lambda: TK("2026-12-04 16:50")
+with contextlib.redirect_stdout(io.StringIO()) as o219:
+    H.nolink_post(s219)
+assert len(tp219) == 1 and "가까움" in o219.getvalue() and "thnl_2026-12-04_pm" not in s219
+json.dump([], open("events.json", "w")); H.th_reply = lambda tok, to, text, link=None, image=None: (_ for _ in ()).throw(urllib.error.URLError("x"))
+with contextlib.redirect_stdout(io.StringIO()):
+    H.nolink_post(s219)
+assert len(tp219) == 2 and s219["thabq_NL2"]["id"] == "NL2" and "핫팩" in s219["thabq_NL2"]["text"] and al219 and "r" not in s219["thnl"]["m"]["NL2"] and s219["thnl"]["h"][-1][2:] != s219["thnl"]["h"][-2][2:]  # 머리·질문 = 7일 안 다른 번호
+assert '(seen.get("thnl", {}).get("m", {}).get(v["id"]) or seen.get("thab", {}).get("m", {}).get(v["id"], {}))["r"] = rid' in inspect.getsource(H.th_retry)
+(H.TH_NOLINK, H.th_post, H.th_reply, H.th_reply_ok, H.alert, time.time, E219, H.EVENTS) = sv219
+H.E.clear(); H.E.update(E219); os.chdir(cwd219)
