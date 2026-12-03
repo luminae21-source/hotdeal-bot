@@ -9726,7 +9726,7 @@ with contextlib.redirect_stdout(io.StringIO()): H.chat_48(s87)
 assert "v48" not in s87["chat"]["m"]["C1"]; time.time = lambda: TK("2026-10-29 13:20")  # 48시간 전 = X
 with contextlib.redirect_stdout(io.StringIO()): H.chat_48(s87)
 assert s87["chat"]["m"]["C1"]["v48"] == 321 and s87["chat"]["m"]["C1"]["r48"] == 7 and json.load(open("m87.json"))["2026-10-27"]["rows"][0]["v48"] == 321 and json.load(open("m87.json"))["2026-10-27"]["rows"][0]["r48"] == 7
-assert '**({"kind": "funnel"} if fun else {"kind": "chat"} if x["id"] in cx else {"kind": "power"} if x["id"] in px else {})' in inspect.getsource(H.metrics_rows) and 'links=None if fun or x["id"] in cx else' in inspect.getsource(H.metrics_rows) and "chat_48(seen)" in inspect.getsource(H.metrics) and "x_post, chat_post," in inspect.getsource(H.main) and H.TH_CHAT is True
+assert '**({"kind": "funnel"} if fun else {"kind": "chat"} if x["id"] in cx else {"kind": "power"} if x["id"] in px else {"kind": "nolink"} if x["id"] in nl else ' in inspect.getsource(H.metrics_rows) and 'links=None if fun or x["id"] in cx else' in inspect.getsource(H.metrics_rows) and "chat_48(seen)" in inspect.getsource(H.metrics) and "x_post, chat_post," in inspect.getsource(H.main) and H.TH_CHAT is True
 # 실패한 수다 글 = 다음 실행 1번 더(th_retry)도 주제 '일상'
 H.th_post = lambda tok, text, link=None, image=None, tag="핫딜": (_ for _ in ()).throw(OSError("x")); s87f = {}; time.time = lambda: TK("2026-11-07 13:12")
 try:
