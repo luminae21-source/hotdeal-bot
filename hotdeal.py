@@ -1774,24 +1774,14 @@ def toss(path, body=None):
 
 
 def toss_diag(seen):
-    """12/4 운영 요청(토스 거절 진단 — 1번 돌고 지움): 터널로 /links·/performance·상품 API(/products/today-deals) 1번씩 -> 응답 코드 + 본문 앞 200자.
-    공개 로그 = 토큰·publisherId 가림 · SUCCESS 본문은 숫자 N(토스 가격·실적 X) · /links 상품 = 최근 만든 링크 상품 id. 토큰 = 이번 실행 toss.json(없으면 X)."""
+    """12/4 운영 요청(토스 거절 진단 — 돌고 나면 지움). 공개 로그 = 토큰·publisherId 가림 · SUCCESS 본문은 숫자 N(토스 가격·실적 X).
+    2회차 /links 1번(옛 토큰 · 1회차엔 tlink가 비어 못 부름 -> tossid·tstock 상품 id) -> 3회차 toss.json 1번만 새 토큰(덮어씀 = 지우고 새로 · 발급 실패면 옛 것 그대로
+    · 다음부턴 toss()가 원래대로 캐시) + 새 토큰으로 /products/today-deals 1번 -> 코드·errorCode."""
     tok = load(TOSS_TOKEN, {}).get("token")
-    if not HAS_TOSS or seen.get("tdiag2") or not tok:  # 2회차(12/4 10시) = /links만 — 1회차엔 tlink가 비어 못 부름
+    if not HAS_TOSS or not tok or not os.environ.get("GITHUB_ACTIONS"):  # 셀프체크(가짜 토스·OAuth)에선 안 돎
         return
-    seen["tdiag2"] = time.time()
-    ids = sorted((v[1], k) for k, v in seen.get("tlink", {}).get("m", {}).items() if k.isdigit())
-    src = "tlink" if ids else "tossid"
-    ids = ids or sorted((v[1], str(v[0])) for v in seen.get("tossid", {}).get("m", {}).values())
-    src, ids = (src, ids) if ids else ("tstock", [(0, str(i)) for i in seen.get("tstock", {}).get("q", [])[:1]])
-    day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600))
-    for name, path, body in (("links", "/links", ids and {"tacaItemId": int(ids[-1][1]), "publisherId": E["TOSS_PUBLISHER_ID"]}),
-                             ):
-        if name == "links" and not body:
-            print("toss diag links 상품 id 없음(seen tlink·tossid·tstock)")
-            continue
-        print("toss diag links 상품 id 출처", src)
-        req = urllib.request.Request(TOSS_API + path, body and json.dumps(body).encode(), {"Authorization": "Bearer " + tok, "User-Agent": UA, **({"Content-Type": "application/json"} if body else {})})
+    def call(name, path, body, tk, hide=()):
+        req = urllib.request.Request(TOSS_API + path, body and json.dumps(body).encode(), {"Authorization": "Bearer " + tk, "User-Agent": UA, **({"Content-Type": "application/json"} if body else {})})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 code, out = r.status, r.read().decode("utf-8", "replace")
@@ -1799,10 +1789,40 @@ def toss_diag(seen):
             code, out = e.code, e.read().decode("utf-8", "replace")
         except Exception as e:
             code, out = "X", repr(e)
-        for x in (tok, E["TOSS_PUBLISHER_ID"]):  # 가림 먼저(숫자 N 뒤엔 안 맞음)
-            out = out.replace(x, "***")
+        try:
+            j = json.loads(out)
+            rt, ec = j.get("resultType"), (j.get("error") or {}).get("errorCode") if isinstance(j.get("error"), dict) else None
+        except Exception:
+            rt = ec = None
+        for x in (tk, tok, E["TOSS_PUBLISHER_ID"], *hide):  # 가림 먼저(숫자 N 뒤엔 안 맞음)
+            out = out.replace(x, "***") if x else out
         out = re.sub(r"\d", "N", out) if '"SUCCESS"' in out else out
-        print("toss diag", name, code, " ".join(out.split())[:200])
+        print("toss diag", name, code, rt, ec or "-", "|", " ".join(out.split())[:200])
+    if not seen.get("tdiag2"):  # 2회차 = /links만
+        seen["tdiag2"] = time.time()
+        ids = sorted((v[1], k) for k, v in seen.get("tlink", {}).get("m", {}).items() if k.isdigit())
+        src = "tlink" if ids else "tossid"
+        ids = ids or sorted((v[1], str(v[0])) for v in seen.get("tossid", {}).get("m", {}).values())
+        src, ids = (src, ids) if ids else ("tstock", [(0, str(i)) for i in seen.get("tstock", {}).get("q", [])[:1]])
+        if not ids:
+            print("toss diag links 상품 id 없음(seen tlink·tossid·tstock)")
+        else:
+            print("toss diag links 상품 id 출처", src)
+            call("links", "/links", {"tacaItemId": int(ids[-1][1]), "publisherId": E["TOSS_PUBLISHER_ID"]}, tok)
+    if seen.get("tnewtok"):  # 3회차 = 새 토큰 1번만
+        return
+    seen["tnewtok"] = time.time()
+    form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": E["TOSS_ACCESS_KEY"],
+                                   "client_secret": E["TOSS_SECRET_KEY"], "scope": "sharelink:read sharelink:write"}).encode()
+    try:
+        r = json.loads(http("https://oauth2.cert.toss.im/token", form, {"Content-Type": "application/x-www-form-urlencoded"}, "POST"))
+        new = {"token": r["access_token"], "exp": time.time() + r["expires_in"]}
+    except Exception as e:  # 실패 = toss.json 그대로(본문·키는 안 찍음)
+        print("toss diag token 새 발급 실패", type(e).__name__, getattr(e, "code", ""))
+        return
+    json.dump(new, open(TOSS_TOKEN, "w"))
+    print("toss diag token 새로 발급 · 옛 토큰과", "같음" if new["token"] == tok else "다름", "· 만료", int(r["expires_in"]) // 86400, "일 · scope", r.get("scope", "-"))
+    call("products(새 토큰)", "/products/today-deals?size=1", None, new["token"])
 
 def toss_link(seen, iid, name=""):
     """tacaItemId -> 우리 쉐어링크. 만든 링크는 seen['tlink'](id -> [링크, 만든 시각])에 보관. 재사용 모드(토스 점검 — RUN['treuse'])면 새로 안 만들고
