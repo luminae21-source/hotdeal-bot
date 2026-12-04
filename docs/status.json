@@ -1,24 +1,24 @@
 {
-"at": "2026-12-04 23:48",
+"at": "2026-12-05 00:01",
 "posts": 7046,
-"site": 1785,
+"site": 1778,
 "mall": {
-"toss": 14,
+"toss": 7,
 "coupang": 1715,
 "": 1,
 "naver": 55
 },
 "cat": {
-"snack": 98,
-"food": 267,
+"snack": 97,
+"food": 265,
 "beauty": 212,
-"life": 300,
+"life": 299,
 "laundry": 86,
-"coffee": 101,
-"kitchen": 163,
-"digital": 43,
 "home": 81,
 "heat": 148,
+"coffee": 100,
+"kitchen": 162,
+"digital": 42,
 "pet": 30,
 "fashion": 73,
 "season": 154,
@@ -28,18 +28,8 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 199,
-"sitemap": 1310,
+"sitemap": 1304,
 "days": {
-"2026-11-26": {
-"site": 2267,
-"sitemap": 1227,
-"mall": {
-"coupang": 1581,
-"toss": 630,
-"": 1,
-"naver": 55
-}
-},
 "2026-11-27": {
 "site": 2296,
 "sitemap": 1259,
@@ -118,69 +108,21 @@
 "": 1,
 "naver": 55
 }
+},
+"2026-12-05": {
+"site": 1778,
+"sitemap": 1304,
+"mall": {
+"toss": 7,
+"coupang": 1715,
+"": 1,
+"naver": 55
+}
 }
 },
 "warn": [
-"진열 2367 → 1785개(어제보다 25% 줄어듦)",
 "쿠팡 변환 실패 199개(cp_fail.json)"
 ],
-"nset": [
-{
-"name": "가전",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "자동차",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "생활",
-"mall": "coupang",
-"n": 4,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "겨울 난방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "제철 먹거리",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "toss",
-"n": 3,
-"slot": "",
-"k": "new"
-}
-],
-"nset_n": "새 구성 8 · 기존 상품 구성 0"
+"nset": [],
+"nset_n": "새 구성 0 · 기존 상품 구성 0"
 }
