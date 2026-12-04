@@ -1749,12 +1749,15 @@ def lp_link(merchant, target):
 
 
 TOSS_DENY = "SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED"  # 11/25 16시쯤~ 토스 상품 정보 API 거절('인증된 거래처만' — 진우가 sharelink-biz@toss.im 문의)
+TOSS_PROD = False  # 12/4 진우: 토스 상품 조회 API 5개(/categories·/products/… — 토스가 인증한 크리에이터 전용, 신청 X·토스가 개별 안내) 끔 = 호출 0
+TOSS_OFF = "TOSS_PROD_OFF"  # · 안내 오면 TOSS_PROD = True 한 줄만(그때까진 토스 상품 단계 = 알림 없이 건너뜀) · /links·실적·커뮤니티 토스 링크는 그대로
 
 
 def toss(path, body=None):
     """쉐어링크 Open API -> success 본문. 토큰은 toss.json에 두고 만료 직전에만 재발급(토스 문서: 호출마다 새로 받지 말 것 — 과도하면 이용 제한)."""
-    if RUN.get("tdeny") and path.startswith(("/categories", "/products")):  # 11/30 상품 정보 API 거절(TOSS_DENY) = 이번 실행 남은 상품 조회는 안 보냄(실행마다 첫 호출 1번만
-        raise RuntimeError(RUN["tdeny"])  # 물어봄 — 풀리면 바로 다시) · 12/4 토스 문서: 인증 크리에이터 전용은 상품 조회 5개뿐 -> /links·실적은 그대로 보냄
+    kind, tc = path.split("?")[0].strip("/").split("/")[0], RUN.setdefault("tc", collections.Counter())  # 실행마다 로그 'toss api …'
+    if kind in ("categories", "products") and (RUN.get("tdeny") or not TOSS_PROD):  # 12/4 상품 조회 끔(TOSS_PROD) · 11/30 거절(TOSS_DENY) = 이번 실행 남은 상품 조회 X
+        raise RuntimeError(RUN.get("tdeny") or TOSS_OFF)  # 12/4 토스 문서: 인증 크리에이터 전용은 상품 조회 5개뿐 -> /links·실적은 그대로 보냄
     t = load(TOSS_TOKEN, {})
     if t.get("exp", 0) < time.time() + min(86400, t.get("life", 31536000) // 10):  # 12/4 새 토큰이 하루 안 짜리 -> 남은 시간 = 수명 1/10(최대 하루)일 때만
         form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": E["TOSS_ACCESS_KEY"],
@@ -1762,9 +1765,12 @@ def toss(path, body=None):
         r = json.loads(http("https://oauth2.cert.toss.im/token", form, {"Content-Type": "application/x-www-form-urlencoded"}, "POST"))
         t = {"token": r["access_token"], "exp": time.time() + r["expires_in"], "life": int(r["expires_in"])}
         json.dump(t, open(TOSS_TOKEN, "w"))
+        tc["token 발급"] += 1
         print("toss token 발급 · 유효", t["life"], "초")  # 토큰 값은 안 찍음
+    tc[kind] += 1
     r = json.loads(http(TOSS_API + path, body, {"Authorization": "Bearer " + t["token"]}))
     if r.get("resultType") != "SUCCESS":  # HTTP 200이어도 FAIL일 수 있음(IP 미등록·발급 제한 상품 등)
+        tc[kind + " FAIL"] += 1
         if isinstance(r.get("error"), dict) and r["error"].get("errorCode") == TOSS_DENY:
             RUN["tdeny"] = r["error"]
         raise RuntimeError(r.get("error"))
@@ -13429,7 +13435,7 @@ CREDIT_HINT = "Claude API 크레딧이 바닥났어요 — console.anthropic.com
 
 def step_alert(seen, step, e):
     """업로드 단계(ALERT_STEPS)가 예외로 멈춤 -> 바로 알림(단계·오류 종류마다 3시간에 1번). Threads·인스타는 토큰 안내도."""
-    if isinstance(e, TossHold):  # ⑦ toss_guard 보류 = 알림 X(로그·하루 요약)
+    if isinstance(e, TossHold) or TOSS_OFF in str(e):  # ⑦ toss_guard 보류 = 알림 X(로그·하루 요약) · 12/4 상품 조회 끔(TOSS_PROD) = 알림 X
         return
     name = step.__name__ if step.__name__ != "<lambda>" else next((n for n in step.__code__.co_names if n in ALERT_STEPS), "lambda")  # lambda s: toss_deals(s, "cat") -> toss_deals
     if name not in ALERT_STEPS:
@@ -15155,7 +15161,7 @@ def main():
                 print("alert", repr(e))
             raise SystemExit(1)
         seen = {}
-    RUN.update(seen=seen, ok=set(), fail={}, failch=set(), th_last=0, th_why="", tg_err="", ch_last=0, treuse=False, tstop=False, tdeny=None, thids=[], season=season_ctx(seen), rvw={},
+    RUN.update(seen=seen, ok=set(), fail={}, failch=set(), th_last=0, th_why="", tg_err="", ch_last=0, treuse=False, tstop=False, tdeny=None, tc=collections.Counter(), thids=[], season=season_ctx(seen), rvw={},
                rvst=seen.setdefault(time.strftime("rvst_%Y%m%d", time.gmtime(time.time() + 9 * 3600)), {"t": 0}))  # Z: 오늘 계절 맥락(프롬프트마다 1줄·금지어·계절 상품) · 재검토 Claude 수 · 하루 기록(rv_report)
     if E.get("CARD_TEST") == "true":  # 11/12 진우 '지금 일찍 확인하자' = 게시 X · 파일·로그만
         try:
@@ -15276,6 +15282,8 @@ def main():
         d = seen.setdefault(time.strftime("igapi_%Y%m%d", time.gmtime(time.time() + 9 * 3600)), {"n": 0})
         d.update(t=time.time(), n=d["n"] + RUN["igc"])
         print("ig api", RUN["igc"], "calls · 오늘", d["n"])
+    if HAS_TOSS:  # 12/4 토스 호출 수(상품 조회 끔 확인 — 호출 0이어도 늘 1줄)
+        print("toss api", dict(RUN.get("tc") or {}) or "호출 없음", "· 상품 조회", "켬" if TOSS_PROD else "끔")
     if RUN.get("cpsid"):
         print("subid 붙음 {}/{}".format(*RUN["cpsid"]))  # ④ 채널 링크 만든 실행만
     try:

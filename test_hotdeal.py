@@ -45,6 +45,7 @@ jit0, H.IG_JIT2 = H.IG_JIT2, False
 rv20, H.REEL_V2 = H.REEL_V2, False  # 11/18 릴스 v2 장(켬) = 9-207에서만 — 예전 셀프체크 = 지금 장
 dcc0, H.DAYCARD_CHAR = H.DAYCARD_CHAR, False  # 11/18 하루 모음 캐릭터 카드 = 9-212에서만 — 예전 셀프체크 = 글자 카드 그대로
 dsl0, nl0, dtx0, H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT = H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT, {}, {}, False  # 12/3 Threads 하루 모음 새벽·점심·링크 없는 비교 글·#일상 글만 = 9-218·9-219·9-220에서만 — 예전 셀프체크 = 밤 모음만·글만은 돌려보냄
+tprod0, H.TOSS_PROD = H.TOSS_PROD, True  # 12/4 진우: 토스 상품 조회 API 끔(배포 기본 False) — 아래 시험들은 켠 상태 로직 · 끈 상태는 9-221
 ram0, H.REEL_AM = H.REEL_AM, False  # 11/18 08시 릴스(하루 릴스 3개 · 핀 = 올라갈 때 · 릴스끼리 2시간) = 9-207에서만 — 예전 셀프체크 = 2개 그대로
 svol0, H.STEADY_VOL0 = H.STEADY_VOL0, 0  # 11/17 꾸준템 회차 기록 없음 = 1(실제) — 예전 셀프체크는 01부터 · 9-204에서 1
 sc0, H.SEEN_COLD = H.SEEN_COLD, True  # 예전 셀프체크는 seen.json 없이도 실행 — 캐시 못 받으면 건너뛰기(10/23)는 맨 아래 9-42에서
@@ -16165,3 +16166,28 @@ assert "nolink_post, daily_txt, th_reply_ok" in inspect.getsource(H.main) and H.
 (H.DTXT, H.tg, H.th_post, H.ai_json, H.http, time.time, E220, H.EVENTS) = sv220
 H.E.clear(); H.E.update(E220); os.chdir(cwd220)
 print("9-220 OK")
+
+# 9-221 (12/4 진우): 토스 상품 조회 API 5개 끔(TOSS_PROD) — 호출 0 · 알림 X · /links·실적은 그대로 · 실행마다 'toss api' 1줄 · 켜면 다시
+import collections, inspect
+assert tprod0 is False  # 배포 기본 = 끔(토스가 인증 안내하면 TOSS_PROD = True 한 줄)
+sv221, c221, al221 = (H.TOSS_PROD, H.http, H.alert, H.RUN.get("tdeny"), H.RUN.get("tc")), [], []
+tok221 = open(H.TOSS_TOKEN).read() if os.path.exists(H.TOSS_TOKEN) else None
+H.TOSS_PROD, H.RUN["tdeny"], H.RUN["tc"] = False, None, collections.Counter()
+H.http = lambda url, *a, **k: c221.append(url) or json.dumps({"resultType": "SUCCESS", "success": {"shortUrl": "S221", "items": []}})
+json.dump({"token": "t", "exp": time.time() + 9e9, "life": 31536000}, open(H.TOSS_TOKEN, "w"))
+for p221 in ("/categories", "/products/today-deals?size=30", "/products/best-selling?size=100", "/products/best-categories/7?size=30", "/products/detail?tacaItemIds=1"):
+    try:
+        H.toss(p221); raise AssertionError(p221)
+    except RuntimeError as e221:
+        assert H.TOSS_OFF in str(e221), e221
+assert not c221 and not H.RUN["tc"], c221  # 상품 조회 5개 = 보내지도 않음(토큰 발급도 X)
+assert H.toss("/links", {"tacaItemId": 1, "publisherId": "p"})["shortUrl"] == H.toss("/performance?fromDate=a&toDate=a&size=50")["shortUrl"] == "S221"
+assert len(c221) == 2 and dict(H.RUN["tc"]) == {"links": 1, "performance": 1}, (c221, H.RUN["tc"])  # 링크·실적은 그대로 · 캐시 토큰(발급 X)
+H.alert = lambda *a, **k: al221.append(a); s221 = {}
+H.step_alert(s221, H.toss_solo, RuntimeError(H.TOSS_OFF)); H.step_alert(s221, lambda s: H.toss_deals(s, "cat"), RuntimeError(H.TOSS_OFF))
+assert not al221 and "tdeny_alert" not in s221  # 끈 건 진우 결정 = 알림 X
+H.TOSS_PROD = True; H.toss("/products/today-deals?size=30"); assert len(c221) == 3 and H.RUN["tc"]["products"] == 1  # 켜면 그 한 줄로 다시
+assert '"toss api"' in inspect.getsource(H.main) and "tc=collections.Counter()" in inspect.getsource(H.main)
+(H.TOSS_PROD, H.http, H.alert, H.RUN["tdeny"], H.RUN["tc"]) = sv221
+os.remove(H.TOSS_TOKEN) if tok221 is None else open(H.TOSS_TOKEN, "w").write(tok221)
+print("9-221 OK")
