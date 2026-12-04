@@ -15803,7 +15803,7 @@ json.dump(P212b, open("posts.json", "w"), ensure_ascii=False); json.dump([4, 0, 
 time.time = lambda: TK("2026-11-18 21:10"); s212t = {}
 with contextlib.redirect_stdout(io.StringIO()) as o212t:
     H.threads(s212t)
-assert not tc212 and "mcard" not in s212t and "캐릭터 카드 X(toss 3개)" in o212t.getvalue()  # 23시 진우: 토스 틀 = 제목('오늘의 장바구니')이 그림에 박힘 → DAYCARD_TOSS 꺼짐 = 글자 카드
+assert not tc212 and "mcard" not in s212t and "캐릭터 카드 X(coupang 2개)" in o212t.getvalue()  # 23시 진우: 토스 틀 = 제목('오늘의 장바구니')이 그림에 박힘 → DAYCARD_TOSS 꺼짐 = 토스 안 고름(12/4) · 쿠팡 2 = 글자 카드
 H.DAYCARD_TOSS, s212b = True, {}
 with contextlib.redirect_stdout(io.StringIO()):
     H.threads(s212b)
