@@ -14437,7 +14437,7 @@ assert H.cp_same("동계 성에제거 스프레이 420ml × 2통", "동계 성�
 
 # 9-182 (11/12 ③ 진우 '글이 너무 많으면 의미가 없지' · 07:24 '토스 5개 살려'·'쿠팡 개별딜도 그냥 유지' · 07:40 수다·기념일·알림 글 예전 개수): Threads 하루 상한 45
 # · TH_CUT(끌 종류) = 비어 있음(수다·기념일 특가·알림 받기 = 0시·19시만 X) · 토스 개별 = 하루 5개를 시간 따라 · 쿠팡 개별 = 예전 개수(상한 − 어제 지킬 글 − 토스 몫) · 0시·19시 개별 X · 자동 묶음 글은 Threads만 07:40·21:10(20분씩)으로 · 지킬 글(묶음·미리보기·예약 목록 등) = 상한과 상관없이 · 셈 = seen thcap · metrics chg th_cut30
-assert cap0 == 45 and H.TH_CUT == () and H.TH_KEEP0 == 26 and H.TH_TOSS_DAY == 5 and set(H.TH_QUIET) == {0, 19} and H.TH_CUT_FROM == "2026-11-12"
+assert cap0 == 45 and H.TH_CUT == () and H.TH_KEEP0 == 26 and H.TH_TOSS_DAY == 8 and set(H.TH_QUIET) == {0, 19} and H.TH_CUT_FROM == "2026-11-12"
 sv182 = (H.http, H.time.sleep, H.th_hold, time.time, dict(H.RUN), H.E.get("THREADS_TOKEN"), H.TOSS_GAP)
 H.TH_DAY_CAP = 45
 for k182 in ("dday", "funnel", "chat"):
@@ -14445,11 +14445,11 @@ for k182 in ("dday", "funnel", "chat"):
 H.TH_CUT = ("chat",); assert not H.th_cap({}, "chat", TK("2026-11-12 12:00")); H.TH_CUT = ()  # 끌 종류에 넣으면 끔
 assert all(not H.th_cap({}, k, TK(f"2026-11-12 {h:02d}:30")) for h in (0, 19) for k in ("cp", "toss")) and H.th_cap({}, "cp", TK("2026-11-12 01:10")) and H.th_cap({}, "toss", TK("2026-11-12 01:10"))
 c182 = lambda n, h, y=None, k="cp": H.th_cap({"thcap": {**({"2026-11-11": y} if y else {}), "2026-11-12": {"n": 99, "k": {k: n}}}}, k, TK(f"2026-11-12 {h:02d}:05"))
-assert c182(13, 1) and not c182(14, 1) and not c182(14, 23)  # 어제 기록 없음 = 지킬 글 26 -> 쿠팡 45 − 26 − 5 = 14(시간 나눔 X — 예전 개수 그대로)
-assert c182(23, 22, {"n": 20, "k": {"cp": 3, "toss": 1}}) and not c182(24, 23, {"n": 20, "k": {"cp": 3, "toss": 1}})  # 어제 지킬 글 16 -> 24개
+assert c182(10, 1) and not c182(11, 1) and not c182(11, 23)  # 어제 기록 없음 = 지킬 글 26 -> 쿠팡 45 − 26 − 8 = 11(시간 나눔 X — 예전 개수 그대로)
+assert c182(20, 22, {"n": 20, "k": {"cp": 3, "toss": 1}}) and not c182(21, 23, {"n": 20, "k": {"cp": 3, "toss": 1}})  # 어제 지킬 글 16 -> 21개
 assert not c182(0, 22, {"n": 50, "k": {"cp": 2}})  # 어제 지킬 글 48 = 쿠팡 개별 0
-t182 = lambda n, h: c182(n, h, {"n": 60, "k": {}}, "toss")  # 토스 = 어제 기록과 상관없이 하루 5개를 시간 따라(1·4·9·14·20시부터)
-assert t182(0, 1) and not t182(1, 1) and t182(1, 4) and not t182(2, 8) and t182(2, 9) and t182(3, 14) and not t182(4, 18) and t182(4, 20) and not t182(5, 23)
+t182 = lambda n, h: c182(n, h, {"n": 60, "k": {}}, "toss")  # 토스 = 어제 기록과 상관없이 하루 8개를 시간 따라(1·3·6·9·12·15·18·21시부터 — 0·19시 = 쉼 · 12/4 5 → 8)
+assert t182(0, 1) and not t182(1, 1) and not t182(1, 2) and t182(1, 3) and not t182(2, 5) and t182(2, 6) and t182(4, 12) and not t182(5, 14) and t182(5, 15) and t182(7, 21) and not t182(8, 23)
 H.TH_DAY_CAP = None; assert all(H.th_cap({}, k, TK("2026-11-12 19:10")) for k in ("dday", "funnel", "chat", "cp", "toss")); H.TH_DAY_CAP = 45  # None = 예전대로
 s182 = {"thcap": {"2026-11-08": {"n": 3, "k": {}}, "2026-11-11": {"n": 1, "k": {}}}}
 H.RUN.update(seen=s182, ok=set()); time.time = lambda: TK("2026-11-12 09:00")
@@ -14497,10 +14497,10 @@ def day182(keep, cp):  # 하루: 지킬 글 keep(어제도 같음) + 쿠팡 개�
                 sv["thcap"].setdefault("2026-11-12", {"n": 0, "k": {}})["k"][k] = len(out[k])
     return out
 o182 = day182(26, [0, 2, 5, 8, 11, 13, 16, 19, 21])  # 2주 평균: 지킬 글 26(수다·기념일·알림 포함) · 쿠팡 9.3
-assert len(o182["cp"]) == 9 and len(o182["toss"]) == 5 and not {0, 19} & set(o182["cp"] + o182["toss"]) and 26 + 9 + 5 <= 45, o182  # 쿠팡 안 깎임 · 토스 5 · 0시·19시 0
-assert o182["cp"][0] == 1 and 20 in o182["cp"] and o182["toss"] == [1, 4, 9, 14, 20], o182  # 0시 딜 -> 1시 · 19시 딜 -> 20시
-o182 = day182(35, list(range(1, 19)))  # 지킬 글이 많은 날 = 쿠팡 개별만 남는 몫(45 − 35 − 5 = 5)
-assert len(o182["cp"]) == 5 and len(o182["toss"]) == 5 and 35 + 5 + 5 == 45, o182  # 합계 상한 45
+assert len(o182["cp"]) == 9 and len(o182["toss"]) == 8 and not {0, 19} & set(o182["cp"] + o182["toss"]) and 26 + 9 + 8 <= 45, o182  # 쿠팡 안 깎임 · 토스 8(12/4 5 → 8) · 0시·19시 0
+assert o182["cp"][0] == 1 and 20 in o182["cp"] and o182["toss"] == [1, 3, 6, 9, 12, 15, 18, 21], o182  # 0시 딜 -> 1시 · 19시 딜 -> 20시 · 토스 8 = 3시간 간격
+o182 = day182(35, list(range(1, 19)))  # 지킬 글이 많은 날 = 쿠팡 개별만 남는 몫(45 − 35 − 8 = 2 · 12/4 토스 5 → 8)
+assert len(o182["cp"]) == 2 and len(o182["toss"]) == 8 and 35 + 2 + 8 == 45, o182  # 합계 상한 45
 (H.http, H.time.sleep, H.th_hold, time.time, ru182, tk182, H.TOSS_GAP) = sv182
 H.RUN.clear(); H.RUN.update(ru182); H.TH_DAY_CAP = None
 H.E.pop("THREADS_TOKEN", None) if tk182 is None else H.E.__setitem__("THREADS_TOKEN", tk182)
@@ -16296,7 +16296,7 @@ assert t224.startswith(H.TOSS_NOTE + "\n\n💙 토스 상품 모음 4개\n\n1️
 assert "6,360원 (12/4 14시 확인)\nhttps://toss.shopping/_m/T0" in t224 and "2L" not in t224 and "참치" not in t224 and "햇반" not in t224 and "간장" not in t224  # 브랜드 1개 · 이미 나감 · 3시간 안 · 쿠팡 X
 assert s224["thtl"]["h"][-1][1] == ["https://toss.shopping/_m/T0", "https://toss.shopping/_m/T1", "https://toss.shopping/_m/T3", "https://toss.shopping/_m/T4"]
 n224 = len(s224["thlater"]["q"]); H.toss_own_list(s224); assert len(s224["thlater"]["q"]) == n224  # 같은 칸 1번
-H.TH_DAY_CAP = 45; time.time = lambda: TK("2026-12-04 22:25"); s224["thcap"] = {"2026-12-04": {"n": 9, "k": {"toss": 5}}}; o224 = io.StringIO()  # 토스 개별 몫 다 씀 = 3시간 안도
+H.TH_DAY_CAP = 45; time.time = lambda: TK("2026-12-04 22:25"); s224["thcap"] = {"2026-12-04": {"n": 12, "k": {"toss": H.TH_TOSS_DAY}}}; o224 = io.StringIO()  # 토스 개별 몫 다 씀 = 3시간 안도
 with contextlib.redirect_stdout(o224): H.toss_own_list(s224)
 assert len(s224["thlater"]["q"]) == n224 and "toss 예약 Threads 22:20 리스트 X — 2개" in o224.getvalue(), o224.getvalue()  # 21:20에 넣은 것·브랜드 겹침 뺌 → 남은 2L·햇반 2개 = 3개 밑 X
 assert ", toss_own_list, toss_th_later, " in inspect.getsource(H.main)
