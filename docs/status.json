@@ -1,35 +1,33 @@
 {
-"at": "2026-12-04 10:47",
+"at": "2026-12-04 11:01",
 "posts": 6999,
-"site": 2372,
+"site": 1750,
 "mall": {
 "coupang": 1694,
-"toss": 622,
 "": 1,
 "naver": 55
 },
 "cat": {
-"heat": 150,
-"coffee": 106,
-"kitchen": 189,
-"life": 360,
-"beauty": 282,
-"laundry": 93,
-"food": 454,
-"digital": 90,
-"pet": 44,
-"snack": 114,
-"home": 126,
-"fashion": 115,
-"season": 173,
-"car": 52,
-"sport": 19,
+"heat": 145,
+"coffee": 100,
+"kitchen": 155,
+"life": 296,
+"beauty": 211,
+"laundry": 86,
+"food": 262,
+"digital": 36,
+"pet": 30,
+"snack": 95,
+"home": 78,
+"fashion": 73,
+"season": 154,
+"car": 24,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 199,
-"sitemap": 1355,
+"sitemap": 1282,
 "days": {
 "2026-11-26": {
 "site": 2267,
@@ -111,17 +109,18 @@
 }
 },
 "2026-12-04": {
-"site": 2372,
-"sitemap": 1355,
+"site": 1750,
+"sitemap": 1282,
 "mall": {
 "coupang": 1694,
-"toss": 622,
 "": 1,
 "naver": 55
 }
 }
 },
 "warn": [
+"진열 2367 → 1750개(어제보다 26% 줄어듦)",
+"toss 진열 0개(어제 622개)",
 "쿠팡 변환 실패 199개(cp_fail.json)"
 ],
 "nset": [
