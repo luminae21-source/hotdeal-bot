@@ -16316,7 +16316,7 @@ json.dump(E225, open("events.json", "w"), ensure_ascii=False)
 assert [H.toss_ev_ch(e) for e in E225] == [True, True, False, False] and H.TOSS_EV_CH_FROM == "2026-12-04"  # 10월 토스 진열·쿠팡 진열 = 그대로 사이트만
 l225 = H.load(H.EVENTS, [])
 assert [e["at"] for e in l225] == ["2026-12-04 15:00", "2026-12-04 15:35"] and not any("shelf" in e for e in l225), l225  # shelf 뺀 채널 예약으로
-assert "or toss_ev_ch(e):  # 12/4" in inspect.getsource(H.shelf_posts)  # 사이트 진열로 따로 안 만듦
+assert "[:10 if toss_ev_ch(e) else 16]" in inspect.getsource(H.shelf_posts)  # 12/4 밤: at 날짜 00시부터 사이트 진열로도 기록
 # 15:16 쿠팡 채널 글 4분 뒤 = 토스 예약 미룸(로그) · 그동안 ev_near = 쿠팡 자동 글 쉼
 sent225, s225 = [], {}
 H.tg = lambda m, **p: sent225.append((m, p)) or {"message_id": 70 + len(sent225), "text": p.get("text", ""), "entities": []}
