@@ -6,6 +6,8 @@ jobs:
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v5
+      - run: |                        # 12/4 진우 '토스 상품 조회 직접': Cowork가 events에 넣는 토스 원본 사진(shopping.toss.im)이 GitHub 서버에서 받히는지(상태·형식·크기만)
+          curl -sS -o /tmp/toss.jpg -w 'toss img %{http_code} %{content_type} %{size_download}B\n' --max-time 20 https://shopping.toss.im/live/temp/2026-03-09/1ca62748-4d8c-4131-a992-6f968acf7829.jpeg || echo 'toss img 못 받음'
       - run: |
           python - <<'PY'
           import hotdeal as H
