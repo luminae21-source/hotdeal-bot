@@ -3118,14 +3118,27 @@ assert len(al7) == n7 + 1 and "토스 상품 정보 API 거절 계속" in al7[-1
 time.time = lambda: TK(f"{D7} 23:59"); H.step_alert(s7c, H.toss_solo, RuntimeError(dn7)); assert len(al7) == n7 + 1
 time.time = lambda: TK(f"{D7} 23:59") + 120; H.step_alert(s7c, H.toss_solo, RuntimeError(dn7)); assert len(al7) == n7 + 2  # 날 바뀌면 다시 1번
 c7d, h7d, tok7 = [], H.http, open(H.TOSS_TOKEN).read() if os.path.exists(H.TOSS_TOKEN) else None
-H.http = lambda url, *a, **k: c7d.append(url) or json.dumps({"resultType": "FAIL", "error": dn7})
+H.http = lambda url, *a, **k: c7d.append(url) or json.dumps({"resultType": "FAIL", "error": dn7} if "/products" in url or "/categories" in url else {"resultType": "SUCCESS", "success": {"shortUrl": "S7"}})
 H.RUN["tdeny"] = None; json.dump({"token": "t", "exp": time.time() + 9e9}, open(H.TOSS_TOKEN, "w"))
 for _ in range(3):
     try:
         H.toss("/products/best-selling?size=100"); raise AssertionError("거절인데 통과")
     except RuntimeError as x7d:
         assert H.TOSS_DENY in str(x7d)
-assert len(c7d) == 1 and H.RUN["tdeny"]["errorCode"] == H.TOSS_DENY, c7d  # 거절 뒤 같은 실행 남은 토스 호출은 안 보냄
+assert len(c7d) == 1 and H.RUN["tdeny"]["errorCode"] == H.TOSS_DENY, c7d  # 거절 뒤 같은 실행 남은 상품 조회는 안 보냄
+try:
+    H.toss("/categories"); raise AssertionError("거절 뒤 카테고리 통과")
+except RuntimeError:
+    assert len(c7d) == 1
+assert H.toss("/links", {"tacaItemId": 1, "publisherId": "p"})["shortUrl"] == H.toss("/performance?fromDate=a&toDate=a&size=50")["shortUrl"] == "S7" and len(c7d) == 3, c7d  # 12/4 토스 문서: 인증 전용 = 상품 조회 5개뿐 -> /links·실적은 거절 뒤에도 보냄(전엔 실적 리포트·토스 딜 링크까지 막힘)
+c7t, ot7, now7 = [], "https://oauth2.cert.toss.im/token", time.time
+H.http = lambda url, *a, **k: c7t.append(url) or json.dumps({"access_token": f"N{len(c7t)}", "expires_in": 3600} if url == ot7 else {"resultType": "SUCCESS", "success": {}})
+os.remove(H.TOSS_TOKEN); H.toss("/links"); H.toss("/links")
+assert c7t.count(ot7) == 1 and json.load(open(H.TOSS_TOKEN))["life"] == 3600, c7t  # 12/4 새 토큰이 하루 안 짜리 -> 수명 저장 · 매번 재발급 X(토스 문서: 과도하면 이용 제한)
+time.time = lambda: now7() + 3600 - 400; H.toss("/links"); assert c7t.count(ot7) == 1  # 남은 400초 > 수명 1/10(360초)
+time.time = lambda: now7() + 3600 - 300; H.toss("/links"); assert c7t.count(ot7) == 2  # 1/10 아래 = 그때 1번
+time.time = now7; json.dump({"token": "t", "exp": time.time() + 2 * 86400}, open(H.TOSS_TOKEN, "w")); H.toss("/links"); assert c7t.count(ot7) == 2  # 옛 1년 토큰(life 없음) = 전처럼 하루 전 기준
+json.dump({"token": "t", "exp": time.time() + 3600}, open(H.TOSS_TOKEN, "w")); H.toss("/links"); assert c7t.count(ot7) == 3
 H.RUN["tdeny"], H.http = None, h7d
 os.remove(H.TOSS_TOKEN) if tok7 is None else open(H.TOSS_TOKEN, "w").write(tok7)
 time.time = lambda: TK(f"{D7} 17:01")  # 아래 감시 시험은 낮 시각 기준

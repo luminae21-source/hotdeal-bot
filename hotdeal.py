@@ -1752,16 +1752,17 @@ TOSS_DENY = "SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED"  # 11/25 16시쯤~ 토스
 
 
 def toss(path, body=None):
-    """쉐어링크 Open API -> success 본문. 토큰(1년)은 toss.json에 두고 만료 하루 전에만 재발급."""
-    if RUN.get("tdeny"):  # 11/30 상품 정보 API 거절(TOSS_DENY) = 이번 실행 남은 호출은 안 보냄(실행마다 첫 호출 1번만 물어봄 — 풀리면 바로 다시)
-        raise RuntimeError(RUN["tdeny"])
+    """쉐어링크 Open API -> success 본문. 토큰은 toss.json에 두고 만료 직전에만 재발급(토스 문서: 호출마다 새로 받지 말 것 — 과도하면 이용 제한)."""
+    if RUN.get("tdeny") and path.startswith(("/categories", "/products")):  # 11/30 상품 정보 API 거절(TOSS_DENY) = 이번 실행 남은 상품 조회는 안 보냄(실행마다 첫 호출 1번만
+        raise RuntimeError(RUN["tdeny"])  # 물어봄 — 풀리면 바로 다시) · 12/4 토스 문서: 인증 크리에이터 전용은 상품 조회 5개뿐 -> /links·실적은 그대로 보냄
     t = load(TOSS_TOKEN, {})
-    if t.get("exp", 0) < time.time() + 86400:
+    if t.get("exp", 0) < time.time() + min(86400, t.get("life", 31536000) // 10):  # 12/4 새 토큰이 하루 안 짜리 -> 남은 시간 = 수명 1/10(최대 하루)일 때만
         form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": E["TOSS_ACCESS_KEY"],
                                        "client_secret": E["TOSS_SECRET_KEY"], "scope": "sharelink:read sharelink:write"}).encode()
         r = json.loads(http("https://oauth2.cert.toss.im/token", form, {"Content-Type": "application/x-www-form-urlencoded"}, "POST"))
-        t = {"token": r["access_token"], "exp": time.time() + r["expires_in"]}
+        t = {"token": r["access_token"], "exp": time.time() + r["expires_in"], "life": int(r["expires_in"])}
         json.dump(t, open(TOSS_TOKEN, "w"))
+        print("toss token 발급 · 유효", t["life"], "초")  # 토큰 값은 안 찍음
     r = json.loads(http(TOSS_API + path, body, {"Authorization": "Bearer " + t["token"]}))
     if r.get("resultType") != "SUCCESS":  # HTTP 200이어도 FAIL일 수 있음(IP 미등록·발급 제한 상품 등)
         if isinstance(r.get("error"), dict) and r["error"].get("errorCode") == TOSS_DENY:
@@ -1772,57 +1773,6 @@ def toss(path, body=None):
         s["items"] = [x for x in s["items"] if not (isinstance(x, dict) and name_block(x.get("displayName"), "토스 API"))]
     return s
 
-
-def toss_diag(seen):
-    """12/4 운영 요청(토스 거절 진단 — 돌고 나면 지움). 공개 로그 = 토큰·publisherId 가림 · SUCCESS 본문은 숫자 N(토스 가격·실적 X).
-    2회차 /links 1번(옛 토큰 · 1회차엔 tlink가 비어 못 부름 -> tossid·tstock 상품 id) -> 3회차 toss.json 1번만 새 토큰(덮어씀 = 지우고 새로 · 발급 실패면 옛 것 그대로
-    · 다음부턴 toss()가 원래대로 캐시) + 새 토큰으로 /products/today-deals 1번 -> 코드·errorCode."""
-    tok = load(TOSS_TOKEN, {}).get("token")
-    if not HAS_TOSS or not tok or not os.environ.get("GITHUB_ACTIONS"):  # 셀프체크(가짜 토스·OAuth)에선 안 돎
-        return
-    def call(name, path, body, tk, hide=()):
-        req = urllib.request.Request(TOSS_API + path, body and json.dumps(body).encode(), {"Authorization": "Bearer " + tk, "User-Agent": UA, **({"Content-Type": "application/json"} if body else {})})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                code, out = r.status, r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as e:
-            code, out = e.code, e.read().decode("utf-8", "replace")
-        except Exception as e:
-            code, out = "X", repr(e)
-        try:
-            j = json.loads(out)
-            rt, ec = j.get("resultType"), (j.get("error") or {}).get("errorCode") if isinstance(j.get("error"), dict) else None
-        except Exception:
-            rt = ec = None
-        for x in (tk, tok, E["TOSS_PUBLISHER_ID"], *hide):  # 가림 먼저(숫자 N 뒤엔 안 맞음)
-            out = out.replace(x, "***") if x else out
-        out = re.sub(r"\d", "N", out) if '"SUCCESS"' in out else out
-        print("toss diag", name, code, rt, ec or "-", "|", " ".join(out.split())[:200])
-    if not seen.get("tdiag2"):  # 2회차 = /links만
-        seen["tdiag2"] = time.time()
-        ids = sorted((v[1], k) for k, v in seen.get("tlink", {}).get("m", {}).items() if k.isdigit())
-        src = "tlink" if ids else "tossid"
-        ids = ids or sorted((v[1], str(v[0])) for v in seen.get("tossid", {}).get("m", {}).values())
-        src, ids = (src, ids) if ids else ("tstock", [(0, str(i)) for i in seen.get("tstock", {}).get("q", [])[:1]])
-        if not ids:
-            print("toss diag links 상품 id 없음(seen tlink·tossid·tstock)")
-        else:
-            print("toss diag links 상품 id 출처", src)
-            call("links", "/links", {"tacaItemId": int(ids[-1][1]), "publisherId": E["TOSS_PUBLISHER_ID"]}, tok)
-    if seen.get("tnewtok"):  # 3회차 = 새 토큰 1번만
-        return
-    seen["tnewtok"] = time.time()
-    form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": E["TOSS_ACCESS_KEY"],
-                                   "client_secret": E["TOSS_SECRET_KEY"], "scope": "sharelink:read sharelink:write"}).encode()
-    try:
-        r = json.loads(http("https://oauth2.cert.toss.im/token", form, {"Content-Type": "application/x-www-form-urlencoded"}, "POST"))
-        new = {"token": r["access_token"], "exp": time.time() + r["expires_in"]}
-    except Exception as e:  # 실패 = toss.json 그대로(본문·키는 안 찍음)
-        print("toss diag token 새 발급 실패", type(e).__name__, getattr(e, "code", ""))
-        return
-    json.dump(new, open(TOSS_TOKEN, "w"))
-    print("toss diag token 새로 발급 · 옛 토큰과", "같음" if new["token"] == tok else "다름", "· 만료", int(r["expires_in"]) // 86400, "일 · scope", r.get("scope", "-"))
-    call("products(새 토큰)", "/products/today-deals?size=1", None, new["token"])
 
 def toss_link(seen, iid, name=""):
     """tacaItemId -> 우리 쉐어링크. 만든 링크는 seen['tlink'](id -> [링크, 만든 시각])에 보관. 재사용 모드(토스 점검 — RUN['treuse'])면 새로 안 만들고
@@ -15322,10 +15272,6 @@ def main():
         except Exception as e:
             print(step.__name__, repr(e))
             step_alert(seen, step, e)  # 10/13 진우 '업로드 안 되면 바로 알람': 하루 1번 -> 바로(같은 단계·같은 오류는 3시간에 1번), Threads·인스타 + 채널 글 단계(ALERT_STEPS)
-    try:  # 12/4 운영 요청 토스 거절 진단 1번(돌고 나면 지움)
-        toss_diag(seen)
-    except Exception as e:
-        print("toss diag", repr(e))
     if RUN.get("igc"):  # 하루 합계(KST)도 — README 점검 표
         d = seen.setdefault(time.strftime("igapi_%Y%m%d", time.gmtime(time.time() + 9 * 3600)), {"n": 0})
         d.update(t=time.time(), n=d["n"] + RUN["igc"])
