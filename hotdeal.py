@@ -1773,6 +1773,33 @@ def toss(path, body=None):
     return s
 
 
+def toss_diag(seen):
+    """12/4 운영 요청(토스 거절 진단 — 1번 돌고 지움): 터널로 /links·/performance·상품 API(/products/today-deals) 1번씩 -> 응답 코드 + 본문 앞 200자.
+    공개 로그 = 토큰·publisherId 가림 · SUCCESS 본문은 숫자 N(토스 가격·실적 X) · /links 상품 = 최근 만든 링크 상품 id. 토큰 = 이번 실행 toss.json(없으면 X)."""
+    tok = load(TOSS_TOKEN, {}).get("token")
+    if not HAS_TOSS or seen.get("tdiag") or not tok:
+        return
+    seen["tdiag"] = time.time()
+    ids = sorted((v[1], k) for k, v in seen.get("tlink", {}).get("m", {}).items() if k.isdigit())
+    day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600))
+    for name, path, body in (("links", "/links", ids and {"tacaItemId": int(ids[-1][1]), "publisherId": E["TOSS_PUBLISHER_ID"]}),
+                             ("performance", f"/performance?fromDate={day}&toDate={day}&size=1", None), ("products", "/products/today-deals?size=1", None)):
+        if name == "links" and not body:
+            print("toss diag links 상품 id 없음(seen tlink)")
+            continue
+        req = urllib.request.Request(TOSS_API + path, body and json.dumps(body).encode(), {"Authorization": "Bearer " + tok, "User-Agent": UA, **({"Content-Type": "application/json"} if body else {})})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                code, out = r.status, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            code, out = e.code, e.read().decode("utf-8", "replace")
+        except Exception as e:
+            code, out = "X", repr(e)
+        out = re.sub(r"\d", "N", out) if '"SUCCESS"' in out else out
+        for x in (tok, E["TOSS_PUBLISHER_ID"]):
+            out = out.replace(x, "***")
+        print("toss diag", name, code, " ".join(out.split())[:200])
+
 def toss_link(seen, iid, name=""):
     """tacaItemId -> 우리 쉐어링크. 만든 링크는 seen['tlink'](id -> [링크, 만든 시각])에 보관. 재사용 모드(토스 점검 — RUN['treuse'])면 새로 안 만들고
     보관 링크를 꺼냄(없으면 None = 그 상품만 빠짐) — 꺼낸 것·없던 것은 점검 하루 요약에."""
@@ -15271,6 +15298,10 @@ def main():
         except Exception as e:
             print(step.__name__, repr(e))
             step_alert(seen, step, e)  # 10/13 진우 '업로드 안 되면 바로 알람': 하루 1번 -> 바로(같은 단계·같은 오류는 3시간에 1번), Threads·인스타 + 채널 글 단계(ALERT_STEPS)
+    try:  # 12/4 운영 요청 토스 거절 진단 1번(돌고 나면 지움)
+        toss_diag(seen)
+    except Exception as e:
+        print("toss diag", repr(e))
     if RUN.get("igc"):  # 하루 합계(KST)도 — README 점검 표
         d = seen.setdefault(time.strftime("igapi_%Y%m%d", time.gmtime(time.time() + 9 * 3600)), {"n": 0})
         d.update(t=time.time(), n=d["n"] + RUN["igc"])
