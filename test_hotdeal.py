@@ -16271,3 +16271,34 @@ s223e = {}; H.toss_solo(s223e); assert s223e == {}  # 끔 = 안 돎(tgap X)
 assert "후보 없음\" + (\" -> 토스\" if TOSS_PROD else" in inspect.getsource(H.cp_fill)
 (H.th_bundle, H.tg, H.season_adj, time.time, H.POSTS, H.EVENTS, H.HAS_TOSS, H.TOSS_PROD, tk223) = sv223; H.E.pop("THREADS_TOKEN", None) if tk223 is None else H.E.update(THREADS_TOKEN=tk223); os.chdir(cwd223); H.TH_DIVERSE, H.TOSS_SOLO_HOURS, H.RUN["ch_last"] = dv223, sh223, cl223
 print("9-223 OK")
+# 9-224 (12/4 운영 — 진우 '토스도 계속 올려 숫자 안 모자라게 · 쓰레드에도'): 토스 상품 조회 끈 동안 ① 진우 토스 예약 글(💙 토스 특가 🛒) = Threads 개별 글 후보(🛒라도)
+#       ② 21:20·22:20 Threads 토스 리스트 = 그날 예약 글 중 Threads에 안 나간 것(3시간 지남 · 토스 개별 몫 다 쓰면 창 안도) · 72시간 회전·브랜드 1개 · 켜면 원래대로
+sv224 = (time.time, H.POSTS, H.TOSS_PROD, H.TH_DIVERSE, H.TOSS_TH_LATER, H.TH_DAY_CAP, H.th_strong, H.E.get("THREADS_TOKEN")); H.th_strong = th_strong0; d224, cwd224 = tempfile.mkdtemp(), os.getcwd(); os.chdir(d224)
+H.POSTS, H.TH_DIVERSE, H.TOSS_TH_LATER, H.E["THREADS_TOKEN"] = "posts224.json", True, {("day", 20): "21:20", ("special", 22): "22:20"}, "tk"
+def tp224(name, k, at, price="6,360원"):
+    return {"t": f"2026-12-04 {at}", "own": 1, "mid": 900 + k, "url": f"https://toss.shopping/_m/T{k}", "entities": [],
+            "text": f"{H.TOSS_NOTE}\n\n💙 토스 특가 🛒\n{name}\n{price}\n💰 1병당 159원꼴\n✔ 토스 하루특가(12/4만)\n⚠️ 확인할 점: 12/4 14시 확인 가격 · 결제 전 최종가 확인\n⚠️ 12/4 {at} 게시 시점 가격"}
+P224 = [tp224("스파클 생수 무라벨 500ml 40병", 0, "15:00"), tp224("코멧 물티슈 100매 10팩", 1, "15:35"), tp224("스파클 생수 2L 12병", 2, "16:10"),  # 같은 브랜드(스파클) = 1개
+        tp224("농심 신라면 멀티팩 5개", 3, "16:45"), tp224("오뚜기 진라면 순한맛 5개", 4, "17:20"), {**tp224("동원 참치 150g 10캔", 5, "17:55"), "th": "T1"},  # th = Threads에 이미 나감
+        tp224("CJ 햇반 210g 24개", 6, "20:05"), {**tp224("샘표 진간장 1.7L", 7, "18:30"), "url": "https://link.coupang.com/a/C7"}]  # 20:05 = 3시간 안 · 쿠팡 = X
+json.dump(P224, open("posts224.json", "w"), ensure_ascii=False)
+assert H.th_weak(P224[0]["text"]) and not H.th_strong(P224[0]["text"])  # 예약 글 머리 줄 🛒 = 예전엔 개별 글 X
+s224 = {}; time.time = lambda: TK("2026-12-04 15:10")
+assert not H.th_solo(s224, P224[0]["text"], top=True) and H.th_solo(s224, P224[0]["text"], top="toss")  # ① 토스 예약 = 🛒라도 개별 글 후보(간격·하루 수 규칙 그대로)
+src224 = inspect.getsource(H.threads_deals)
+assert 'top="toss" if tpre(i) else True' in src224 and 'tpre = lambda i: not TOSS_PROD and toss_share(' in src224 and 'posts[i].get("url") not in tl and' in src224
+H.TOSS_PROD = True; time.time = lambda: TK("2026-12-04 21:25"); H.toss_own_list(s224); assert s224 == {}  # 켬 = 원래대로(API 회차가 리스트)
+H.TOSS_PROD = False; o224 = io.StringIO()
+with contextlib.redirect_stdout(o224): H.toss_own_list(s224)
+q224 = s224["thlater"]["q"][-1]; t224 = q224["text"]
+assert q224["at"] == "2026-12-04 21:20" and q224["until"] == "2026-12-04 23:30" and q224["kind"] == "toss2120" and q224["img"] == [] and "tol_2026-12-04_21:20" in s224, o224.getvalue()
+assert t224.startswith(H.TOSS_NOTE + "\n\n💙 토스 상품 모음 4개\n\n1️⃣ 스파클 생수") and t224.endswith("\n\n⚠️ 12/4 15:00 게시 시점 가격") and len(t224) <= 480 and H.toss_why(t224) == [], t224
+assert "6,360원 (12/4 14시 확인)\nhttps://toss.shopping/_m/T0" in t224 and "2L" not in t224 and "참치" not in t224 and "햇반" not in t224 and "간장" not in t224  # 브랜드 1개 · 이미 나감 · 3시간 안 · 쿠팡 X
+assert s224["thtl"]["h"][-1][1] == ["https://toss.shopping/_m/T0", "https://toss.shopping/_m/T1", "https://toss.shopping/_m/T3", "https://toss.shopping/_m/T4"]
+n224 = len(s224["thlater"]["q"]); H.toss_own_list(s224); assert len(s224["thlater"]["q"]) == n224  # 같은 칸 1번
+H.TH_DAY_CAP = 45; time.time = lambda: TK("2026-12-04 22:25"); s224["thcap"] = {"2026-12-04": {"n": 9, "k": {"toss": 5}}}; o224 = io.StringIO()  # 토스 개별 몫 다 씀 = 3시간 안도
+with contextlib.redirect_stdout(o224): H.toss_own_list(s224)
+assert len(s224["thlater"]["q"]) == n224 and "toss 예약 Threads 22:20 리스트 X — 2개" in o224.getvalue(), o224.getvalue()  # 21:20에 넣은 것·브랜드 겹침 뺌 → 남은 2L·햇반 2개 = 3개 밑 X
+assert ", toss_own_list, toss_th_later, " in inspect.getsource(H.main)
+(time.time, H.POSTS, H.TOSS_PROD, H.TH_DIVERSE, H.TOSS_TH_LATER, H.TH_DAY_CAP, H.th_strong, tk224) = sv224; H.E.pop("THREADS_TOKEN", None) if tk224 is None else H.E.update(THREADS_TOKEN=tk224); os.chdir(cwd224)
+print("9-224 OK")
