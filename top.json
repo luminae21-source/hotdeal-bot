@@ -1,9 +1,7 @@
-{"d": "2026-12-04", "at": "2026-12-04 05:03", "days": 14, "rule": "Threads 개별 글 조회(v48, 없으면 views) 상위 20% + 답글(우리 링크 댓글 빼고) 상위 20%(1개↑), 상품(토스 = 상품 id·이름, 그 밖 = 링크)별 · 최고 조회 순", "posts": 31, "items": [
+{"d": "2026-12-05", "at": "2026-12-05 05:12", "days": 14, "rule": "Threads 개별 글 조회(v48, 없으면 views) 상위 20% + 답글(우리 링크 댓글 빼고) 상위 20%(1개↑), 상품(토스 = 상품 id·이름, 그 밖 = 링크)별 · 최고 조회 순", "posts": 30, "items": [
 {"key": "toss:2701652223", "name": "스타벅스 다크 로스트 홀리데이 스페셜팩, 50개입+홀리데이 머그, 1개", "url": "https://toss.shopping/_m/F8e9dYUw", "mall": "toss", "best": 139, "replies": 0, "n": 1, "last": "2026-11-24 05:00"},
 {"key": "toss:170485317", "name": "광천파도김 들기름으로 구워 더욱 고소한 광천김, 4g, 64개", "url": "https://toss.shopping/_m/pOdm773C", "mall": "toss", "best": 53, "replies": 0, "n": 1, "last": "2026-11-23 04:55"},
 {"key": "toss:110224187", "name": "베라 무해력 4ZERO 클래식, 3겹, 30롤, 25m, 2팩", "url": "https://toss.shopping/_m/jhy3SENk", "mall": "toss", "best": 48, "replies": 0, "n": 1, "last": "2026-11-23 01:09"},
 {"key": "toss:1056720495", "name": "풀무원샘물 라벨랜덤, 2L, 36개", "url": "https://toss.shopping/_m/tuRqw1xa", "mall": "toss", "best": 31, "replies": 2, "n": 1, "last": "2026-11-25 09:08"},
 {"key": "toss:2654099765", "name": "한라산의 아침우유, 900ml, 1개", "url": "https://toss.shopping/_m/PXj8wPYa", "mall": "toss", "best": 29, "replies": 0, "n": 1, "last": "2026-11-22 23:04"},
-{"key": "toss:2653093475", "name": "수뜰리에 퍼퓸 고체 탈취제, 밤쉘향, 310g, 2개", "url": "https://toss.shopping/_m/3krhahFf", "mall": "toss", "best": 20, "replies": 0, "n": 1, "last": "2026-11-24 02:11"},
-{"key": "tname:쏘울너츠100땅콩버터스무스500g2개", "name": "쏘울너츠 100% 땅콩버터 스무스, 500g, 2개", "url": "https://toss.shopping/_m/7jBrHHMt", "mall": "toss", "best": 17, "replies": 0, "n": 1, "last": "2026-11-24 21:47"},
-{"key": "toss:1112440899", "name": "숨 시그니처 물티슈, 63gsm, 70매, 10팩", "url": "https://toss.shopping/_m/jVmOwjp4", "mall": "toss", "best": 4, "replies": 1, "n": 1, "last": "2026-11-23 06:05"}]}
+{"key": "toss:2653093475", "name": "수뜰리에 퍼퓸 고체 탈취제, 밤쉘향, 310g, 2개", "url": "https://toss.shopping/_m/3krhahFf", "mall": "toss", "best": 20, "replies": 0, "n": 1, "last": "2026-11-24 02:11"}]}
