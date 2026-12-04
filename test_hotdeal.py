@@ -5621,7 +5621,7 @@ assert 'th_post(E.get("THREADS_TOKEN"), text, link, image, th_topic(seen, base=t
 assert 'tag=th_topic(seen, base="일상")' in src39(H.daily_post) and "th_topic(seen, text, cat=cat)" in src39(H.th_deal) and "link, topic)" in src39(H.th_deal) and '"topic_tag": tag' in src39(H.th_text) and '"topic_tag": tag' in src39(H.th_poll)
 assert H.th_topic({}, "🔥 [쿠팡] Apple 2026 에어팟 5 (199,000원)", cat="digital") == "가전" and H.th_topic({}, "🔥 [쿠팡] Apple 2026 에어팟 5 (199,000원)") == "핫딜"  # 리뷰: 글 cat(Claude)도 = 사이트 품목 칸
 assert H.th_topic({}, f"{H.TOSS_NOTE}\n\n💙 토스 특가 🔥\n애터미 비비크림 40ml\n9,900원") == "화장품" and H.th_topic({}, "🔥 [쿠팡] 햇반 24개", cat="beauty") == "장보기"  # 칸 없음 -> 화장품 낱말 · 제목 칸이 먼저(사이트와 같게)
-assert 'posts[i].get("cat"), image=img_of(posts[i]) or None)' in src39(H.threads_deals) and "cat_fill, threads, threads_deals" in src39(H.main)  # 같은 실행에 올린 글도 cat 채운 뒤 Threads
+assert 'posts[i].get("cat"), image=img_of(posts[i]) or tev_img(posts[i]) or None)' in src39(H.threads_deals) and "cat_fill, threads, threads_deals" in src39(H.main)  # 같은 실행에 올린 글도 cat 채운 뒤 Threads
 assert "fields=id,text,timestamp,topic_tag" in src39(H.metrics_rows) and '{"topic": x["topic_tag"]}' in src39(H.metrics_rows)  # metrics th 줄 topic(주제별 조회 비교)
 assert 'print("ig publish", card(v) or IG_KIND.get(kind, "릴스"), pid or "(게시됨 확인)")' in inspect.getsource(H.ig_publish) and "pid = None" in inspect.getsource(H.ig_publish)  # 10/23 점검: 게시 id를 로그에(성공은 그전엔 줄 없음)
 # 9-40) 웹앱(PWA, 10/23 진우 '웹앱으로 진행'): 모든 페이지 head(manifest·아이콘·theme-color·애플 웹앱·SW 등록) · manifest 필드 · sw.js(같은 출처 GET만, HTML 네트워크 먼저, 아이콘 캐시 먼저,
@@ -8511,7 +8511,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 H.TH_LINK_AB = False
 assert [x[0] for x in t74] == ["text", "reply"]  # B(링크 첫 댓글) 쪽은 그대로 — 사진 글 분기 X
 H.th_reply_ok = lambda seen: True
-assert "image=img_of(posts[i]) or None" in inspect.getsource(H.threads_deals) and '    if day == TH_END_FROM:\n        m[day]["chg"] = ["th_end", "th_tone5"]' in inspect.getsource(H.metrics_rows)
+assert "image=img_of(posts[i]) or tev_img(posts[i]) or None" in inspect.getsource(H.threads_deals) and '    if day == TH_END_FROM:\n        m[day]["chg"] = ["th_end", "th_tone5"]' in inspect.getsource(H.metrics_rows)
 s74h = {"thvoice": {"t": 1, "s": 4, "h": 8}}; H.TH_VOICE = True; vt74 = H.th_voice; H.th_voice = lambda seen, text, link, src=None: text + " "
 with contextlib.redirect_stdout(io.StringIO()):
     H.th_deal(s74h, "tk", "me", B74, "https://link.coupang.com/a/k74")
@@ -12815,7 +12815,7 @@ assert f'src="{TU146}"' in im146 and "bdg" not in im146 and S.BASE not in im146 
 assert TU146 in S.card(2, {**own146, "own": 0}, sh146) and TU146 not in S.card(3, {**own146, "url": "https://toss.shopping/_m/D"}, sh146) and S.PHOTO_CREDIT not in S.card(4, {**own146, "text": "🔥 [쿠팡] 수건 (9,900원)", "url": "https://link.coupang.com/a/X"}, sh146)  # 11/7 진우 쉐어링크(확인된 주소)면 own X도 사진(9-168) · noimg·쿠팡 = 토스 사진 X
 dc146 = S.deal_card(1, own146); assert TU146 in dc146 and S.PHOTO_CREDIT in dc146 and dc146.index(S.PHOTO_CREDIT) < dc146.index('<div class="s">')  # 딜 쪽 = 사진 바로 아래 출처
 src146 = open(S.__file__, encoding="utf-8").read()
-assert ".im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain" in src146 and ".g .cr2 .bdg{position:static" in src146 and ".g .im.tim img{mix-blend-mode:normal}" in src146 and 'sd = json.load(open(SEEN_FILE' in inspect.getsource(S.build) and 'TOSSM = sd.get("tossid"' in inspect.getsource(S.build) and "TIMG = toss_imgs(TOSSM)" in inspect.getsource(S.build)  # 원본 비율 · 배지 사진 밖 · 빌드 때 seen에서
+assert ".im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain" in src146 and ".g .cr2 .bdg{position:static" in src146 and ".g .im.tim img{mix-blend-mode:normal}" in src146 and 'sd = json.load(open(SEEN_FILE' in inspect.getsource(S.build) and 'TOSSM = sd.get("tossid"' in inspect.getsource(S.build) and "TIMG = {**et, **toss_imgs(TOSSM)}" in inspect.getsource(S.build)  # 원본 비율 · 배지 사진 밖 · 빌드 때 seen에서
 # own_end = 상세 확인 때 썸네일 원본을 seen tossid [8]에(사진 칸 없는 기록 먼저 확인)
 assert H.toss_thumb({"thumbnailUrl": TU146}) == TU146 and H.toss_thumb({"thumbnailUrl": "javascript:x"}) is None and H.toss_thumb({}) is None \
     and "x and toss_thumb(x)]" in inspect.getsource(H.own_end) and "((not home(u), len(ti[u]) > 8, (ti[u] + [0])[2]), u)" in inspect.getsource(H.own_end)  # 11/18 홈 후보 먼저 → 그다음 사진 칸 없는 기록
