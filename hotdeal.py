@@ -1565,9 +1565,11 @@ def toss_own_list(seen):
         print(f"toss 예약 Threads {slot} 리스트 X — {len(its)}개")
         return
     seen["thlater"] = {"t": now, "q": [x for x in seen.get("thlater", {}).get("q", []) if x["until"] >= day] + [
-        {"at": f"{day} {slot}", "until": f"{day} 23:30", "kind": f"toss{slot.replace(':', '')}", "text": txt(its), "img": []}]}
+        {"at": f"{day} {slot}", "until": f"{day} 23:30", "kind": (k := f"toss{slot.replace(':', '')}"), "text": txt(its), "img": [], "t": now,
+         **({"card": c, "ph": any(img_of(posts[i]) for i, *_ in its)} if (c := series_card(k, "오늘의 장바구니", [(posts[i], parse(title_of(posts[i]["text"]))[2]) for i, *_ in its], pose=series_pick(seen, f"{day}_{k}", "market"),
+                                                                              checked=min(x[3] for x in its))) else {})}]}  # 12/4 진우 '이런 양식의 토스 카드로': 오른쪽 장바구니 서식 토스판(사이트에 뜨면 카드 글 · 못 만듦 = 글만)
     seen["thtl"] = {"t": now, "h": [h for h in hs if now - h[0] < TH_ROT_H * 3600] + [[now, [x[2] for x in its]]]}
-    print(f"toss 예약 Threads {slot} 리스트 줄에 {len(its)}개 | " + " / ".join(clip(x[1], 16) for x in its))
+    print(f"toss 예약 Threads {slot} 리스트 줄에 {len(its)}개" + (" · 카드" if seen["thlater"]["q"][-1].get("card") else " · 글만") + " | " + " / ".join(clip(x[1], 16) for x in its))
 
 
 def toss_cut(text, kb=None):
@@ -1700,7 +1702,7 @@ def toss_card_live(e):
 
 def toss_card_th(seen, x):
     """토스 카드 1장 Threads 묶음 글(본문 그대로 + 들어가면 '사진: 토스쇼핑' — 카드에도 있음) · Meta가 카드를 못 받음(4xx) = 지금처럼 사진 넘기기 1번(다시 올림 줄 X) · 5xx = th_retry."""
-    text = x["text"] + (f"\n\n{PHOTO_CREDIT}" if len(x["text"]) + 2 + len(PHOTO_CREDIT) <= 500 else "")
+    text = x["text"] + (f"\n\n{PHOTO_CREDIT}" if x.get("ph", True) and len(x["text"]) + 2 + len(PHOTO_CREDIT) <= 500 else "")  # ph False = 카드에 토스 사진 없음(12/4 예약 카드)
     try:
         r = th_bundle(seen, x["kind"], text, image=toss_card_url(x["card"]), topic=x.get("topic"))
         print("toss card 글", x["kind"])
@@ -5776,7 +5778,7 @@ CARD_DIR, CARD_COND, CARD_HOSTS = "tools/card", (("와우", "와우가"), ("쿠�
 CARD_BAN = (r"최저가|역대최저|lowestprice|bestprice|미백|다이어트|면역|효능|치료|완치|예방|항암|항염|혈당|혈압|체지방|지방분해|살빠|체중감량|피부재생|주름개선|탈모방지|통증완화|보습효과"
             r"|써봤|써보니|써본|써보았|써봐서|사용해봤|사용해보니|사용해본|사용해보았|먹어봤|먹어보니|먹어본|먹어보았|직접사용|직접구매|직접먹|직접써|실사용|내돈내산|체험후기|체험했|체험한|찐후기|써보고|먹어보고|사용후기|사용해보고"
             r"|정가|정상가|소비자가|기존가|원래가|할인율|할인률|[0-9]+(?:\.[0-9]+)?%|퍼센트할인|반값")  # tools/card/assets/validation.mjs FORBIDDEN 그대로(띄어쓰기 뺀 소문자에 검사) — 걸린 상품 = 카드에서 뺌(카드 전체 실패 X)
-CARD_MALLW = {"coupang": r"토스|toss|네이버|naver", "naver": r"토스|toss|쿠팡|coupang"}  # 다른 몰 이름 = validation.mjs MIXED_MALL
+CARD_MALLW = {"coupang": r"토스|toss|네이버|naver", "naver": r"토스|toss|쿠팡|coupang", "toss": r"쿠팡|coupang|네이버|naver"}  # 다른 몰 이름 = validation.mjs MIXED_MALL
 CARD_PCT = r"\s*[0-9]+(?:\.[0-9]+)?\s*[%％]"  # 11/12 진우 '품목 4개인데 카드 3개 → 개수에 맞춰서': 이름 속 'N%'(나이아신아마이드 20% 등) = 카드 이름에서만 뺌(글은 원래 이름) — validation.mjs 할인율 검사에 걸려 빠지던 것
 
 
@@ -5792,7 +5794,7 @@ def card_unit(name, n, unit, posted):
     return unit if n and n == posted else ""
 
 
-def mall_card_json(title, items, most=5):
+def mall_card_json(title, items, most=5, hosts=CARD_HOSTS):
     """tools/card v3 카드 JSON(11/1 Cowork): items = [(posts 글, 가격 글자)] -> {mall, title(36자), checked(게시 기준 = 지금), items:[{name, price, cond, unit, img, url, checked}]} 또는 None.
     가격·조건 = 진열 확인가(now)·💰 줄 → 글 가격 · 상품 checked = 실제 확인 시각(chk_ts — 진열 chkt·chk·글 시각, 지금 복사 X) · 3~5개 · 몰 1개 · 쿠팡·네이버만(토스 = v3 검증 toss.im만 — 우리 링크 toss.shopping)
     · 이름 속 'N%' = 카드 이름에서 뺌 · validation.mjs 금지 표현·다른 몰 이름·몰 아닌 링크 상품이 하나라도 있으면 = 카드 X(11/12 진우 '개수에 맞춰서' — 글 품목 수 = 카드 칸 수) · 네이버 사진 X(규칙)."""
@@ -5804,11 +5806,11 @@ def mall_card_json(title, items, most=5):
         n, cond = won(src), next((c for w, c in CARD_COND if w in src or w in money or w in (pr or "")), "")
         unit = card_unit(parse(title_of(p["text"]))[1], n, p.get("unit") or (u[1].strip() if (u := re.search(r"([^\n·]*?당\s*[\d,]+원)", money)) else ""), won(parse(title_of(p["text"]))[2]))
         host = urllib.parse.urlsplit(p.get("url") or "").hostname or ""
-        if not n or mall not in CARD_HOSTS or not str(p.get("url") or "").startswith("https://") or not any(host == h or h != "naver.me" and host.endswith("." + h) for h in CARD_HOSTS[mall]) \
+        if not n or mall not in hosts or not str(p.get("url") or "").startswith("https://") or not any(host == h or h != "naver.me" and host.endswith("." + h) for h in hosts[mall]) \
                 or re.search(rf"{CARD_BAN}|{CARD_MALLW[mall]}", fold(name + unit + cond)):
             continue
         its.append({"name": clip(name, 179), "price": f"{n:,}원", "cond": cond, "unit": clip(unit, 31), "img": "" if mall == "naver" else img_of(p) or "", "url": p["url"],
-                    "checked": time.strftime("%Y-%m-%d %H:%M", time.gmtime(chk_ts(p) + 9 * 3600))})
+                    "checked": time.strftime("%Y-%m-%d %H:%M", time.gmtime((chk_ts(p) if mall != "toss" else kst_ts(f"{p['t'][:4]}-{int(tk[1]):02d}-{int(tk[2]):02d} {int(tk[3]):02d}:00") if (tk := re.search(r"(\d{1,2})/(\d{1,2}) (\d{1,2})시 확인", p["text"])) else kst_ts(p["t"][:16])) + 9 * 3600))})  # 12/4 토스 = 본문 '확인 가격' 시각(없으면 글 시각 — chk = 옛 상태 점검 값)
         malls.add(mall)
     if len(its) != len(items) or not 3 <= len(its) <= most or len(malls) != 1 or not (title or "").strip() or re.search(CARD_BAN, fold(title)):  # 11/12 진우: 카드 칸 수 = 글 품목 수(하나라도 빠지면 카드 X = 글만)
         print("mall card X", f"{len(its)}개" + (f" (글 {len(items)}개)" if len(its) != len(items) else "") + (f" · 몰 {'·'.join(sorted(malls))}" if len(malls) > 1 else ""))
@@ -6077,13 +6079,14 @@ def series_ready(env):
         subprocess.run("sudo apt-get install -y -qq fonts-noto-cjk || { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; }", shell=True, timeout=300, check=True, capture_output=True)
 
 
-def series_card(kind, title, pairs, episode="", theme="", topic="", pose=None, meta=None):
+def series_card(kind, title, pairs, episode="", theme="", topic="", pose=None, meta=None, checked=""):
     """새 서식 카드 1장(11/13): mall_card_json(지금 꼴 그대로 — 글 품목 수 = 칸 수 · 이름 속 N% 뺌 · 몰 1개) -> title '오늘의 장바구니'·'꾸준템 시리즈' -> 사진 미리 받아 assets/images/
     -> `node src/render.mjs --data … --out output [--theme --episode --topic]`(서식 검증 — 이름 2줄·가격 칸·단위 20자) -> docs/cards/mall/<stem>.png 사이트 주소
     / None(저장소·node 22·sharp·글꼴 없음 · 검증·렌더 실패 = 부른 쪽이 지금처럼: 묶음 = v3 카드 · 꾸준템 = 글만)."""
-    if not os.path.isfile(f"{SERIES_DIR}/src/render.mjs") or not (d := mall_card_json(title, pairs, 7 if title == "오늘의 장바구니" else 5)):  # 11/15 장바구니 3~7칸 · 꾸준템 3~5
+    if not os.path.isfile(f"{SERIES_DIR}/src/render.mjs") or not (d := mall_card_json(title, pairs, 7 if title == "오늘의 장바구니" else 5, {**CARD_HOSTS, "toss": TOSS_HOSTS})):  # 11/15 장바구니 3~7칸 · 꾸준템 3~5
         return None
     stem, cwd = time.strftime("%Y%m%d_%H%M_", time.gmtime(time.time() + 9 * 3600)) + kind, SERIES_DIR
+    d["checked"] = checked or d["checked"]  # 12/4 토스 = 게시 시점(카드 '⚠ … 게시 시점 가격' 줄 = 본문 끝 줄과 같게)
     for x in d["items"]:  # 11/16 진우 ①: 카드 표시 이름만 2줄 안으로(글·사이트 이름 그대로)
         x["name"] = series_name(x["name"], len(d["items"]))
     try:
@@ -6094,7 +6097,11 @@ def series_card(kind, title, pairs, episode="", theme="", topic="", pose=None, m
         os.makedirs(MALL_CARD_DIR, exist_ok=True)
         json.dump(d, open(f"{SERIES_DIR}/data/run_{stem}.json", "w"), ensure_ascii=False)
         th = theme or ("market" if title == "오늘의 장바구니" else {"coupang": "pantry", "naver": "home", "toss": "season"}.get(d["mall"], ""))  # 렌더러 defaultTheme과 같게(--theme 안 넘김)
-        cwd = series_overlay(th, pose or "a")  # 11/17 위 A/B · 아래 같은 테마 foot(겹친 폴더에서 그림 — data·output·images = 원래 폴더 링크)
+        cwd = series_overlay(th, pose or "a")
+        if d["mall"] == "toss":  # 12/4 진우 '토스판 카드': 렌더러 검증 = toss.im만 · 우리 쉐어링크 = toss.shopping(같은 토스 — TOSS_HOSTS) → 겹친 폴더 src 사본만(저장소 그대로 · 저장소가 더하면 할 일 없음)
+            c = f"{cwd}/src/config.mjs"
+            t = open(c, encoding="utf-8").read()  # 읽은 뒤 씀(open 'w' 먼저 = 빈 파일)
+            open(c, "w", encoding="utf-8").write(t.replace("hosts:['toss.im']", "hosts:['toss.im','toss.shopping']"))  # 11/17 위 A/B · 아래 같은 테마 foot(겹친 폴더에서 그림 — data·output·images = 원래 폴더 링크)
         if meta is not None:
             meta.update(th=th, pose=pose or "a")
         opt = [a for k, v in (("--theme", theme), ("--episode", episode), ("--topic", topic)) if v for a in (k, v)]

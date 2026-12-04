@@ -16308,6 +16308,23 @@ json.dump([tp224("CJ 햇반 210g 24개", 10, "20:05"), tp224("샘표 진간장 1
 s224b = {}; time.time = lambda: TK("2026-12-04 22:25")
 with contextlib.redirect_stdout(io.StringIO()): H.toss_own_list(s224b)
 assert [x["kind"] for x in s224b["thlater"]["q"]] == ["toss2220"] and "케첩" in s224b["thlater"]["q"][0]["text"], s224b  # 12/4 진우 '토스 어디갔어': 마지막 칸(22:20) = 3시간 안도(뒤 칸 없음 · 개별 몫 남아도)
+# 12/4 23시 진우 '이런 양식의 토스 카드로': 토스 리스트 = 오른쪽 장바구니 서식 토스판(series_card · 게시 시점 = 본문 끝 줄 시각) · 토스 사진 없음 = '사진: 토스쇼핑' X
+with contextlib.redirect_stdout(io.StringIO()):
+    d224 = H.mall_card_json("오늘의 장바구니", [(p, "6,360원") for p in json.load(open("posts224.json"))], 7, {**H.CARD_HOSTS, "toss": H.TOSS_HOSTS})
+    assert H.mall_card_json("오늘의 장바구니", [(p, "6,360원") for p in json.load(open("posts224.json"))], 7) is None  # v3·미리보기 = 토스 그대로 X
+assert d224["mall"] == "toss" and [x["checked"] for x in d224["items"]] == ["2026-12-04 14:00"] * 3 and d224["items"][0]["url"] == "https://toss.shopping/_m/T10", d224  # 상품 확인 = 본문 '확인 가격' 시각
+assert "hosts:['toss.im','toss.shopping']" in inspect.getsource(H.series_card) and 'd["checked"] = checked or d["checked"]' in inspect.getsource(H.series_card)  # 렌더러 검증 = 겹친 폴더 사본만
+sc224, scv224, tbv224, tb224 = [], H.series_card, H.th_bundle, []
+H.series_card = lambda kind, title, pairs, pose=None, checked="", **k: sc224.append((kind, title, [p["url"] for p, _ in pairs], checked)) or "https://hotdealpick.kr/cards/mall/x_toss2220.png"
+s224c, o224 = {}, io.StringIO()
+with contextlib.redirect_stdout(o224): H.toss_own_list(s224c)
+q224c = s224c["thlater"]["q"][0]
+assert sc224 == [("toss2220", "오늘의 장바구니", [f"https://toss.shopping/_m/T{k}" for k in (10, 11, 12)], "2026-12-04 20:05")] and q224c["card"].endswith("x_toss2220.png") and q224c["ph"] is False and "· 카드" in o224.getvalue(), (sc224, q224c)
+H.th_bundle = lambda seen, kind, text, link=None, image=None, topic=None, alt=None: tb224.append((text, image)) or {"id": "R"}
+with contextlib.redirect_stdout(io.StringIO()):
+    H.toss_card_th({}, q224c); H.toss_card_th({}, {**q224c, "ph": True})
+assert H.PHOTO_CREDIT not in tb224[0][0] and tb224[1][0].endswith(H.PHOTO_CREDIT) and tb224[0][1].endswith("x_toss2220.png") and tb224[0][0] == q224c["text"]
+H.series_card, H.th_bundle = scv224, tbv224
 assert ", toss_own_list, toss_th_later, " in inspect.getsource(H.main)
 (time.time, H.POSTS, H.TOSS_PROD, H.TH_DIVERSE, H.TOSS_TH_LATER, H.TH_DAY_CAP, H.th_strong, tk224) = sv224; H.E.pop("THREADS_TOKEN", None) if tk224 is None else H.E.update(THREADS_TOKEN=tk224); os.chdir(cwd224)
 print("9-224 OK")
