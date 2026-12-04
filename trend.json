@@ -1,11 +1,31 @@
 {
  "google": {
-  "at": "2026-12-04 22:08",
+  "at": "2026-12-04 23:04",
   "items": [
+   {
+    "t": "sbs",
+    "n": "200+",
+    "news": "Jun Hyun-moo to Host MBC and SBS Entertainment Awards on…"
+   },
+   {
+    "t": "한지민",
+    "n": "100+",
+    "news": "\"떨어져 있고 싶어\" 한지민, '갱년기' 발언한 이서진에 거리두기"
+   },
+   {
+    "t": "정연",
+    "n": "200+",
+    "news": "트와이스 정연, 슬림해지니 청순미 폭발..시선강탈"
+   },
+   {
+    "t": "문희경",
+    "n": "500+",
+    "news": "61세 문희경, 라인댄스 세계대회 1위…‘나잇살’ 관리에도 도움 될까 [바디플랜]"
+   },
    {
     "t": "김용건",
     "n": "200+",
-    "news": "\"동갑이라고 우기잖아\" 김용건, '1살 연하' 윤여정에 민증 헌납"
+    "news": "\"31년 떨어져 지냈다\"...박정수, 둘째 딸 생각에 '울컥'"
    },
    {
     "t": "내일 날씨",
@@ -14,43 +34,23 @@
    },
    {
     "t": "south africa vs bangladesh",
-    "n": "500+",
+    "n": "1000+",
     "news": "SA vs BAN 2026/27, SA vs BAN 2nd ODI Match Preview - Super…"
    },
    {
     "t": "cuaca besok",
     "n": "500+",
-    "news": "BMKG: Cuaca Jakarta Besok 5 Desember, Jaksel dan Jaktim…"
+    "news": "BMKG Peringatkan Hujan di Jabodetabek 5-6 Desember, Bogor…"
    },
    {
     "t": "조윤희",
-    "n": "100+",
+    "n": "200+",
     "news": "\"딸, 아빠 닮아 고맙다\"…'이혼' 조윤희, 전남편 이동건 언급"
    },
    {
-    "t": "weather tomorrow",
-    "n": "5000+",
-    "news": "Milwaukee weather: Afternoon and evening showers"
-   },
-   {
-    "t": "thời tiết ngày mai",
-    "n": "2000+",
-    "news": "Bản tin Dự báo thời tiết ngày 5/12/2026"
-   },
-   {
     "t": "погода завтра",
-    "n": "1000+",
+    "n": "2000+",
     "news": "В выходные в Иркутске прогнозируют до -25 градусов"
-   },
-   {
-    "t": "xsmb",
-    "n": "500+",
-    "news": "XSMB 4/12 - Kết quả xổ số miền Bắc hôm nay 4/12/2026"
-   },
-   {
-    "t": "아이 오닉 5",
-    "n": "500+",
-    "news": "현대차 모셔널, 우버와 손잡고 '자율주행 택시 격전지' 라스베이거스에서 로보택시 운행"
    }
   ]
  },
