@@ -27,6 +27,8 @@ CLIEN_LIST = "https://www.clien.net/service/board/jirum"  # 클리앙 알뜰구�
 KST = timezone(timedelta(hours=9))
 SEEN, POSTS = "seen.json", "posts.json"  # posts.json: 채널에 게시된 딜 -> build_site.py가 웹사이트로 만듦
 SEEN_COLD = E.get("COLD_START") == "true"  # seen.json(Actions 캐시)을 못 받으면 실행을 건너뜀(10/23 16:22 KST 캐시 받기가 85%에서 멈춤 -> 빈 seen으로 골드박스·간식 또 게시). 캐시가 다 지워졌을 때만 Run workflow의 cold_start로 처음부터
+TOSS_EV_CH_FROM = "2026-12-04"  # 12/4 운영: 이 날부터 진우 토스 예약 틀(url toss.shopping/_m · name · deal · shelf · text) = "shelf"가 있어도 채널 예약(toss_ev_ch — 10월 토스 shelf 452개 = 사이트 진열만, 그 앞 날짜는 그대로)
+toss_ev_ch = lambda e: isinstance(e, dict) and bool(e.get("shelf") and e.get("name")) and str(e.get("at", "")) >= TOSS_EV_CH_FROM and toss_share(str(e.get("url") or ""))  # 진우 토스 예약(쉐어링크) = shelf 있어도 채널 예약
 EVENTS = "events.json"  # 예약 게시(쿠가세 같은 행사): [{"at": "YYYY-MM-DD HH:MM"(KST), "text": HTML, "button", "url": 파트너스 링크}] — Claude가 저장소에 넣음
 CP_NEWS = "https://newsis.com/RSS/industry.xml"  # 뉴시스 산업 RSS(기사 전문) -> 쿠팡 행사(○○데이·기획전) 자동 게시 — cp_events(). 쿠팡 뉴스룸은 GitHub 서버 403(10/9, 우회 안 함)
 CP_HOME, CP_FRESH = "https://link.coupang.com/a/hHgmfLTIUm", "https://link.coupang.com/a/hHgxjTMio8"  # 파트너스 간편 링크(10/9 진우, 이름 붙여 보낸 것): 쿠팡 홈·로켓프레시 — 행사 글 버튼
@@ -3787,7 +3789,7 @@ def shelf_posts(seen):
     have = {p.get("url") for p in posts if p.get("own")}
     pids, n = {ev[u]["pid"] for u in have if ev.get(u, {}).get("pid")} | {p["pid"] for p in posts if p.get("own") and p.get("pid")}, 0  # 글에 남긴 pid = 링크가 바뀌어도 같은 상품(11/2)
     for e in ev_list(EVENTS):
-        if not (isinstance(e, dict) and e.get("shelf") and isinstance(e.get("url"), str) and e.get("text") and str(e.get("at", "9")) <= now) or e["url"] in have or e.get("pid") and e["pid"] in pids:
+        if not (isinstance(e, dict) and e.get("shelf") and isinstance(e.get("url"), str) and e.get("text") and str(e.get("at", "9")) <= now) or e["url"] in have or e.get("pid") and e["pid"] in pids or toss_ev_ch(e):  # 12/4: 진우 토스 예약 = 채널 글(events)이 사이트 자리
             continue
         e = {**e, "deal": True}  # 진열 = 상품 글 틀(몰별 머리 줄·[광고] 첫 줄)
         t, ents = html_ents(ev_head(e) + ev_view(e)[0])
@@ -3802,8 +3804,10 @@ def shelf_posts(seen):
 def events(seen):
     """예약 게시: 시각이 됐고 6시간 안 지났으면 채널에 1번(제휴 링크면 그 대가성 문구 맨 앞, "pin": true면 채널 맨 위 고정, "deal": true면 딜로 기록, "list": true면 행사 목록 글 — list_post). 놓친 지 오래된 글은 안 올림(식은 글)."""
     kst = lambda h: time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + h * 3600))
+    n_at = {}
     for ev in load(EVENTS, []):
-        key = "ev_" + ev["at"]
+        n_at[ev["at"]] = n_at.get(ev["at"], 0) + 1
+        key = "ev_" + ev["at"] + (f"#{n_at[ev['at']]}" if n_at[ev["at"]] > 1 else "")  # 12/4: 같은 시각 채널 예약 둘째부터 = 다른 키(안 그러면 첫 글만 나가고 나머지는 말없이 빠짐)
         if key in seen or (ev.get("api") and not ev.get("url")) or not (kst(9 - 6) <= ev["at"] <= kst(9)):  # api(링크 없음) = 토스 API 상품 이름 예약 -> toss_picks가 찾아서 올림
             continue
         if ev.get("list"):
@@ -3826,10 +3830,15 @@ def events(seen):
             print("events 재게시 건너뜀(봇 자동 재게시 3일 안)", ev["at"])
             tg("sendMessage", chat_id=ADMIN, text=f"ℹ️ {ev['at']} 재게시 예약은 건너뜀 — 봇이 {bot['t']}에 같은 상품을 자동 재게시함(3일 안). 다른 상품으로 바꿔 넣어 주세요.")
             continue
+        if (tev := ev.get("name") and toss_share(ev.get("url") or "")) and (w := tg_gap(seen, time.time())):  # 12/4 운영: 진우 토스 예약도 쿠팡 채널 글 바로 뒤 15분(⑨) = 다음 실행에 — 그동안 ev_near가 쿠팡 자동 글을 쉬게 함(토스 먼저)
+            print("events 토스 예약 미룸 · 쿠팡 채널 글과 15분", ev["at"], f"약 {w // 60 + 1}분 뒤")
+            continue
         ev = rv_ev(ev)  # Z-5 예약 글도 게시 직전 재검토
         body, btn = ev_view(ev)
         m = tg("sendMessage", chat_id=CHANNEL, parse_mode="HTML", link_preview_options={"is_disabled": True},
                text=ev_head(ev) + body, reply_markup={"inline_keyboard": [[{"text": btn, "url": ev["url"]}]]})
+        if tev:
+            print("events 토스 예약", ev["at"], "채널 " + ("ok" if m else "실패(다음 실행)"), clip(ev["name"], 20))
         if m:
             seen[key] = time.time()
             if ev.get("name") and toss_share(ev["url"]):  # 진우 토스 예약 -> 품절 지켜보기(toss_soldout): 이 글 번호·이 예약의 본문 그대로(같은 링크를 두 번 예약해도 안 섞임)
@@ -7129,8 +7138,10 @@ AT_RX = r"\d{4}-\d\d-\d\d ([01]\d|2[0-3]):[0-5]\d$"  # events at 모양(이 모�
 
 def ev_near(seen, now, evs=None):
     """진우 예약(events.json) 시각 앞뒤 TOSS_EV_PAD 안인지 — 진우 것 먼저(예약은 실행 간격만큼 늦게 나가서 실제 게시 시각으로도). 자동 글(toss_solo·cp_repost)은 이때 쉼."""
-    ats = [e["at"] for e in (load(EVENTS, []) if evs is None else evs) if re.match(AT_RX, e.get("at", "")) and not e.get("shelf")]  # 손으로 넣은 시각 모양이 틀려도 멈추지 않게 · 사이트 진열(shelf) = 채널 글 아님(10/26 18~20시 진열 35개가 재게시 칸을 다 막음)
-    return any(abs(kst_ts(a) - now) <= TOSS_EV_PAD or now - seen.get("ev_" + a, 0) <= TOSS_EV_PAD for a in ats)
+    xs = [e for e in (load(EVENTS, []) if evs is None else evs) if re.match(AT_RX, e.get("at", "")) and not e.get("shelf")]
+    ats = [e["at"] for e in xs]  # 손으로 넣은 시각 모양이 틀려도 멈추지 않게 · 사이트 진열(shelf) = 채널 글 아님(10/26 18~20시 진열 35개가 재게시 칸을 다 막음)
+    return any(abs(kst_ts(a) - now) <= TOSS_EV_PAD or now - seen.get("ev_" + a, 0) <= TOSS_EV_PAD for a in ats)\
+        or any(e.get("name") and toss_share(e.get("url") or "") and 0 <= now - kst_ts(e["at"]) <= 6 * 3600 and "ev_" + e["at"] not in seen for e in xs)  # 12/4 운영: 쿠팡 15분에 밀린 진우 토스 예약 = 나갈 때까지 쿠팡 자동 글 쉼(토스 먼저)
 
 
 def cp_fill(seen):
@@ -13435,7 +13446,7 @@ def report(seen):
 
 def load(path, default):
     if path == EVENTS:  # 쿠팡 상품 주소 -> 봇이 만든 파트너스 링크(cp_links.json, 키 있을 때만) — 사이트와 같은 값 · "shelf" 항목 = 사이트 진열 전용(shelf_posts·cp_links·ev_info만 봄 — 채널·Threads·미리보기·토스 쉼·알림 X)
-        return [e for e in ev_list(path) if not (isinstance(e, dict) and (e.get("shelf") or e.get("curation") or e.get("review")))]  # curation = 큐레이션 글(curation()만 봄 — url 없는 항목이 events()를 멈추지 않게)
+        return [{k: v for k, v in e.items() if k != "shelf"} if toss_ev_ch(e) else e for e in ev_list(path) if not (isinstance(e, dict) and (e.get("shelf") and not toss_ev_ch(e) or e.get("curation") or e.get("review")))]  # 12/4: 진우 토스 예약 = shelf 있어도 채널(toss_ev_ch)  # curation = 큐레이션 글(curation()만 봄 — url 없는 항목이 events()를 멈추지 않게)
     try:
         return json.load(open(path))
     except (OSError, ValueError):

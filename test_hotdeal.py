@@ -16302,3 +16302,42 @@ assert len(s224["thlater"]["q"]) == n224 and "toss 예약 Threads 22:20 리스�
 assert ", toss_own_list, toss_th_later, " in inspect.getsource(H.main)
 (time.time, H.POSTS, H.TOSS_PROD, H.TH_DIVERSE, H.TOSS_TH_LATER, H.TH_DAY_CAP, H.th_strong, tk224) = sv224; H.E.pop("THREADS_TOKEN", None) if tk224 is None else H.E.update(THREADS_TOKEN=tk224); os.chdir(cwd224)
 print("9-224 OK")
+# 9-225 (12/4 운영 급함: 15:00 진우 토스 예약(스파클 생수)이 채널에 안 나감 — 진우 토스 예약 틀의 "shelf": true를 load(EVENTS)가 빼서 events()가 못 봄 = 사이트 진열만)
+#        → 12/4부터 진우 토스 예약(쉐어링크 + name) = shelf 있어도 채널 예약 · 사이트 진열 X(채널 글이 자리) · 쿠팡 채널 글 15분 안 = 미룸(로그) · 밀린 동안 쿠팡 자동 글 쉼(ev_near) · 같은 시각 둘째도 나감
+sv225 = (time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, dict(H.RUN), H.rv_ev, H.TOSS_GAP, H.TOSS_NO_CMP)
+H.TOSS_GAP, H.TOSS_NO_CMP = 15 * 60, True  # 헤더 0·False -> ⑨ 15분 · 게시 시점 줄(운영 값)
+H.POSTS, H.EVENTS, S.EVENTS, H.rv_ev = "posts.json", "events.json", "events.json", lambda ev: ev; json.dump([], open("posts.json", "w"))
+ev225 = lambda at, n, u, **k: {"at": at, "button": "🛒 6,360원 구매하기", "url": u, "deal": True, "shelf": True, "name": n, "text": f"🛒 <b>[토스] {n} (6,360원)</b>\n\n⚠️ 확인할 점: 12/4 14시 확인 가격 · 결제 전 최종가 확인", **k}
+E225 = [ev225("2026-12-04 15:00", "스파클 생수 무라벨, 500ml, 40병", "https://toss.shopping/_m/pIdtlZ1w"), ev225("2026-12-04 15:35", "페페브루노 올리브 오일, 1L, 2개", "https://toss.shopping/_m/3KY37uso"),
+        ev225("2026-10-24 18:08", "옛 토스 진열", "https://toss.shopping/_m/OLD1"), {"at": "2026-12-04 15:00", "shelf": True, "deal": True, "url": "https://www.coupang.com/vp/products/1", "text": "🛒 <b>[쿠팡] 가습기 (9,900원)</b>"}]
+json.dump(E225, open("events.json", "w"), ensure_ascii=False)
+assert [H.toss_ev_ch(e) for e in E225] == [True, True, False, False] and H.TOSS_EV_CH_FROM == "2026-12-04"  # 10월 토스 진열·쿠팡 진열 = 그대로 사이트만
+l225 = H.load(H.EVENTS, [])
+assert [e["at"] for e in l225] == ["2026-12-04 15:00", "2026-12-04 15:35"] and not any("shelf" in e for e in l225), l225  # shelf 뺀 채널 예약으로
+assert "or toss_ev_ch(e):  # 12/4" in inspect.getsource(H.shelf_posts)  # 사이트 진열로 따로 안 만듦
+# 15:16 쿠팡 채널 글 4분 뒤 = 토스 예약 미룸(로그) · 그동안 ev_near = 쿠팡 자동 글 쉼
+sent225, s225 = [], {}
+H.tg = lambda m, **p: sent225.append((m, p)) or {"message_id": 70 + len(sent225), "text": p.get("text", ""), "entities": []}
+time.time = lambda: TK("2026-12-04 15:20"); H.RUN["tgmall"] = {"cp": TK("2026-12-04 15:16")}; o225 = io.StringIO()
+with contextlib.redirect_stdout(o225): H.events(s225)
+assert not sent225 and not any(k.startswith("ev_") for k in s225) and "events 토스 예약 미룸 · 쿠팡 채널 글과 15분 2026-12-04 15:00 약 12분 뒤" in o225.getvalue(), o225.getvalue()
+assert H.ev_near(s225, TK("2026-12-04 15:20")) and H.ev_near(s225, TK("2026-12-04 15:24"))  # 15:00 예약이 밀려 있음 = 쿠팡 자동 글(cp_fill·cp_repost) 쉼(토스 먼저)
+# 15:31 = 15분 지남 -> 15:00 예약 채널(대가성 첫 줄 · 게시 시점 줄 · 토스 버튼) · 15:35 예약은 아직(시각 전)
+time.time = lambda: TK("2026-12-04 15:31"); o225 = io.StringIO()
+with contextlib.redirect_stdout(o225): H.events(s225)
+ch225 = [p for m, p in sent225 if p.get("chat_id") == H.CHANNEL]
+assert len(ch225) == 1 and ch225[0]["text"].startswith("<i>" + H.TOSS_NOTE) and "게시 시점" in ch225[0]["text"] and "스파클 생수" in ch225[0]["text"], ch225
+assert ch225[0]["reply_markup"]["inline_keyboard"][0][0]["url"] == "https://toss.shopping/_m/pIdtlZ1w" and "ev_2026-12-04 15:00" in s225 and "events 토스 예약 2026-12-04 15:00 채널 ok" in o225.getvalue(), o225.getvalue()
+p225 = H.load(H.POSTS, [])
+assert len(p225) == 1 and p225[0].get("own") and p225[0].get("mid") and p225[0]["url"] == "https://toss.shopping/_m/pIdtlZ1w" and not p225[0].get("shelf")  # Threads 개별 후보(own·mid)
+assert H.toss_why(html.unescape(re.sub(r"<[^>]+>", "", ch225[0]["text"]))) == [], H.toss_why(html.unescape(re.sub(r"<[^>]+>", "", ch225[0]["text"])))
+assert H.ev_near(s225, TK("2026-12-04 15:50"))  # 15:35 예약이 아직 = 쉼
+s225["ev_2026-12-04 15:35"] = TK("2026-12-04 15:36")
+assert not H.ev_near(s225, TK("2026-12-04 15:50")) and H.ev_near(s225, TK("2026-12-04 15:44"))  # 다 나감 = 쉼 끝(나간 뒤 10분은 원래대로)
+# 같은 시각 채널 예약 둘 = 둘 다(둘째 키 ev_…#2)
+json.dump([ev225("2026-12-04 16:10", "토스 A", "https://toss.shopping/_m/A1"), ev225("2026-12-04 16:10", "토스 B", "https://toss.shopping/_m/B1")], open("events.json", "w"), ensure_ascii=False)
+time.time = lambda: TK("2026-12-04 16:12"); H.RUN["tgmall"] = {}
+with contextlib.redirect_stdout(io.StringIO()): H.events(s225)
+assert {"ev_2026-12-04 16:10", "ev_2026-12-04 16:10#2"} <= set(s225) and sum(p.get("chat_id") == H.CHANNEL for m, p in sent225) == 3
+(time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, ru225, H.rv_ev, H.TOSS_GAP, H.TOSS_NO_CMP) = sv225; H.RUN.clear(); H.RUN.update(ru225)
+print("9-225 OK")
