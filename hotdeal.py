@@ -4482,8 +4482,8 @@ def toss_deals(seen, best=False):
             to_solo([t[4] for t in its], "tossseries")
         else:
             ep, ims = {"no": sno, "t": time.strftime("%Y-%m-%d %H:%M", kst)}, [toss_photo(got[t[4]]) for t in its]  # 11/6 토스 원본 사진(글 순서 — fit이 its를 글에 든 것만 남김)
-            if not toss_card_q(seen, "tossseries", text, ims, tcard(its), topic=SERIES_BY["toss"][0], ep=ep):  # 11/8 토스 카드(사이트에 뜨면 — 회차 기록도 그때) · 못 만듦 = 사진 넘기기 바로
-                toss_ep(tok, toss_th_photo(seen, "tossseries", text, ims, topic=SERIES_BY["toss"][0]), ep)
+            if not toss_card_q(seen, "tossseries", text, ims, tcard(its), topic=th_tag(SERIES_BY["toss"][0], [{"text": t[0]} for t in its]), ep=ep):  # 11/8 토스 카드(사이트에 뜨면 — 회차 기록도 그때) · 못 만듦 = 사진 넘기기 바로
+                toss_ep(tok, toss_th_photo(seen, "tossseries", text, ims, topic=th_tag(SERIES_BY["toss"][0], [{"text": t[0]} for t in its])), ep)
             tl_mark(its)
             seen.setdefault("series", {})["toss"] = sno
             print(f"threads tossseries #{sno} {len(its)}개")
@@ -5174,7 +5174,7 @@ def top_deals(seen):
         k_ = next((i for i, x in reversed(list(enumerate(load(POSTS, [])))) if x.get("bundle") == f"th{hrs[-1]}"), None)
         setu[0] = f"{SITE}p/{k_}?ref=thb" if k_ is not None else f"{SITE}{TH_BCARD_LINK}"
     seen["thlist"] = {"t": now, "h": hist + [[now, [p["url"] for p in inl], hrs[-1], sorted({kind_key(short_name(title_of(p["text"]))) for p in inl})]], "hq": [hook, q]}  # 올리기 전에 적음 — 실패해 다시 시도(th_retry)로 나가도 24시간 셈에 듦
-    text, lk, tp = render(pick, beauty, hook, q), th_url(inl[0], posts.index(inl[0])), SERIES_BY[skey][0] if skey else None  # 주제 태그 = 시리즈 이름
+    text, lk, tp = render(pick, beauty, hook, q), th_url(inl[0], posts.index(inl[0])), th_tag(SERIES_BY[skey][0], inl) if skey else None  # 주제 태그 = 상품 품목 칸(12/4 — 시리즈 이름은 본문 머리만)
     stdy = sum(mk.startswith("👍") for _, _, mk, _ in pick)  # 11/15 v2 꾸준템 수(metrics stdy)
     smeta = {}
     img = (series_ab(kst, hrs[-1]) or n > 5) and series_card(f"top{hrs[-1]}", "오늘의 장바구니", [(p, pr) for p, pr, *_ in pick], pose=series_pick(seen, time.strftime("%Y-%m-%d", kst) + f"_top{hrs[-1]}", "market"), meta=smeta)  # 11/13 ② A/B: 새 서식(제목 고정) · 실패 = 지금 v3 틀 · 11/15 6·7칸 = 새 서식만(v3 = 3~5 — 실패 = 글만)
@@ -10638,6 +10638,17 @@ def th_topic(seen, text=None, base=None, cat=None):
     return t
 
 
+TH_TAG_FROM = "2026-12-05"  # 12/4 20시대 배포 · 다음 날 = metrics chg th_tag(12/18 앞뒤 2주 글 종류별 중간 조회 비교)
+
+
+def th_tag(topic, ps=()):
+    """12/4 진우 '쓰레드는 검색 잘 되게': 묶음·큐레이션·리스트 글 Threads 주제 = 검색 낱말(회차 이름·행사 문장은 본문·사이트에만) —
+    ① 상품들(ps) 품목 칸 -> TH_TOPICS(가장 많은 칸) ② 없으면 topic이 공백 없는 2~6자 낱말일 때만 그대로(핫팩·가습기) ③ 아니면 None(th_topic = 핫딜·특가)."""
+    c = collections.Counter(TH_TOPICS[k] for k in (cat_of(p) for p in ps) if k in TH_TOPICS)
+    w = re.sub(r"[.&]", "", str(topic or "")).strip()
+    return c.most_common(1)[0][0] if c else w if re.fullmatch(r"\S{2,6}", w) else None
+
+
 def th_post(tok, text, link=None, image=None, tag="핫딜", alt=None):
     """Threads 글 1개: image = 사진 글(30초 처리 대기) · 사진 목록 2장↑ = 사진 넘기기(CAROUSEL — 목록 순서, 11/6 토스 묶음) · link = 링크 미리보기(th_text), 둘 다 없으면 글만.
     실패 = 그대로 올림(HTTPError — 부르는 쪽이 4xx면 글만으로)."""
@@ -10672,7 +10683,7 @@ def th_bundle(seen, kind, text, link=None, image=None, topic=None, alt=None):
         return None
     try:
         RUN["thk"] = kind  # ⑦ toss_guard d(1개 값 순 묶음 종류)
-        r = th_post(E.get("THREADS_TOKEN"), text, link, image, th_topic(seen, base=topic), **({"alt": alt} if alt else {}))  # alt = 22시 카드만
+        r = th_post(E.get("THREADS_TOKEN"), text, link, image, th_topic(seen, base=th_tag(topic)), **({"alt": alt} if alt else {}))  # alt = 22시 카드만
     except TossHold:  # ⑦ 보류 = 다시 시도 X
         raise
     except Exception:
@@ -10835,11 +10846,11 @@ def th_retry(seen):
             stk_used(seen, img.rsplit("/", 1)[1][:-4])  # 실패로 끝났지만 올라가 있던 사진 글 = 스티커 날짜만
         if tok and k.startswith(today) and not landed:
             try:
-                r = th_post(tok, seen[k]["text"], seen[k].get("link"), img, th_topic(seen, base=seen[k].get("topic")))
+                r = th_post(tok, seen[k]["text"], seen[k].get("link"), img, th_topic(seen, base=th_tag(seen[k].get("topic"))))
             except urllib.error.HTTPError as e:  # 수다 글 스티커를 서버가 거절(4xx) = 글만
                 if not stk or e.code >= 500:
                     raise
-                stk, r = False, th_post(tok, seen[k]["text"], seen[k].get("link"), None, th_topic(seen, base=seen[k].get("topic")))
+                stk, r = False, th_post(tok, seen[k]["text"], seen[k].get("link"), None, th_topic(seen, base=th_tag(seen[k].get("topic"))))
             if stk and (r or {}).get("id"):
                 stk_used(seen, img.rsplit("/", 1)[1][:-4])
             if k.split("_", 2)[2] in TH_NONDEAL:
@@ -12313,7 +12324,9 @@ def curation(seen):
             cur_ig(seen, st, e, key, [u for u in live if "/cards/ai/" not in u], now)  # 인스타 = AI 그림 X(상품 사진만)
         if not th:
             continue
-        topic = SERIES_BY[sk][0] if sk else re.sub(r"[.&]", "", str(e.get("topic") or "")).strip()[:50] or th_topic(seen)  # Threads 주제 태그: 마침표·& X · 50자
+        us = set(e.get("urls") or [])
+        ps = list({p["url"]: p for p in load(POSTS, []) if p.get("url") in us}.values()) or [{"text": CUR_ROW.sub("", l).strip()} for l in e["text"].split("\n") if CUR_ROW.match(l)]  # 상품 = urls 글(cat) · 없으면 본문 번호 줄
+        topic = th_topic(seen, base=th_tag(SERIES_BY[sk][0] if sk else e.get("topic"), ps))  # 12/4 Threads 주제 = 검색 낱말(th_tag) — 회차 이름·topic 문장은 본문·사이트에만
         ai = any("/cards/ai/" in u for u in live)  # 11/7 AI 그림 붙음 = 본문 끝 'AI 생성' 줄
         lim = n = 500 - th_len(e["link"]) - 2 - (th_len(AI_IMG_NOTE) + 1 if ai else 0)
         cut = th_fit(body, n)
@@ -14219,6 +14232,8 @@ def metrics_rows(seen):
         m[day]["chg"] = m[day].get("chg", []) + ["th_hook5", "cp_subid"]  # HHH③ 훅 5유형(hook = 유형 이름) · GGG 쿠팡 채널 ID 켠 다음 날 = 2주 비교 기준
     if day == TH_CUT_FROM:
         m[day]["chg"] = m[day].get("chg", []) + ["th_cut30"]  # ③ Threads 하루 30개 안팎(11/25 글당 조회·하루 전체 조회·쿠팡 클릭으로 판단)
+    if day == TH_TAG_FROM:
+        m[day]["chg"] = m[day].get("chg", []) + ["th_tag"]  # 12/4 묶음·큐레이션·리스트 Threads 주제 = 검색 낱말(th_tag) — 12/18 앞뒤 2주 글 종류(kind)·주제별 중간 조회 비교
     if seen.get("thcap", {}).get(day):
         m[day]["thn"] = seen["thcap"][day]  # ③ 봇 Threads 글 수 {n: 전체, k: 줄일 종류별}
     if IG_V2:  # 11/16 인스타 하루 4개 ✅/❌ + 못 나간 이유(07:00 보고)

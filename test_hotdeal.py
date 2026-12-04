@@ -16339,3 +16339,20 @@ with contextlib.redirect_stdout(io.StringIO()): H.events(s225)
 assert {"ev_2026-12-04 16:10", "ev_2026-12-04 16:10#2"} <= set(s225) and sum(p.get("chat_id") == H.CHANNEL for m, p in sent225) == 3
 (time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, ru225, H.rv_ev, H.TOSS_GAP, H.TOSS_NO_CMP) = sv225; H.RUN.clear(); H.RUN.update(ru225)
 print("9-225 OK")
+# 9-226 (12/4 진우 '쓰레드는 검색 잘 되게' · Cowork: 회차 이름·events topic 문장 주제 = 중간 조회 4.5~7 vs 핫딜 13·생필품 11) — 묶음·큐레이션·리스트 글 Threads 주제 = 검색 낱말
+#        ① 상품들 품목 칸 -> TH_TOPICS(가장 많은 칸) ② 없으면 topic이 공백 없는 2~6자 낱말만 그대로 ③ 아니면 th_topic(핫딜·특가) · 개별 딜·#일상·투표 = 그대로 · metrics chg th_tag(12/5)
+pp226 = lambda n, c="": {"text": f"🛒 <b>[쿠팡] {n} (9,900원)</b>", "cat": c}
+assert H.th_tag("생필품 쟁여두기", [pp226("깨끗한나라 화장지 30롤"), pp226("퍼실 세탁세제 3L"), pp226("곰곰 특란 30구")]) == "생필품"  # 칸 2:1 -> 생필품
+assert H.th_tag("감귤", [pp226("제주 감귤 5kg", "food")]) == "장보기" and H.th_tag("핫팩") == "핫팩" and H.th_tag("가습기", []) == "가습기"  # ① 먼저 · ② 짧은 낱말
+assert H.th_tag("잠 안 오는 밤") is None and H.th_tag("오늘의 1개 값") is None and H.th_tag("굴") is None and H.th_tag("겨울방한용품모음") is None and H.th_tag(None) is None  # ③ = th_topic
+assert H.th_tag("일상") == "일상" and all(H.th_tag(v) == v for v in H.TH_TOPICS.values()) and H.th_tag("a.b&c") == "abc"  # 이미 검색 낱말 = 그대로(줄·다시 시도에 두 번 거쳐도) · '.'·'&' X
+s226 = {}
+with contextlib.redirect_stdout(io.StringIO()):
+    assert H.th_topic(s226, base=H.th_tag("잠 안 오는 밤")) == "핫딜" and H.th_topic(s226, base=H.th_tag("오늘의 1개 값", [pp226("냉동 만두 1kg", "food")])) == "장보기"
+src226 = {f: inspect.getsource(getattr(H, f)) for f in ("th_bundle", "th_retry", "top_deals", "toss_deals", "curation", "metrics_rows", "th_deal", "daily_post")}
+assert "th_topic(seen, base=th_tag(topic))" in src226["th_bundle"] and src226["th_retry"].count("base=th_tag(seen[k].get(\"topic\"))") == 2
+assert "th_tag(SERIES_BY[skey][0], inl) if skey else None" in src226["top_deals"] and src226["toss_deals"].count('th_tag(SERIES_BY["toss"][0], [{"text": t[0]} for t in its])') == 2
+assert "topic = th_topic(seen, base=th_tag(SERIES_BY[sk][0] if sk else e.get(\"topic\"), ps))" in src226["curation"] and "SERIES_BY[sk][0] if sk else re.sub" not in src226["curation"]
+assert 'if day == TH_TAG_FROM:\n        m[day]["chg"] = m[day].get("chg", []) + ["th_tag"]' in src226["metrics_rows"] and H.TH_TAG_FROM == "2026-12-05"
+assert "th_tag" not in src226["th_deal"] + src226["daily_post"]  # 개별 딜·#일상 = 그대로
+print("9-226 OK")
