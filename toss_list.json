@@ -1,8 +1,8 @@
 {
- "at": "2026-12-04 07:11",
+ "at": "2026-12-05 07:08",
  "n": {
-  "hot": 1715,
-  "wait": 1247,
+  "hot": 1711,
+  "wait": 1266,
   "out": 220,
   "gone": 57
  },
@@ -67,13 +67,13 @@
   "어가찬 국내산 햇 다시멸치, 국물용, 육수용, 1.5kg, 1개"
  ],
  "new": {
-  "2026-11-27": 0,
   "2026-11-28": 0,
   "2026-11-29": 0,
   "2026-11-30": 0,
   "2026-12-01": 0,
   "2026-12-02": 0,
-  "2026-12-03": 0
+  "2026-12-03": 0,
+  "2026-12-04": 20
  },
  "check": [
   "토스 링크 거리 10개 (12:20 DM)"
@@ -330,15 +330,6 @@
    "stdy": true,
    "last": "2026-10-24",
    "url": "https://toss.shopping/_m/ZHIfeHVu"
-  },
-  {
-   "n": "노르디쿡 IH 무쇠팬 28cm 1개 + 뒤집개 1개 1세트",
-   "st": "hot",
-   "tgt": "17,900원",
-   "chk": "11/25 12시",
-   "stdy": true,
-   "last": "2026-10-24",
-   "url": "https://toss.shopping/_m/7bk4I4Ij"
   },
   {
    "n": "맥스앤맥스 퍼플톡톡 밀폐용기 20종세트 350mm 5개 450mm 5개 500ml 5개 600ml 5개 1세트",
@@ -681,15 +672,6 @@
    "stdy": true,
    "last": "2026-10-24",
    "url": "https://toss.shopping/_m/XWmyMYdi"
-  },
-  {
-   "n": "팬택 파스텔 초고속 45W C to C 케이블 세트 3개입 색상 랜덤 2m 1개",
-   "st": "hot",
-   "tgt": "8,900원",
-   "chk": "11/25 16시",
-   "stdy": true,
-   "last": "2026-10-24",
-   "url": "https://toss.shopping/_m/ttMqpsdx"
   },
   {
    "n": "디포아 스포츠 헤어밴드 블랙 FREE 2개 + 그레이 FREE 2개 4개",
@@ -1349,12 +1331,12 @@
    "url": "https://toss.shopping/_m/HMkjKiRa"
   },
   {
-   "n": "꿀이구마 한입 미니 약과, 1kg, 1개",
+   "n": "꿀이구마 한입 미니 약과 1kg 1개",
    "st": "hot",
    "tgt": "9,400원",
    "chk": "11/25 10시",
    "stdy": true,
-   "last": "2026-11-08",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/1WN8qiWo"
   },
   {
@@ -1473,15 +1455,6 @@
    "stdy": true,
    "last": "2026-11-08",
    "url": "https://toss.shopping/_m/5b3sBGne"
-  },
-  {
-   "n": "산과들에 하루견과 브런치오리지널, 20g, 50봉, 1세트",
-   "st": "hot",
-   "tgt": "18,900원",
-   "chk": "11/25 6시",
-   "stdy": true,
-   "last": "2026-11-08",
-   "url": "https://toss.shopping/_m/HFuzcMmx"
   },
   {
    "n": "마더스홈 매일 빨아쓰는 피그먼트 순면 베개커버, 밴드형, 민트그린, 40x60cm, 2개",
@@ -2843,12 +2816,12 @@
    "url": "https://toss.shopping/_m/ZHshWxF4"
   },
   {
-   "n": "맥스앤맥스 이지밀 혼합 식기세트 다이닝볼 4P+원형 핸들 플레이트 2P+사각 핸들 플레이트 2P 1개",
+   "n": "맥스앤맥스 이지밀 데일리 혼합 식기세트 다이닝볼 4개 + 원형 핸들 플레이트 2개 + 사각 핸들 플레이트 2개 1세트",
    "st": "hot",
    "tgt": "11,900원",
    "chk": "11/25 15시",
    "stdy": false,
-   "last": "2026-10-24",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/TbjJQ9Ip"
   },
   {
@@ -13958,15 +13931,6 @@
    "url": "https://toss.shopping/_m/9Dizhhy2"
   },
   {
-   "n": "배스킨라빈스 이상한나라의 솜사탕 우유 190ml, 24개",
-   "st": "hot",
-   "tgt": "12,900원",
-   "chk": "",
-   "stdy": false,
-   "last": "2026-11-22",
-   "url": "https://toss.shopping/_m/naDyL4dy"
-  },
-  {
    "n": "RESCENE 리센느 미니 4집 PULSE Standard ver 포토북, 1개",
    "st": "hot",
    "tgt": "20,500원",
@@ -15623,12 +15587,12 @@
    "url": "https://toss.shopping/_m/Z87BO8Sg"
   },
   {
-   "n": "G7 베트남 퓨어블랙 커피 2g 200개입",
+   "n": "G7 퓨어블랙 커피 2g 200개입 1개",
    "st": "wait",
    "tgt": "28,400원",
    "chk": "11/17 18시",
    "stdy": true,
-   "last": "2026-10-11",
+   "last": "2026-12-04",
    "url": "https://toss.shopping/_m/zoo3UAun"
   },
   {
@@ -16523,6 +16487,15 @@
    "url": "https://toss.shopping/_m/xiR5Gx5g"
   },
   {
+   "n": "노르디쿡 IH 무쇠팬 28cm 1개 + 뒤집개 1개 1세트",
+   "st": "wait",
+   "tgt": "17,900원",
+   "chk": "11/25 12시",
+   "stdy": true,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/7bk4I4Ij"
+  },
+  {
    "n": "스테인리스 주방칼 6종 블랙 1세트",
    "st": "wait",
    "tgt": "10,300원",
@@ -17018,6 +16991,15 @@
    "url": "https://toss.shopping/_m/vjCtII92"
   },
   {
+   "n": "팬택 파스텔 초고속 45W C to C 케이블 세트 3개입 색상 랜덤 2m 1개",
+   "st": "wait",
+   "tgt": "8,900원",
+   "chk": "11/25 16시",
+   "stdy": true,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/ttMqpsdx"
+  },
+  {
    "n": "뷰카 센트 클래식 디퓨저 일랑일랑 510ml 2개",
    "st": "wait",
    "tgt": "16,900원",
@@ -17063,12 +17045,12 @@
    "url": "https://toss.shopping/_m/RWi8WkB3"
   },
   {
-   "n": "스파클 생수 무라벨, 500ml, 40병",
+   "n": "스파클 생수 무라벨 500ml 40병",
    "st": "wait",
    "tgt": "5,900원",
    "chk": "11/17 11시",
    "stdy": true,
-   "last": "2026-11-06",
+   "last": "2026-12-04",
    "url": "https://toss.shopping/_m/pIdtlZ1w"
   },
   {
@@ -17081,12 +17063,12 @@
    "url": "https://toss.shopping/_m/rYLqHRT6"
   },
   {
-   "n": "페페브루노 엑스트라버진 올리브 오일, 1L, 2개",
+   "n": "페페브루노 엑스트라버진 올리브 오일 1L 2개",
    "st": "wait",
    "tgt": "23,390원",
    "chk": "11/17 7시",
    "stdy": true,
-   "last": "2026-11-06",
+   "last": "2026-12-04",
    "url": "https://toss.shopping/_m/3KY37uso"
   },
   {
@@ -17117,12 +17099,12 @@
    "url": "https://toss.shopping/_m/ltnob0Iy"
   },
   {
-   "n": "남도청년 전라도식 포기김치, 10kg, 1개",
+   "n": "남도청년 전라도식 포기김치 10kg 1개",
    "st": "wait",
    "tgt": "22,880원",
    "chk": "11/17 7시",
    "stdy": true,
-   "last": "2026-11-06",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/jGDazPP4"
   },
   {
@@ -17594,12 +17576,12 @@
    "url": "https://toss.shopping/_m/xvFpHMcv"
   },
   {
-   "n": "농협 단일품종 탄탄대로 쌀 새청무, 특등급, 10kg, 1개",
+   "n": "농협 단일품종 탄탄대로 쌀 새청무 특등급 10kg 1개",
    "st": "wait",
    "tgt": "33,220원",
    "chk": "11/17 10시",
    "stdy": true,
-   "last": "2026-11-08",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/J7TmYPVv"
   },
   {
@@ -17639,21 +17621,21 @@
    "url": "https://toss.shopping/_m/Lhj1Eod7"
   },
   {
-   "n": "청우 옛날과자 세트, 왕소라2+고구마2+김맛나2+마늘바게트2+계란과자2, 1세트",
+   "n": "청우 옛날과자 세트 왕소라2+고구마2+김맛나2+마늘바게트2+계란과자2 1세트",
    "st": "wait",
    "tgt": "9,400원",
    "chk": "11/17 21시",
    "stdy": true,
-   "last": "2026-11-08",
+   "last": "2026-12-04",
    "url": "https://toss.shopping/_m/nGtKpxW6"
   },
   {
-   "n": "클리어 미용티슈, 2겹, 300매, 6개",
+   "n": "클리어 미용티슈 2겹 300매 6개",
    "st": "wait",
    "tgt": "6,000원",
    "chk": "11/17 20시",
    "stdy": true,
-   "last": "2026-11-08",
+   "last": "2026-12-04",
    "url": "https://toss.shopping/_m/H8Tnz1db"
   },
   {
@@ -17808,6 +17790,15 @@
    "stdy": true,
    "last": "2026-11-08",
    "url": "https://toss.shopping/_m/pYjXA8P5"
+  },
+  {
+   "n": "산과들에 하루견과 브런치오리지널 20g 50봉 1세트",
+   "st": "wait",
+   "tgt": "18,900원",
+   "chk": "11/25 6시",
+   "stdy": true,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/HFuzcMmx"
   },
   {
    "n": "코피코 커피맛 캔디 블리스터 팩, 384g, 2개",
@@ -18971,12 +18962,12 @@
    "url": "https://toss.shopping/_m/tKp3Ml3A"
   },
   {
-   "n": "피죤 무균무때 뿌리는 락스세제 욕실청소용, 500ml, 4개",
+   "n": "피죤 무균무때 뿌리는 락스세제 욕실청소용 500ml 4개",
    "st": "wait",
    "tgt": "10,900원",
    "chk": "11/18 0시",
    "stdy": true,
-   "last": "2026-11-15",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/DC2vrHYl"
   },
   {
@@ -22013,12 +22004,12 @@
    "url": "https://toss.shopping/_m/jVbwi2Dd"
   },
   {
-   "n": "서문시장 손맛 칼제비, 418g, 4개",
+   "n": "서문시장 손맛 칼제비 418g 4개",
    "st": "wait",
    "tgt": "8,840원",
    "chk": "11/20 9시",
    "stdy": false,
-   "last": "2026-11-06",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/fqgIGGIk"
   },
   {
@@ -22211,12 +22202,12 @@
    "url": "https://toss.shopping/_m/XLYSPozx"
   },
   {
-   "n": "농가살리기 여수 순살갈치, 150g, 10팩",
+   "n": "농가살리기 여수 순살갈치 150g 10팩",
    "st": "wait",
    "tgt": "28,900원",
    "chk": "11/17 8시",
    "stdy": false,
-   "last": "2026-11-07",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/5pZiOvi8"
   },
   {
@@ -23021,12 +23012,12 @@
    "url": "https://toss.shopping/_m/1h3gPC6C"
   },
   {
-   "n": "소하임 10cm 램스울 매트리스 토퍼, 소프트, 그레이, S, 1개",
+   "n": "소하임 10cm 램스울 매트리스 토퍼 소프트 그레이 S 1개",
    "st": "wait",
    "tgt": "23,220원",
    "chk": "11/17 22시",
    "stdy": false,
-   "last": "2026-11-09",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/7DL9XR86"
   },
   {
@@ -26234,6 +26225,15 @@
    "url": "https://toss.shopping/_m/dquxBKLv"
   },
   {
+   "n": "배스킨라빈스 이상한나라의 솜사탕 우유 190ml 24개",
+   "st": "wait",
+   "tgt": "12,900원",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/naDyL4dy"
+  },
+  {
    "n": "제주 서귀포 노지 조생 감귤, 중대과, 10kg, 1박스",
    "st": "wait",
    "tgt": "10,560원",
@@ -26738,6 +26738,141 @@
    "url": "https://toss.shopping/_m/XqAPeMA7"
   },
   {
+   "n": "수뜰리에 클린 퍼퓸 포밍 핸드 워시 블랑쉬향 510ml 2개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/hoIolOP3"
+  },
+  {
+   "n": "리벤스 로얄플러스 물티슈 캡형 70매 10팩",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/5U2CWkPd"
+  },
+  {
+   "n": "셰프초이스 한입 너비아니 750g 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/lUBouROn"
+  },
+  {
+   "n": "맘스케이크 플랫파운드 혼합 50g 15개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/NG1i8oOx"
+  },
+  {
+   "n": "푸드앳홈 냉동 생선까스 1kg 2팩",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-04",
+   "url": "https://toss.shopping/_m/FIA8qtEe"
+  },
+  {
+   "n": "이장네푸드 전통압착 통참깨 참기름 350ml 2개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/VwwA09xo"
+  },
+  {
+   "n": "프로프룻 껍질째 먹는 세척사과 5kg 1박스",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/lTJx5Rwj"
+  },
+  {
+   "n": "대한민국농수산 착한감자탕 5kg 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/LQwbev6o"
+  },
+  {
+   "n": "천연사이다 제로 250ml 30개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/zPKL6dKl"
+  },
+  {
+   "n": "오늘부터 라이크밀 단백질 쉐이크 초코맛 450g 1개 + 흑임자맛 450g 1개 2개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/prf4H5va"
+  },
+  {
+   "n": "전라도식 알타리 총각김치 5kg 1박스",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/VvGT88qk"
+  },
+  {
+   "n": "오늘부터 라이크밀 초코 450g 1개 + 바닐라라떼 450g 1개 2개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/p47pg23s"
+  },
+  {
+   "n": "듀록 꽃삼겹살 4mm 500g 3개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/7CiKtdiy"
+  },
+  {
+   "n": "산과들에 순수다움 하루견과 20g 50봉 1세트",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/3ijbgPyf"
+  },
+  {
+   "n": "보랄 리미티드 에디션 글라스 디지털 에어프라이어 BR-370SAF 2.5L+4.5L 블랙 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-05",
+   "url": "https://toss.shopping/_m/FbIuwjfj"
+  },
+  {
    "n": "데이그린 여성 골지 민소매 티셔츠 3장(블랙·그레이·화이트)",
    "st": "out",
    "tgt": "7,030원",
@@ -26761,7 +26896,7 @@
    "tgt": "18,990원",
    "chk": "11/17 14시",
    "stdy": true,
-   "last": "2026-10-13",
+   "last": "2026-12-05",
    "url": "https://toss.shopping/_m/BcO11Y9l"
   },
   {
