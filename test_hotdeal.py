@@ -1574,7 +1574,7 @@ ps9 = H.PICK_SCAN; H.PICK_SCAN = 1; seen = {}; time.time = lambda: T("2026-10-12
 assert len(seen["pickscan"]["plan"]) == 1 and len(seen["pickscan"]["done"]) == 1  # 하위 카테고리는 하루 PICK_SCAN개까지(일 상한)
 assert not H.pick_scan(seen, ["새 상품 이름"]) and "새 상품 이름" not in seen["pickscan"]["names"]  # 상한이 차서 못 고른 이름 -> False(진우에게 아직 안 물음)
 time.time = lambda: T("2026-10-13 00:10"); assert H.pick_scan(seen, ["에이지랩 스네일 뮤신 브라이트닝 선크림"]) is not None and seen["pickscan"]["d"] == "20261013"; H.PICK_SCAN = ps9  # 밤 12시(KST)에 상한 새로
-assert 'lambda s: toss_deals(s, "special"), toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout' in inspect.getsource(H.main) and H.TOSS_SPECIAL_HOURS == (8, 22) and "효능" in H.SPECIAL_PROMPT and "쿠팡 등 다른 쇼핑몰 가격 비교 언급 금지" in H.SPECIAL_PROMPT
+assert 'lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout' in inspect.getsource(H.main) and H.TOSS_SPECIAL_HOURS == (8, 22) and "효능" in H.SPECIAL_PROMPT and "쿠팡 등 다른 쇼핑몰 가격 비교 언급 금지" in H.SPECIAL_PROMPT
 del H.E["THREADS_TOKEN"]; open("posts.json", "w").write(pj7); H.http, H.tg, H.ai_pick, H.time.sleep, H.EVENTS, H.HAS_TOSS = ph7, tg9, pa7, sl7, ev7, False
 if os.path.exists("toss.json"): os.remove("toss.json")
 time.time = tt
@@ -14757,8 +14757,8 @@ assert H.alert is real188 and "tg" not in sent188 and sent188 == ["blog"] and s1
 assert sorted(os.listdir("docs/cards/test")) == ["20261112_1105_coupang.png", "20261112_1105_pvcard.png"] and cj188 == [("cardtest", [f"https://link.coupang.com/a/T{i}" for i in range(4)])], (os.listdir("docs/cards/test"), cj188)
 o188 = o188.getvalue()
 assert "card test 알림(안 보냄): 카드 없이" in o188 and "card test ② 22시 미리보기 카드 docs/cards/test/20261112_1105_pvcard.png · 상품 3개 · alt 3자" in o188
-assert "card test ④ Threads 봇 글 3개(리포스트 1) · 시간별 9시 1 10시 2 · 0시 0 · 19시 0 · 토스 개별 1/5 · 상품 링크 글 2 중 대가성 첫 줄 아님 0" in o188, o188
-assert "card test ④ 상한 몫: 어제 지킬 글 26 · 쿠팡 개별 몫 14 · 오늘 셈 {'n': 3, 'k': {'cp': 1}}" in o188
+assert "card test ④ Threads 봇 글 3개(리포스트 1) · 시간별 9시 1 10시 2 · 0시 0 · 19시 0 · 토스 개별 1/8 · 상품 링크 글 2 중 대가성 첫 줄 아님 0" in o188, o188
+assert "card test ④ 상한 몫: 어제 지킬 글 26 · 쿠팡 개별 몫 11 · 오늘 셈 {'n': 3, 'k': {'cp': 1}}" in o188
 assert 'if E.get("CARD_TEST") == "true":' in inspect.getsource(H.main)
 H.TH_DAY_CAP = cap188; (H.card_png, H.pv_card, H.blog_img, H.http, H.alert, H.POSTS, H.MALL_CARD_DIR, tk188, H.tg) = sv188; H.E.pop("THREADS_TOKEN", None) if tk188 is None else H.E.__setitem__("THREADS_TOKEN", tk188)
 os.chdir(cwd188); shutil.rmtree(d188, ignore_errors=True)
