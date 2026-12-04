@@ -91,9 +91,6 @@ jobs:
             -f -N -L 127.0.0.2:443:sharelink.toss.im:443 "$HOST" \
             && echo "127.0.0.2 sharelink.toss.im" | sudo tee -a /etc/hosts >/dev/null \
             || { echo "::warning::토스 터널 연결 실패 -> 이번 실행은 토스 딜을 사본(수동)으로"; exit 0; }
-          # 12/4 운영 요청 진단 1번(돌고 나면 지움): 터널 서버가 실제로 나가는 공인 IP = 토스 등록 IP와 같은지(공개 로그 = 앞 두 자리 · 등록 IP는 sha256 앞 16자로 비교)
-          ip=$(sudo ssh -i ~/toss_key -o LogLevel=ERROR -o ConnectTimeout=15 "$HOST" 'curl -s --max-time 10 https://api.ipify.org || curl -s --max-time 10 https://ifconfig.me' 2>/dev/null || true)
-          echo "toss diag egress $(echo "$ip" | cut -d. -f1-2).x.x · 등록 IP와 $([ "$(printf %s "$ip" | sha256sum | cut -c1-16)" = 8cf1f6103965b6de ] && echo 같음 || echo 다름) · 터널 서버 주소와 $([ "$ip" = "${HOST#*@}" ] && echo 같음 || echo 다름)"
           # 뽐뿌 글 페이지는 GitHub·오라클 서버 IP 둘 다 403(10/5 linkcheck·10/9 터널 확인) = 서버 접속을 막는 의도된 차단 -> 우회하지 않음(10/5 결정). 뽐뿌 딜은 사본 답장·'같은 상품 찾기'
         env:
           HOST: ${{ secrets.TOSS_TUNNEL_HOST }}   # ubuntu@서버IP (우분투 기본 사용자)

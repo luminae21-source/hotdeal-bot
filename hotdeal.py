@@ -1777,16 +1777,20 @@ def toss_diag(seen):
     """12/4 운영 요청(토스 거절 진단 — 1번 돌고 지움): 터널로 /links·/performance·상품 API(/products/today-deals) 1번씩 -> 응답 코드 + 본문 앞 200자.
     공개 로그 = 토큰·publisherId 가림 · SUCCESS 본문은 숫자 N(토스 가격·실적 X) · /links 상품 = 최근 만든 링크 상품 id. 토큰 = 이번 실행 toss.json(없으면 X)."""
     tok = load(TOSS_TOKEN, {}).get("token")
-    if not HAS_TOSS or seen.get("tdiag") or not tok:
+    if not HAS_TOSS or seen.get("tdiag2") or not tok:  # 2회차(12/4 10시) = /links만 — 1회차엔 tlink가 비어 못 부름
         return
-    seen["tdiag"] = time.time()
+    seen["tdiag2"] = time.time()
     ids = sorted((v[1], k) for k, v in seen.get("tlink", {}).get("m", {}).items() if k.isdigit())
+    src = "tlink" if ids else "tossid"
+    ids = ids or sorted((v[1], str(v[0])) for v in seen.get("tossid", {}).get("m", {}).values())
+    src, ids = (src, ids) if ids else ("tstock", [(0, str(i)) for i in seen.get("tstock", {}).get("q", [])[:1]])
     day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600))
     for name, path, body in (("links", "/links", ids and {"tacaItemId": int(ids[-1][1]), "publisherId": E["TOSS_PUBLISHER_ID"]}),
-                             ("performance", f"/performance?fromDate={day}&toDate={day}&size=1", None), ("products", "/products/today-deals?size=1", None)):
+                             ):
         if name == "links" and not body:
-            print("toss diag links 상품 id 없음(seen tlink)")
+            print("toss diag links 상품 id 없음(seen tlink·tossid·tstock)")
             continue
+        print("toss diag links 상품 id 출처", src)
         req = urllib.request.Request(TOSS_API + path, body and json.dumps(body).encode(), {"Authorization": "Bearer " + tok, "User-Agent": UA, **({"Content-Type": "application/json"} if body else {})})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -1795,9 +1799,9 @@ def toss_diag(seen):
             code, out = e.code, e.read().decode("utf-8", "replace")
         except Exception as e:
             code, out = "X", repr(e)
-        out = re.sub(r"\d", "N", out) if '"SUCCESS"' in out else out
-        for x in (tok, E["TOSS_PUBLISHER_ID"]):
+        for x in (tok, E["TOSS_PUBLISHER_ID"]):  # 가림 먼저(숫자 N 뒤엔 안 맞음)
             out = out.replace(x, "***")
+        out = re.sub(r"\d", "N", out) if '"SUCCESS"' in out else out
         print("toss diag", name, code, " ".join(out.split())[:200])
 
 def toss_link(seen, iid, name=""):
