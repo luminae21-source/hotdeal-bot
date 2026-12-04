@@ -11809,7 +11809,7 @@ def top125(day, s):
     with contextlib.redirect_stdout(io.StringIO()): H.top_deals(s)
 s125 = {}; top125("2026-11-12", s125)
 k125, x125, tp125 = tb125[-1]
-assert x125.startswith(H.DISCLOSURE + "\n[🧻 생필품 쟁여두기 #1]\n" + H.TH_LIST_HOOK[15] + "\n\n1️⃣ ") and tp125 == "생필품 쟁여두기" and s125["series"] == {"stock": 1}, (x125, tp125, s125.get("series"))
+assert x125.startswith(H.DISCLOSURE + "\n[🧻 생필품 쟁여두기 #1]\n" + H.TH_LIST_HOOK[15] + "\n\n1️⃣ ") and tp125 == "생필품" and s125["series"] == {"stock": 1}, (x125, tp125, s125.get("series"))
 e125 = [p for p in json.load(open("posts125.json")) if p.get("bundle")][-1]
 assert e125["series"] == "stock" and e125["no"] == 1 and "\n[🧻 생필품 쟁여두기 #1]\n" in e125["text"]  # 사이트 묶음 글도 시리즈·회차
 s125 = {**s125, "thlist": {}}; top125("2026-11-13", s125)
@@ -11823,7 +11823,7 @@ H.busy, H.bundled, H.EVENTS = (lambda seen, cap=True: False), (lambda seen: None
 json.dump([{"at": "2026-11-12 20:30", "curation": True, "series": "analysis", "text": f"{H.DISCLOSURE}\n'1+1'이라 샀다가 손해 보는 경우\n1개 값으로 다시 따져 봐요", "link": f"{H.SITE}c/life/?ref=thc", "topic": "x", "img": []}], open("ev125.json", "w"), ensure_ascii=False)
 s125c = {"series": {"analysis": 4}}; time.time = lambda: TK("2026-11-12 20:31")
 with contextlib.redirect_stdout(io.StringIO()): H.curation(s125c); H.curation(s125c)
-assert len(c125) == 1 and c125[0]["text"].startswith(H.esc(H.DISCLOSURE) + "\n[🔍 핫딜픽 분석 #5]\n") and t125[0][0].startswith(H.DISCLOSURE + "\n[🔍 핫딜픽 분석 #5]\n") and t125[0][1] == "핫딜픽 분석" and len(t125) == 1, (c125, t125)
+assert len(c125) == 1 and c125[0]["text"].startswith(H.esc(H.DISCLOSURE) + "\n[🔍 핫딜픽 분석 #5]\n") and t125[0][0].startswith(H.DISCLOSURE + "\n[🔍 핫딜픽 분석 #5]\n") and t125[0][1] == "핫딜" and len(t125) == 1, (c125, t125)
 assert s125c["series"]["analysis"] == 5 and json.load(open(S.SERIES_EPS)) == [{"key": "analysis", "no": 5, "t": "2026-11-12 20:30", "title": "'1+1'이라 샀다가 손해 보는 경우", "link": f"{H.SITE}c/life/?ref=thc", "img": []}]
 # 사이트: /series/ · /series/stock/(최신 위) · 딜 쪽 다른 회차 · search.json · /link 줄 · series.json · sitemap
 P125 = json.load(open("posts125.json")); P125 = [p for p in P125 if not p.get("bundle")] + [{**e125, "t": "2026-11-12 15:05"}, {**e125, "t": "2026-11-13 15:05", "no": 2, "url": "https://link.coupang.com/a/Q2"}]
@@ -11875,7 +11875,7 @@ t126 = tg126[0]
 assert t126.startswith(f"<i>{H.TOSS_NOTE}</i>\n[💙 토스 하루특가 #1]\n\n💙 <b>오늘 토스에서 살 만한 5개</b>\n\n1️⃣ ") and t126.count("toss.shopping/_m/S") == 5 and "쿠팡" not in t126 and "게시 시점 가격" in t126, t126
 assert t126.index("하루상품0") < t126.index("하루상품1") < t126.index("생활상품") and "하루상품2" not in t126 and t126.count("하루상품1") == 1 and "⏰ 하루특가 · 밤 12시까지\n💰 <b>9,900원</b> (30%↓)\n💰 1개당 990원꼴\n\n3️⃣" in t126 and "베스트 6위" not in t126 and "🏆 11/5 생활용품 베스트 2위" in t126, t126  # 하루특가 먼저(품절 X) · 모자라면 베스트 점수 순 3개 채움(5개까지)
 k126, x126, top126 = tb126[0]
-assert k126 == "tossseries" and top126 == "토스 하루특가" and x126.startswith(H.TOSS_NOTE + "\n[💙 토스 하루특가 #1]\n\n1️⃣ 하루상품0 10개입 9,900원 (30%↓)\n하루특가 · 밤 12시까지 · ") and len(x126) <= 480, x126
+assert k126 == "tossseries" and top126 is None and x126.startswith(H.TOSS_NOTE + "\n[💙 토스 하루특가 #1]\n\n1️⃣ 하루상품0 10개입 9,900원 (30%↓)\n하루특가 · 밤 12시까지 · ") and len(x126) <= 480, x126
 assert re.search(r"\n\n⚠️ 11/5 10:05 게시 시점 가격$", x126) and len(re.findall(r"^[1-7]️⃣ ", x126, re.M)) >= 3 and "쿠팡" not in x126 and "네이버" not in x126, x126  # 다른 몰 X · 500자 안(넘으면 상품 수 줄임)
 ep126 = json.load(open(S.SERIES_EPS))[-1]
 assert ep126 == {"key": "toss", "no": 1, "t": "2026-11-05 10:05", "link": "https://www.threads.com/@hotdealpick.kr/post/S126"}, ep126  # ⑧ 토스 회차 기록 = 글 번호·시각·Threads 주소만(이름·가격·사진 X)
@@ -13265,7 +13265,7 @@ assert not th154c and "day post 빼빼로데이 Threads 다른 글과" in o154c.
 s154c["thmall"]["toss"] = TK(ev154["at"]) - 20 * 60
 with contextlib.redirect_stdout(io.StringIO()) as o154d:
     H.curation(s154c)
-assert len(th154c) == 1 and th154c[0][0].startswith(H.DISCLOSURE + "\n\n🍫 D-5 빼빼로데이") and th154c[0][2] == "빼빼로데이" and not tg154, (th154c, tg154)  # Threads만 · 텔레그램 X
+assert len(th154c) == 1 and th154c[0][0].startswith(H.DISCLOSURE + "\n\n🍫 D-5 빼빼로데이") and th154c[0][2] == "장보기" and not tg154, (th154c, tg154)  # Threads만 · 텔레그램 X
 assert "day post 빼빼로데이 D-5 th (1/4)" in o154d.getvalue() and s154c["dayp"]["c"]["빼빼로데이"]["th"] == 1
 ig154e = {**ig_e[0], "text": ig_e[0]["text"]}
 s154i = {f"igf_{ig_e[0]['igslot']}": {"t": 1, "done": "day"}, time.strftime("igpub_%Y%m%d", time.gmtime(TK(ig_e[0]["at"]) + 9 * 3600)): {"n": 1}}
