@@ -1749,8 +1749,8 @@ def lp_link(merchant, target):
 
 
 TOSS_DENY = "SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED"  # 11/25 16시쯤~ 토스 상품 정보 API 거절('인증된 거래처만' — 진우가 sharelink-biz@toss.im 문의)
-TOSS_PROD = False  # 12/4 진우: 토스 상품 조회 API 5개(/categories·/products/… — 토스가 인증한 크리에이터 전용, 신청 X·토스가 개별 안내) 끔 = 호출 0
-TOSS_OFF = "TOSS_PROD_OFF"  # · 안내 오면 TOSS_PROD = True 한 줄만(그때까진 토스 상품 단계 = 알림 없이 건너뜀) · /links·실적·커뮤니티 토스 링크는 그대로
+from build_site import TOSS_PROD  # 12/4 진우: 토스 상품 조회 API 5개(/categories·/products/… — 토스가 인증한 크리에이터 전용, 신청 X·토스가 개별 안내) 끔 = 호출 0
+TOSS_OFF = "TOSS_PROD_OFF"  # · 안내 오면 build_site.TOSS_PROD = True 한 줄만(그때까진 토스 상품 단계 = 알림 없이 건너뜀) · /links·실적·커뮤니티 토스 링크는 그대로
 
 
 def toss(path, body=None):
@@ -2630,8 +2630,18 @@ def publish_approved(seen=None):
     3) ✅/❌ -> 채널 게시/패스 (답장하고 바로 ✅ 눌러도 교체된 링크로 게시)
     4) 음악 파일 보내기 -> 릴스 배경음악 목록(music.json)에 추가
     5) '#일상 …'(사진 + 캡션) -> daily_in(사이트에 사진 저장 -> daily_post가 Threads에) · 글만(12/3) -> daily_txt(다듬기 -> 'dt:' 버튼 -> 빈 시간)"""
-    ups = tg("getUpdates", allowed_updates=["callback_query", "message"]) or []
-    fixed = {}
+    new = tg("getUpdates", allowed_updates=["callback_query", "message"]) or []
+    ups, fixed = (seen or {}).pop("admq", {}).get("q", []) + new, {}  # a 12/4: 쿠팡 채널 글 15분 안이라 미룬 진우 토스 입력 = 이번에 다시(텔레그램 쪽은 확인돼 지워짐 -> seen에 둠)
+
+    def later(m, link):  # a 12/4 운영: 진우 토스 링크 새 글(admin_deal·링크 요청 답장)도 채널에서 쿠팡 글과 15분(⑨ tg_gap) -> 다음 실행에
+        w = tg_gap(seen, time.time()) if seen is not None and toss_share(link) else 0
+        if w:
+            if not m.get("_w"):
+                tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": m["message_id"]}, text=f"⏳ 쿠팡 채널 글과 15분 띄워요 — 약 {w // 60 + 1}분 뒤 실행에 올려요")
+            q = seen.setdefault("admq", {"q": []})
+            q["t"] = time.time()
+            q["q"].append({"update_id": 0, "message": {**m, "_w": 1}})
+        return w
     for u in ups:
         m = u.get("message") or {}
         doc = m.get("document") or {}
@@ -2676,6 +2686,8 @@ def publish_approved(seen=None):
                 if not toss_share(link):
                     tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": m["message_id"]}, text="⚠️ 토스 쉐어링크로 못 바꿨어(수수료 링크 아니면 안 올림) — 토스 앱 공유 링크(toss.im/_m/…)로 다시 답장해 줘")
                     continue
+                if later(m, link):
+                    continue
                 toss_post(seen.pop(tw), link, seen)
                 tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": m["message_id"]}, text="✅ 이 링크로 채널에 올렸어")
                 continue
@@ -2704,6 +2716,8 @@ def publish_approved(seen=None):
         if not lines:
             tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": m["message_id"]},
                text="첫 줄에 제목을 같이 보내줘. 예)\n[G마켓] 상품명 (39,910원/무료)\n한 줄 코멘트\n링크")
+            continue
+        if later(m, link):
             continue
         note, body = aff_note(link), "\n".join(lines[1:])
         if not (note and admin_deal(lines, link, m["message_id"], seen)):
@@ -2758,8 +2772,8 @@ def publish_approved(seen=None):
         mark = "✅ 게시됨" if q["data"] == "ok" else "❌ 패스"
         tg("editMessageReplyMarkup", chat_id=chat, message_id=mid,
            reply_markup={"inline_keyboard": [[{"text": mark, "callback_data": "-"}]]})
-    if ups:
-        tg("getUpdates", offset=ups[-1]["update_id"] + 1)  # 처리한 입력 확인(삭제)
+    if new:
+        tg("getUpdates", offset=new[-1]["update_id"] + 1)  # 처리한 입력 확인(삭제) — 미뤄 다시 본 입력(admq)은 이미 확인됨
 
 
 GOLD_N, GOLD_WOW = (3, 5), "와우 회원가 · 다음 날 아침 7시까지"  # OO: 목표 3~5개(3개 밑 = 고른 것 0처럼 — 다음 실행 1번 더, 그다음 JJ 꾸준템 글) · 골드박스 가격 = 와우할인
@@ -6577,6 +6591,9 @@ def toss_wait(seen):
     """10/18 진우 '토스 딜인데 쉐어링크를 못 찾으면 뽐뿌 링크로 올리지 말고': main이 tw_로 보관한 토스 커뮤니티 딜을 실행마다 다시 찾아(toss_match) 찾으면 그때 게시.
     TOSS_WAIT(2시간) 지나도 없으면 진우에게 링크 요청 1번(toss_ask) -> 답장 오면 publish_approved가 게시. 답이 없으면 3일 뒤 seen 정리로 끝."""
     ws = [k for k, v in seen.items() if k.startswith("tw_") and not v.get("ask")]
+    ak = [v["t"] for k, v in seen.items() if k.startswith("tw_") and isinstance(v, dict) and (v.get("ask") or -1) != -1]
+    if ak:  # 12/4 운영: '🔗 토스 링크 필요' 보내고 진우 답 기다리는 커뮤니티 토스 딜(3일 지나면 seen 정리로 끝)
+        print("toss ask 답 기다림", len(ak), "개 · 오늘(KST)", sum(time.strftime("%Y-%m-%d", time.gmtime(t + 9 * 3600)) == time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600)) for t in ak), "개")
     if not ws:
         return
     items = None

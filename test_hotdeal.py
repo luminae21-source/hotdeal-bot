@@ -45,7 +45,7 @@ jit0, H.IG_JIT2 = H.IG_JIT2, False
 rv20, H.REEL_V2 = H.REEL_V2, False  # 11/18 릴스 v2 장(켬) = 9-207에서만 — 예전 셀프체크 = 지금 장
 dcc0, H.DAYCARD_CHAR = H.DAYCARD_CHAR, False  # 11/18 하루 모음 캐릭터 카드 = 9-212에서만 — 예전 셀프체크 = 글자 카드 그대로
 dsl0, nl0, dtx0, H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT = H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT, {}, {}, False  # 12/3 Threads 하루 모음 새벽·점심·링크 없는 비교 글·#일상 글만 = 9-218·9-219·9-220에서만 — 예전 셀프체크 = 밤 모음만·글만은 돌려보냄
-tprod0, H.TOSS_PROD = H.TOSS_PROD, True  # 12/4 진우: 토스 상품 조회 API 끔(배포 기본 False) — 아래 시험들은 켠 상태 로직 · 끈 상태는 9-221
+tprod0, H.TOSS_PROD = H.TOSS_PROD, True; __import__("build_site").TOSS_PROD = True  # 12/4 진우: 토스 상품 조회 API 끔(배포 기본 False) — 아래 시험들은 켠 상태 로직 · 끈 상태는 9-221·9-222
 ram0, H.REEL_AM = H.REEL_AM, False  # 11/18 08시 릴스(하루 릴스 3개 · 핀 = 올라갈 때 · 릴스끼리 2시간) = 9-207에서만 — 예전 셀프체크 = 2개 그대로
 svol0, H.STEADY_VOL0 = H.STEADY_VOL0, 0  # 11/17 꾸준템 회차 기록 없음 = 1(실제) — 예전 셀프체크는 01부터 · 9-204에서 1
 sc0, H.SEEN_COLD = H.SEEN_COLD, True  # 예전 셀프체크는 seen.json 없이도 실행 — 캐시 못 받으면 건너뛰기(10/23)는 맨 아래 9-42에서
@@ -16191,3 +16191,44 @@ assert '"toss api"' in inspect.getsource(H.main) and "tc=collections.Counter()" 
 (H.TOSS_PROD, H.http, H.alert, H.RUN["tdeny"], H.RUN["tc"]) = sv221
 os.remove(H.TOSS_TOKEN) if tok221 is None else open(H.TOSS_TOKEN, "w").write(tok221)
 print("9-221 OK")
+
+# 9-222 (12/4 운영 a·b): 진우 토스 링크 새 글 = 채널에서도 쿠팡 글과 15분(미뤘다 다음 실행) · 상품 API 끈 동안 진우 토스 진열 = 올린 날만 · 링크 요청 답 기다림 로그
+import contextlib
+sv222 = (H.tg, H.admin_deal, H.toss_post, H.RUN.get("tgmall"), time.time, S0.TOSS_PROD, H.TOSS_GAP)
+H.TOSS_GAP = 15 * 60  # 맨 위 셀프체크 기본 0 -> 실제 값
+c222, d222, up222 = [], [], []
+H.tg = lambda method, **kw: c222.append((method, kw)) or (list(up222) if method == "getUpdates" and "allowed_updates" in kw else {"message_id": 77})
+H.admin_deal = lambda lines, link, mid, seen=None: d222.append((lines, link, mid)) or True
+H.RUN["tgmall"] = {}
+now222 = TK("2026-12-04 12:00"); time.time = lambda: now222
+msg222 = {"message_id": 31, "from": {"id": H.ADMIN}, "text": "[토스] 제주 감귤 10kg (8,900원/무료)\n새콤달콤\nhttps://toss.im/_m/abc"}
+s222 = {"tgmall": {"t": now222, "cp": now222 - 5 * 60}}  # 쿠팡 채널 글 5분 전
+up222[:] = [{"update_id": 500, "message": msg222}]
+H.publish_approved(s222)
+w222 = [kw for m, kw in c222 if m == "sendMessage" and kw.get("text", "").startswith("⏳")]
+assert not d222 and len(w222) == 1 and "약 11분" in w222[0]["text"] and len(s222["admq"]["q"]) == 1, (d222, w222)  # 15분 - 5분 = 10분 남음 -> 미룸 + 진우에게 1번
+assert ("getUpdates", {"offset": 501}) in c222  # 텔레그램 입력은 확인(지움) — 다시 볼 건 seen에
+up222[:] = []; c222.clear(); time.time = lambda: now222 + 5 * 60; H.publish_approved(s222)  # 아직 15분 안(10분 지남)
+assert not d222 and not [1 for m, kw in c222 if m == "sendMessage"] and len(s222["admq"]["q"]) == 1 and not [1 for m, kw in c222 if m == "getUpdates" and "offset" in kw]  # 또 미룸 · 안내는 1번만
+c222.clear(); time.time = lambda: now222 + 11 * 60; H.publish_approved(s222)  # 16분 지남 = 올림
+assert d222 == [(["[토스] 제주 감귤 10kg (8,900원/무료)", "새콤달콤"], "https://toss.im/_m/abc", 31)] and "admq" not in s222, d222
+d222.clear(); s222b = {"tgmall": {"t": now222, "cp": now222 - 20 * 60}}; time.time = lambda: now222; up222[:] = [{"update_id": 502, "message": {**msg222, "message_id": 32}}]
+H.publish_approved(s222b); assert len(d222) == 1 and "admq" not in s222b  # 쿠팡 글 20분 전 = 바로
+d222.clear(); s222c = {"tgmall": {"t": now222, "cp": now222 - 60}}; up222[:] = [{"update_id": 503, "message": {**msg222, "message_id": 33, "text": "[쿠팡] 감귤 (8,900원)\nhttps://link.coupang.com/a/x1"}}]
+H.publish_approved(s222c); assert len(d222) == 1 and "admq" not in s222c  # 쿠팡 링크 = 그대로
+tp222 = []; H.toss_post = lambda w, link, seen=None: tp222.append(link)
+s222d = {"tgmall": {"t": now222, "cp": now222 - 60}, "tw_9": {"t": now222 - 3600, "ask": 44, "d": {"title": "t", "url": "u"}, "p": {}}}
+up222[:] = [{"update_id": 504, "message": {"message_id": 34, "from": {"id": H.ADMIN}, "text": "https://toss.im/_m/zz", "reply_to_message": {"message_id": 44}}}]
+H.publish_approved(s222d); assert not tp222 and "tw_9" in s222d and len(s222d["admq"]["q"]) == 1  # 링크 요청 답장도 15분 지킴(요청은 그대로)
+up222[:] = []; time.time = lambda: now222 + 15 * 60; H.publish_approved(s222d); assert tp222 == ["https://toss.im/_m/zz"] and "tw_9" not in s222d
+today222 = "2026-12-04"; p222 = {"t": f"{today222} 09:00", "text": "🔥 [토스] 제주 감귤 10kg (8,900원)", "url": "https://toss.im/_m/abc", "own": 1}
+S0.TOSS_PROD = False
+assert S0.shelf(p222, {}, today222) is not None and S0.shelf({**p222, "t": "2026-12-03 23:50", "st": "hot"}, {}, today222) is None  # 올린 날만 · 다음 날 = 목록에서 내림(own_end 안 돎)
+assert S0.shelf({**p222, "url": "https://link.coupang.com/a/x1", "t": "2026-12-03 09:00", "text": "🔥 [쿠팡] 감귤 (8,900원)"}, {}, today222) is not None  # 쿠팡 진열은 그대로
+S0.TOSS_PROD = True; assert S0.shelf({**p222, "t": "2026-12-03 23:50", "st": "hot"}, {}, today222) is not None  # 켜면 원래대로(own_end 상태)
+time.time = lambda: now222
+with contextlib.redirect_stdout(io.StringIO()) as o222:
+    H.toss_wait({"tw_a": {"t": now222 - 3600, "ask": 5}, "tw_b": {"t": now222 - 2 * 86400, "ask": 6}, "tw_c": {"t": now222, "ask": -1}})
+assert "toss ask 답 기다림 2 개 · 오늘(KST) 1 개" in o222.getvalue(), o222.getvalue()
+(H.tg, H.admin_deal, H.toss_post, H.RUN["tgmall"], time.time, S0.TOSS_PROD, H.TOSS_GAP) = sv222
+print("9-222 OK")
