@@ -10852,7 +10852,7 @@ H.toss_deals({}); H.toss_deals({}, "beauty")  # 회차 쉼(lambda로 불려도)
 src106 = inspect.getsource(H.main)
 assert 'if RUN.get("tstop") and step in (toss_shelf, toss_site_preview, toss_ideas, toss_wait, toss_relink, toss_picks, toss_solo, toss_soldout, toss_takedown, toss_fix_channel, toss_reopen, toss_stock, toss_roster):' in src106
 assert inspect.getsource(H.threads_deals).count("not tdead(") == 5 and "not tdead(" in inspect.getsource(H.top_deals) and inspect.getsource(H.top_deals).count("not tdead(") == 2
-assert all("not tdead(" in inspect.getsource(fn) for fn in (H.pick_post, H.pair_post, H.nn_bundle, H.steady_list)) and 'HAS_TOSS and not RUN.get("tstop") and (last > tg_t' in inspect.getsource(H.cp_fill)
+assert all("not tdead(" in inspect.getsource(fn) for fn in (H.pick_post, H.pair_post, H.nn_bundle, H.steady_list)) and 'HAS_TOSS and TOSS_PROD and not RUN.get("tstop") and (last > tg_t' in inspect.getsource(H.cp_fill)  # 12/4 토스 상품 조회 끔 = 번갈기 X(9-223)
 assert 'if not RUN.get("tstop"):  # CCC: 점검 중엔 사이트 꾸준템 쪽' in inspect.getsource(H.steady_list) and "tstop" not in inspect.getsource(S)  # 사이트 = 그대로
 # 예약: 점검 중 토스 예약 = 안 올림(기록만) · 미리보기 = 예약 시각이 점검 안이면 토스 X(10/29 22시 미리보기에 10/30 0시 뒤 토스 X)
 sent106 = []
@@ -12385,7 +12385,8 @@ assert tb132[-1][0] == "toss13.5" and sum(x in bt132 for x in ("메디힐", "메
 assert len(st132["thtl"]["h"][-1][1]) == len(re.findall(r"^[1-7]️⃣ ", bt132, re.M)) >= 3  # 나간 상품 = 72시간 회전 기록
 (H.toss, H.toss_link, H.ai_pick, H.HAS_TOSS, H.TOSS_BEST_HOURS, H.TOSS_TH_BEST, H.TH_TOSS_KINDS, H.TOSS_TH_LIST, H.TOSS_GAP, H.TOSS_PAUSE, H.rv_fields) = sv132t
 # (5) 개별 🔥 핫딜·꾸준템 회차·토스 개별 글 = 다양성 규칙과 상관없음(묶음에 무엇을 담느냐만)
-assert all("TH_DIVERSE" not in inspect.getsource(f) for f in (H.threads_deals, H.steady_list, H.toss_solo, H.post_or_draft, H.th_solo, H.cp_mix)) and "TH_DIVERSE" in inspect.getsource(H.toss_deals)
+assert all("TH_DIVERSE" not in inspect.getsource(f) for f in (H.threads_deals, H.steady_list, H.toss_solo, H.post_or_draft, H.th_solo)) and "TH_DIVERSE" in inspect.getsource(H.toss_deals)
+assert "rot = set() if TOSS_PROD or not TH_DIVERSE else" in inspect.getsource(H.cp_mix)  # 12/4 쿠팡 모음 = 토스 상품 조회 끈 동안(회차 6번)만 72시간 회전(9-223) · 켜면 예전 그대로
 (time.time, H.tg, H.th_bundle, H.POSTS, H.EVENTS, H.ai_json, tk132, H.TH_DIVERSE, H.TH_LIST_TOSS, H.alert, H.season_adj) = sv132
 H.E.pop("THREADS_TOKEN", None) if tk132 is None else H.E.update(THREADS_TOKEN=tk132)
 os.chdir(cwd132)
@@ -16232,3 +16233,41 @@ with contextlib.redirect_stdout(io.StringIO()) as o222:
 assert "toss ask 답 기다림 2 개 · 오늘(KST) 1 개" in o222.getvalue(), o222.getvalue()
 (H.tg, H.admin_deal, H.toss_post, H.RUN["tgmall"], time.time, S0.TOSS_PROD, H.TOSS_GAP) = sv222
 print("9-222 OK")
+# 9-223 (12/4 운영 — 진우 '쉐어링크 잠정 중단이면 다른 상품 계속'): 토스 상품 조회 끔(TOSS_PROD False) 동안 토스 빈 칸 = 이미 있는 쿠팡 형식으로 —
+#       ① 🚀 쿠팡 상품 모음 회차 +09:00·13:30·17:10·21:20(🔥 72시간 다른 묶음 X · 힘 준 글·큐레이션 30분 = 미룸) ② cp_fill = 토스와 번갈기 X ③ toss_solo 안 돎(빈틈 기록 X) · 켜면(True) 원래대로
+sv223 = (H.th_bundle, H.tg, H.season_adj, time.time, H.POSTS, H.EVENTS, H.HAS_TOSS, H.TOSS_PROD, H.E.get("THREADS_TOKEN")); H.E["THREADS_TOKEN"] = "tk"; d223, cwd223 = tempfile.mkdtemp(), os.getcwd(); os.chdir(d223)
+tb223, tg223 = [], []
+H.th_bundle = lambda seen, kind, text, link=None, image=None, topic=None: tb223.append((kind, text, link)) or {"id": "T"}
+H.tg = lambda method, **p: tg223.append(p) or {"message_id": len(tg223), "text": p.get("text", ""), "entities": []}; H.season_adj = lambda n, ctx=None: 0
+H.POSTS, H.EVENTS = "posts223.json", "events223.json"
+P223 = [sh90(n, k) for k, n in enumerate(("코멧 화장지 30롤", "농심 신라면 멀티팩", "리큐 세탁세제 3L", "코멧 고무장갑 3켤레", "오리온 과자 선물세트", "코멧 핫팩 30개", "맥심 커피믹스 100T", "탐사 양말 10켤레"))][::-1]
+json.dump(P223, open("posts223.json", "w"), ensure_ascii=False)
+H.TOSS_PROD = True
+assert H.cp_mix_at() == H.CP_MIX_AT == ("12:30", "19:30")  # 켬 = 원래 2번
+time.time = lambda: TK("2026-12-04 09:05"); s223 = {}; H.cp_mix(s223); assert not tg223 and not s223  # 켬 = 09시 회차 없음
+H.TOSS_PROD, dv223 = False, H.TH_DIVERSE; H.TH_DIVERSE = True  # 72시간 회전 = 실제 값(헤더는 False)
+assert H.cp_mix_at() == ("09:00", "12:30", "13:30", "17:10", "19:30", "21:20")
+json.dump([{"at": "2026-12-04 09:20", "power": 1, "urls": []}], open("events223.json", "w")); o223 = io.StringIO()
+with contextlib.redirect_stdout(o223): H.cp_mix(s223)
+assert not tg223 and "cp_mix 미룸" in o223.getvalue() and not [k for k in s223 if k.startswith("cpmix_")]  # 힘 준 글 20분 전 = 미룸
+os.remove("events223.json"); time.time = lambda: TK("2026-12-04 09:55"); o223 = io.StringIO()
+with contextlib.redirect_stdout(o223): H.cp_mix(s223)
+u223 = s223["cpmix"]["h"][-1][1]
+assert len(tg223) == 1 and "cpmix_20261204_0900" in s223 and len(u223) == 5 and tb223[-1][0] == "cpmix" and "cp_mix 09:00 5개" in o223.getvalue(), o223.getvalue()  # 채널 + Threads 같은 틀
+time.time = lambda: TK("2026-12-05 10:00"); o223 = io.StringIO()  # 다음 날(24시간 지남): 🔥 = 72시간 안 묶음 상품 X → 남은 🔥 3개
+with contextlib.redirect_stdout(o223): H.cp_mix(s223)
+u223b = s223["cpmix"]["h"][-1][1]
+assert len(tg223) == 2 and not set(u223) & set(u223b) and len(u223b) == 3, (u223, u223b, o223.getvalue())
+H.TOSS_PROD = True; s223c = {"cpmix": {"t": 1, "h": [[TK("2026-12-04 09:55"), u223]]}}; time.time = lambda: TK("2026-12-05 12:35")
+H.cp_mix(s223c); assert len(tg223) == 3 and set(u223) & set(s223c["cpmix"]["h"][-1][1])  # 켬 = 24시간 규칙 그대로(어제 상품 다시 OK)
+# ② cp_fill: 끔 = 토스 차례 안 기다림 · 켬 = 그대로 기다림 ③ toss_solo: 끔 = 빈틈 기록 X
+H.HAS_TOSS, now223, sh223, cl223 = True, TK("2026-12-04 15:00"), H.TOSS_SOLO_HOURS, H.RUN["ch_last"]; H.TOSS_SOLO_HOURS, H.RUN["ch_last"] = range(24), 0; time.time = lambda: now223  # 헤더 = () · 앞 시험의 채널 시각 X
+P223[0].update(chkt="2026-12-04 14:00", now="5,900원"); json.dump(P223, open("posts223.json", "w"), ensure_ascii=False)
+s223d = {"tgap": {"t": now223 - 7200}, "cpfill": {"t": now223 - 3600}}; H.cp_fill(s223d); assert s223d["cpfill"]["t"] == now223 - 3600 and len(tg223) == 3  # 켬 = 토스 차례 기다림(원래대로)
+H.TOSS_PROD = False; o223 = io.StringIO()
+with contextlib.redirect_stdout(o223): H.cp_fill(s223d)
+assert s223d["cpfill"]["t"] == now223 and len(tg223) == 4 and tg223[-1]["text"].startswith(H.ad_head(H.DISCLOSURE, "")[:8]) and "cp fill:" in o223.getvalue(), o223.getvalue()
+s223e = {}; H.toss_solo(s223e); assert s223e == {}  # 끔 = 안 돎(tgap X)
+assert "후보 없음\" + (\" -> 토스\" if TOSS_PROD else" in inspect.getsource(H.cp_fill)
+(H.th_bundle, H.tg, H.season_adj, time.time, H.POSTS, H.EVENTS, H.HAS_TOSS, H.TOSS_PROD, tk223) = sv223; H.E.pop("THREADS_TOKEN", None) if tk223 is None else H.E.update(THREADS_TOKEN=tk223); os.chdir(cwd223); H.TH_DIVERSE, H.TOSS_SOLO_HOURS, H.RUN["ch_last"] = dv223, sh223, cl223
+print("9-223 OK")

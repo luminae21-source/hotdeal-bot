@@ -1712,7 +1712,7 @@ def toss_gap(seen, now, toss=True):
     m = {k: max(seen.get("thmall", {}).get(k, 0), RUN.get("thmall", {}).get(k, 0)) for k in ("toss", "cp")}
     wait = m["cp" if toss else "toss"] + TOSS_GAP - now
     if toss:
-        ats = [f"{h:02d}:00" for h in {*TOP_HOURS, TH_DAWN_LIST}] + [NN_AT, *CP_MIX_AT, STEADY_AT, PICK_TH_AT, f"{PREVIEW_HOUR:02d}:{PREVIEW_MIN:02d}"]
+        ats = [f"{h:02d}:00" for h in {*TOP_HOURS, TH_DAWN_LIST}] + [NN_AT, *cp_mix_at(), STEADY_AT, PICK_TH_AT, f"{PREVIEW_HOUR:02d}:{PREVIEW_MIN:02d}"]
         evs = [e["at"] for e in ev_list(EVENTS) if isinstance(e, dict) and e.get("curation") and isinstance(e.get("at"), str) and urllib.parse.urlsplit(str(e.get("link") or "")).netloc not in TOSS_HOSTS]
         for d in (0, 86400):
             day = time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600 + d))
@@ -4703,6 +4703,8 @@ def steady_list(seen):
 
 
 CP_MIX_AT, CP_MIX_N, CP_MIX_LATE, CP_MIX_GAP = ("12:30", "19:30"), 5, 3, 15 * 60  # MM(10/26 Cowork — 진우 '링크만 보면 살 만한 상품이 너무 적다'·'쿠팡 제품도 꾸준하게'): 하루 2번 · 5개 · 회차 3시간 안에만 · 개별 글·TOP 리스트 15분 안 = 다음 실행(15분 뒤)
+CP_MIX_AT_OFF = ("09:00", "13:30", "17:10", "21:20")  # 12/4 운영(진우 '쉐어링크 잠정 중단이면 다른 상품 계속'): 토스 상품 조회 끔(TOSS_PROD False) 동안 = 하루특가 9·13·17·20시 · Threads 토스 리스트 13:30·17:10·21:20 칸을 🚀 쿠팡 상품 모음으로(10시대·18:45·22:20 = 픽·큐레이션·미리보기와 30분 안 — 빈 칸) · 켜면 원래대로
+cp_mix_at = lambda: CP_MIX_AT if TOSS_PROD else tuple(sorted(CP_MIX_AT + CP_MIX_AT_OFF))
 
 
 def cp_mix(seen):
@@ -4713,21 +4715,22 @@ def cp_mix(seen):
     now = time.time()
     kst = time.gmtime(now + 9 * 3600)
     hm = time.strftime("%H:%M", kst)
-    at = [a for a in CP_MIX_AT if a <= hm < f"{int(a[:2]) + CP_MIX_LATE:02d}{a[2:]}"]
+    at = [a for a in cp_mix_at() if a <= hm < f"{int(a[:2]) + CP_MIX_LATE:02d}{a[2:]}"]
     key = time.strftime("cpmix_%Y%m%d_", kst) + (at[-1].replace(":", "") if at else "")
     if not at or key in seen:
         return
-    if busy(seen, cap=False) or now - max(th_day(seen, now)["last"], seen.get("thlist", {}).get("t", 0)) < CP_MIX_GAP:  # 45분 개별 글·12·15·18시 TOP 리스트와 같은 때 = 15분 뒤로
+    if busy(seen, cap=False) or now - max(th_day(seen, now)["last"], seen.get("thlist", {}).get("t", 0)) < CP_MIX_GAP or not TOSS_PROD and cur_near(now):  # 토스 끔 = 힘 준 글·큐레이션 30분도(TH_DS_GAP) · 45분 개별 글·12·15·18시 TOP 리스트와 같은 때 = 15분 뒤로
         print("cp_mix 미룸(개별 글·리스트·묶음 글 15분 안)")
         return
     seen[key] = now
     posts = load(POSTS, [])
-    hist = [h for h in seen.get("cpmix", {}).get("h", []) if now - h[0] < 86400]
+    hist = [h for h in seen.get("cpmix", {}).get("h", []) if now - h[0] < TH_ROT_H * 3600]
     old = {u for h in hist + seen.get("thlist", {}).get("h", []) if now - h[0] < 86400 for u in h[1]}
+    rot = set() if TOSS_PROD or not TH_DIVERSE else {u for h in hist + seen.get("thlist", {}).get("h", []) if now - h[0] < TH_ROT_H * 3600 for u in h[1]}  # 토스 끔(회차 늘어남) = 🔥 72시간 다른 묶음 X(TH_DIVERSE — 👍 꾸준템은 24시간 그대로)
     pick = []
     for (i, _, pr, un, rv), mk in [(x, "") for x in cp_shelf(posts, kst, False)] + [(x, "👍 ") for x in cp_shelf(posts, kst, True)]:
         p, nm, c = posts[i], short_name(title_of(posts[i]["text"])), cat_of(posts[i])
-        if p["url"] not in old and not any(p["url"] == q["url"] or c and c == cat_of(q) or same_kind(nm, n) for q, n, *_ in pick):
+        if p["url"] not in old and not (not mk and p["url"] in rot) and not any(p["url"] == q["url"] or c and c == cat_of(q) or same_kind(nm, n) for q, n, *_ in pick):
             pick.append((p, nm, pr, un, rv, mk))
     pick = pick[:CP_MIX_N]
     if len(pick) < 3:
@@ -5398,7 +5401,7 @@ def day_posts(seen):
     posts, evs, cut = load(POSTS, []), ev_list(), now - DAY_REUSE_H * 3600
     st["u"] = {ch: {u: t for u, t in st.get("u", {}).get(ch, {}).items() if t > cut} for ch in ("th", "ig")}
     taken = {e.get("at") for e in evs if isinstance(e, dict) and e.get("curation")}
-    fixed = [kst_ts(f"{today} {a}") for a in [f"{h:02d}:00" for h in {*TOP_HOURS, TH_DAWN_LIST}] + [NN_AT, *CP_MIX_AT, STEADY_AT, PICK_TH_AT, *NSET_SLOTS, f"{PREVIEW_HOUR:02d}:{PREVIEW_MIN:02d}"]] + [kst_ts(a) for a in taken if str(a)[:10] == today]
+    fixed = [kst_ts(f"{today} {a}") for a in [f"{h:02d}:00" for h in {*TOP_HOURS, TH_DAWN_LIST}] + [NN_AT, *cp_mix_at(), STEADY_AT, PICK_TH_AT, *NSET_SLOTS, f"{PREVIEW_HOUR:02d}:{PREVIEW_MIN:02d}"]] + [kst_ts(a) for a in taken if str(a)[:10] == today]
     ig_on = IG_H and IG_AUTO and E.get("IG_TOKEN") and E.get("IG_USER_ID")
     for d, n in days:
         name, rnd = d["name"].strip(), random.Random(f"{today}{d['name']}")
@@ -7100,7 +7103,7 @@ def cp_fill(seen):
     now = time.time()
     kst = time.gmtime(now + 9 * 3600)
     last, tg_t = seen.get("cpfill", {}).get("t", 0), seen.get("tgap", {}).get("t", 0)
-    if not TOSS_GAP_MIN or kst.tm_hour not in TOSS_SOLO_HOURS or HAS_TOSS and not RUN.get("tstop") and (last > tg_t or time.strftime("tsolo_%Y%m%d_%H", kst) not in seen) \
+    if not TOSS_GAP_MIN or kst.tm_hour not in TOSS_SOLO_HOURS or HAS_TOSS and TOSS_PROD and not RUN.get("tstop") and (last > tg_t or time.strftime("tsolo_%Y%m%d_%H", kst) not in seen) \
             or (now - max(ch_last(seen), tg_t, last)) // 60 <= (TOSS_GAP_NIGHT if kst.tm_hour < 8 else TOSS_GAP_MIN):
         return
     evs = load(EVENTS, [])
@@ -7111,13 +7114,13 @@ def cp_fill(seen):
     chan = {p.get("url") for p in posts if p.get("mid")}
     block = {x["url"] for e in evs if re.match(AT_RX, e.get("at", "")) and abs(kst_ts(e["at"]) - now) < CPRE_DAYS * 86400
              for x in [e] + (e["items"] if e.get("list") and isinstance(e.get("items"), list) else []) if isinstance(x, dict) and x.get("url")}  # 앞뒤 3일 예약(행사 목록 글 상품도 — cp_repost처럼)
-    block |= {u for h in seen.get("cpmix", {}).get("h", []) for u in h[1]} | set(seen.get("goldst", {}).get("u", {}))  # 묶음 글(🚀 쿠팡 상품 모음 24시간·꾸준템 글 3일)에 나간 상품 = posts.json엔 안 남음(리뷰)
+    block |= {u for h in seen.get("cpmix", {}).get("h", []) if time.time() - h[0] < 86400 for u in h[1]} | set(seen.get("goldst", {}).get("u", {}))  # 묶음 글(🚀 쿠팡 상품 모음 24시간·꾸준템 글 3일)에 나간 상품 = posts.json엔 안 남음(리뷰)
     cpid = {ev.get(u, {}).get("pid") for u in chan | block} - {None}  # 같은 상품 다른 파트너스 링크(채널 글·예약·묶음 글)도
     fresh_at = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - CPRE_FRESH))
     i, name, _, unit, rv = next((x for x in cp_shelf(posts, kst, False) if (u := posts[x[0]]["url"]) not in chan and u not in block and ev.get(u, {}).get("pid") not in cpid
                                  and posts[x[0]].get("now") and posts[x[0]].get("chkt", "") >= fresh_at), (None,) * 5)
     if i is None:
-        print("cp fill: 후보 없음 -> 토스")
+        print("cp fill: 후보 없음" + (" -> 토스" if TOSS_PROD else " — 빈 칸(토스 상품 조회 끔)"))
         return
     p, rocket = posts[i], seen.get("cpq", {}).get("r", {}).get(posts[i]["url"]) is True
     body = mall_body("coupang", mall_src("coupang", plain_of(p["text"])), "🔥", name, f"{p['now']} ({p['chk']} 확인)", [esc(unit), esc(rv), "⚠️ 결제 전 최종가 확인"], rocket)
@@ -7137,7 +7140,7 @@ def toss_solo(seen):
     사이트·posts.json X(API 범위). 묶음 회차는 tb_로 이 상품을 뺌."""
     now, kst = time.time(), time.gmtime(time.time() + 9 * 3600)
     h, key, today = kst.tm_hour, time.strftime("tsolo_%Y%m%d_%H", kst), time.strftime("%Y-%m-%d", kst)
-    if not HAS_TOSS or h not in TOSS_SOLO_HOURS:
+    if not HAS_TOSS or not TOSS_PROD or h not in TOSS_SOLO_HOURS:  # 12/4 토스 상품 조회 끔 = 안 돎(빈틈 기록 tgap X — 그 빈틈은 cp_fill)
         return
     gap = TOSS_GAP_MIN and int(now - max(ch_last(seen), seen.get("tgap", {}).get("t", 0))) // 60
     gap = gap if gap > (TOSS_GAP_NIGHT if h < 8 else TOSS_GAP_MIN) else 0
