@@ -5617,7 +5617,7 @@ s39 = {}; assert [tp39("휴지 30롤") for _ in range(5)] == ["생필품"] * 3 +
 s39 = {}; assert [H.th_topic(s39) for _ in range(5)] == ["핫딜"] * 3 + ["특가", "핫딜"] and len(s39["thtopic"]["l"]) == 5
 s39 = {"thtopic": {"t": 1, "l": ["가전"] * 12}}; tp39("휴지"); assert len(s39["thtopic"]["l"]) == 10  # 최근 10개만
 src39 = inspect.getsource
-assert 'th_post(E.get("THREADS_TOKEN"), text, link, image, th_topic(seen, base=topic), **({"alt": alt} if alt else {}))' in src39(H.th_bundle) and 'th_topic(seen, base=seen[k].get("topic")))' in src39(H.th_retry) and "th_topic(seen))" in src39(H.poll_post)
+assert 'th_post(E.get("THREADS_TOKEN"), text, link, image, th_topic(seen, base=th_tag(topic)), **({"alt": alt} if alt else {}))' in src39(H.th_bundle) and 'th_topic(seen, base=th_tag(seen[k].get("topic"))))' in src39(H.th_retry) and "th_topic(seen))" in src39(H.poll_post)
 assert 'tag=th_topic(seen, base="일상")' in src39(H.daily_post) and "th_topic(seen, text, cat=cat)" in src39(H.th_deal) and "link, topic)" in src39(H.th_deal) and '"topic_tag": tag' in src39(H.th_text) and '"topic_tag": tag' in src39(H.th_poll)
 assert H.th_topic({}, "🔥 [쿠팡] Apple 2026 에어팟 5 (199,000원)", cat="digital") == "가전" and H.th_topic({}, "🔥 [쿠팡] Apple 2026 에어팟 5 (199,000원)") == "핫딜"  # 리뷰: 글 cat(Claude)도 = 사이트 품목 칸
 assert H.th_topic({}, f"{H.TOSS_NOTE}\n\n💙 토스 특가 🔥\n애터미 비비크림 40ml\n9,900원") == "화장품" and H.th_topic({}, "🔥 [쿠팡] 햇반 24개", cat="beauty") == "장보기"  # 칸 없음 -> 화장품 낱말 · 제목 칸이 먼저(사이트와 같게)
@@ -11144,12 +11144,14 @@ S111, d111 = __import__("build_site"), tempfile.mkdtemp()
 S111.build([{"t": "2026-10-30 08:00", "text": "🔥 [쿠팡] 맥심 모카골드 커피믹스 400개입 (49,900원)\n\n싸요", "url": "https://link.coupang.com/a/cf"}], d111)
 rd111 = lambda p: open(f"{d111}/{p}index.html").read()
 pk111, pe111, h111, en111, sm111 = rd111("privacy/"), rd111("en/privacy/"), rd111(""), rd111("en/"), open(f"{d111}/sitemap.xml").read()
-assert all(w in pk111 for w in ("<h1", "개인정보처리방침", "시행일 2026-11-01", "회원가입", "GoatCounter", "쿠팡 파트너스", "토스쇼핑", "네이버", "올리브영", "Rakuten", "FlexOffers", "t.me/hotdeal_pick", 'hreflang="en" href="https://hotdealpick.kr/en/privacy/"')) and "이메일" not in pk111.split("문의")[-1]
-assert all(w in pe111 for w in ('<html lang="en">', "Privacy policy", "Effective 2026-11-01", "sign-up", "GoatCounter", "Coupang Partners", "Olive Young", "Rakuten Advertising", "FlexOffers", "@hotdeal_pick", 'hreflang="ko" href="https://hotdealpick.kr/privacy/"'))
-assert all(f'<a href="{S111.BASE}privacy/">개인정보처리방침</a>' in x for x in (h111, rd111("c/coffee/"), pk111)) and f'<a href="{S111.BASE}en/privacy/">Privacy policy</a>' in en111  # 맨 아래 링크
+assert all(w in pk111 for w in ("<h1", "개인정보처리방침", "시행일 2026-12-04", "회원가입", "GoatCounter", "쿠팡 파트너스", "토스쇼핑", "네이버", "올리브영", "Rakuten", "FlexOffers", "t.me/hotdeal_pick", 'hreflang="en" href="https://hotdealpick.kr/en/privacy/"')) and "이메일" not in pk111.split("문의")[-1]
+assert all(w in pe111 for w in ('<html lang="en">', "Privacy policy", "Effective 2026-12-04", "sign-up", "GoatCounter", "Coupang Partners", "Olive Young", "Rakuten Advertising", "FlexOffers", "@hotdeal_pick", 'hreflang="ko" href="https://hotdealpick.kr/privacy/"'))
+assert all(f'<a href="{S111.BASE}privacy/">개인정보처리방침</a>' in x for x in (h111, rd111("c/coffee/"), pk111)) and f'<a href="{S111.BASE}privacy/#en">Privacy policy</a>' in en111  # 맨 아래 링크(12/4 = /privacy 영어 칸)
 assert '<link rel="alternate" hreflang="en" href="https://hotdealpick.kr/en/">' in h111 and '<link rel="alternate" hreflang="ko" href="https://hotdealpick.kr/">' in en111 and '<html lang="en">' in en111  # hreflang ko↔en
 assert all(f"<loc>{S111.BASE}{p}</loc><lastmod>" in sm111 for p in ("privacy/", "en/privacy/", "en/")) and "noindex" not in en111 + pe111  # /en 인덱스 O
 assert S111.EN_INTRO in en111 and "<ul>" not in en111 and "affiliate" not in en111 and S111.EN_AFF is False  # items.json 없음 = 소개만
+assert en111.index('<p class="dis">Ad · We may earn a commission from links on this site.</p>') < en111.index("<h1") < en111.index("<p>Affiliate links coming soon.</p>") and "This page contains" not in en111  # 12/4 광고 표시·coming soon
+assert '<div id="en" lang="en"><h1 class="h">Privacy policy</h1>' in pk111 and pk111.count("GoatCounter") >= 2 and "Effective 2026-12-04" in pk111 and "sessionStorage" in pk111 and "배너 클릭" in pk111 and "banners" in pk111  # 12/4 /privacy = 한국어 + 영어
 json.dump({"slug": "toner-per-ml", "title": "Toners by price per ml", "intro": "Cheapest toners per ml", "items": [
     {"name": "Toner A", "size": "500ml", "price_usd": 25, "per_ml": 0.05, "img": "https://img.example/a.jpg", "us_url": "https://us.example/a", "global_url": "https://gl.example/a", "checked": "2026-10-30T10:00"},
     {"name": "Toner B <x>", "size": "150ml", "price_usd": "18.00", "per_ml": "0.12", "img": "http://img.example/b.jpg", "global_url": "https://gl.example/b", "checked": "2026-10-29"},
@@ -11163,7 +11165,7 @@ assert f'<a href="{S111.BASE}en/toner-per-ml/">Toners by price per ml</a>' in en
 S111.EN_AFF = True
 S111.en_pages(d111, "2026-10-31")
 sl111, en111 = rd111("en/toner-per-ml/"), rd111("en/")
-assert sl111.count("This page contains affiliate links.") == 1 and "This page contains affiliate links." in en111 and "America\\/" in sl111  # 제휴 뒤 = 맨 위 문구 + 지역 버튼
+assert sl111.count("This page contains affiliate links.") == 1 and "This page contains" not in en111 and "coming soon" not in en111 and en111.count("Ad · We may earn") == 1 and "America\\/" in sl111  # 제휴 뒤 = 맨 위 문구 + 지역 버튼
 assert 'href="https://gl.example/a" data-us="https://us.example/a" data-gl="https://gl.example/a" rel="sponsored nofollow">View price</a>' in sl111 and 'data-us="https://gl.example/b" data-gl="https://gl.example/b"' in sl111 and sl111.count('class="go"') == 2
 S111.EN_AFF = False
 for b111 in ("[]", "{", '{"slug": "Bad Slug", "title": "x", "items": []}'):

@@ -2550,9 +2550,10 @@ def clips_page(out):
     return page(f"네이버 클립 · {TITLE}", body + js_copy, "진우용 네이버 클립 영상·문구", noindex=True, head=css)
 
 
-EN_AFF, PRIVACY_DATE, PRIVACY_EMAIL = False, "2026-11-01", ""  # /en 제휴 승인 뒤 True = 구매 버튼(지역별)·'This page contains affiliate links.' · 개인정보처리방침 시행일(바뀌면 고침) · 문의 이메일(진우 확인 뒤)
+EN_AFF, PRIVACY_DATE, PRIVACY_EMAIL = False, "2026-12-04", ""  # /en 제휴 승인 뒤 True = 구매 버튼(지역별)·'This page contains affiliate links.' · 개인정보처리방침 시행일(바뀌면 고침) · 문의 이메일(진우 확인 뒤)
 HREF_KO_EN = f'<link rel="alternate" hreflang="ko" href="{BASE}"><link rel="alternate" hreflang="en" href="{BASE}en/"><link rel="alternate" hreflang="x-default" href="{BASE}">'
-EN_INTRO = "K-beauty by the numbers — price per ml, set value, sale calendar"
+EN_AD = "Ad · We may earn a commission from links on this site."
+EN_INTRO = "K-beauty, compared by price per ml. Real numbers, no hype."  # 12/4 진우 OK(해외 K-뷰티 준비) — 효능 말 X
 
 
 def en_page(title, body, desc, url, alts):
@@ -2564,20 +2565,20 @@ def en_page(title, body, desc, url, alts):
 {PWA_HEAD}{THEME_JS}<link rel="stylesheet" href="/s.css{CV}">{FONT_HEAD}{gc_tag()}<style>.en li{{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}}.en li img{{width:72px;height:72px;object-fit:contain;border-radius:12px;background:#fff;flex:none}}.en li b{{display:block}}.en .pm{{color:var(--pk);font-weight:800}}.en ul{{list-style:none;margin:0;padding:0}}.en a.go{{display:inline-block;margin-top:6px;padding:7px 12px;border-radius:10px;background:var(--btn);color:var(--btnt);text-decoration:none;font-weight:700;font-size:13px}}</style></head><body><main class="en">
 <header class="hd"><div class="hr"><a class="lg" href="{BASE}en/"><img class="logo" src="/icons/logo-64.png{IV}" width="32" height="32" alt="" aria-hidden="true"><b>HotdealPick</b></a><a href="{BASE}" hreflang="ko" lang="ko" style="font-size:13px">한국어</a></div></header>
 {body}
-<footer><a href="{BASE}en/privacy/">Privacy policy</a> · <a href="{BASE}" hreflang="ko" lang="ko">한국어 사이트</a></footer></main></body></html>"""
+<footer><a href="{BASE}privacy/#en">Privacy policy</a> · <a href="{BASE}" hreflang="ko" lang="ko">한국어 사이트</a></footer></main></body></html>"""
 
 
 PRIVACY = {"ko": ("개인정보처리방침", f"시행일 {PRIVACY_DATE} · 바뀌면 이 날짜를 고쳐요", (
     ("모으는 정보", "핫딜픽은 회원가입·로그인·입력 폼이 없어서 이름·연락처·이메일 같은 개인정보를 받지 않아요."),
-    ("방문 통계", 'GoatCounter로 방문 수·페이지·유입 경로·구매 링크 클릭 수를 셉니다. GoatCounter는 쿠키를 쓰지 않는 집계 도구예요(<a href="https://www.goatcounter.com/help/privacy">GoatCounter 방침</a>).'),
-    ("이 기기에만 저장하는 것", "찜한 딜·화면 테마·화면 모양 같은 설정은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요."),
+    ("방문 통계", 'GoatCounter로 방문 수·페이지·유입 경로·구매 링크·배너 클릭 수를 셉니다. GoatCounter는 쿠키를 쓰지 않는 집계 도구예요(<a href="https://www.goatcounter.com/help/privacy">GoatCounter 방침</a>).'),
+    ("이 기기에만 저장하는 것", "찜한 딜·화면 테마·화면 모양·이미 본 글 표시 같은 설정과 기록은 이 브라우저(localStorage·sessionStorage)에만 저장되고 서버로 보내지 않아요."),
     ("제휴 링크", "쿠팡 파트너스·토스쇼핑 쉐어링크·네이버 쇼핑 커넥트·올리브영 쇼핑 큐레이터·링크프라이스 제휴 링크가 있어요. 링크를 누르면 판매처나 제휴 네트워크가 자기 쿠키로 구매를 추적할 수 있고, 그 처리는 각 판매처·네트워크의 개인정보처리방침을 따라요. 해외 제휴 네트워크(Rakuten Advertising·FlexOffers 등)를 쓰게 되면 여기에 먼저 적어요."),
     ("상품 사진", "상품 사진은 판매처(쿠팡 등) 서버에서 바로 불러와요. 사진을 불러올 때 그 서버가 일반적인 접속 정보를 받을 수 있어요."),
     ("문의", '텔레그램 <a href="https://t.me/hotdeal_pick">@hotdeal_pick</a>' + (f" · 이메일 {html.escape(PRIVACY_EMAIL)}" if PRIVACY_EMAIL else "")))),
     "en": ("Privacy policy", f"Effective {PRIVACY_DATE} · we update this date when the policy changes", (
     ("What we collect", "HotdealPick has no sign-up, log-in or input forms, so we do not collect personal information such as names, phone numbers or email addresses."),
-    ("Visit statistics", 'We count visits, pages, referrers and clicks on purchase links with GoatCounter, an analytics tool that does not use cookies (<a href="https://www.goatcounter.com/help/privacy">GoatCounter privacy</a>).'),
-    ("Stored only on your device", "Settings such as saved deals, theme and layout are kept in your browser (localStorage) and are not sent to our server."),
+    ("Visit statistics", 'We count visits, pages, referrers and clicks on purchase links and banners with GoatCounter, an analytics tool that does not use cookies (<a href="https://www.goatcounter.com/help/privacy">GoatCounter privacy</a>).'),
+    ("Stored only on your device", "Settings and markers such as saved deals, theme, layout and posts you have already seen are kept in your browser (localStorage and sessionStorage) and are not sent to our server."),
     ("Affiliate links", "Some links are affiliate links (Coupang Partners, Toss Shopping share links, Naver Shopping Connect, Olive Young Shopping Curator, LinkPrice). When you click one, the store or affiliate network may use its own cookies to track the purchase, under that store's or network's privacy policy. If we add overseas affiliate networks (such as Rakuten Advertising or FlexOffers), we will list them here first."),
     ("Product images", "Product images load directly from the store's servers (such as Coupang), which may receive standard connection information when an image loads."),
     ("Contact", 'Telegram <a href="https://t.me/hotdeal_pick">@hotdeal_pick</a>' + (f" · email {html.escape(PRIVACY_EMAIL)}" if PRIVACY_EMAIL else ""))))}
@@ -2601,7 +2602,7 @@ def en_pages(out, today):
     """/privacy/(한)·/en/privacy/(영) + /en/(소개 · items.json 쪽 목록) + /en/<slug>/(1ml당 값 싼 순 · 사진 · 'Check final price at checkout (M/D, KST)') -> 사이트맵 [(주소, 날짜)].
     구매 버튼 = EN_AFF(제휴 승인 뒤)만 — 브라우저 시간대 America/* = us_url, 아니면 global_url(하나만 있으면 그것) + 맨 위 'This page contains affiliate links.'."""
     e, pv = html.escape, {"ko": f"{BASE}privacy/", "en": f"{BASE}en/privacy/"}
-    write(out, "privacy/", page(f"개인정보처리방침 | {TITLE}", privacy_body("ko"), "핫딜픽 개인정보처리방침 — 개인정보를 받지 않아요", pv["ko"],
+    write(out, "privacy/", page(f"개인정보처리방침 | {TITLE}", privacy_body("ko") + f'<div id="en" lang="en">{privacy_body("en")}</div>', "핫딜픽 개인정보처리방침(한국어·English) — 개인정보를 받지 않아요", pv["ko"],  # 12/4 /privacy = 한국어 + 영어(해외 제휴 심사)
                                 head="".join(f'<link rel="alternate" hreflang="{k}" href="{v}">' for k, v in pv.items())))
     write(out, "en/privacy/", en_page("Privacy policy | HotdealPick", privacy_body("en"), "HotdealPick privacy policy — we do not collect personal information", pv["en"], pv))
     gs, pd = en_items(out), min(PRIVACY_DATE, today)  # 사이트맵 날짜 = 미래 X
@@ -2628,8 +2629,8 @@ def en_pages(out, today):
                                                str(g.get("intro") or g["title"]), url, {"en": url}))
         urls.append((url, max([str(x.get("checked"))[:10] for x in xs if md(x.get("checked"))] or [pd])))
     lst = "".join(f'<li><div><b><a href="{BASE}en/{g["slug"]}/">{e(str(g["title"]))}</a></b><span class="t">{e(str(g.get("intro") or ""))[:120]}</span></div></li>' for g in gs)
-    write(out, "en/", en_page(f"{EN_INTRO} | HotdealPick", note + f'<h1 class="h">{EN_INTRO}</h1><p>We compare Korean beauty products by price per ml, set value and sale dates — numbers first.</p>'
-                              + (f'<ul>{lst}</ul>' if lst else ""), EN_INTRO, alts["en"], alts))
+    write(out, "en/", en_page(f"{EN_INTRO} | HotdealPick", f'<p class="dis">{EN_AD}</p><h1 class="h">{EN_INTRO}</h1>' + ("" if aff else "<p>Affiliate links coming soon.</p>")
+                              + (f'<ul>{lst}</ul>' if lst else ""), EN_INTRO, alts["en"], alts))  # 12/4: 광고 표시 늘 맨 위 · 제휴 승인(EN_AFF) 전 = 'coming soon' · 맨 아래 /privacy/#en
     urls.append((alts["en"], max([u[1] for u in urls[2:]] or [pd])))
     return urls
 
