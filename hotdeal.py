@@ -3785,15 +3785,18 @@ def shelf_posts(seen):
     if fix or ph or pn:
         json.dump(posts, open(POSTS, "w"), ensure_ascii=False)
         print("shelf", " · ".join(x for x in (fix and f"생 주소 진열 {fix}개 -> 파트너스 링크", ph and f"사진 {ph}개 채움", pn and f"pid {pn}개 기록") if x))
-    have = {p.get("url") for p in posts if p.get("own")}
+    have = {}
+    for p in posts:
+        if p.get("own"):
+            have[p.get("url")] = max(have.get(p.get("url"), ""), p["t"])  # url -> 최근 진우 글 시각(토스 예약 = 그 날짜 이후 글만 같은 글로 봄)
     pids, n = {ev[u]["pid"] for u in have if ev.get(u, {}).get("pid")} | {p["pid"] for p in posts if p.get("own") and p.get("pid")}, 0  # 글에 남긴 pid = 링크가 바뀌어도 같은 상품(11/2)
     for e in ev_list(EVENTS):
-        if not (isinstance(e, dict) and e.get("shelf") and isinstance(e.get("url"), str) and e.get("text") and str(e.get("at", "9"))[:10 if toss_ev_ch(e) else 16] <= now[:10 if toss_ev_ch(e) else 16]) or e["url"] in have or e.get("pid") and e["pid"] in pids:  # 12/4 운영: 진우 토스 예약 = at 날짜 00시부터 사이트(채널 글은 events가 시각에 — 나가면 같은 url 카드 1개)
+        if not (isinstance(e, dict) and e.get("shelf") and isinstance(e.get("url"), str) and e.get("text") and str(e.get("at", "9"))[:10 if toss_ev_ch(e) else 16] <= now[:10 if toss_ev_ch(e) else 16]) or e["url"] in have and not (toss_ev_ch(e) and have[e["url"]][:10] < e["at"][:10]) or e.get("pid") and e["pid"] in pids:  # 12/4 운영: 진우 토스 예약 = at 날짜 00시부터 사이트(채널 글은 events가 시각에 — 나가면 같은 url 카드 1개)
             continue
         e = {**e, "deal": True}  # 진열 = 상품 글 틀(몰별 머리 줄·[광고] 첫 줄)
         t, ents = html_ents(ev_head(e) + ev_view(e)[0])
         record(t, ents, e["url"], extra={"own": 1, "shelf": 1, "tag": e.get("tag"), "img": img_of({"text": t, "url": e["url"], "img": eimg({"url": e["url"]})}), **({"pid": e["pid"]} if e.get("pid") else {})})
-        have.add(e["url"])
+        have[e["url"]] = now
         pids.add(e.get("pid") or e["url"])
         n += 1
     if n:

@@ -16380,16 +16380,20 @@ assert 'tv = set() if TOSS_PROD else {u for u, d in ev_info().items() if d.get("
 S227.TOSS_PROD = tp0227
 # hotdeal shelf_posts: 진우 토스 예약 = at 날짜 00시부터 사이트 진열(채널은 events가 시각에)
 sv227 = (time.time, H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS)
-H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS = "posts.json", "events.json", "events.json", "cp_links227.json"; json.dump([], open("posts.json", "w")); json.dump({}, open("cp_links227.json", "w"))
+old227 = [{"t": "2026-11-08 08:00", "text": "💙 토스 특가 · 옛 글 (9,400원)", "url": "https://toss.shopping/_m/D5", "own": 1, "shelf": 1}, {"t": "2026-11-08 08:00", "text": "옛 쿠팡 진열", "url": "https://www.coupang.com/vp/products/77", "own": 1, "shelf": 1}]
+H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS = "posts.json", "events.json", "events.json", "cp_links227.json"; json.dump(old227, open("posts.json", "w"), ensure_ascii=False); json.dump({}, open("cp_links227.json", "w"))
 json.dump([{"at": "2026-12-05 20:05", "url": "https://toss.shopping/_m/D5", "deal": True, "shelf": True, "name": "내일 토스", "button": "🛒 6,360원 구매하기", "text": "🛒 <b>[토스] 내일 토스 (6,360원)</b>\n\n⚠️ 확인할 점: 12/5 0시 확인 가격"},
            {"at": "2026-12-05 20:05", "url": "https://www.coupang.com/vp/products/77", "shelf": True, "text": "🛒 <b>[쿠팡] 쿠팡 진열 (9,900원)</b>"}], open("events.json", "w"), ensure_ascii=False)
 s227 = {"dup1102": True}
 time.time = lambda: TK("2026-12-04 23:50")
 with contextlib.redirect_stdout(io.StringIO()): H.shelf_posts(s227)
-assert H.load(H.POSTS, []) == []  # 전날 = X
+assert H.load(H.POSTS, []) == old227  # 전날 = X
 time.time = lambda: TK("2026-12-05 00:20")
 with contextlib.redirect_stdout(io.StringIO()): H.shelf_posts(s227)
-p227 = H.load(H.POSTS, [])
-assert [p["url"] for p in p227] == ["https://toss.shopping/_m/D5"] and p227[0].get("own") and p227[0].get("shelf") and not p227[0].get("mid") and "12/5 0시 확인 가격" in p227[0]["text"], p227  # 토스 = 00시 · 쿠팡 진열 = 시각대로(20:05 전 X)
+p227 = H.load(H.POSTS, [])[2:]
+assert [p["url"] for p in p227] == ["https://toss.shopping/_m/D5"] and p227[0].get("own") and p227[0].get("shelf") and not p227[0].get("mid") and "12/5 0시 확인 가격" in p227[0]["text"], p227  # 토스 = 00시(같은 url 11월 옛 글이 있어도 새 글 — 청우·배스킨 12/4) · 쿠팡 진열 = 시각대로(20:05 전 X)
+time.time = lambda: TK("2026-12-05 20:30")
+with contextlib.redirect_stdout(io.StringIO()): H.shelf_posts(s227)
+assert len(H.load(H.POSTS, [])) == 3  # 같은 날 다시 X · 쿠팡 = 옛 글 있으면 그대로 X
 (time.time, H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS) = sv227
 print("9-227 OK")
