@@ -7675,7 +7675,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     for m in ("20:10", "20:25", "20:40", "20:55"): at68("2026-10-30 " + m); H.curation(s68)
 assert len(a68) == 1 and "3번 실패" in a68[0]
 n68 = len(c68); at68("2026-10-31 03:00"); json.dump([{**CU68, "at": "2026-10-30 20:59", "text": "다른 글", "img": []}], open("ev68.json", "w")); H.curation(s68); assert len(c68) == n68  # 6시간 지나면 X(안 올린 시각이어도)
-assert "e.get(\"shelf\") or e.get(\"curation\")" in inspect.getsource(H.load)
+assert "e.get(\"shelf\") and not toss_ev_ch(e) or e.get(\"curation\")" in inspect.getsource(H.load)
 json.dump([{**CU68, "at": "2026-11-02 20:00", "img": ["https://thumbnail.coupangcdn.com/none.jpg"]}], open("ev68.json", "w")); u68b = []
 H.urllib.request.urlopen = lambda req, timeout=None: u68b.append(1) or (_ for _ in ()).throw(OSError("cdn down"))
 with contextlib.redirect_stdout(io.StringIO()):
@@ -16321,7 +16321,7 @@ H.tg = lambda m, **p: sent225.append((m, p)) or {"message_id": 70 + len(sent225)
 time.time = lambda: TK("2026-12-04 15:20"); H.RUN["tgmall"] = {"cp": TK("2026-12-04 15:16")}; o225 = io.StringIO()
 with contextlib.redirect_stdout(o225): H.events(s225)
 assert not sent225 and not any(k.startswith("ev_") for k in s225) and "events 토스 예약 미룸 · 쿠팡 채널 글과 15분 2026-12-04 15:00 약 12분 뒤" in o225.getvalue(), o225.getvalue()
-assert H.ev_near(s225, TK("2026-12-04 15:20")) and H.ev_near(s225, TK("2026-12-04 15:24"))  # 15:00 예약이 밀려 있음 = 쿠팡 자동 글(cp_fill·cp_repost) 쉼(토스 먼저)
+assert list(s225["tevw"]) == ["ev_2026-12-04 15:00"] and H.ev_near(s225, TK("2026-12-04 15:24")) and not H.ev_near({}, TK("2026-12-04 15:24"))  # 15:00 예약이 밀려 있음 = 쿠팡 자동 글(cp_fill·cp_repost) 쉼(토스 먼저)
 # 15:31 = 15분 지남 -> 15:00 예약 채널(대가성 첫 줄 · 게시 시점 줄 · 토스 버튼) · 15:35 예약은 아직(시각 전)
 time.time = lambda: TK("2026-12-04 15:31"); o225 = io.StringIO()
 with contextlib.redirect_stdout(o225): H.events(s225)
@@ -16331,9 +16331,7 @@ assert ch225[0]["reply_markup"]["inline_keyboard"][0][0]["url"] == "https://toss
 p225 = H.load(H.POSTS, [])
 assert len(p225) == 1 and p225[0].get("own") and p225[0].get("mid") and p225[0]["url"] == "https://toss.shopping/_m/pIdtlZ1w" and not p225[0].get("shelf")  # Threads 개별 후보(own·mid)
 assert H.toss_why(html.unescape(re.sub(r"<[^>]+>", "", ch225[0]["text"]))) == [], H.toss_why(html.unescape(re.sub(r"<[^>]+>", "", ch225[0]["text"])))
-assert H.ev_near(s225, TK("2026-12-04 15:50"))  # 15:35 예약이 아직 = 쉼
-s225["ev_2026-12-04 15:35"] = TK("2026-12-04 15:36")
-assert not H.ev_near(s225, TK("2026-12-04 15:50")) and H.ev_near(s225, TK("2026-12-04 15:44"))  # 다 나감 = 쉼 끝(나간 뒤 10분은 원래대로)
+assert s225["tevw"] == {} and not H.ev_near(s225, TK("2026-12-04 15:50")) and H.ev_near(s225, TK("2026-12-04 15:40"))  # 나감 = 쉼 끝(15:35 예약 앞뒤 10분은 원래대로)
 # 같은 시각 채널 예약 둘 = 둘 다(둘째 키 ev_…#2)
 json.dump([ev225("2026-12-04 16:10", "토스 A", "https://toss.shopping/_m/A1"), ev225("2026-12-04 16:10", "토스 B", "https://toss.shopping/_m/B1")], open("events.json", "w"), ensure_ascii=False)
 time.time = lambda: TK("2026-12-04 16:12"); H.RUN["tgmall"] = {}

@@ -3805,6 +3805,8 @@ def events(seen):
     """예약 게시: 시각이 됐고 6시간 안 지났으면 채널에 1번(제휴 링크면 그 대가성 문구 맨 앞, "pin": true면 채널 맨 위 고정, "deal": true면 딜로 기록, "list": true면 행사 목록 글 — list_post). 놓친 지 오래된 글은 안 올림(식은 글)."""
     kst = lambda h: time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + h * 3600))
     n_at = {}
+    if "tevw" in seen:
+        seen["tevw"] = {k: t for k, t in seen["tevw"].items() if time.time() - t <= 6 * 3600 and k not in seen}
     for ev in load(EVENTS, []):
         n_at[ev["at"]] = n_at.get(ev["at"], 0) + 1
         key = "ev_" + ev["at"] + (f"#{n_at[ev['at']]}" if n_at[ev["at"]] > 1 else "")  # 12/4: 같은 시각 채널 예약 둘째부터 = 다른 키(안 그러면 첫 글만 나가고 나머지는 말없이 빠짐)
@@ -3832,6 +3834,7 @@ def events(seen):
             continue
         if (tev := ev.get("name") and toss_share(ev.get("url") or "")) and (w := tg_gap(seen, time.time())):  # 12/4 운영: 진우 토스 예약도 쿠팡 채널 글 바로 뒤 15분(⑨) = 다음 실행에 — 그동안 ev_near가 쿠팡 자동 글을 쉬게 함(토스 먼저)
             print("events 토스 예약 미룸 · 쿠팡 채널 글과 15분", ev["at"], f"약 {w // 60 + 1}분 뒤")
+            seen.setdefault("tevw", {}).setdefault(key, time.time())  # -> ev_near: 나갈 때까지 쿠팡 자동 글 쉼
             continue
         ev = rv_ev(ev)  # Z-5 예약 글도 게시 직전 재검토
         body, btn = ev_view(ev)
@@ -3841,6 +3844,7 @@ def events(seen):
             print("events 토스 예약", ev["at"], "채널 " + ("ok" if m else "실패(다음 실행)"), clip(ev["name"], 20))
         if m:
             seen[key] = time.time()
+            seen.get("tevw", {}).pop(key, None)
             if ev.get("name") and toss_share(ev["url"]):  # 진우 토스 예약 -> 품절 지켜보기(toss_soldout): 이 글 번호·이 예약의 본문 그대로(같은 링크를 두 번 예약해도 안 섞임)
                 seen[f"sold_{m['message_id']}"] = sold_ev(ev, time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600)))
             if ev.get("deal"):  # Claude가 예약한 상품 딜(10/10 진우 '쓰레드에 업로드 되게') -> posts.json = 사이트·모아보기·Threads에도
@@ -7141,7 +7145,7 @@ def ev_near(seen, now, evs=None):
     xs = [e for e in (load(EVENTS, []) if evs is None else evs) if re.match(AT_RX, e.get("at", "")) and not e.get("shelf")]
     ats = [e["at"] for e in xs]  # 손으로 넣은 시각 모양이 틀려도 멈추지 않게 · 사이트 진열(shelf) = 채널 글 아님(10/26 18~20시 진열 35개가 재게시 칸을 다 막음)
     return any(abs(kst_ts(a) - now) <= TOSS_EV_PAD or now - seen.get("ev_" + a, 0) <= TOSS_EV_PAD for a in ats)\
-        or any(e.get("name") and toss_share(e.get("url") or "") and 0 <= now - kst_ts(e["at"]) <= 6 * 3600 and "ev_" + e["at"] not in seen for e in xs)  # 12/4 운영: 쿠팡 15분에 밀린 진우 토스 예약 = 나갈 때까지 쿠팡 자동 글 쉼(토스 먼저)
+        or any(now - t <= 6 * 3600 and k not in seen for k, t in seen.get("tevw", {}).items())  # 12/4 운영: 쿠팡 15분(⑨)에 밀린 진우 토스 예약(events가 남김) = 나갈 때까지 쿠팡 자동 글 쉼(토스 먼저)
 
 
 def cp_fill(seen):
