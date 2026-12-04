@@ -16358,3 +16358,38 @@ assert "topic = th_topic(seen, base=th_tag(SERIES_BY[sk][0] if sk else e.get(\"t
 assert 'if day == TH_TAG_FROM:\n        m[day]["chg"] = m[day].get("chg", []) + ["th_tag"]' in src226["metrics_rows"] and H.TH_TAG_FROM == "2026-12-05"
 assert "th_tag" not in src226["th_deal"] + src226["daily_post"]  # 개별 딜·#일상 = 그대로
 print("9-226 OK")
+# 9-227 (12/4 20시 진우 '핫딜픽 홈페이지에서도' · 운영: 진우 토스 예약이 채널 글 나간 뒤에야 사이트에 — 간격 규칙으로 밀려 14개 중 8개만 /c/toss/)
+#        → 진우 토스 예약(쉐어링크 + name · 12/4~) = at 날짜 00시부터 사이트 진열(shelf_posts) · 🔥 카드 = 이름·가격·'M/D H시 확인 가격' · 하루특가(M/D만) = 그날만 · BEST = at + 2일 · 같은 url 카드 1개 · 홈 💙 칸 = 사진 없어도
+S227 = __import__("build_site")
+tx227 = lambda n, extra="": f"<i>{H.TOSS_NOTE}</i>\n\n💙 토스 특가 🛒\n<b>{n}</b>\n6,360원\n✔ 평점 4.8{extra}\n⚠️ 확인할 점: 12/4 14시 확인 가격 · 결제 전 최종가 확인\n⚠️ 12/4 15:26 게시 시점 가격"
+ev227 = [{"at": "2026-12-04 20:05", "url": "https://toss.shopping/_m/DAY1", "deal": True, "shelf": True, "name": "스파클 생수 500ml 40병", "text": "x"},
+         {"at": "2026-12-04 13:30", "url": "https://toss.shopping/_m/BEST1", "deal": True, "shelf": True, "name": "올리브 오일 1L 2개", "text": "x"},
+         {"at": "2026-10-24 18:08", "url": "https://toss.shopping/_m/OLD1", "deal": True, "shelf": True, "name": "옛 진열", "text": "x"}]
+ei227 = S227.ev_info(ev227)
+assert ei227["https://toss.shopping/_m/DAY1"]["tev"] == "2026-12-04 20:05" and "tev" not in ei227["https://toss.shopping/_m/OLD1"] and S227.TOSS_EV_DAYS == 2 and H.TOSS_EV_CH_FROM == S227.TOSS_EV_CH_FROM
+tp0227 = S227.TOSS_PROD; S227.TOSS_PROD = False
+pd227 = {"t": "2026-12-04 00:20", "own": 1, "shelf": 1, "url": "https://toss.shopping/_m/DAY1", "text": tx227("스파클 생수 500ml 40병", " · 토스 하루특가(12/4만) · 베스트 1위"), "st": "wait", "tgt": "5,900원"}
+pb227 = {"t": "2026-12-04 13:31", "own": 1, "url": "https://toss.shopping/_m/BEST1", "text": tx227("올리브 오일 1L 2개", " · 생활용품 베스트 3위")}
+assert S227.shelf(pd227, ei227, "2026-12-04") == (0, None, "12/4 14시 확인 가격", [], False)  # 🔥 · 확인 시각(옛 st wait·tgt 안 봄)
+assert S227.shelf(pd227, ei227, "2026-12-05") is None and S227.shelf(pd227, ei227, "2026-12-03") is None  # 하루특가 = 그날만(at 날짜부터)
+assert all(S227.shelf(pb227, ei227, d) for d in ("2026-12-04", "2026-12-05", "2026-12-06")) and S227.shelf(pb227, ei227, "2026-12-07") is None  # BEST = at + 2일
+assert S227.shelf({**pb227, "st": "gone"}, ei227, "2026-12-05") is None and S227.shelf(pb227, {**ei227, pb227["url"]: {**ei227[pb227["url"]], "end": "2026-12-05", "why": "gone"}}, "2026-12-05") is None  # 품절 = 바로
+assert S227.shelf({**pd227, "url": "https://toss.shopping/_m/OLD1", "t": "2026-12-03 10:00"}, ei227, "2026-12-04") is None  # 예약 아닌 토스 글 = 예전대로(올린 날만)
+src227 = inspect.getsource(S227.toss_home)
+assert 'tv = set() if TOSS_PROD else {u for u, d in ev_info().items() if d.get("tev")}' in src227 and '(toss_img(x[1]) or x[1].get("url") in tv)' in src227  # 홈 💙 칸 = 사진 없어도
+S227.TOSS_PROD = tp0227
+# hotdeal shelf_posts: 진우 토스 예약 = at 날짜 00시부터 사이트 진열(채널은 events가 시각에)
+sv227 = (time.time, H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS)
+H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS = "posts.json", "events.json", "events.json", "cp_links227.json"; json.dump([], open("posts.json", "w")); json.dump({}, open("cp_links227.json", "w"))
+json.dump([{"at": "2026-12-05 20:05", "url": "https://toss.shopping/_m/D5", "deal": True, "shelf": True, "name": "내일 토스", "button": "🛒 6,360원 구매하기", "text": "🛒 <b>[토스] 내일 토스 (6,360원)</b>\n\n⚠️ 확인할 점: 12/5 0시 확인 가격"},
+           {"at": "2026-12-05 20:05", "url": "https://www.coupang.com/vp/products/77", "shelf": True, "text": "🛒 <b>[쿠팡] 쿠팡 진열 (9,900원)</b>"}], open("events.json", "w"), ensure_ascii=False)
+s227 = {"dup1102": True}
+time.time = lambda: TK("2026-12-04 23:50")
+with contextlib.redirect_stdout(io.StringIO()): H.shelf_posts(s227)
+assert H.load(H.POSTS, []) == []  # 전날 = X
+time.time = lambda: TK("2026-12-05 00:20")
+with contextlib.redirect_stdout(io.StringIO()): H.shelf_posts(s227)
+p227 = H.load(H.POSTS, [])
+assert [p["url"] for p in p227] == ["https://toss.shopping/_m/D5"] and p227[0].get("own") and p227[0].get("shelf") and not p227[0].get("mid") and "12/5 0시 확인 가격" in p227[0]["text"], p227  # 토스 = 00시 · 쿠팡 진열 = 시각대로(20:05 전 X)
+(time.time, H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS) = sv227
+print("9-227 OK")

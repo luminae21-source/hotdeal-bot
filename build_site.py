@@ -726,7 +726,8 @@ def ev_info(evs=None):
             o, d = out.setdefault(e["url"], {}), {k: e[k] for k in ("now", "chk", "end", "why", "target", "pid", "item", "img", "tag") if isinstance(e.get(k), str)}
             if o.get("chk", "") > d.get("chk", ""):  # 11/21 Cowork: 같은 링크가 events·auto_events 둘 다 = 확인(chk) 늦은 쪽 now·chk(뒤에 붙는 auto_events의 옛 확인이 Cowork 새 확인을 덮던 것) · 다른 칸은 뒤 항목 그대로
                 d.pop("now", None), d.pop("chk", None)
-            o.update(d | ({"dc": e["dc"]} if isinstance(e.get("dc"), (int, float)) and not isinstance(e.get("dc"), bool) else {}))  # 11/6 네이버 할인 근거(Cowork 커넥트 툴 v8 — 판매가 대비 할인)
+            o.update(d | ({"dc": e["dc"]} if isinstance(e.get("dc"), (int, float)) and not isinstance(e.get("dc"), bool) else {})
+                     | ({"tev": e["at"]} if e.get("name") and str(e.get("at", "")) >= TOSS_EV_CH_FROM and toss_share(e["url"]) else {}))  # 12/4 진우 토스 예약 시각(shelf)  # 11/6 네이버 할인 근거(Cowork 커넥트 툴 v8 — 판매가 대비 할인)
     return out
 
 
@@ -779,6 +780,13 @@ def shelf(p, ev, today):
     if not p.get("own"):
         return (0 if ic == "🔥" else 2), None, "", [], False
     toss = shop_of(p) == "toss" and toss_share(p.get("url"))
+    if toss and not TOSS_PROD and (tev := (ev.get(p.get("url")) or {}).get("tev")):  # 12/4 운영: 진우 토스 예약 = at 날짜부터 🔥 · 하루특가(M/D만) = 그날 24시 · BEST = at + TOSS_EV_DAYS일 24시 · 품절(events end) = 바로
+        e0, dm = ev.get(p.get("url")) or {}, re.search(r"하루\s*특가\s*\((\d{1,2})/(\d{1,2})\s*만\)", p["text"])
+        end = f"{tev[:4]}-{int(dm[1]):02d}-{int(dm[2]):02d}" if dm else time.strftime("%Y-%m-%d", time.gmtime(calendar.timegm(time.strptime(tev[:10], "%Y-%m-%d")) + TOSS_EV_DAYS * 86400))
+        if not tev[:10] <= today <= end or p.get("st") == "gone" or e0.get("end", "") >= tev[:10] and e0.get("why", "gone") in ("gone", "issue"):
+            return None
+        ck = re.search(r"(\d{1,2}/\d{1,2} \d{1,2}시) 확인 가격", html.unescape(p["text"]))
+        return 0, None, f"{ck[1]} 확인 가격" if ck else f"{int(p['t'][5:7])}/{int(p['t'][8:10])} 가격", [], False
     if toss and not TOSS_PROD and p["t"][:10] < today:  # 12/4 운영 b: 상품 API 끔 = own_end(상태·품절 확인) 안 돎 -> 진우 토스 가격·🔥는 올린 날만, 다음 날부터 목록에서 내림
         return None
     st = p.get("st") or ("hot" if ic == "🔥" and not (toss and re.search(DAY_ONLY, p["text"]) and p["t"][:10] < today) else "wait")
@@ -3062,6 +3070,7 @@ TOSS_HOME_FIRST = ("food", "snack", "coffee", "season", "life", "home", "kitchen
 TOSS_HOME_CAT, TOSS_HOME_BEAUTY = 3, 2  # 한 칸 최대 3개 · 뷰티 최대 2개
 
 
+TOSS_EV_CH_FROM, TOSS_EV_DAYS = "2026-12-04", 2  # 12/4 운영: 진우 토스 예약 틀(url toss.shopping/_m · name · deal · shelf · text) — 이 날부터 = 채널 예약(hotdeal) · 토스 상품 API 끔 동안 사이트 = at 날짜부터 · 하루특가(M/D만) 그날 · 나머지(BEST) at + N일까지(ev_info tev · shelf)
 TOSS_HOME_DAYS = 3  # 11/18 Cowork: 홈 '💙 토스 특가' = 마지막 확인(다시 확인·다시 특가 포함 — fresh_day) 3일 안만 · 넘은 것 = 홈 칸 X(c/toss/엔 날짜 표기로 그대로)
 
 
@@ -3070,7 +3079,8 @@ def toss_home(it, evi, *shown, today=None, drop=None):
     같은 브랜드 1개 · 같은 상품 홈 최대 2번(cap2 — 앞 칸 shown) · 기획전 X · tid(토스 API 상품)는 site_ok가 이미 뺌(Q 11/5 — /c/toss/만) -> [(i, p, sh)] · 없으면 [] = 칸 X.
     11/8: 품목 고르게 = 식품·생활·육아·가전 칸(TOSS_HOME_FIRST) 먼저 · 한 칸 TOSS_HOME_CAT개 · 뷰티(칸 beauty·화장품 낱말·크림) TOSS_HOME_BEAUTY개."""
     dr = lambda p: max([int(x) for x in re.findall(r"(\d{1,2})\s*%\s*(?:할인|↓)", p["text"])] or [0])
-    xs = sorted((x for x in it if shop_of(x[1]) == "toss" and x[2][0] in (0, 1) and x[0] not in evi and not x[1].get("tid") and toss_img(x[1])), key=lambda x: x[1]["t"], reverse=True)
+    tv = set() if TOSS_PROD else {u for u, d in ev_info().items() if d.get("tev")}  # 12/4 진우 토스 예약 = 사진 없어도(토스 상품 API 끔)
+    xs = sorted((x for x in it if shop_of(x[1]) == "toss" and x[2][0] in (0, 1) and x[0] not in evi and not x[1].get("tid") and (toss_img(x[1]) or x[1].get("url") in tv)), key=lambda x: x[1]["t"], reverse=True)
     if today:  # 옛 가격에 🔥 배지가 홈 맨 앞에 X(10/13~10/24 가격 6개 — 11/18)
         since = time.strftime("%Y-%m-%d", time.gmtime(calendar.timegm(time.strptime(today, "%Y-%m-%d")) - TOSS_HOME_DAYS * 86400))
         old = [x for x in xs if fresh_day(x[1], today) < since]
