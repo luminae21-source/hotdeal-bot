@@ -1550,7 +1550,7 @@ def toss_own_list(seen):
     its, bs = [], set()
     for i, p in enumerate(posts):
         if not (p.get("own") and p.get("mid") and not p.get("th") and p["t"][:10] == day and toss_share(p.get("url") or "") and p["url"] not in rot
-                and (now - kst_ts(p["t"][:16]) >= 3 * 3600 or not cap)) or p["url"] in [x[2] for x in its]:
+                and (now - kst_ts(p["t"][:16]) >= 3 * 3600 or not cap or slot == max(TOSS_TH_LATER.values()))) or p["url"] in [x[2] for x in its]:  # 12/4 진우 '토스 어디갔어': 마지막 칸 = 3시간 안도(뒤 칸 없음)
             continue
         _, name, price = parse(title_of(p["text"]))
         b, chk = brand_of(short_name(name)), re.search(r"(\d+/\d+ \d+시) 확인", p["text"])
@@ -6063,8 +6063,8 @@ def series_pose_done(seen, theme, pose):
 
 
 def series_ab(kst, h):
-    """② 쿠팡 묶음 A/B(11/13): h시 회차가 새 '오늘의 장바구니' 서식인지 — 짝수 날 = 12·18시 · 홀수 날 = 15·01시(나머지 = 지금 v3 틀 · 시각 편향 X)."""
-    return SERIES_AB and (kst.tm_mday % 2 == 0) == (h in (12, 18))
+    """② 쿠팡 묶음 '오늘의 장바구니' 새 서식인지(11/13 A/B = 짝수 날 12·18시 · 홀수 날 15·01시 → 12/4 진우 '오늘의 장바구니는 우측걸로' = 모든 회차 새 서식 · 실패 = v3)."""
+    return SERIES_AB
 
 
 def series_ready(env):
@@ -10432,7 +10432,7 @@ def day_char_pick(posts, today, now, seen=None, skip=frozenset(), extra=()):
     · 11/19 쿠팡 = 사진 있는 상품만(day_char_photo — 찾은 사진을 글 img로 · 네이버·토스 = 규칙 그대로: 네이버 틀은 사진 칸 '사진 미제공' · 토스 = toss_card가 원본 썸네일) · 같은 상품·같은 브랜드 1번(앞 번호 남김) -> 몰별로 나눠 가장 많은 몰(같으면 쿠팡 → 네이버 → 토스) 앞 5개
     · 12/3 하루 3번(day_slots): skip = 앞 회차 상품 주소(뺌) · extra = 카드 후보 뒤에 채울 글(ds_pool)
     -> (몰, [글…]) · 3개 밑이면 부른 쪽이 글자 카드."""
-    by, order, photo = {}, ("coupang", "naver", "toss"), day_char_photo(seen or {})
+    by, order, photo = {}, ("coupang", "naver") + (("toss",) if DAYCARD_TOSS else ()), day_char_photo(seen or {})  # 12/4: 토스 틀 꺼짐 = 토스 안 고름(토스가 많던 밤 = 쿠팡+토스 글자 카드 → 토스 규칙 f로 통째 보류)
     for _, p in [*card_order(posts, today), *((None, q) for q in extra)]:
         m, name = shop_of(p), short_name(title_of(p["text"]))
         if p.get("url") in skip or m not in order or not aff_note(p.get("url") or "") or not won(p.get("now") or parse(title_of(p["text"]))[2]) or now - (kst_ts(p["t"][:16]) if m == "toss" else chk_ts(p)) > DAYCARD_FRESH:

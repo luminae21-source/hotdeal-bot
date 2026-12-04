@@ -14896,7 +14896,7 @@ sv192 = (H.SERIES_DIR, H.SERIES_AB, H.series_ready, H.th_get, H.POSTS, H.steady_
 H.TH_CP_DAY = 3  # 머리 = None(옛 개별 글) · 묶음 카드 글 = bcard_text(링크 1줄)
 tk192 = H.E.get("THREADS_TOKEN"); H.E["THREADS_TOKEN"] = "tk"
 k192 = lambda d, h=12: time.gmtime(TK(f"2026-11-{d} {h:02d}:07") + 9 * 3600)
-assert [H.series_ab(k192(14), h) for h in (12, 15, 18, 1)] == [True, False, True, False] and [H.series_ab(k192(13), h) for h in (12, 15, 18, 1)] == [False, True, False, True]  # 짝수 날 12·18 · 홀수 날 15·01
+assert all(H.series_ab(k192(d), h) for d in (13, 14) for h in (12, 15, 18, 1))  # 12/4 진우 '우측걸로' = 모든 회차 새 서식(옛 A/B: 짝수 날 12·18 · 홀수 날 15·01)  # 짝수 날 12·18 · 홀수 날 15·01
 H.SERIES_AB = False; assert not any(H.series_ab(k192(d), h) for d in (13, 14) for h in (12, 15, 18, 1)); H.SERIES_AB = True
 P192 = [{"text": f"{H.DISCLOSURE}\n\n🔥 [쿠팡] 테스트 상품 {k} ({9900 + k:,}원)\n\n좋음", "url": f"https://link.coupang.com/a/t{k}", "img": f"https://img.coupang.com/{k}.jpg", "now": f"{9900 + k:,}원",
          "chkt": f"2026-11-14 11:5{k}", "t": f"2026-11-14 11:5{k}", "mid": k} for k in range(1, 6)]
@@ -15773,7 +15773,10 @@ time.time = lambda: TK("2026-11-18 21:10")
 m212, ps212 = H.day_char_pick(P212, "2026-11-18", time.time())
 assert m212 == "coupang" and [p["url"] for p in ps212] == [CL212(0), CL212(2), CL212(4)] and all(H.img_of(p) for p in ps212), (m212, [p["url"] for p in ps212])  # 곰곰 2번째 = 같은 브랜드 X · 페브리즈 = 확인 48시간 넘음 X · 쿠팡 3 = 토스 3 → 쿠팡 먼저
 P212b = [p for p in P212 if p["url"] != CL212(4)]
+dt212 = H.DAYCARD_TOSS; H.DAYCARD_TOSS = True
 assert H.day_char_pick(P212b, "2026-11-18", time.time())[0] == "toss" and sorted(p["url"] for p in H.day_char_pick(P212b, "2026-11-18", time.time())[1]) == [TL212(0), TL212(1), TL212(2)]  # 쿠팡 2 < 토스 3 = 토스(한 몰만)
+H.DAYCARD_TOSS = False; assert [p["url"] for p in H.day_char_pick(P212b, "2026-11-18", time.time())[1]] == [CL212(0), CL212(2)]  # 12/4: 토스 틀 꺼짐 = 토스 안 고름(쿠팡 2 = 부른 쪽 글자 카드)
+H.DAYCARD_TOSS = dt212
 th212, sc212 = [], []
 H.E.update(THREADS_TOKEN="tk"); H.DAYCARD_CHAR, H.series_pick = True, (lambda seen, key, theme: "a")
 H.http, H.tg = (lambda url, *a, **k: b""), (lambda *a, **k: {"message_id": 1})
@@ -16301,6 +16304,10 @@ n224 = len(s224["thlater"]["q"]); H.toss_own_list(s224); assert len(s224["thlate
 H.TH_DAY_CAP = 45; time.time = lambda: TK("2026-12-04 22:25"); s224["thcap"] = {"2026-12-04": {"n": 12, "k": {"toss": H.TH_TOSS_DAY}}}; o224 = io.StringIO()  # 토스 개별 몫 다 씀 = 3시간 안도
 with contextlib.redirect_stdout(o224): H.toss_own_list(s224)
 assert len(s224["thlater"]["q"]) == n224 and "toss 예약 Threads 22:20 리스트 X — 2개" in o224.getvalue(), o224.getvalue()  # 21:20에 넣은 것·브랜드 겹침 뺌 → 남은 2L·햇반 2개 = 3개 밑 X
+json.dump([tp224("CJ 햇반 210g 24개", 10, "20:05"), tp224("샘표 진간장 1.7L", 11, "20:45"), tp224("오뚜기 케첩 1kg", 12, "21:25")], open("posts224.json", "w"), ensure_ascii=False)
+s224b = {}; time.time = lambda: TK("2026-12-04 22:25")
+with contextlib.redirect_stdout(io.StringIO()): H.toss_own_list(s224b)
+assert [x["kind"] for x in s224b["thlater"]["q"]] == ["toss2220"] and "케첩" in s224b["thlater"]["q"][0]["text"], s224b  # 12/4 진우 '토스 어디갔어': 마지막 칸(22:20) = 3시간 안도(뒤 칸 없음 · 개별 몫 남아도)
 assert ", toss_own_list, toss_th_later, " in inspect.getsource(H.main)
 (time.time, H.POSTS, H.TOSS_PROD, H.TH_DIVERSE, H.TOSS_TH_LATER, H.TH_DAY_CAP, H.th_strong, tk224) = sv224; H.E.pop("THREADS_TOKEN", None) if tk224 is None else H.E.update(THREADS_TOKEN=tk224); os.chdir(cwd224)
 print("9-224 OK")
