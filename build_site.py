@@ -1244,6 +1244,20 @@ def tapi_ok(p, now=None):
         or bool(w) and len(v) > 5 and v[3] == "ok" and now - (v[2] or 0) < 86400 and v[5] == int(w[0].replace(",", ""))
 
 
+TOSS_IMG_HOST = "shopping.toss.im"  # 12/4 진우 '토스 상품 조회 네가 직접': Cowork가 쉐어링크 웹에서 읽어 events "img"에 넣는 토스 원본 사진 — https + 이 호스트만(GitHub 서버에서 받힘 12/4 linkcheck 200)
+
+
+def toss_src(u):
+    """토스 원본 사진 주소(https://shopping.toss.im/…) 그대로 / ''."""
+    return u if isinstance(u, str) and u.startswith(f"https://{TOSS_IMG_HOST}/") and not re.search(r"[\s\"'<>]", u) else ""
+
+
+def tev_img(p, ev=None):
+    """진우 토스 예약 사진: 그 글 쉐어링크 url의 events img(toss_src) / ''(쉐어링크 아님·없음·다른 호스트)."""
+    u = p.get("url") or ""
+    return toss_src(((ev if ev is not None else ev_info()).get(u) or {}).get("img")) if toss_share(u) else ""
+
+
 def toss_imgs(m, now=None):
     """진우 토스 상품 사진 {상품 주소: 썸네일 원본}: hotdeal own_end 상세 확인(seen tossid m[url] — [8] = thumbnailUrl)이 1일 안인 것만 · toss_noimg.txt 상품(tacaId·tacaItemId) X · TOSS_SITE_IMG 끄면 {}."""
     if not TOSS_SITE_IMG or not isinstance(m, dict):
@@ -3685,12 +3699,14 @@ def rss_xml(out, rss):
 def build(posts, out="docs"):
     global MICONS, SITE_SUB, TIMG, TOSSM
     SITE_SUB = site_subs()
+    evi = ev_info()
+    et = {u: s for u in evi if (s := tev_img({"url": u}, evi))}  # 12/4 진우 토스 예약 사진(events img) — API 썸네일(1일 안)이 있으면 그쪽
     try:
         sd = json.load(open(SEEN_FILE, encoding="utf-8"))
         TOSSM = sd.get("tossid", {}).get("m", {})
-        TIMG = toss_imgs(TOSSM)
-    except (OSError, ValueError, AttributeError):  # 로컬·첫 실행(seen 없음) = 토스 사진 X
-        sd, TIMG, TOSSM = {}, {}, {}
+        TIMG = {**et, **toss_imgs(TOSSM)}
+    except (OSError, ValueError, AttributeError):  # 로컬·첫 실행(seen 없음) = 토스 사진 = 예약 사진만
+        sd, TIMG, TOSSM = {}, et, {}
     cpi_load(sd if isinstance(sd, dict) else {})  # 11/9 쿠팡 사진 채움(img 없는 글)
     PH.clear()
     PH.update(ph_load())

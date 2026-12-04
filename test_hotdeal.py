@@ -16421,3 +16421,45 @@ with contextlib.redirect_stdout(io.StringIO()): H.shelf_posts(s227)
 assert len(H.load(H.POSTS, [])) == 3  # 같은 날 다시 X · 쿠팡 = 옛 글 있으면 그대로 X
 (time.time, H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS) = sv227
 print("9-227 OK")
+
+# 9-228 (12/4 23:4x 진우 '토스 상품 조회 네가 직접 해봐' · Cowork): events 토스 예약 "img"(https://shopping.toss.im/…만 — GitHub 서버 받힘 linkcheck 200) → ① 토스 카드 사진 칸 ② Threads 개별 사진 글 ③ 채널 사진 글
+#        ④ 사이트 토스 사진 · 사진 든 곳만 '사진: 토스쇼핑' · 못 받음·다른 호스트 = 지금처럼(글만·사진 미제공)
+TI228 = "https://shopping.toss.im/live/temp/2026-03-09/1ca62748.jpeg"
+assert S.toss_src(TI228) == TI228 and not any(S.toss_src(u) for u in ("http://shopping.toss.im/a.jpg", "https://shopping.toss.im.evil.com/a.jpg", "https://static.toss.im/a.jpg", TI228 + '"x', None))
+assert S.tev_img({"url": "https://toss.shopping/_m/I1"}, {"https://toss.shopping/_m/I1": {"img": TI228}}) == TI228 and S.tev_img({"url": "https://www.coupang.com/vp/products/1"}, {"https://www.coupang.com/vp/products/1": {"img": TI228}}) == ""
+src228 = inspect.getsource(S.build)
+assert "TIMG = {**et, **toss_imgs(TOSSM)}" in src228 and "sd, TIMG, TOSSM = {}, et, {}" in src228  # ④ 사이트 = 예약 사진(API 썸네일 있으면 그쪽) → toss_img·'사진: 토스쇼핑' 틀 그대로
+sv228 = (time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, dict(H.RUN), H.rv_ev, H.TOSS_GAP, H.TOSS_NO_CMP, H.th_get, H.TOSS_CARD_PHOTO)
+H.TOSS_GAP, H.TOSS_NO_CMP = 15 * 60, True
+H.POSTS, H.EVENTS, S.EVENTS, H.rv_ev = "posts.json", "events.json", "events.json", lambda ev: ev; json.dump([], open("posts.json", "w"))
+ev228 = lambda at, n, u, **k: {"at": at, "button": "🛒 6,360원 구매하기", "url": u, "deal": True, "name": n, "text": f"🛒 <b>[토스] {n} (6,360원)</b>\n\n💰 1병당 159원꼴\n⚠️ 확인할 점: 12/4 14시 확인 가격 · 결제 전 최종가 확인", **k}
+json.dump([ev228("2026-12-04 15:00", "스파클 생수 500ml 40병", "https://toss.shopping/_m/I1", img=TI228), ev228("2026-12-04 15:00", "코멧 물티슈 100매 10팩", "https://toss.shopping/_m/I2", img="https://evil.example/a.jpg"),
+           ev228("2026-12-04 15:00", "농심 신라면 5개", "https://toss.shopping/_m/I3", img=TI228)], open("events.json", "w"), ensure_ascii=False)
+sent228, s228 = [], {}
+H.tg = lambda m, **p: sent228.append((m, p)) or {"message_id": 80 + len(sent228), **({"caption": p["caption"]} if "caption" in p else {"text": p.get("text", ""), "entities": []})}
+time.time = lambda: TK("2026-12-04 15:01"); H.RUN["tgmall"] = {}; o228 = io.StringIO()
+with contextlib.redirect_stdout(o228): H.events(s228)
+ch228 = [(m, p) for m, p in sent228 if p.get("chat_id") == H.CHANNEL]
+assert [m for m, _ in ch228] == ["sendPhoto", "sendMessage", "sendPhoto"] and ch228[0][1]["photo"] == TI228 and ch228[0][1]["caption"].endswith("\n\n" + H.PHOTO_CREDIT) and H.PHOTO_CREDIT not in ch228[1][1]["text"], ch228  # ③ 허용 호스트만 사진
+assert "events 토스 예약 2026-12-04 15:00 채널 ok · 사진 스파클" in o228.getvalue() and "채널 ok 코멧" in o228.getvalue(), o228.getvalue()
+P228 = H.load(H.POSTS, [])
+assert [p.get("ph") for p in P228] == [1, None, 1] and all(p["text"].startswith(H.TOSS_NOTE) and H.PHOTO_CREDIT not in p["text"] for p in P228[::2]) and s228["sold_81"].get("ph") and not s228["sold_82"].get("ph")  # 글 = 본문 그대로 · 품절 줄 = 캡션 고침
+# ② Threads 개별 = 예약 사진 · 사진 글만 '사진: 토스쇼핑'
+assert "image=img_of(posts[i]) or tev_img(posts[i]) or None" in inspect.getsource(H.threads_deals) and 'if tids or toss_src(image) else ""' in inspect.getsource(H.th_deal)
+assert H.tev_img(P228[0]) == TI228 and H.tev_img(P228[1]) == "" and H.img_of(P228[0]) == ""  # img_of(인스타·쿠팡 카드) = 토스 그대로 X
+# ① 카드 사진 칸 = 예약 사진(TOSS_CARD_PHOTO) · 못 받은 칸 = 사진 미제공(카드는 그대로) · 쿠팡 = 지금처럼 실패
+with contextlib.redirect_stdout(io.StringIO()):
+    d228 = H.mall_card_json("오늘의 장바구니", [(p, "6,360원") for p in P228], 7, {**H.CARD_HOSTS, "toss": H.TOSS_HOSTS})
+    H.TOSS_CARD_PHOTO = False; d228n = H.mall_card_json("오늘의 장바구니", [(p, "6,360원") for p in P228], 7, {**H.CARD_HOSTS, "toss": H.TOSS_HOSTS}); H.TOSS_CARD_PHOTO = True
+assert [x["img"] for x in d228["items"]] == [TI228, "", TI228] and [x["img"] for x in d228n["items"]] == [""] * 3, d228
+H.th_get = lambda u: b"\xff\xd8\xff" if u == TI228 else (_ for _ in ()).throw(urllib.error.URLError("x"))
+d228c, o228 = {"mall": "toss", "items": [{"img": TI228}, {"img": "https://shopping.toss.im/live/bad.jpg"}, {"img": ""}]}, io.StringIO()
+with contextlib.redirect_stdout(o228): H.card_imgs(d228c, "ci228", "t228", blank=True)
+assert [x["img"] for x in d228c["items"]] == ["assets/images/t228_1.jpeg", "", ""] and os.path.isfile("ci228/assets/images/t228_1.jpeg") and "toss card 사진 못 받음" in o228.getvalue()
+try:
+    H.card_imgs({"mall": "coupang", "items": [{"img": "https://shopping.toss.im/live/bad.jpg"}]}, "ci228", "c228", blank=True); raise AssertionError("쿠팡 = 실패 그대로")
+except urllib.error.URLError:
+    pass
+assert 'meta["ph"] = any(x["img"] for x in d["items"])' in inspect.getsource(H.series_card) and '"ph": bool(sm.get("ph"))' in inspect.getsource(H.toss_own_list)  # 토스 카드 글 '사진: 토스쇼핑' = 실제 든 칸이 있을 때만
+(time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, ru228, H.rv_ev, H.TOSS_GAP, H.TOSS_NO_CMP, H.th_get, H.TOSS_CARD_PHOTO) = sv228; H.RUN.clear(); H.RUN.update(ru228)
+print("9-228 OK")

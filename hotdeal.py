@@ -1566,8 +1566,8 @@ def toss_own_list(seen):
         return
     seen["thlater"] = {"t": now, "q": [x for x in seen.get("thlater", {}).get("q", []) if x["until"] >= day] + [
         {"at": f"{day} {slot}", "until": f"{day} 23:30", "kind": (k := f"toss{slot.replace(':', '')}"), "text": txt(its), "img": [], "t": now,
-         **({"card": c, "ph": any(img_of(posts[i]) for i, *_ in its)} if (c := series_card(k, "오늘의 장바구니", [(posts[i], parse(title_of(posts[i]["text"]))[2]) for i, *_ in its], pose=series_pick(seen, f"{day}_{k}", "market"),
-                                                                              checked=min(x[3] for x in its))) else {})}]}  # 12/4 진우 '이런 양식의 토스 카드로': 오른쪽 장바구니 서식 토스판(사이트에 뜨면 카드 글 · 못 만듦 = 글만)
+         **({"card": c, "ph": bool(sm.get("ph"))} if (c := series_card(k, "오늘의 장바구니", [(posts[i], parse(title_of(posts[i]["text"]))[2]) for i, *_ in its], pose=series_pick(seen, f"{day}_{k}", "market"),
+                                                                              meta=(sm := {}), checked=min(x[3] for x in its))) else {})}]}  # 12/4 진우 '이런 양식의 토스 카드로': 오른쪽 장바구니 서식 토스판(사이트에 뜨면 카드 글 · 못 만듦 = 글만)
     seen["thtl"] = {"t": now, "h": [h for h in hs if now - h[0] < TH_ROT_H * 3600] + [[now, [x[2] for x in its]]]}
     print(f"toss 예약 Threads {slot} 리스트 줄에 {len(its)}개" + (" · 카드" if seen["thlater"]["q"][-1].get("card") else " · 글만") + " | " + " / ".join(clip(x[1], 16) for x in its))
 
@@ -1790,6 +1790,7 @@ def lp_link(merchant, target):
 
 
 TOSS_DENY = "SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED"  # 11/25 16시쯤~ 토스 상품 정보 API 거절('인증된 거래처만' — 진우가 sharelink-biz@toss.im 문의)
+from build_site import toss_src, tev_img  # 12/4 진우 '토스 상품 조회 직접': events 토스 예약 사진(shopping.toss.im만)
 from build_site import TOSS_PROD  # 12/4 진우: 토스 상품 조회 API 5개(/categories·/products/… — 토스가 인증한 크리에이터 전용, 신청 X·토스가 개별 안내) 끔 = 호출 0
 TOSS_OFF = "TOSS_PROD_OFF"  # · 안내 오면 build_site.TOSS_PROD = True 한 줄만(그때까진 토스 상품 단계 = 알림 없이 건너뜀) · /links·실적·커뮤니티 토스 링크는 그대로
 
@@ -3842,17 +3843,20 @@ def events(seen):
             continue
         ev = rv_ev(ev)  # Z-5 예약 글도 게시 직전 재검토
         body, btn = ev_view(ev)
-        m = tg("sendMessage", chat_id=CHANNEL, parse_mode="HTML", link_preview_options={"is_disabled": True},
-               text=ev_head(ev) + body, reply_markup={"inline_keyboard": [[{"text": btn, "url": ev["url"]}]]})
+        if tev and (im := tev_img(ev, {ev["url"]: ev})):  # 12/4 진우 '토스 상품 조회 직접': Cowork가 넣은 토스 원본 사진 = 사진 글(캡션 + '사진: 토스쇼핑' · 못 받음·1,024자 넘음 = 글만)
+            m, eph = tg_toss(ev_head(ev) + body, {"inline_keyboard": [[{"text": btn, "url": ev["url"]}]]}, im)
+        else:
+            m, eph = tg("sendMessage", chat_id=CHANNEL, parse_mode="HTML", link_preview_options={"is_disabled": True},
+                        text=ev_head(ev) + body, reply_markup={"inline_keyboard": [[{"text": btn, "url": ev["url"]}]]}), False
         if tev:
-            print("events 토스 예약", ev["at"], "채널 " + ("ok" if m else "실패(다음 실행)"), clip(ev["name"], 20))
+            print("events 토스 예약", ev["at"], "채널 " + ("ok" if m else "실패(다음 실행)") + (" · 사진" if eph else ""), clip(ev["name"], 20))
         if m:
             seen[key] = time.time()
             seen.get("tevw", {}).pop(key, None)
             if ev.get("name") and toss_share(ev["url"]):  # 진우 토스 예약 -> 품절 지켜보기(toss_soldout): 이 글 번호·이 예약의 본문 그대로(같은 링크를 두 번 예약해도 안 섞임)
-                seen[f"sold_{m['message_id']}"] = sold_ev(ev, time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600)))
+                seen[f"sold_{m['message_id']}"] = {**sold_ev(ev, time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600))), **({"ph": True} if eph else {})}  # 사진 글 = 캡션 고침
             if ev.get("deal"):  # Claude가 예약한 상품 딜(10/10 진우 '쓰레드에 업로드 되게') -> posts.json = 사이트·모아보기·Threads에도
-                record(m.get("text", ""), m.get("entities", []), ev["url"], m["message_id"], extra={"tag": ev.get("tag"), "own": 1})  # "tag": "정품" -> 사이트 정품 배지·칸(10/10)
+                record(*(html_ents(ev_head(ev) + body) if eph else (m.get("text", ""), m.get("entities", []))), ev["url"], m["message_id"], extra={"tag": ev.get("tag"), "own": 1, **({"ph": 1} if eph else {})})  # 사진 글 = 캡션(+사진 출처 줄) 말고 본문 그대로  # "tag": "정품" -> 사이트 정품 배지·칸(10/10)
             if ev.get("pin"):  # 10/10 채널 고정 글(사용법). 봇에 고정 권한이 없으면 글만 남음 -> 진우가 길게 눌러 고정
                 tg("pinChatMessage", chat_id=CHANNEL, message_id=m["message_id"], disable_notification=True)
 
@@ -4155,9 +4159,16 @@ def card_imgs(d, root, pre, blank=False):
     for i, it in enumerate(d["items"], 1):
         if blank and not it["img"]:
             continue
-        b, ext = th_get(it["img"]), (re.search(r"\.(jpe?g|png|webp)$", urllib.parse.urlsplit(it["img"]).path, re.I) or [0, "jpg"])[1].lower()
-        if not b.startswith((b"\xff\xd8", b"\x89PNG", b"RIFF")):
-            raise ValueError("사진 아님")
+        try:
+            b, ext = th_get(it["img"]), (re.search(r"\.(jpe?g|png|webp)$", urllib.parse.urlsplit(it["img"]).path, re.I) or [0, "jpg"])[1].lower()
+            if not b.startswith((b"\xff\xd8", b"\x89PNG", b"RIFF")):
+                raise ValueError("사진 아님")
+        except Exception as e:
+            if not (blank and d.get("mall") == "toss"):
+                raise
+            print("toss card 사진 못 받음 -> 그 칸 사진 미제공", i, err_brief(e))  # 12/4: 토스 예약 사진 = 지금처럼(카드는 그대로)
+            it["img"] = ""
+            continue
         open(f"{root}/assets/images/{pre}_{i}.{ext}", "wb").write(b)
         it["img"] = f"assets/images/{pre}_{i}.{ext}"
 
@@ -5809,7 +5820,7 @@ def mall_card_json(title, items, most=5, hosts=CARD_HOSTS):
         if not n or mall not in hosts or not str(p.get("url") or "").startswith("https://") or not any(host == h or h != "naver.me" and host.endswith("." + h) for h in hosts[mall]) \
                 or re.search(rf"{CARD_BAN}|{CARD_MALLW[mall]}", fold(name + unit + cond)):
             continue
-        its.append({"name": clip(name, 179), "price": f"{n:,}원", "cond": cond, "unit": clip(unit, 31), "img": "" if mall == "naver" else img_of(p) or "", "url": p["url"],
+        its.append({"name": clip(name, 179), "price": f"{n:,}원", "cond": cond, "unit": clip(unit, 31), "img": "" if mall == "naver" else img_of(p) or (TOSS_CARD_PHOTO and mall == "toss" and tev_img(p)) or "", "url": p["url"],
                     "checked": time.strftime("%Y-%m-%d %H:%M", time.gmtime((chk_ts(p) if mall != "toss" else kst_ts(f"{p['t'][:4]}-{int(tk[1]):02d}-{int(tk[2]):02d} {int(tk[3]):02d}:00") if (tk := re.search(r"(\d{1,2})/(\d{1,2}) (\d{1,2})시 확인", p["text"])) else kst_ts(p["t"][:16])) + 9 * 3600))})  # 12/4 토스 = 본문 '확인 가격' 시각(없으면 글 시각 — chk = 옛 상태 점검 값)
         malls.add(mall)
     if len(its) != len(items) or not 3 <= len(its) <= most or len(malls) != 1 or not (title or "").strip() or re.search(CARD_BAN, fold(title)):  # 11/12 진우: 카드 칸 수 = 글 품목 수(하나라도 빠지면 카드 X = 글만)
@@ -5818,6 +5829,7 @@ def mall_card_json(title, items, most=5, hosts=CARD_HOSTS):
     return {"mall": malls.pop(), "title": clip(title.strip(), 35), "checked": max(x["checked"] for x in its), "items": its}  # 11/1 Cowork ①: 머리 = 상품 확인 중 가장 늦은 것(지금 X — 오늘 확인처럼 읽힘)
 
 
+TOSS_CARD_PHOTO = True  # 12/4 진우: 토스 카드(오른쪽 장바구니 서식) 사진 칸 = events 토스 예약 사진 — 토스 CS 11/5 '크롭·합성·글자 X'로 끄라면 False(사진 칸만 '사진 미제공')
 TOSS_CARD, TOSS_CARD_BAN = True, (r"쿠팡|coupang|네이버|naver|가격비교|타사|타몰|다른몰|대비|보다싸|보다저렴|더싸|더저렴|11번가|지마켓|g마켓|gmarket|옥션|auction|알리|aliexpress|테무|temu|아마존|amazon|ssg|쓱닷컴|최저")  # 11/8 진우 '토스도 바꾸자': 토스 묶음 = 토스 카드(validation.mjs MIXED_MALL·TOSS_COMPARE 그대로 — 걸린 상품 = 뺌)
 
 
@@ -6092,6 +6104,8 @@ def series_card(kind, title, pairs, episode="", theme="", topic="", pose=None, m
     try:
         series_ready({**os.environ})
         card_imgs(d, SERIES_DIR, stem, blank=True)
+        if meta is not None:
+            meta["ph"] = any(x["img"] for x in d["items"])  # 12/4 실제로 사진이 든 칸이 있나(토스 = '사진: 토스쇼핑' 붙일지)
         for x in ("data", "output"):
             os.makedirs(f"{SERIES_DIR}/{x}", exist_ok=True)
         os.makedirs(MALL_CARD_DIR, exist_ok=True)
@@ -8371,7 +8385,7 @@ def th_deal(seen, tok, me, text, link, src=None, cat=None, image=None, tids=None
     ph, RUN["thc"] = None, "toss" if is_toss(link, src or text) else "cp"  # ③ 하루 상한 셈(th_count)
     try:
         if image and not reply:  # LL(10/26 진우 '글이 이상하게 올라간다' — K-1 글 1/2·댓글 2/2에 문구·사진 2번): 사진 글 = 글 1개(댓글 X) — 대가성 첫 줄·내용 그대로 + '👉 구매 링크 주소'(본문 — 눌러서 열림) + 토스 = 끝 '사진: 토스쇼핑' + 사진(쿠팡 실사·토스 썸네일 주소 그대로)
-            pbody = th_ab(body, link)[0].replace(TH_AB_MARK, f"👉 구매 링크 {link}") + (f"\n\n{PHOTO_CREDIT}" if tids else "")
+            pbody = th_ab(body, link)[0].replace(TH_AB_MARK, f"👉 구매 링크 {link}") + (f"\n\n{PHOTO_CREDIT}" if tids or toss_src(image) else "")
             ph = th_len(pbody) <= 500 and th_img(tok, me, pbody, image, topic)  # 사진 실패·500자 = 지금처럼 글 + 링크 카드(사진 없이)
         pid, rid = (ph or th_text(tok, me, body, None if reply else link, topic) or {}).get("id"), None
     finally:
@@ -11250,7 +11264,7 @@ def threads_deals(seen):
         if turn and turn != "tx":
             seen["thfill"] = {"t": now, "k": turn}
         json.dump(posts, open(POSTS, "w"), ensure_ascii=False)
-        th_deal(seen, tok, me, text, url, full, posts[i].get("cat"), image=img_of(posts[i]) or None)  # 주제 = 사이트 품목 칸(글 cat까지) · 쿠팡 실사 사진 있으면 사진 글(K-1)
+        th_deal(seen, tok, me, text, url, full, posts[i].get("cat"), image=img_of(posts[i]) or tev_img(posts[i]) or None)  # 12/4 토스 예약 = events 사진(shopping.toss.im)  # 주제 = 사이트 품목 칸(글 cat까지) · 쿠팡 실사 사진 있으면 사진 글(K-1)
 
 
 CAL_HOUR, CAL_DAYS, CAL_LINK = (9, 40), 14, f"{SITE}events/?ref=thi"  # ref=thi = 정보 글 유입 따로(GoatCounter) · 10/25 2주 비교 뒤 진우·Cowork '정보 글 하루 1~2개 — 딜 글 수·간격은 그대로, 그 위에 더하기만': 아침 날씨(7:30) 뒤 '🗓 쇼핑 달력'(promos.json 앞으로 2주 · 바뀐 날만 · Threads만)
