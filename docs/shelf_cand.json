@@ -744,17 +744,117 @@
   ]
  },
  "탄소매트": {
-  "at": "2026-12-05 04:44",
+  "at": "2026-12-06 04:49",
   "tag": "탄소매트 2026",
   "unit": "1개",
   "items": [
    {
     "rank": 1,
+    "productId": 9699381826,
+    "productName": "[27년형 신제품] 한일의료기 탄소매트 프리미엄 카본매트, 베이지, 슈퍼싱글(110 x 200 cm)",
+    "productPrice": 99000,
+    "productImage": "https://ads-partners.coupang.com/image1/aOMSFkWnURUeRkzEaKld9E2jl-FfEypx8ZawbarN90uP9kY3lRj8fCjHyWaqrCKHXgN9A1Vma_xIAoIsQ-Pk0qdQXS392WcsbgQYr44u-TmCNa4IhpNUwtDilflHxCfiOa6QCV3SRQAuA0pPmE2YXNAUy6IU0GqiMpULjUScDNQ9IfNUoTehL7ugjCwHxUm4WAbap4xCkhHQnsebKiFZVgpvHEPmkhtLK9IZjMnIo7RyMTspZySo5r0j4e2k4xMQpnx7gMHM9vE6V2bDvYl9VOKrptYyyhB-yBYJbv3zrMxvq6F86aePVI-zic927c9hDKb0znX7mWNvQxqdEMQ2tw2V2Xxa85IVmHg4gwksWnSzVoIycsylRe951fo_Ywdqbkos6Az9xrCHMlcjk_-3xBiojEwDE3081-K4qYszBKmwHFqQmVbTK3e0KIuuJEHGtXMCreUl6kpTkbY6F6i2MLhCsdWvPnTbfBsaEnh937RuXUYxkAw22k58wdih5dIcfCXNoE5roFNLZ8SbqMH0KE1a58xVrS6qBXC8xl4cwvTly5t2OFnVexDjTw==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9699381826&itemId=28940499114&vendorItemId=95893163378&traceid=V0-153-be47c5f1ab41f6d4&clickBeacon=fe0e0f20-f0e4-11f1-9048-44cfb7114f97%7E3&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=1&slot=1",
+    "categoryName": "홈인테리어",
+    "keyword": "탄소매트",
+    "isRocket": true,
+    "isFreeShipping": false,
+    "total": {
+     "n": 200,
+     "u": "개"
+    },
+    "unit_price": 495,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
+    "rank": 2,
+    "productId": 9046044472,
+    "productName": "[27년 프리미엄]일신한일의료기 전기매트 에어퀄팅 카본 전기요 워셔블 탄소매트 전자파없는 온열매트, 퀸사이즈 토퍼(150x200cm), 모던그레이",
+    "productPrice": 159000,
+    "productImage": "https://ads-partners.coupang.com/image1/gYhVkHLzDcRxskGggUnL8uP2jMs9Qsp9_PvisplrzZUL9fQM-yqLMA5QgFfeK6yaFqNcIvC-xouHKyEiK3C51G8YNXdCaR_ZySeV1aa4S_OJgbtLC1rXPJZYAr48LiM857b4zsY-eVcPBM-P9dTki6VuuhSo5qPJdx6NQ36VrqAlb6mZ51osKHrJp_S4pjCD5g8I5W_wA6iHbJIE83OGK75S9m8TEuAuvzesRrJy2FMWoAHHjvEY8IXp7mxOLfQKlHmDFPA12-CKsAYNT4ztHKoGyCDV-9V_yxREREmaW-NtAR1fK_wKLI2WcHCOSBT180nvditQsiQTgckLg56-X5IfvhjDqcjSLtmu6Rxea8nux3s9FWr0Z5TIS3OVEoiyRHe3bdBVrRtTYdKZZcios85S0_YOVBRNYKwkS_B83OQSU8Nmb9gLJrWtxD7LZWoaDpMADhZNYdNce0UUBuUgh57wts2wxfeLzcIpUZQAWbE0Ug6FWc4Px-K-aOE1nCpQ8l3ZHnJbnL81EF2eEOpxwGJfIvO4H-isF3PdUL8xMP7o9A4b1QvkfRV7WMHk2tO3lTJ4RQHQunsEJLq5Cg058bOUbaY=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9046044472&itemId=26547773328&vendorItemId=96015347112&traceid=V0-153-25adb94b8ca55fd4&clickBeacon=fe0e0f20-f0e4-11f1-8dd4-c35ca715903d%7E3&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=1&slot=2",
+    "categoryName": "홈인테리어",
+    "keyword": "탄소매트",
+    "isRocket": true,
+    "isFreeShipping": false,
+    "total": {
+     "n": 200,
+     "u": "개"
+    },
+    "unit_price": 795,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
+    "rank": 3,
+    "productId": 9046044472,
+    "productName": "[27년 프리미엄]일신한일의료기 전기매트 에어퀄팅 카본 전기요 워셔블 탄소매트 전자파없는 온열매트, 슈퍼싱글 토퍼(110x200cm), 노블베이지",
+    "productPrice": 139000,
+    "productImage": "https://ads-partners.coupang.com/image1/r6lPHBsmo0qn9nR5ryrNu0N0mYnL66lX6qX-kD-vrSQ4l4hgy8s-pw0xFy9WQqkZAJ_UlapkEzp3hoLpfjv2U9z2bKKN3-KAS3JrkbVo4F0uZkBXdHAapuvzmh0apJAAtRe-inOBGVXlCNAkSpP1vFEU-7A_alafUY4vUBdIE-n484VGwFIGrXfAkZV7QnT2tQRDEA2buqg0rj_oMZJQV2-C0smvJ67dFA7Kxf4tYfyYC0CEDwwalTHc_hkzfzb0R87dGC0g25Wji9HYv9_U5J4yzse8iiE65tLZjttKxGOutWzTOvOx8efrnHhmzbTL8mb_N2ACkstEGOaGveRthRD5mnm0068Gq7dIUN5bMIVzoklhfXHMlfbfzjGwWxEu5YZIslBTVXUbI_9f0DrYt6ge7G0S8XFaYjq1TTgO037-d-C560M64ZdN-PjPbe312appkTAA8xM3qj3Nw5BPOzhJXALGGpJf-4DCJAkdvxMRbGRjz2FidYS-rGrB_eDEJE72ePyTqh7etnVqqCsqbZ9qKTuO9rV13lPucTA1W0X2lQJX8j2t-bviVvpG_CeImkWCj-r0CLIKjdLfgji8wfsIvhg=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9046044472&itemId=29087949052&vendorItemId=96015347111&traceid=V0-153-25adb94b8ca55fd4&clickBeacon=fe0e0f20-f0e4-11f1-97c5-248f3e354837%7E3&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=1&slot=3",
+    "categoryName": "홈인테리어",
+    "keyword": "탄소매트",
+    "isRocket": true,
+    "isFreeShipping": false,
+    "total": {
+     "n": 200,
+     "u": "개"
+    },
+    "unit_price": 695,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
+    "rank": 4,
+    "productId": 9099258457,
+    "productName": "[27년형] 일신한일의료기 세인트리빙 블리스 프리미엄 카본매트 탄소매트 전기매트 안전인증 당일발송 전자파없는 워셔블 국내생산 전기 온열 매트, 킹(1500x2000), 블리스 매트 연베이지",
+    "productPrice": 159000,
+    "productImage": "https://ads-partners.coupang.com/image1/hFt0_bc5UOTElphhhMRk5xf98hI9WQbwwymYvzNs0fXiuUF7rD3GPOi72DKSYptw5Vam4VWM_5Gr1MyjkHGMZ0w5CSPF17_ynvI_8mco7Q2KMj2PFiwtCv9KGWhZPFTMmL7XfEodH2pCxXK5K5hSW4qAVgyFyDEC4klGvZlybaz2lzyqsGV-kEx64rW67zcVp05hmEm8hqipq1r99N6hJjSErdV6mtfUrBH5ubFw8g09FrPQcNDotQCD9L6rz_a7iUxj14YmlVP-ncgNg4mvyTxBgeZl887YVCKKz0xzDhDnY6RQl8U5cdndeibJOhf2vqYcNJc6r3kyS3KXqzakX7tBeYt2wXou-4-y7tZOv68sD7hPA1tctcf9Ej8RaX4D81GFLJWEj5ucHfHKz7-c0c-pSI3eTP6IPMqjqj33BebdtRpQKW2QHcUQrUJWADB4t2r_PAERd3YpBvYZ70MHGSRj15sqkPgvoNebLlZiZ4-Q9Y0M6GGxhw_hye72Ow6Zt21B9LvpveIjuYUhY8jy6Bb9xjxy-uZZRJBcK5LMbiGzuQ9bNqoctqoHZvp_3WnNQBn3Jh2ZIw4i--7PS_Bn2hRtjHU=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9099258457&itemId=26747644514&vendorItemId=96039668908&traceid=V0-153-e993e48f2f6888db&clickBeacon=fe0e0f20-f0e4-11f1-99f0-511748a2423b%7E3&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=1&slot=4",
+    "categoryName": "홈인테리어",
+    "keyword": "탄소매트",
+    "isRocket": true,
+    "isFreeShipping": false,
+    "total": {
+     "n": 2000,
+     "u": "개"
+    },
+    "unit_price": 80,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
+    "rank": 5,
+    "productId": 9699381826,
+    "productName": "[27년형 신제품] 한일의료기 탄소매트 프리미엄 카본매트, 베이지, 퀸더블(150 x 200 cm)",
+    "productPrice": 99900,
+    "productImage": "https://ads-partners.coupang.com/image1/QYtF79NMPFUju-A7QV8bi_NoWHIK4Ugm6p85-rbGH27ylyZGchzaP3xa0jWxf1VtZZg-uwEnrUuNanr8aFjsNlngLzq57eT1G8CzFNLcWpU21m3-5p1NN5D-HvsT3JCNLJaqDmKdgjQJTxtIp5LUnMd5TEyxFzR8QbZmNdlFaV3FhDErz7GGhySRbwUbwLXRIZG-HCBjFTIUNAJ_WvG4aqHfhzJPYcHIK2RnptUQbUYtSB0mS1kk09gQ9luB-_bkErzgboXKvcW4XQqIXD2guOmoOBTylLTgPEYXo6snW0Pb5UmVarSFOI3rCiUkLeED1TAxRpL93WEC9xYlEQdMqfC3zjKam2S0uY1cH84Nuk4L2G8oDNs5Q2VPYeu7BEl3h1mDYtjl_KwfDioCsWAfolchPuQad-6z8tBQY6NBO8WAZFXMKI-OUoIlqpbhZq423vmwzogfYNgrh-J59qyU6z-ycboUxBhbT7wRJ0mOV7htMiE-kNsPDKwzlo_2akGGmoxiefiZu8rHKLQ98fKv_uqHBs8Omsw6vOqzvW2olBbRw8DwMkV8bUNd6g==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9699381826&itemId=29014154374&vendorItemId=95893163380&traceid=V0-153-be47c5f1ab41f6d4&clickBeacon=fe0e0f20-f0e4-11f1-bcbc-de16259d0596%7E3&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=1&slot=5",
+    "categoryName": "홈인테리어",
+    "keyword": "탄소매트",
+    "isRocket": true,
+    "isFreeShipping": false,
+    "total": {
+     "n": 200,
+     "u": "개"
+    },
+    "unit_price": 500,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
+    "rank": 6,
     "productId": 9150828084,
     "productName": "HanilMedical 탄소열선 고급 전기요 HL-D205(25)",
     "productPrice": 28900,
-    "productImage": "https://ads-partners.coupang.com/image1/gAgC0HTZw4RuQgnogC74V-3SxHbEumKqmnkM6FFBFobuU6MMNHLqzjk6tUXw2efRHump41B_C93eehyEX1whOlO_r4KIW4yJ6z2y2GRac6uhaNutTwLhyDAJdRfxTSR8Mj8tIEV5maVwoEcCCOy7i8Hp_pP0kzCQkWYPOAzXnQXz87xz2aywjDruy9iXQt2Dfrbj_rClvuBUYrwPqQ1wb71YIxnTWTIgbg1WFTxV7o7pOJYE11sXtFGJu8TBRe7QGdKxjiZLqi1955erd8FKK07zuUqf5ol9nPsqRdZBNxSfbmxUQzWL50_SkgIglvlLNss7SI1yf9ZzF2xamsWFwXa9dtZUIKFkrxTp6f4xkuPibQhEEuYoazjJD_lXN55CUVrMNO7lCxqbBeziEdsQELFjTvl23iXv2CmabzzRwp7vqFh8gu5PuLUFrIR_nm2EklY8SK1GRO4kusRWVkzgMar30TZyZB1tp0w3MluCxOnhx3guVhp0tdVtsy6oQR8h8xpOBg0oiGmWwpW02uMAqe2As8SBD2azRID0CSmzVdj3QFFw_pUto80c4HYW2YdO_XtRxDxMBc16ZgwP",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9150828084&itemId=23742803694&vendorItemId=70964612078&traceid=V0-153-f97adfce32a80899&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=1",
+    "productImage": "https://ads-partners.coupang.com/image1/5btbl8JLG8mkfuZp5YgHFBvKo4-An4mm3g5zQ5kzXsmAcnegfdov_2N7lWjSGPLdiZ486PELTLy1n8gApxJTMOCY_t34ch_KSvSjSrEd4DO8BElJxywL3rsQytMoI6ZPB786_QTvDDrNwCDyGE2P4N3xDCpUKddg7qQsvli_YrFekoQsj2ZpDEVTqCOsXgzdkXn2nhLPyATUpRtxo07bnl10B3n_MmtJcoa5WwFfiHCXoHjPU2ifalr8kTJRBj3aMnLlqEGNBR36GklvpyxcEX_irG0KAX0H42py-h4YMbhXnE5lakSwqIHWDL0XGrv_qLJl9fWUm10z1Bk2foLC8rK_uloiQvbicJuCEBKtny9w5D5fyr-3-7xsLZglWN0h3j20OQTalIdU2z6SUAxSWFkh9BuVUBOoXa9Pgh9fqzIiGIJHJiJEh9v1SgBzRTfUXWQZPUha0XJnoaDWxjtE-538D3TktPqT7UbKBl3foSD-DGaCIKkfYjQfwuAEZJlykc1dGu30XCcnjj00q_slqkAFskxo-gIIvJ9yT0HUFKVIFHDcCR2MoCxY8N311-XK0pr5bH31E4T_2zdtVRk=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9150828084&itemId=23742803694&vendorItemId=70964612078&traceid=V0-153-f97adfce32a80899&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=0&slot=6",
     "categoryName": "가전디지털",
     "keyword": "탄소매트",
     "isRocket": true,
@@ -769,12 +869,12 @@
     "effect": []
    },
    {
-    "rank": 2,
+    "rank": 7,
     "productId": 9734718643,
     "productName": "[27년형 신상품] 한일의료기 탄소열선 프리미엄 전기요 그레이 민들레 더블 2인용,싱글 1인용",
     "productPrice": 35890,
-    "productImage": "https://ads-partners.coupang.com/image1/sNBFqmqPAqxgHN4YsF5IPeoQ5YCMlGrpKkTArgARDNCcv98tdRKLXB80qu-Nz_F9o4-5PkrXn7wbKhxRi2P0QiBxMOFS-JWimqJduYEBkuMh6ORrEBoxvokhf75h8NakxLSVKuJoOt4PPnKhufUeIWwXwD1OlEANCtKExfdLGPSk4qc-WmzC9Ft_tz5OAoZ2p8vAcex1hpAb1be9ZDE_CdVlHxzIuM0R4Fi85er3a_ZpGeUstacvZ4Qpe-krXzdcV1hQLh6-zTWCaS7Gi-Xv792Gsir6A3RmKp08X_41oM3JQOITI9QI9yXZIzFEX-04-o0Q7T1imrpMSyDCtpkSNIX0bRyx1v77XFiqK90rk8ww47MsSsrxG0qTqRcHHtagcfg8gH58frjABqc99ukc9cogpQqFYid-KU1ixIClYBLjnWjUXUy0d96325HZY-6xpEJl0JSiQDNwqxzjfT84Ukacv1t29ILnxMttykvTbjexkKkLOvex8j81cM1lst2Wjo7cS_c5crdaPQKhxupOzjKNc31-XdHpgppkLo796i4WAFlrd_T-rL_44SpX7m52jDtxJ6OmOw0fDOPLWlAXTNIF3HTFoMXVS4ygaw==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9734718643&itemId=29132418041&vendorItemId=96056382701&traceid=V0-153-9af64ac55af7486d&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=2",
+    "productImage": "https://ads-partners.coupang.com/image1/PxZwPhUjhtkfgzUpP7ObiMhRZujOuUuQu9myC9GTFXfjZXnqGzoeQWpqRQZshgtYjMrtZoBz5c4wlukoTS5cFT5Q4Zw_7LqBjVjZ-lEdHuH_IOQROyppV-iT5lOIQwz5Pi1d9ceJRkhCo48Bm8fKF78iwcQxhEFKu3PN2lQYz1dagEU8diuveQ6142tKXUGuabBPbYrAIK9CieQsXhs0Bu4JkwkXJCBLOGkhWTsqf-Inp-6WUDOIb-nqBuUbppiv1GpE7elicuSG31vmFz2IN9rDo_zQTKvXYtGvp8VcxGwrYzmwA9TS9RsWzaSKVNs9v83ZJow2p7KfTaOx8n9GyKS9zfDW_sFHAvLiZx02Pz3depAXfBpI2d5DaTFuMrUvZKlT3uMDiHiPYSoia97QaDYFvRv5oFDC8hYLdGZV8Ou64o_KF9NLrxxRgWEwMKIKxx6ohbyDB-SMpoMwlee8f-9unCUWjGs67vNI8IfpAcCeTwq6Nhk7uYika_t8qcRTEOTWg1v6TutTmdf2ggvB8XKs_0Fecno5j1WJ1KyL__bfFq24Qhv5bfJmkOKhFmYD-8LJt4EKj31tB8V6DxBujLz8GagY38oEO0J44sgOoA==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9734718643&itemId=29132418041&vendorItemId=96056382701&traceid=V0-153-9af64ac55af7486d&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=0&slot=7",
     "categoryName": "가전디지털",
     "keyword": "탄소매트",
     "isRocket": true,
@@ -789,12 +889,12 @@
     "effect": []
    },
    {
-    "rank": 3,
+    "rank": 8,
     "productId": 9122479628,
     "productName": "[27년형 국내생산] 한일의료기 고급형 헤리티지 라인 전자파 안심 EMF 탄소매트 카본 그래핀 원적외선 워셔블 전기장판",
-    "productPrice": 86260,
-    "productImage": "https://ads-partners.coupang.com/image1/GHhEBrZ5Wm7JHs9_GE_DxNgxOWfC8OF6tA7Vu6nPXxb2Rhf22RaYP21RAIvoVDbEMxlKdANd1OkNaVEmWU0V5Lq3lpwV3I4qQhgogbSc_V8Qrimlco0_L2iPbLtFgkSzon2xd1nKq0-yo2FxPv778-ZLu1Fi4WDuVgMCwAtVDVmMa-W2DXTdPu39-7IouA5GJzDCrj-2g1fWBbcAS9SSvxnejhBTpMQN6OWVNOiNGL4jBMV3XczKzi0DbRVnjDl8a4PCK0jBpeel-ufvotlEnD1bqoJv_Q18CESFRRoiwqpnmh2aZ_1Q3Kvwq5mLQKCV2jdJ4cVWGm7c3hYtKNcuf7tonw9NgAPPFsh4o6LyiB8nqR80eQp2A9O8w1C3VF_7de_rJTZTgbR2QR2b6hUqyEvhNFoyNRiFoTLOp7PvSgQZjqFYIxGgC2oz0XdRzTgxK5VWRFFmh7oWDKHcmYF4GLj0-jMqsOWZOhmyHXtIJByuQ50N_eC_YNAkRU9IT81hrl0QGXctjtyht3dVqq2xO5kLq1ICrqdXhgCVOC4bDqlfADsYvPocXXe9OHWnGZQ3amOUzwy43B8ZKTYu-bIWXunOFlNSUqA-T02V",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9122479628&itemId=26834478187&vendorItemId=93858687171&traceid=V0-153-06b0c47b72ef5259&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=3",
+    "productPrice": 89800,
+    "productImage": "https://ads-partners.coupang.com/image1/d7chleJRX5IFqBebdyArkOrlhCRuyuQaWYnWpzWbt1S37ZdADRDH2KmgBrulVeDv3oyRjuPQzx958rP4zLD4AnIXnpvIrG9pmLRTNjTOg1osNhuMBrCAuanWsiO9eY9HaBVJzL2zuxOmSqbKCbUnVOjaSZjQ0WYkqpCy5IIFaF406lg57k_NhN6vy6IGDImOyguF6Qot94WAXcu9cukY-DZJqAp3R8PUsHRVLRsqCR6Qzuw8heOro-VHVKlAantZ7zwuW7MtIfgDOk8N4IcDs0QPuzs9eT_acFxeMjQIdT1QaI1nmYPS2fhWJyj1CjqJOigF7R_evPY9U6iFppan_6n3f-Zq5Gk7-ePy6lXh5ivb1KeC2QpnzMGBdYtaX8imLbGXCZQoRbhp4iCtL8xmUPfvAGa85sIll6XYEDhcc7EkaUfIaVO7isTHyhzIbGcmqoB8h3zpMVQ65JyORlTAOkAhaLUC20Q4lUt4E1pVQV78KyALBCqf4GPP4tBSTfjMwh4Eu31hDNmFvaoun9EILzLSyrXZ9ocDLZRxpWINpEHVFNSydOOROD_pn5I59MpEsSmkVMilrhYmS6uIvBa2j9AyrkMzq7ROISRvfpWZ",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9122479628&itemId=26834478187&vendorItemId=93858687171&traceid=V0-153-06b0c47b72ef5259&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=0&slot=8",
     "categoryName": "가전디지털",
     "keyword": "탄소매트",
     "isRocket": true,
@@ -803,18 +903,18 @@
      "n": 1,
      "u": "개"
     },
-    "unit_price": 86260,
+    "unit_price": 89800,
     "parse_ok": true,
     "ban": [],
     "effect": []
    },
    {
-    "rank": 4,
+    "rank": 9,
     "productId": 9699381826,
     "productName": "[27년형 신제품] 한일의료기 탄소매트 프리미엄 카본매트",
-    "productPrice": 95000,
-    "productImage": "https://ads-partners.coupang.com/image1/QPmJ25m8ob5_I8BMQFcnf6xF06UyyL_AMMQUdk5-W-nNpjdSHq2AiQ_2m6xF9fX3_XtfiDFnbDVtNuuIS1Sx3G5Icwd7WyPFj4gfisuqAyA9G8phuFod_Amoq4GCH6qHVgpbltifDFJIlpyljt9hT28L35ZYxlF_uPhvyJLIbYjyYfENHWM5xxHn338r-lplT7_OZKLvpfgE69cX1YnOTwV8gPIiZ3PcM9SaViOM8URD7XjHkwAxuQ8_4YElYa4Mrs9inzyEiw12rhymcy3_CnXblsl9i_AnFL6-OZ89pRA-QrKNw66pFcZ-8YXDQMQApuLhxROdZSdCbsi6wqtByK_ml6nSi8ARhnmrbWArjht_E1KKi-3xiRLz9Auy7gP32ArBEyS0zmGOqCmtbZfxhl4ImPFeLcFJGNxBJjK6ZihPB8jMe6MasGjMeYV3XdKGJETmDBTwuOiPUxRg6tbrZGDHysfzFPf2aIib_tmunPztQHq7ZcQ1hdQpeehV3SD44O45_QvIpuqhFkYDPIbb1ugjXwnyTMWSaAJqukicOeMtKSpJ94sKmZ0To4Mgd6DgTCNLlA==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9699381826&itemId=29014154373&vendorItemId=95893163379&traceid=V0-153-be47c5f1ab41f6d4&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=4",
+    "productPrice": 95660,
+    "productImage": "https://ads-partners.coupang.com/image1/eJPFFeWHqWS2mA4DeNF4F6obfBLz-mPT_AxjZiP5i8H-kpz8IGZbrLrLb1fXV24kPtgwlghBoTb-D9el1G2lo9KjHGZ8P6HMyeIywGfxgx9-4aez98l4AQ8dgwyCdBWfIa_QxueUXxoOo7Rjb6L-_073VvdM74JPsWocFjB8vYikZDeoUhPuuVemXTQ2SyY-dwXGo17iP9m5a99l_8C8GklnYN3vBWBboLZPZeGHKC1swUf7sDty8t7rEW4KNGtLqg9-1DA1U_FF0zL2OWaF3pKO4BPWukjZ6N8K_dlm-K3OgA5Z4TLk1lWg4_ZILXaHeF3qvjfvEa7eNkA-KTMeesBfsrT_rCUuWLQzH07BC0DxGKbENeayt94Tag0LRajgug7SPiCh3PQFsKs1z_diKnO4eG7PyfMFsKvXH-X0Csej9wUVISS_V7FMo5vrpWZXM6bV2_wG1z7GF0ekGSF-K5aNt1elEXrQ8rOXRt6WfL1uuguad77NTz_WVoR_LKOPHHKmfwFGyz1qCw70rRhDUngJctidxUhEiPcFVwSulyxB9t136KyHhXVD5YhtwlODnxOJfno-8WU=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9699381826&itemId=29014154373&vendorItemId=95893163379&traceid=V0-153-be47c5f1ab41f6d4&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=0&slot=9",
     "categoryName": "가전디지털",
     "keyword": "탄소매트",
     "isRocket": true,
@@ -823,18 +923,18 @@
      "n": 1,
      "u": "개"
     },
-    "unit_price": 95000,
+    "unit_price": 95660,
     "parse_ok": true,
     "ban": [],
     "effect": []
    },
    {
-    "rank": 5,
+    "rank": 10,
     "productId": 9100498674,
     "productName": "[두툼한 27년형] 한일의료기 x 보나드 EMF 포담 전자파없는 탄소매트 워셔블 카본매트",
     "productPrice": 64900,
-    "productImage": "https://ads-partners.coupang.com/image1/pfzZzdQGEbyWbwmApVwZuZ71ugKTMjNHB87oR9uLZZolWO8OBsQIixQ8hCA1C9E62XCeP83L-aRXPtIF8YdbkthA6XWXzsGnTZmkLBcJG935sIb3REVcyopWF8VdkC3uyIFMECkI5FkiGk4QxnaXH-irFENV6K27VEHiPReuXOQqgRjp9KpmzChKPYf-U62w-pM4RkONHNHKkoL39vdf2ivVdpTP4JYxtD4vvuipwxeXGRz92A1B5SJYjxznOIp15WrjxDD9iKyjd5KBDYTqm1dOHIg4Jh0IWhmgCeaIHd6B0O4PYb2VhY5AUQh73rp1WZlkxyU29nqqCMozD67i5fsuf0aN55IjwHFhtNFejjSZ9Dl5aPfDvSLQ0HHWCd5nICTjqGGMQY7Ci4l_haDIKpuJnpd9KNBEnYhpWOoIBG5d_Fg9PfWJItW6LkEZSmvgY4viEE_BfLJTzNlvAyB9uZSvsc-xKpoUaq7bjBCQQJOEiKKTKjpaH3u-Tdq0hdgZb_fMwpKbwuIrxEtudSQhS2nfWZpQjkUCWPrXxvYsyps3dtvuB1YFLG-rwkhX0xwMOYKfJNfGL2lEVJnAH186tUqwvKGfoaFgsA0bMg==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9100498674&itemId=26752217934&vendorItemId=93708545819&traceid=V0-153-c75e29a92e89448f&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=5",
+    "productImage": "https://ads-partners.coupang.com/image1/E3CJkV0U8M-Db6DlEyNw-tHQbiq20j-vrr8CQSNfe_7SRynvxykreS1GSchrnflMMHcyHDjfh1SDwDLcrSoJYrzg9GHcxJ4IzTnFTgpMvIaICRPNX99sk5hssdlAJWs6T2vVgyWjZJiUDg3C8riVRA7pXXpBh1HI54mWhd8rFm5kZLh7Q7z5yvxuKqk0GrZzOf9aXhSI-uQbdIMqZyF0u2Lvh5khljZp8SePYJzRfkvHSOPOTBAaiCQo1ZPVxM8K2zZZ--Z3DESW4JBdqb6DAr3TuN5j9BXxo_QXNyr_Jj4YIS6N1NS73ANsCRu0IO6zpDAfHHhEFlw7otG6YdKm3sWUUW4MpV6Ae8oSU8GaMutAAHopF4Kq3a02STq2j9SJH2vyyiFf3gQ7yxo_y6z9zO9QKJZVHVKu7_uOAYI9GACjhn25loQozzEtx4LnBd5np5GyeHiYsk58aB8-NAwgVS75b0s7v32JiROE5QX4LunZrm0ZsTIOjcn183z4dk_cFeqPA2cpXw2dDap7LP0d9t-NKtinsPJ2UdGLWcWf4ATQBXajF3Xlbq-eNo0pwJSTd1s5-4MvhM4yQzc6F9TdYY6Ai_GeTYaRijPKdGrs4g==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9100498674&itemId=26752217934&vendorItemId=93708545819&traceid=V0-153-c75e29a92e89448f&requestid=20261206044933045114057033&token=31850C%7CMIXED&pt=0&slot=10",
     "categoryName": "가전디지털",
     "keyword": "탄소매트",
     "isRocket": true,
@@ -844,106 +944,6 @@
      "u": "개"
     },
     "unit_price": 64900,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 6,
-    "productId": 8384750465,
-    "productName": "까사 전기매트 전자파없는 카본 탄소매트",
-    "productPrice": 39800,
-    "productImage": "https://ads-partners.coupang.com/image1/vN3g_iOVooJODiPVvLrN7hMO6U_HhGDV8ZRi9S5QykJfK4OVLStkYRxOA32Q0Sz_ZUVYpr19C5CNlq73JL9_fWXdIVt9iOacdSUUgcV9SKcsIxvqbp2tcYKjVgY1crM7F4SZl2_VAdxTfnol2hlEYfLGti9U48bfGL21S0pVbhe825VgOOrsSwVffQYGvpC1q-RpJL404hYNAWMVYA4AMRHf0XBM3LgZH9kTva5H64liyN1EnGmYlwgSRWyV9kNDxtMyVeWkfLih6PW1IQNBzSvF8LWJnDs5BMlgFuHH0JhJazBJtm7ijM-vKgosQUoQegny7vNqZiM_EuCXG6L65ayYYh8NB_lpg7ZWtY-U61Z0alHGC2asomMerRedGZhaaelQlcgqptCYiSrulVGw_RAEG8of63u85m2SvhgZkLGsv4HTg_7EDqr7ch_zJKH8PgMNA2LQwEDt0nrCBcTS0kdYB4cYWJzynA7M_sxTuRcOMeC_HONfBFpu0ygzWEIjCiT5tV7WTfkaKY0JWichPpZ4BEeBP2EWvvPdUk-s0RWSXNlDDlC7O0KY9EMzYUGjdtkMw9ALv5DRKDqCdlgEZu4GQ-DiziJHmW1q7Q==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=8384750465&itemId=24233006885&vendorItemId=91267570391&traceid=V0-153-63e1e242bc7a5135&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=6",
-    "categoryName": "가전디지털",
-    "keyword": "탄소매트",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 39800,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 7,
-    "productId": 9785432222,
-    "productName": "<27년 신형> 아기 안심 전기요  워셔블 캠핑 1인용 전기장판 카본 탄소매트",
-    "productPrice": 32900,
-    "productImage": "https://ads-partners.coupang.com/image1/NcbFCq1__0XORKsQNS1LfJ9wuCQ630U28kdNyoTYRxxzD4jJcfo_-TDzoa__lP3lbfxihNYUi5gUHJUzT-iAEiOmm91akeUyVYSr7daK8Kj-nqBKHofEChoR4CWWLMxFbBK_A9w-sFvxtwjbBnTLF9SnItJo6zdfJwhXGwcNjkvMf9hZP5qnrQU2uoyMp1Wy0MW0yf_itjQ2QjJHFAqTkHPHlhd8K3llRlaM31-ybumNy-EVXqCrczuyJIOO1xE8q8KNenlO4wAxuk18Fya3nZkqTXx4zzt6FAQLti-mdfOlNodpalno5lMX4dCCrnJ3df8oqStVpsi-E1G3M4HRxr8rIuBsdHXBL8e5jYz2DIY6_mn_oLW6kuejUmuNoXiqLtO5IIqmnVBebqYeA6ojgso3mwq9VwPv3YcqCfyZRDabBHWfyCilG6C_3TT6hWY3iEeEjbor3Oonqj68cVoxe_BRhQQ52WuwvWcgW1NUU03Qo9eL_JIkLhP4h3AY4i7q1P4evzTeLL2Bayal_Anc13C9U4e-c5JWrhWALRCRobw94N_ehvQVXBZu9Bz5UrnYsFigXLrcWRP_U8I8qwo7Q-NFupaS12Pah0AmfnY=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9785432222&itemId=29297286370&vendorItemId=93650967614&traceid=V0-153-bca597cc54864b74&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=7",
-    "categoryName": "가전디지털",
-    "keyword": "탄소매트",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 32900,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 8,
-    "productId": 8315923149,
-    "productName": "[27년형] 멜로우 탄소매트 전자파없는 EMF 카본 온열 전기매트",
-    "productPrice": 77100,
-    "productImage": "https://ads-partners.coupang.com/image1/FuXPTPYPENT90brxFmIafe-Gc0H3971VQ0bUOB2MU__ZnQhnGkSq5BrTrFrdUTEjfIM8FLXUVeQhD7OAVCkNudZ5HbmiCq25Yku_FaQi4oREcAhrFBwom1ffqj9ox94xpJxGEQq94sXARzl6hQg2w4Wm6n2EQkKeDuRU74E_Cqa4KpsKLk6hg5WEEwEwwVaFb2xvQOFDkv1-hJMf6On9oGDzYKiuhDDiys6scY-hm_nnqzyMKy5X5BC9FPaOBpywa2Hm8wt1DUl3uhM7aYVbtvP0-SgrKgpGFCZYhLimgfbljCQlN0lO--JjU1hhm5QbNp3Jd7bdNtfVcvZW2O6lAmQfCv-VgNrCgYDzogi6_xRvNurZFxcj57R6cZpm6ggFYDkjBxOIoRRmDL4vw1rQfQUNcDdZIKpBVpE2M-cDOu-JvabIHSABbY6sbEJe_elfdZ9h6LoEz9hu3TTAVCF-eTUUFh7BVQbVKPZeSXvSYem_f5sbdcJk6F_S_6AL5N9xmXrQnaQyufJ4gJ7PmIrI7ONb0lQSINLkt_NXVThCsHrEM34hJz550KSkQmpj_9cBJ9X5hJkG282y_gWYXU5qF9TG4xIipSel3Ust",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=8315923149&itemId=23999496625&vendorItemId=87151760034&traceid=V0-153-4b386b582dbe0597&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=8",
-    "categoryName": "가전디지털",
-    "keyword": "탄소매트",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 77100,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 9,
-    "productId": 9769562823,
-    "productName": "리보아 전기매트 전자파없는 탄소매트 위셔블 1인용 전기장판 전기요",
-    "productPrice": 38800,
-    "productImage": "https://ads-partners.coupang.com/image1/UcsJzNCC0YIR4A8AURM-dgB6x2A0l3wR_2rHz-so-bNv_k46U4VXi-EpNaaYSiwUwBW19hxh_zjb7-IzOHWb7yFsggoGVN1oEhUcgjnbJSFHCuEmnaY_mqZ4hcQGTjxsOPr4fkpSxkxvuijRJfymIQq_V_d-8vdgLn4NQfcdyXhCIDil1cizuAlex9wjSOmlE2alZvVmNmnlGWj4c634EL40xDb_ejJo4mSym-48JrRwHUxysnFvKSR-yHJmAmUnd8_PufTRbToLRKLAMWRzuWjw7Sihk1jeMGwab24EmxVyw6QO7Nq1VzXSiRvsMtNUDjqfc9h-vXfhfJuCnulIcrodGWM5FQY9Cb3-Wyll4r6jiUH2eiGwWn5dvK7J3l55H6WKM9vv3TzoaGDtwP4HDfe09EcJh9gi_ZWsbYQxrE2Mo9atPySRxvjS49GhJMqpaD-XYJpmr8Z-RvJpCFUTxRKFMR7E3O8h8Grv6u8Qz1Rv55mZR5XdF37-MTtr4vNqlYVMwiz4WCxPKFlKBz8gIMtMS_Dpr4pKBAh3nKPFjJSv2GEW7OsI8pArf0Ocia1S5opR80qVJY8o8rAm4pgRFfv-dRteEHRMdJR4",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9769562823&itemId=29241900466&vendorItemId=96301598045&traceid=V0-153-6078df57587a4874&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=9",
-    "categoryName": "가전디지털",
-    "keyword": "탄소매트",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 38800,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 10,
-    "productId": 9719320802,
-    "productName": "HanilMedical 프리미엄 카본열선 워셔블 탄소전기요",
-    "productPrice": 30900,
-    "productImage": "https://ads-partners.coupang.com/image1/mEyQfwtm9ZX--IaKmGNAM9NBk5bUf8jfsKDJb1fNcyREnrfalkw-ox3kVWsW_XjXE4xVWov3bx69lJyQ1tlJ_6SDQ_hRXKh1QkyYSNPCObxhSA3tSXIZ1yR9IbdVBLZ2oaeMAFP7z668R_BKKy8oWwNks3NpRjNrn27i6PS10IH3Lofu7-P_Qqt3XOnn9EFObEyteu2Nse34iiHJMUKlFQcvp1liauU6uNhJWr0uwH70zLXY2DU4SsEszOXVyScvVXQ2xaas7l6U7Pr_nYruH8V4knurzpEVG5nu46RqXHaRZpIedY8G98vA3jRFByuCe_B1ATSWucyE3v9fldvONLelEMGHQTFZ1zgEJaz1K3US3Uek7_7YN_fAM8oKUw_mEKIgQMqgIROnmpcYGEAY07klUW7kOir4_PBMi0rT23Q3WqIGdc_V3GZZEcWSMyLxR5T8rHN5Nu5_dWYQ9vWeYRuU9SdLFSiNi1PRhWWat6BBaiaiqyT7hrC4Dl3Dgqo956chARQdsjZfiQBOPCIAwvLsP6d7aD6yaea5ACSEIxKcLFYr3vt5ozIDL5HfKXpmThuMPUU0nsZL2v4n",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9719320802&itemId=29085138322&vendorItemId=96010831345&traceid=V0-153-3a806341debf8ac7&requestid=20261205044413919229701871&token=31850C%7CGM&pt=0&slot=10",
-    "categoryName": "가전디지털",
-    "keyword": "탄소매트",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 30900,
     "parse_ok": true,
     "ban": [],
     "effect": []
