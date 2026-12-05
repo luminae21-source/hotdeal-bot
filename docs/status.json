@@ -1,25 +1,24 @@
 {
-"at": "2026-12-06 00:21",
-"posts": 7119,
-"site": 1793,
+"at": "2026-12-06 00:35",
+"posts": 7138,
+"site": 1808,
 "mall": {
-"toss": 20,
-"coupang": 1717,
-"": 1,
+"toss": 39,
+"coupang": 1714,
 "naver": 55
 },
 "cat": {
-"life": 300,
-"snack": 98,
-"food": 273,
+"food": 279,
+"snack": 101,
+"kitchen": 165,
+"digital": 44,
+"life": 302,
 "laundry": 87,
 "coffee": 100,
-"digital": 43,
 "season": 155,
 "heat": 148,
 "beauty": 212,
 "home": 83,
-"kitchen": 162,
 "pet": 30,
 "fashion": 73,
 "car": 24,
@@ -28,7 +27,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 198,
-"sitemap": 1312,
+"sitemap": 1313,
 "days": {
 "2026-11-28": {
 "site": 2308,
@@ -110,12 +109,11 @@
 }
 },
 "2026-12-06": {
-"site": 1793,
-"sitemap": 1312,
+"site": 1808,
+"sitemap": 1313,
 "mall": {
-"toss": 20,
-"coupang": 1717,
-"": 1,
+"toss": 39,
+"coupang": 1714,
 "naver": 55
 }
 }
@@ -137,7 +135,28 @@
 "n": 5,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "생필품",
+"mall": "toss",
+"n": 3,
+"slot": "",
+"k": "new"
+},
+{
+"name": "식품",
+"mall": "toss",
+"n": 4,
+"slot": "",
+"k": "new"
+},
+{
+"name": "가전",
+"mall": "toss",
+"n": 3,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 2 · 기존 상품 구성 0"
+"nset_n": "새 구성 5 · 기존 상품 구성 0"
 }
