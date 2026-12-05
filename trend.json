@@ -1,16 +1,31 @@
 {
  "google": {
-  "at": "2026-12-06 01:04",
+  "at": "2026-12-06 02:14",
   "items": [
    {
-    "t": "이호재",
-    "n": "200+",
-    "news": "원로 연극배우 이호재 별세…'햄릿'·'에쿠우스' 출연"
+    "t": "ufc",
+    "n": "2000+",
+    "news": "Live Now! UFC Saudi Arabia ‘Adesanya vs. Kopylov’…"
    },
    {
-    "t": "chelsea f.c. vs liverpool f.c. standings",
-    "n": "2000+",
-    "news": "Chelsea 3-0 Liverpool: Moses Caicedo sets up victory as…"
+    "t": "챔피언십",
+    "n": "100+",
+    "news": "스마일게이트, ‘CFS 2026 그랜드 파이널’ 챔피언십 스테이지 돌입"
+   },
+   {
+    "t": "스포츠중계",
+    "n": "500+",
+    "news": "하일성과 야구 중계 콤비…유수호 전 KBS 캐스터 별세"
+   },
+   {
+    "t": "코모",
+    "n": "100+",
+    "news": "\"대충격\" '19위' 강등 위기 맨유 진짜 안 풀린다…레알 마드리드, 2004년생 니코 파스 '8000만…"
+   },
+   {
+    "t": "이호재",
+    "n": "500+",
+    "news": "60여년 연기 외길 걸은 거목 이호재 별세…전날까지 무대 투혼(종합2보)"
    },
    {
     "t": "사업",
@@ -24,33 +39,18 @@
    },
    {
     "t": "man utd vs coventry city",
-    "n": "200+",
+    "n": "500+",
     "news": "Club statement: United v Coventry City"
    },
    {
     "t": "맨유",
     "n": "5000+",
-    "news": "[속보] 맨유, 경기도 못 뛸 위기! 복면 쓴 팬들 '충격 버막'...\"어디에도 가지 못하게 해라\"…"
+    "news": "[속보] “1명 도착했다” 맨유, 버스 시위에 발 묶인 사이 부상으로 이탈했던 발레바, 경기장 입성"
    },
    {
     "t": "울브스 대 사우샘프턴",
     "n": "1000+",
-    "news": "Wolverhampton Wanderers v Southampton: Championship stats &…"
-   },
-   {
-    "t": "레버쿠젠 대 묀헨글라트바흐",
-    "n": "200+",
-    "news": "Bayer 04 Leverkusen vs Borussia M'gladbach: German…"
-   },
-   {
-    "t": "리즈 유나이티드 대 입스위치",
-    "n": "1000+",
-    "news": "Leeds vs Ipswich LIVE! Premier League match updates, news…"
-   },
-   {
-    "t": "man utd đấu với coventry",
-    "n": "500+",
-    "news": "Xe bus của MU bị fan chặn lại, không cho đá trận gặp…"
+    "news": "Championship: Wolves hit four past Southampton to go top;…"
    }
   ]
  },
