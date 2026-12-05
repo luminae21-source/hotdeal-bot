@@ -18,13 +18,14 @@
 | Happy Upbeat | DELOSound | https://pixabay.com/music/lofi-happy-upbeat-456257/ |
 | Joyful Happy Upbeat Background Music | alex-morgan | https://pixabay.com/music/pop-joyful-happy-upbeat-background-music-587376/ |
 | Coffee's Cold (Upbeat) | vibemode | https://pixabay.com/music/rock-upbeat-coffeex27s-cold-545907/ |
-| Sunny Snow | Turning_Pages | https://pixabay.com/music/lofi-sunny-snow-448295/ |
-| Simple Birthday Beat | Turning_Pages | https://pixabay.com/music/lofi-simple-birthday-beat-501745/ |
-| Northern Wind | Turning_Pages | https://pixabay.com/music/christmas-northern-wind-449160/ |
+| Sunny Snow (12/5 플레이리스트에서 뺌 — 지난 릴스 기록) | Turning_Pages | https://pixabay.com/music/lofi-sunny-snow-448295/ |
+| Simple Birthday Beat (12/5 플레이리스트에서 뺌 — 지난 릴스 기록) | Turning_Pages | https://pixabay.com/music/lofi-simple-birthday-beat-501745/ |
+| Northern Wind (12/5 플레이리스트에서 뺌 — 지난 릴스 기록) | Turning_Pages | https://pixabay.com/music/christmas-northern-wind-449160/ |
 
 **라이선스: Pixabay Content License** (https://pixabay.com/service/license-summary/)
 - 상업 이용 가능 · 출처 표기 의무 없음(캡션에 🎵 곡명 (Pixabay)는 예의로 적음) · 영상에 넣어 쓰는 건 허용
 - 음원 파일 자체를 그대로 재배포·판매하는 건 금지 → 원본 mp3는 이 저장소에 올리지 않고 Actions 캐시(`music/`)에만 둠
 - 고를 때 Content ID 미등록 곡만(저작권 신고·수익 청구 방지)
+- Turning_Pages 곡 X · Pixabay 'AI generated' 표시 곡은 되도록 피함(12/5 Cowork — 12/3~4 이 작가 곡 릴스 4편 도달 0~5, 다른 곡 12/5 08시 릴스는 정상)
 
 봇에 직접 보낸 음악(텔레그램 파일, 출처 없음)은 플레이리스트에만 남고 릴스에는 쓰지 않습니다.
