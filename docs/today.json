@@ -1,15 +1,15 @@
 {
- "date": "2026-12-05",
- "updated": "2026-12-05 06:37 봇",
+ "date": "2026-12-06",
+ "updated": "2026-12-06 06:42 봇",
  "items": [
   {
-   "fact": "서울 아침 4도 · 비 올 확률 100%",
+   "fact": "서울 아침 9도 · 비 올 확률 96%",
    "kind": "weather",
    "src": "https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&timezone=Asia%2FSeoul&daily=temperature_2m_min&hourly=temperature_2m",
    "fit": [
-    "출퇴근 겨울템 2026",
-    "핫초코·코코아",
-    "율무차"
+    "율무차",
+    "둥굴레차·현미녹차",
+    "밀크티·라떼 스틱"
    ]
   }
  ]
