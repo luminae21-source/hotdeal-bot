@@ -1,26 +1,36 @@
 {
  "google": {
-  "at": "2026-12-06 03:11",
+  "at": "2026-12-06 04:07",
   "items": [
+   {
+    "t": "김훈",
+    "n": "100+",
+    "news": "1980년대 히트곡 '오라리오' 부른 가수 김훈 별세"
+   },
+   {
+    "t": "노팅엄 포레스트 대 브라이턴",
+    "n": "500+",
+    "news": "Brighton & Hove Albion at Nottingham Forest - EPL Game…"
+   },
    {
     "t": "프로시노네 대 인테르",
     "n": "500+",
-    "news": "North Dakota vs. Mercer (Dec 5, 2026) Live Score"
-   },
-   {
-    "t": "mu vs",
-    "n": "100+",
-    "news": "Premier League: Man Utd 3-1 up against Coventry as Nottm…"
+    "news": "Frosinone vs Inter Milan: Italian Serie A stats &…"
    },
    {
     "t": "liga inggris",
     "n": "100+",
-    "news": "Chelsea Nomor Satu: Xabi Alonso Kesampingkan Liverpool Usai…"
+    "news": "Panel KMI Dukung Kartu Merah Leny Yoro Saat Hadapi Liverpool"
    },
    {
     "t": "아데산야",
-    "n": "100+",
+    "n": "200+",
     "news": "[격투기] '前 챔피언' 아데산야·'긴급 대타' 코필로프, 사우디서 '한 방'전 예고"
+   },
+   {
+    "t": "epl",
+    "n": "1000+",
+    "news": "Premier League Predictions: Arsenal at Rivals Tottenham…"
    },
    {
     "t": "ufc",
@@ -35,22 +45,12 @@
    {
     "t": "스포츠중계",
     "n": "500+",
-    "news": "하일성과 야구 중계 콤비…유수호 전 KBS 캐스터 별세"
-   },
-   {
-    "t": "무료중계",
-    "n": "100+",
     "news": "UAE서 추방돼 인천 온 순간 '철컥'‥집에서 9억 나온 이들의 정체"
    },
    {
     "t": "코모",
     "n": "100+",
     "news": "\"대충격\" '19위' 강등 위기 맨유 진짜 안 풀린다…레알 마드리드, 2004년생 니코 파스 '8000만…"
-   },
-   {
-    "t": "이호재",
-    "n": "500+",
-    "news": "‘미스터 션샤인’ 고사홍 대감···연극계 거목 이호재 별세"
    }
   ]
  },
