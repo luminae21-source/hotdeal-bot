@@ -1,41 +1,7 @@
 {
  "note": "Cowork가 매일 17:30 갱신하는 쇼핑몰 기획전 목록(10/25 진우 '스스로 여러 기획전 찾아서 깔끔하고 이쁘게'). 기간·혜택 = 기사 근거(src). url = 제휴 링크가 있으면 그것, 없으면 몰 홈. tag = events shelf tag(사이트 상품 사진·개수). end 없음 = 종료일 미발표. kw = tag 없을 때 상품 이름 검색어. 10/25 19:5x 진우 '수수료 안 주는 곳은 빼자' → 제휴(수수료) 되는 몰만: 쿠팡(파트너스)·G마켓·옥션·롯데온·이마트몰(링크프라이스)·토스·네이버(쇼핑커넥트 상품)·올리브영(큐레이터). 11번가·SSG.COM 등 제휴 없는 몰은 넣지 않음.",
- "updated": "2026-12-04 17:31",
+ "updated": "2026-12-05 17:32",
  "promos": [
-  {
-   "id": "cp-rlux-fashionbf-2611",
-   "mall": "coupang",
-   "mall_name": "쿠팡",
-   "sub": "럭셔리 패션",
-   "name": "R.LUX 패션 블랙 프라이데이",
-   "start": "2026-11-20",
-   "end": "2026-12-01",
-   "pre": null,
-   "benefit": "약 2,500개 브랜드 패션 33만여 개 · 전 상품 무료배송 · 와우회원 구매 뒤 30일 안 무료 반품 · 12/1 오후 6시까지",
-   "tag": null,
-   "url": null,
-   "cta": null,
-   "src": "https://www.newspim.com/news/view/20261120000189",
-   "chk": "2026-11-23 09:05",
-   "kw": null
-  },
-  {
-   "id": "cp-rocketjikgu-bf-2611",
-   "mall": "coupang",
-   "mall_name": "쿠팡",
-   "sub": "로켓직구",
-   "name": "쿠블프(로켓직구 블랙프라이데이)",
-   "start": "2026-11-23",
-   "end": "2026-12-01",
-   "pre": null,
-   "benefit": "해외 직구 상품 약 3만 개 · 선착순 메가딜·하루특가·990원 딜 · 2개 이상 사면 10% 쿠폰 · 일본 상품 7,000원 쿠폰",
-   "tag": null,
-   "url": null,
-   "cta": null,
-   "src": "https://www.popcornnews.net/news/articleView.html?idxno=141034",
-   "chk": "2026-11-23 09:05",
-   "kw": null
-  },
   {
    "id": "lo-ttaenggyeoyo-2611",
    "mall": "lotteon",
@@ -88,6 +54,26 @@
    "cta": null,
    "src": "https://www.globale.co.kr/news/articleViewAmp.html?idxno=41959",
    "chk": "2026-12-04 17:31",
+   "kw": null
+  },
+  {
+   "id": "lo-beautyawards-2612",
+   "mall": "lotteon",
+   "mall_name": "롯데온",
+   "sub": "뷰티",
+   "name": "2026 뷰티어워즈",
+   "start": null,
+   "end": "2026-12-09",
+   "pre": null,
+   "benefit": "올해 1∼10월 판매 데이터를 바탕으로 선정한 베스트셀러 소개 · 행사 기간 베스트셀러 상품에 적용할 수 있는 13∼15% 할인 쿠폰 지급",
+   "tag": null,
+   "url": "https://www.lotteon.com/",
+   "cta": {
+    "text": "행사 보러 가기",
+    "href": "https://www.lotteon.com/"
+   },
+   "src": "https://www.yna.co.kr/view/AKR20261201024400030",
+   "chk": "2026-12-05 17:32",
    "kw": null
   }
  ]
