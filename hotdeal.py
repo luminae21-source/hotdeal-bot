@@ -6114,9 +6114,10 @@ def series_card(kind, title, pairs, episode="", theme="", topic="", pose=None, m
         th = theme or ("market" if title == "오늘의 장바구니" else {"coupang": "pantry", "naver": "home", "toss": "season"}.get(d["mall"], ""))  # 렌더러 defaultTheme과 같게(--theme 안 넘김)
         cwd = series_overlay(th, pose or "a")
         if d["mall"] == "toss":  # 12/4 진우 '토스판 카드': 렌더러 검증 = toss.im만 · 우리 쉐어링크 = toss.shopping(같은 토스 — TOSS_HOSTS) → 겹친 폴더 src 사본만(저장소 그대로 · 저장소가 더하면 할 일 없음)
-            c = f"{cwd}/src/config.mjs"
-            t = open(c, encoding="utf-8").read()  # 읽은 뒤 씀(open 'w' 먼저 = 빈 파일)
-            open(c, "w", encoding="utf-8").write(t.replace("hosts:['toss.im']", "hosts:['toss.im','toss.shopping']"))  # 11/17 위 A/B · 아래 같은 테마 foot(겹친 폴더에서 그림 — data·output·images = 원래 폴더 링크)
+            for c, a, b in (("config", "hosts:['toss.im']", "hosts:['toss.im','toss.shopping']"),
+                            ("layout", "dateLabel(checked)+' 확인 가격'", "dateLabel(checked)+' 게시 시점 가격'")):  # 12/5 Cowork: 머리 줄도 아래 '⚠ … 게시 시점 가격'과 같은 시각·말(확인 시각 2개로 보임 X)
+                t = open(f"{cwd}/src/{c}.mjs", encoding="utf-8").read()  # 읽은 뒤 씀(open 'w' 먼저 = 빈 파일)
+                open(f"{cwd}/src/{c}.mjs", "w", encoding="utf-8").write(t.replace(a, b))  # 11/17 위 A/B · 아래 같은 테마 foot(겹친 폴더에서 그림 — data·output·images = 원래 폴더 링크)
         if meta is not None:
             meta.update(th=th, pose=pose or "a")
         opt = [a for k, v in (("--theme", theme), ("--episode", episode), ("--topic", topic)) if v for a in (k, v)]

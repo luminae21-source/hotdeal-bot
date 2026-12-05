@@ -16313,7 +16313,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     d224 = H.mall_card_json("오늘의 장바구니", [(p, "6,360원") for p in json.load(open("posts224.json"))], 7, {**H.CARD_HOSTS, "toss": H.TOSS_HOSTS})
     assert H.mall_card_json("오늘의 장바구니", [(p, "6,360원") for p in json.load(open("posts224.json"))], 7) is None  # v3·미리보기 = 토스 그대로 X
 assert d224["mall"] == "toss" and [x["checked"] for x in d224["items"]] == ["2026-12-04 14:00"] * 3 and d224["items"][0]["url"] == "https://toss.shopping/_m/T10", d224  # 상품 확인 = 본문 '확인 가격' 시각
-assert "hosts:['toss.im','toss.shopping']" in inspect.getsource(H.series_card) and 'd["checked"] = checked or d["checked"]' in inspect.getsource(H.series_card)  # 렌더러 검증 = 겹친 폴더 사본만
+assert "hosts:['toss.im','toss.shopping']" in inspect.getsource(H.series_card) and "(\"layout\", \"dateLabel(checked)+' 확인 가격'\", \"dateLabel(checked)+' 게시 시점 가격'\")" in inspect.getsource(H.series_card) and 'd["checked"] = checked or d["checked"]' in inspect.getsource(H.series_card)  # 렌더러 검증 = 겹친 폴더 사본만
 sc224, scv224, tbv224, tb224 = [], H.series_card, H.th_bundle, []
 H.series_card = lambda kind, title, pairs, pose=None, checked="", **k: sc224.append((kind, title, [p["url"] for p, _ in pairs], checked)) or "https://hotdealpick.kr/cards/mall/x_toss2220.png"
 s224c, o224 = {}, io.StringIO()
