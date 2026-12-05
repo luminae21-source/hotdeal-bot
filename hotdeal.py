@@ -10048,14 +10048,25 @@ IG_TOSS_WIN, IG_TOSS_GAP = 90 * 60, 90 * 60  # L' 11/7 02시 진우 '토스는 �
 
 def ig_toss_items(seen, posts, now):
     """인스타 토스 넘기기 후보 = 진우 토스 쉐어링크 상품(own · 봇 API 상품 X)만: 사진(own_end 1일 안 확인 · toss_noimg.txt X — build_site.toss_imgs) · 판매 중(ok)
-    · 오늘 확인된 게시 시점 가격(pick_price) · 사이트에서 뺀 글(nosite) X · IG_TOSS_DAYS일 안 올린 상품 X -> [(글, 사진, ids)] 🔥 먼저 · 최근 글 먼저."""
+    · 오늘 확인된 게시 시점 가격(pick_price) · 사이트에서 뺀 글(nosite) X · IG_TOSS_DAYS일 안 올린 상품 X -> [(글, 사진, ids)] 🔥 먼저 · 최근 글 먼저.
+    · 12/6 Cowork: tossid 사진이 없는 상품(토스 상품 조회 끈 동안 = 후보 0) = 오늘 채널에 나간 진우 토스 예약 글(events img — 쉐어링크 웹 원본 shopping.toss.im ·
+      JPEG만 · '게시 시점 가격' 줄 · 하루특가는 오늘 것만) · ids 없음 = 발행이 1시간↑ 미뤄지면 가격 다시 확인 못 함 → 그날 X(ig_toss_recheck 그대로)."""
     ti = seen.get("tossid", {}).get("m", {})
     used = {u for d, us in (seen.get("igtossu", {}).get("m") or {}).items() if now - float(d) < IG_TOSS_DAYS * 86400 for u in us}
-    imgs, last = S_toss_imgs(ti, now), {}
+    imgs, last, ev, kst = S_toss_imgs(ti, now), {}, ev_info(), time.gmtime(now + 9 * 3600)
+    day, md, fb = time.strftime("%Y-%m-%d", kst), f"{kst.tm_mon}/{kst.tm_mday}", set()
     for p in posts:
-        if p.get("own") and shop_of(p) == "toss" and p.get("url") in imgs and not p.get("nosite"):
-            last[p["url"]] = p
-    out = [(p, imgs[u], [ti[u][0], ti[u][7]]) for u, p in last.items() if u not in used and ti[u][3] == "ok" and not tdead(u) and pick_price(p, seen)]
+        if not (p.get("own") and shop_of(p) == "toss" and not p.get("nosite")):
+            continue
+        if (u := p.get("url")) in imgs and u not in fb:
+            last[u] = p
+        elif (not p.get("shelf") and p["t"][:10] == day and (im := tev_img(p, ev)) and re.search(r"\.jpe?g$", urllib.parse.urlsplit(im).path, re.I)  # 인스타 image_url = JPEG만(원본 그대로 — png 바꿔 올리기 X)
+              and re.search(r"\d{1,2}/\d{1,2} \d{1,2}:\d{2} 게시 시점", p["text"])
+              and all(x == md for x in re.findall(r"하루특가\((\d{1,2}/\d{1,2})만\)", p["text"]))):
+            last[u], imgs[u] = p, im
+            fb.add(u)
+    out = [(p, imgs[u], [None, None] if u in fb else [ti[u][0], ti[u][7]]) for u, p in last.items()
+           if u not in used and (u in fb or ti[u][3] == "ok") and not tdead(u) and pick_price(p, seen)]
     return sorted(out, key=lambda x: (x[0].get("st") != "hot", [-ord(c) for c in x[0]["t"]]))[:IG_TOSS_N[1]]
 
 

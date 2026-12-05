@@ -16471,3 +16471,20 @@ d229 = H.mall_card_json("오늘의 장바구니", [(p, "6,360원") for p in p229
 assert d229 and d229["items"][0]["unit"] == "100g당 318원" and d229["items"][1]["unit"] == "1병당 159원", d229
 assert 'x["unit"] = x["unit"] if len(x["unit"]) <= 20 else ""' in inspect.getsource(H.series_card)
 print("9-229 OK")
+# 9-230 (12/6 Cowork): 인스타 토스 넘기기 후보 — tossid 사진이 없을 때(토스 상품 조회 끔 = 11/30~ 매일 '후보 0') = 오늘 채널에 나간 진우 토스 예약 글
+#        (events img = shopping.toss.im 원본만 · '게시 시점 가격' 줄 · 하루특가는 오늘 것만 · 사이트 진열 글 X · 7일 안 같은 url X) · ids 없음 · 표지·캡션·3~5개·칸 그대로
+sv230 = (time.time, H.POSTS, H.EVENTS, S.EVENTS, os.getcwd()); d230 = tempfile.mkdtemp(); os.chdir(d230); H.EVENTS = S.EVENTS = "events.json"
+U230 = [f"https://toss.shopping/_m/J{k}" for k in range(9)]
+json.dump([{"at": "2026-12-06 07:00", "url": u, "img": "https://evil.example/a.jpg" if k == 5 else TI228.replace(".jpeg", ".png") if k == 8 else TI228} for k, u in enumerate(U230)], open("events.json", "w"))
+def tp230(k, t="2026-12-06 07:06", extra="", when=True, **kw):
+    return {"t": t, "own": 1, "url": U230[k], **kw, "text": f"{H.TOSS_NOTE}\n\n💙 토스 특가 🛒\n상품{k} 500ml 2개\n9,900원\n{extra}⚠️ 확인할 점: 12/6 0시 확인 가격 · 결제 전 최종가 확인"
+                                                       + (f"\n⚠️ {int(t[5:7])}/{int(t[8:10])} {t[11:]} 게시 시점 가격" if when else "")}
+P230 = [tp230(0), tp230(1, extra="✔ 토스 하루특가(12/6만)\n"), tp230(2, extra="✔ 토스 하루특가(12/5만)\n"), tp230(3, t="2026-12-05 21:06"), tp230(4, shelf=1),
+        tp230(5), tp230(6, when=False), tp230(7), tp230(0, t="2026-12-06 09:06"), tp230(8)]  # J8 = png(인스타 image_url JPEG만)
+time.time = lambda: TK("2026-12-06 15:20")
+its230 = H.ig_toss_items({"igtossu": {"m": {str(TK("2026-12-03 15:30")): [U230[7]]}}}, P230, time.time())
+assert sorted((p["url"][-2:], p["t"][11:], img, ids) for p, img, ids in its230) == [("J0", "09:06", TI228, [None, None]), ("J1", "07:06", TI228, [None, None])], its230
+assert [x[:3] for x in H.ig_toss_entries({}, its230)] == [(f"상품{k} 500ml 2개", 9900, U230[k]) for k in (0, 1)]  # 표지 재료 = 게시 시점 가격 · 최근 글 먼저
+assert H.ig_toss_recheck({"pr": [[x[2][0], 9900] for x in its230]}) == "캡션 가격 기록 없음"  # ids 없음 = 1시간↑ 미뤄지면 그날 X(가격 다시 확인 못 함)
+(time.time, H.POSTS, H.EVENTS, S.EVENTS, cwd230) = sv230; os.chdir(cwd230)
+print("9-230 OK")
