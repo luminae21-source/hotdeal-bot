@@ -5815,7 +5815,7 @@ def mall_card_json(title, items, most=5, hosts=CARD_HOSTS):
         mall, money = shop_of(p), (m[1] if (m := re.search(r"💰\s*([^\n]*)", p["text"])) else "")
         src, name = p.get("now") or pr or "", re.sub(CARD_PCT, "", short_name(title_of(p["text"]))).strip()
         n, cond = won(src), next((c for w, c in CARD_COND if w in src or w in money or w in (pr or "")), "")
-        unit = card_unit(parse(title_of(p["text"]))[1], n, p.get("unit") or (u[1].strip() if (u := re.search(r"([^\n·]*?당\s*[\d,]+원)", money)) else ""), won(parse(title_of(p["text"]))[2]))
+        unit = card_unit(parse(title_of(p["text"]))[1], n, p.get("unit") or (u[1] if (u := re.search(r"([^\s·]*당\s*[\d,]+원)", money)) else ""), won(parse(title_of(p["text"]))[2]))
         host = urllib.parse.urlsplit(p.get("url") or "").hostname or ""
         if not n or mall not in hosts or not str(p.get("url") or "").startswith("https://") or not any(host == h or h != "naver.me" and host.endswith("." + h) for h in hosts[mall]) \
                 or re.search(rf"{CARD_BAN}|{CARD_MALLW[mall]}", fold(name + unit + cond)):
@@ -6101,6 +6101,7 @@ def series_card(kind, title, pairs, episode="", theme="", topic="", pose=None, m
     d["checked"] = checked or d["checked"]  # 12/4 토스 = 게시 시점(카드 '⚠ … 게시 시점 가격' 줄 = 본문 끝 줄과 같게)
     for x in d["items"]:  # 11/16 진우 ①: 카드 표시 이름만 2줄 안으로(글·사이트 이름 그대로)
         x["name"] = series_name(x["name"], len(d["items"]))
+        x["unit"] = x["unit"] if len(x["unit"]) <= 20 else ""  # 렌더러 검증 = 단위 20자(12/5 22:20 토스 카드 렌더 X → 글만) · 넘으면 그 칸 단위만 뺌
     try:
         series_ready({**os.environ})
         card_imgs(d, SERIES_DIR, stem, blank=True)

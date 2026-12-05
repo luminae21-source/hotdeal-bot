@@ -16463,3 +16463,11 @@ except urllib.error.URLError:
 assert 'meta["ph"] = any(x["img"] for x in d["items"])' in inspect.getsource(H.series_card) and '"ph": bool(sm.get("ph"))' in inspect.getsource(H.toss_own_list)  # 토스 카드 글 '사진: 토스쇼핑' = 실제 든 칸이 있을 때만
 (time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, ru228, H.rv_ev, H.TOSS_GAP, H.TOSS_NO_CMP, H.th_get, H.TOSS_CARD_PHOTO) = sv228; H.RUN.clear(); H.RUN.update(ru228)
 print("9-228 OK")
+# 9-229 (12/5 22:30 점검): 22:20 토스 카드 렌더 X('단위 가격을 20자 이내로') — 💰 줄 '500g 4개 묶음이라 100g당 795원꼴'을 통째로 단위로 잡음(23자)
+#       → "…당 N원" 낱말만(단위 = card_unit이 글 가격·용량으로 다시 셈 → 6,360원 ÷ 2kg = 100g당 318원) · 시리즈 카드 = 20자 넘는 단위는 그 칸 단위만 뺌(카드는 그대로)
+p229 = [tp224(f"고기중독 한입삼겹살 500g 4개 {k}", 70 + k, "14:00") for k in range(3)]
+p229[0]["text"] = p229[0]["text"].replace("💰 1병당 159원꼴", "💰 500g 4개 묶음이라 100g당 795원꼴")
+d229 = H.mall_card_json("오늘의 장바구니", [(p, "6,360원") for p in p229], 7, {**H.CARD_HOSTS, "toss": H.TOSS_HOSTS})
+assert d229 and d229["items"][0]["unit"] == "100g당 318원" and d229["items"][1]["unit"] == "1병당 159원", d229
+assert 'x["unit"] = x["unit"] if len(x["unit"]) <= 20 else ""' in inspect.getsource(H.series_card)
+print("9-229 OK")
