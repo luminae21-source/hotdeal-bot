@@ -1,16 +1,26 @@
 {
  "google": {
-  "at": "2026-12-06 04:07",
+  "at": "2026-12-06 05:04",
   "items": [
    {
+    "t": "세리에 a",
+    "n": "200+",
+    "news": "[스포츠 영상] AS로마 소울레 완벽한 감아차기‥'이걸 누가 막아?'"
+   },
+   {
     "t": "김훈",
-    "n": "100+",
+    "n": "200+",
     "news": "1980년대 히트곡 '오라리오' 부른 가수 김훈 별세"
    },
    {
     "t": "노팅엄 포레스트 대 브라이턴",
     "n": "500+",
-    "news": "Brighton & Hove Albion at Nottingham Forest - EPL Game…"
+    "news": "Nottingham Forest 0-0 Brighton & Hove Albion: Both spurn…"
+   },
+   {
+    "t": "축구중계",
+    "n": "200+",
+    "news": "축구도 AI는 피할 수 없다"
    },
    {
     "t": "프로시노네 대 인테르",
@@ -28,14 +38,9 @@
     "news": "[격투기] '前 챔피언' 아데산야·'긴급 대타' 코필로프, 사우디서 '한 방'전 예고"
    },
    {
-    "t": "epl",
-    "n": "1000+",
-    "news": "Premier League Predictions: Arsenal at Rivals Tottenham…"
-   },
-   {
     "t": "ufc",
-    "n": "2000+",
-    "news": "Live Now! UFC Saudi Arabia ‘Adesanya vs. Kopylov’…"
+    "n": "5000+",
+    "news": "Mairon Santos out to prove Dana White wrong at UFC Saudi…"
    },
    {
     "t": "챔피언십",
@@ -46,11 +51,6 @@
     "t": "스포츠중계",
     "n": "500+",
     "news": "UAE서 추방돼 인천 온 순간 '철컥'‥집에서 9억 나온 이들의 정체"
-   },
-   {
-    "t": "코모",
-    "n": "100+",
-    "news": "\"대충격\" '19위' 강등 위기 맨유 진짜 안 풀린다…레알 마드리드, 2004년생 니코 파스 '8000만…"
    }
   ]
  },
