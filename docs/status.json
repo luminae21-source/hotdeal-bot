@@ -1,25 +1,25 @@
 {
-"at": "2026-12-05 23:54",
+"at": "2026-12-06 00:07",
 "posts": 7119,
-"site": 1811,
+"site": 1793,
 "mall": {
-"toss": 38,
+"toss": 20,
 "coupang": 1717,
 "": 1,
 "naver": 55
 },
 "cat": {
 "life": 300,
-"snack": 101,
-"food": 281,
-"laundry": 88,
-"coffee": 101,
-"digital": 44,
-"season": 157,
-"home": 84,
+"snack": 98,
+"food": 273,
+"laundry": 87,
+"coffee": 100,
+"digital": 43,
+"season": 155,
 "heat": 148,
-"kitchen": 163,
 "beauty": 212,
+"home": 83,
+"kitchen": 162,
 "pet": 30,
 "fashion": 73,
 "car": 24,
@@ -28,18 +28,8 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 198,
-"sitemap": 1315,
+"sitemap": 1312,
 "days": {
-"2026-11-27": {
-"site": 2296,
-"sitemap": 1259,
-"mall": {
-"coupang": 1614,
-"toss": 626,
-"": 1,
-"naver": 55
-}
-},
 "2026-11-28": {
 "site": 2308,
 "sitemap": 1275,
@@ -118,47 +108,21 @@
 "": 1,
 "naver": 55
 }
+},
+"2026-12-06": {
+"site": 1793,
+"sitemap": 1312,
+"mall": {
+"toss": 20,
+"coupang": 1717,
+"": 1,
+"naver": 55
+}
 }
 },
 "warn": [
 "쿠팡 변환 실패 198개(cp_fail.json)"
 ],
-"nset": [
-{
-"name": "가전",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "toss",
-"n": 5,
-"slot": "",
-"k": "new"
-},
-{
-"name": "과자",
-"mall": "toss",
-"n": 4,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "toss",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-}
-],
-"nset_n": "새 구성 5 · 기존 상품 구성 0"
+"nset": [],
+"nset_n": "새 구성 0 · 기존 상품 구성 0"
 }
