@@ -1,6 +1,6 @@
 {
-"at": "2026-12-05 15:50",
-"posts": 7099,
+"at": "2026-12-05 16:05",
+"posts": 7100,
 "site": 1810,
 "mall": {
 "toss": 38,
@@ -9,6 +9,7 @@
 "naver": 55
 },
 "cat": {
+"home": 84,
 "food": 280,
 "coffee": 101,
 "snack": 101,
@@ -18,7 +19,6 @@
 "season": 157,
 "heat": 148,
 "kitchen": 163,
-"home": 84,
 "beauty": 212,
 "pet": 30,
 "fashion": 73,
