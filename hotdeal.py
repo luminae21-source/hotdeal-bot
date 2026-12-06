@@ -5879,6 +5879,32 @@ def mall_card(kind, title, short, items):
     return f and f"{SITE}cards/mall/{os.path.basename(f)}"
 
 
+IGT_FIX = (("assets/fill.js", "${data.mall === 'toss' ? '게시 시점 가격' : '확인 가격'}", "확인 가격"), ("assets/fill.js", "게시 시점 가격 · 결제 전 최종가 확인", "확인 가격 · 결제 전 최종가 확인"),
+           ("assets/card.js", "게시 시점 가격`", "확인 가격`"))  # 인스타 토스 넘기기 표지(11/7 — 발행이 늦어 '게시 시점' 아님) = 머리·아래 줄 '확인 가격'
+IGT_HOUR = (("assets/fill.js", "return m ? `${+m[2]}/${+m[3]} ${m[4]}` : value;", "return m ? `${+m[2]}/${+m[3]} ${+m[4].slice(0, 2)}시` : value;"),)  # 보충 후보 = 예약 글 'M/D H시 확인'(분 X)
+
+
+def card_fixed(fixes):
+    """tools/card 임시 사본(카드 폴더 그대로 · 서버가 심볼릭 링크 파일 X = 복사, node_modules만 링크) + 글자 바꿈 [(파일, 옛, 새)] -> 그 폴더 / None(못 만듦 = 부른 쪽이 글자 카드)."""
+    o = None
+    try:
+        pw_ready({**os.environ, "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"})
+        o = tempfile.mkdtemp(prefix="card_")
+        shutil.copytree(CARD_DIR, o, dirs_exist_ok=True, ignore=shutil.ignore_patterns("node_modules", "rendered", "data"))
+        os.symlink(os.path.abspath(f"{CARD_DIR}/node_modules"), f"{o}/node_modules")
+        for f, a, b in fixes:
+            t = open(f"{o}/{f}", encoding="utf-8").read()
+            if a not in t:
+                raise ValueError(f"{f}: '{a[:30]}' 없음")
+            open(f"{o}/{f}", "w", encoding="utf-8").write(t.replace(a, b))
+        return o
+    except Exception as e:
+        print("card fixed X", err_brief(e))
+        if o:
+            shutil.rmtree(o, ignore_errors=True)
+        return None
+
+
 def card_png(kind, d, short="", root=CARD_DIR):
     """카드 JSON d -> tools/card `node scripts/render.mjs --data data/run_<stem>.json`(v3 그대로 — chromium.launch()라 브라우저 = `npx playwright install --only-shell chromium`, 묶음 회차에만 ·
     11/8 토스 = 몰·칸 수 틀(assets/tpl/toss-3·4·5 — 파란 쇼핑백 고양이 '오늘의 장바구니')이 있으면 render.mjs가 fill.html로) -> rendered/run_<stem>.png -> docs/cards/mall/<stem>.png 경로 / None."""
@@ -6288,6 +6314,10 @@ def mall_card_post(seen):
     for x in q:
         if now - x["t"] > 3 * 3600:
             print("mall card 시간 지나 X", x["kind"])
+            continue
+        if x["text"].startswith(TOSS_NOTE) and (w := toss_gap(seen, now)):  # ⑨ 토스 카드(12/6 밤 모음 새 카드 등) ↔ 쿠팡 글 15분 = 다음 실행에
+            print("mall card toss gap 미룸", x["kind"], f"{w}초")
+            keep.append(x)
             continue
         try:
             http(x["img"], method="HEAD")
@@ -10076,10 +10106,10 @@ def ig_toss_items(seen, posts, now):
 def ig_toss_entries(seen, its):
     """인스타 토스 넘기기 표지 카드 재료(11/8): [(이름, 가격 원, 쉐어링크, 사진, 확인 epoch)] — 가격·시각 = pick_price(글의 게시 시점 줄 · 오늘 아니면 own_end API 확인) · 못 읽음 = 그 상품 X."""
     out, y = [], time.gmtime(time.time() + 9 * 3600).tm_year
-    for p, img, _ in its:
+    for p, img, ids in its:
         pp = pick_price(p, seen) or ""
-        if (m := re.search(r"(\d{1,2})/(\d{1,2}) (\d{1,2}):(\d{2})", pp)) and won(pp):
-            out.append((parse(title_of(p["text"]))[1], won(pp), p["url"], img, kst_ts(f"{y}-{int(m[1]):02d}-{int(m[2]):02d} {int(m[3]):02d}:{m[4]}")))
+        if (m := not ids[0] and re.search(r"(\d{1,2})/(\d{1,2}) (\d{1,2})시 확인", p["text"]) or re.search(r"(\d{1,2})/(\d{1,2}) (\d{1,2}):(\d{2})", pp)) and won(pp):  # 12/6 23:3x Cowork: 보충 후보(id 없음) = 예약 글 확인 시각(캡션 '(M/D H시 확인)'과 같게)
+            out.append((parse(title_of(p["text"]))[1], won(pp), p["url"], img, kst_ts(f"{y}-{int(m[1]):02d}-{int(m[2]):02d} {int(m[3]):02d}:{m[4] if m.lastindex > 3 else '00'}")))
     return out
 
 
@@ -10111,11 +10141,15 @@ def ig_toss(seen, tok, uid, now):
             os.makedirs(IGTOSS_DIR, exist_ok=True)
             jpg = f"{IGTOSS_DIR}/{today}.jpg"
             d = TOSS_CARD and toss_card_json(ig_toss_entries(seen, its))
-            if d and len(d["items"]) == len(its) and (png := card_png("igtoss", d)):  # 11/8 진우 '토스도 바꾸자': 표지 = 토스 카드(상품 수·순서 = 뒤 사진 장과 같을 때만)
+            cr = d and card_fixed(IGT_FIX + (IGT_HOUR if any(not x[2][0] for x in its) else ()))  # 12/6 23:3x Cowork: 표지도 캡션처럼 '게시 시점' X · 보충 후보 = 'M/D H시'
+            ok = d and cr and len(d["items"]) == len(its) and (png := card_png("igtoss", d, root=cr))  # 11/8 진우 '토스도 바꾸자': 표지 = 토스 카드(상품 수·순서 = 뒤 사진 장과 같을 때만)
+            if ok:
                 from PIL import Image
                 Image.open(png).convert("RGB").save(jpg, "JPEG", quality=92)
                 print("ig toss 표지 = 토스 카드")
-            else:
+            if cr:
+                shutil.rmtree(cr, ignore_errors=True)
+            if not ok:
                 cards.make([{"title": clip(parse(title_of(p["text"]))[1], 40), "unit": ""} for p, _, _ in its], f"{kst.tm_mon}월 {kst.tm_mday}일", jpg, head="💙 토스에서 살 만한 것", label="토스 모음", png=False)
             rows = [f"{NUM[k]} {clip(parse(title_of(p['text']))[1], 40)}\n💰 " + (f"{pick_price(p, seen).rsplit(' · ⚠️', 1)[0]} ({c[1]} 확인)" if not ids[0] and (c := re.search(TOSS_CHK_RX, p['text'])) else pick_price(p, seen).replace(' 게시 시점 가격', ' 확인 가격'))
                     for k, (p, _, ids) in enumerate(its)] + (["⚠️ 결제 전 최종가 확인"] if any(not x[2][0] for x in its) else [])  # 12/6 22:4x Cowork: 보충 후보(id 없음) = 예약 글 확인 시각 그대로 · 인스타 '게시 시점' X  # 11/7 Cowork: 발행은 칸·간격으로 미뤄질 수 있음 = '게시 시점' X · 'M/D HH:MM 확인 가격
@@ -10432,13 +10466,19 @@ def threads(seen):
     if DAYCARD_CHAR and skip and len(ps) < 3:  # 빼서 3개 밑 = 최근 24시간 딜로 채움(점심·새벽과 같은 재료)
         mall, ps = day_char_pick(posts, today, now, seen, skip, ds_pool(posts, now))
     img, ck, meta = day_char_card(seen, today, mall, ps, now) if len(ps) >= 3 else (None, "", {})
-    if img:  # 11/18 진우: 캐릭터 카드(몰 1개) + 본문 = 카드 상품만(1부터) — 사이트에 뜨면 사진 글(mall_card_post · 안 뜨면 아래 글자 카드 그대로)
-        text2 = body(ig_notes(ps), [f"{n}. {clip(re.sub(PRICE_TAIL, '', list_name(p, mall == 'toss')).strip(), 34)}" for n, p in enumerate(ps, 1)], f"\n\n{toss_when()}" if mall == "toss" else "")
+    m0, n0 = mall, len(ps)
+    dup = [] if img else [p for _, p in order[:CARD_N] if p.get("url") in near]
+    if dup and DAYCARD_CHAR:  # 12/6 23:3x Cowork: 글자 카드(미리 만든 그림 — 상품 못 뺌)가 겹침 = 겹치지 않는 상품으로 밤 모음 카드 새로(한 몰만 · 토스 = 토스판·토스 문구)
+        mall, ps = day_char_pick(posts, today, now, seen, skip, ds_pool(posts, now), toss=True)
+        img, ck, meta = day_char_card(seen, today, mall, ps, now, toss=True) if len(ps) >= 3 else (None, "", {})
+    if img:  # 11/18 진우: 캐릭터 카드(몰 1개) + 본문 = 카드 상품만(1부터) — 사이트에 뜨면 사진 글(mall_card_post · 안 뜨면 아래 글자 카드 그대로 · 새 카드 = 글만)
+        text2 = body(ig_notes(ps), [f"{n}. {clip(re.sub(PRICE_TAIL, '', list_name(p, mall == 'toss')).strip(), 34)}" for n, p in enumerate(ps, 1)],
+                     f"\n\n{toss_when(min(p['t'][:16] for p in ps) if dup else None)}" if mall == "toss" else "")
         ds_mark(seen, "night", ps, now)
-        seen["mcard"] = {"t": now, "q": seen.get("mcard", {}).get("q", []) + [{"t": now, "kind": "card", "text": text2, "link": None, "img": img, "ck": ck, "text0": text, "img0": url, "slot": "night", **meta}]}
-        return print("threads 하루 모음 캐릭터 카드", mall, f"{len(ps)}개", ck)
-    if dup := [p for _, p in order[:CARD_N] if p.get("url") in near]:  # 글자 카드 = 미리 만든 하루 카드 그림(상품 못 뺌) → 겹치면 그날 밤 모음 X(12/6 Cowork ③)
-        return print(f"threads 하루 모음 X — 글자 카드 상품 {len(dup)}개가 {TH_NEAR // 3600}시간 안 다른 Threads 글과 겹침" + (f" · 캐릭터 카드 X({mall or '몰 없음'} {len(ps)}개)" if DAYCARD_CHAR else ""))
+        seen["mcard"] = {"t": now, "q": seen.get("mcard", {}).get("q", []) + [{"t": now, "kind": "card", "text": text2, "link": None, "img": img, "ck": ck, **({} if dup else {"text0": text, "img0": url}), "slot": "night", **meta}]}
+        return print("threads 하루 모음 " + (f"새 카드(글자 카드 상품 {len(dup)}개 겹침)" if dup else "캐릭터 카드"), mall, f"{len(ps)}개", ck)
+    if dup:  # 새 카드도 못 만듦(한 몰 3개 밑·렌더 X) = 그날 밤 모음 X
+        return print(f"threads 하루 모음 X — 글자 카드 상품 {len(dup)}개가 {TH_NEAR // 3600}시간 안 다른 Threads 글과 겹침 · 새 카드 X({mall or '몰 없음'} {len(ps)}개)" + (f" · 캐릭터 카드 X({m0 or '몰 없음'} {n0}개)" if DAYCARD_CHAR else ""))
     print("threads 하루 모음 글자 카드" + (f" — 캐릭터 카드 X({mall or '몰 없음'} {len(ps)}개)" if DAYCARD_CHAR else ""))
     ds_mark(seen, "night", [p for _, p in order[:CARD_N]], now)  # 글자 카드 = 하루 카드 상품(새벽 모음에서 뺌)
     rid = (th_bundle(seen, "card", text, image=url) or {}).get("id")
@@ -10468,17 +10508,18 @@ def day_char_photo(seen):
     return lambda p: img_of(p) or build_site.cp_fill_img(p) or img_of({**p, "img": str((ev.get(p.get("url")) or {}).get("img") or "")})
 
 
-def day_char_pick(posts, today, now, seen=None, skip=frozenset(), extra=()):
+def day_char_pick(posts, today, now, seen=None, skip=frozenset(), extra=(), toss=False):
     """하루 모음 캐릭터 카드 상품: 그날 카드 후보(card_order) 중 수수료 링크 딜 · 쿠팡·네이버·토스 · 가격 있음 · 확인 DAYCARD_FRESH 안(토스 = 게시 시각 — 게시 시점 가격)
     · 11/19 쿠팡 = 사진 있는 상품만(day_char_photo — 찾은 사진을 글 img로 · 네이버·토스 = 규칙 그대로: 네이버 틀은 사진 칸 '사진 미제공' · 토스 = toss_card가 원본 썸네일) · 같은 상품·같은 브랜드 1번(앞 번호 남김) -> 몰별로 나눠 가장 많은 몰(같으면 쿠팡 → 네이버 → 토스) 앞 5개
     · 12/3 하루 3번(day_slots): skip = 앞 회차 상품 주소(뺌) · extra = 카드 후보 뒤에 채울 글(ds_pool)
+    · 12/6 toss = 밤 모음 글자 카드가 겹칠 때 새 카드(토스판) — 토스 = 오늘 채널 글만(진열 X · 게시 시점 = 오늘)
     -> (몰, [글…]) · 3개 밑이면 부른 쪽이 글자 카드."""
-    by, order, photo = {}, ("coupang", "naver") + (("toss",) if DAYCARD_TOSS else ()), day_char_photo(seen or {})  # 12/4: 토스 틀 꺼짐 = 토스 안 고름(토스가 많던 밤 = 쿠팡+토스 글자 카드 → 토스 규칙 f로 통째 보류)
+    by, order, photo = {}, ("coupang", "naver") + (("toss",) if DAYCARD_TOSS or toss else ()), day_char_photo(seen or {})  # 12/4: 토스 틀 꺼짐 = 토스 안 고름(토스가 많던 밤 = 쿠팡+토스 글자 카드 → 토스 규칙 f로 통째 보류)
     for _, p in [*card_order(posts, today), *((None, q) for q in extra)]:
         m, name = shop_of(p), short_name(title_of(p["text"]))
         if p.get("url") in skip or m not in order or not aff_note(p.get("url") or "") or not won(p.get("now") or parse(title_of(p["text"]))[2]) or now - (kst_ts(p["t"][:16]) if m == "toss" else chk_ts(p)) > DAYCARD_FRESH:
             continue
-        if m == "coupang" and not (ph := photo(p)):  # 쿠팡 사진 없음 = 카드 '사진 미제공' 칸 X
+        if m == "coupang" and not (ph := photo(p)) or toss and m == "toss" and (p.get("shelf") or not p.get("mid") or p["t"][:10] != today):  # 쿠팡 사진 없음 = 카드 '사진 미제공' 칸 X
             continue
         xs, b = by.setdefault(m, []), brand_of(name)
         if all(q["url"] != p.get("url") and (not b or brand_of(short_name(title_of(q["text"]))) != b) for q in xs):
@@ -10487,17 +10528,18 @@ def day_char_pick(posts, today, now, seen=None, skip=frozenset(), extra=()):
     return m, by.get(m, [])[:5]
 
 
-def day_char_card(seen, today, mall, ps, now, kind="day"):
+def day_char_card(seen, today, mall, ps, now, kind="day", toss=False):
     """하루 모음 캐릭터 카드(새 파일 — docs/cards/날짜.png·.json 그대로): 쿠팡·네이버 = 새 서식 장바구니 틀 + 제목 DAYCARD_TITLE(series_card — 몰 캐릭터 · 네이버 사진 X · 와우가·쿠폰가 · 머리 = 상품 확인 최댓값)
     · 토스 = 토스 캐릭터 틀(toss_card — 새 서식 검증이 토스 링크 toss.im만이라 · 쉐어링크 원본 썸네일 · 게시 시점 가격) -> (사이트 주소, metrics card 값, 포즈 기록) / (None, '', {})."""
     meta = {}
-    if mall == "toss" and not DAYCARD_TOSS:
+    if mall == "toss" and not (DAYCARD_TOSS or toss):
         return None, "", meta
-    if mall == "toss":
+    if mall == "toss" and not toss:
         im = S_toss_imgs(seen.get("tossid", {}).get("m", {}), now)
         f = toss_card("daytoss", [(parse(title_of(p["text"]))[1], won(parse(title_of(p["text"]))[2]), p["url"], im.get(p["url"]), kst_ts(p["t"][:16])) for p in ps])
         return (f"{SITE}cards/mall/{os.path.basename(f)}" if f else None), "toss", meta
-    img = series_card(kind, DAYCARD_TITLE, [(p, p.get("now") or parse(title_of(p["text"]))[2].split("/")[0].strip()) for p in ps], theme="market", pose=series_pick(seen, f"{today}_{kind}", "market"), meta=meta)  # 장바구니 틀(market)·제목만 다름 · kind = day(밤)·daynoon·daydawn
+    img = series_card(kind, DAYCARD_TITLE, [(p, p.get("now") or parse(title_of(p["text"]))[2].split("/")[0].strip()) for p in ps], theme="market", pose=series_pick(seen, f"{today}_{kind}", "market"), meta=meta,
+                      checked=min(p["t"][:16] for p in ps) if mall == "toss" else "")  # 12/6 toss = 토스판(series_card 토스 — 토스 대가성 문구·'게시 시점 가격' = 맨 먼저 올린 채널 글 · 본문 끝 줄과 같게)  # 장바구니 틀(market)·제목만 다름 · kind = day(밤)·daynoon·daydawn
     return img, "series", meta
 
 

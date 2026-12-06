@@ -14170,14 +14170,14 @@ def P176(n, k):
     body = H.mall_body("toss", "하루특가 · 밤 12시까지", "🔥", n, H.toss_price(x), [H.toss_when("2026-11-08 15:02")])
     return {"t": "2026-11-08 15:02", "text": H.html_ents(H.ad_head(H.TOSS_NOTE, H.plain_of(body)) + body)[0], "url": f"https://toss.shopping/_m/I{k}", "own": 1}
 its176 = [(P176(n, k), f"https://static.toss.im/i{k}.jpg", [k, k * 10]) for k, n in enumerate(("곰곰 콩나물 300g", "햇반 210g 24개", "코멧 키친타올 12롤"), 1)]
-sv176i = (H.ig_toss_items, H.card_png, time.time); time.time = lambda: TK("2026-11-08 15:15")  # pick_price = 오늘 글의 게시 시점 줄
+sv176i = (H.ig_toss_items, H.card_png, H.card_fixed, time.time); H.card_fixed = lambda fx: tempfile.mkdtemp(); time.time = lambda: TK("2026-11-08 15:15")  # pick_price = 오늘 글의 게시 시점 줄
 en176 = H.ig_toss_entries({}, its176)
 assert [(n, p, u, i) for n, p, u, i, _ in en176] == [("곰곰 콩나물 300g", 9901, "https://toss.shopping/_m/I1", "https://static.toss.im/i1.jpg"), ("햇반 210g 24개", 9902, "https://toss.shopping/_m/I2", "https://static.toss.im/i2.jpg"),
                                                      ("코멧 키친타올 12롤", 9903, "https://toss.shopping/_m/I3", "https://static.toss.im/i3.jpg")] and {t for *_, t in en176} == {TK("2026-11-08 15:02")}, en176  # 글의 게시 시점 가격·시각
 import cards as C176; mk176 = C176.make; mc176 = []
 H.ig_toss_items = lambda seen, posts, now: its176
 os.makedirs("docs/cards/mall", exist_ok=True); I176.new("RGB", (1080, 1350), (230, 240, 255)).save("docs/cards/mall/c176.png")
-H.card_png = lambda kind, d, short="": cp176.append((kind, d)) or "docs/cards/mall/c176.png"
+H.card_png = lambda kind, d, short="", root=None: cp176.append((kind, d)) or "docs/cards/mall/c176.png"
 C176.make = lambda *a, **k: mc176.append(a) or a[2]
 time.time = lambda: TK("2026-11-08 15:15")
 with contextlib.redirect_stdout(io.StringIO()) as o176:
@@ -14185,16 +14185,16 @@ with contextlib.redirect_stdout(io.StringIO()) as o176:
 st176 = s176i["igtoss_2026-11-08"]
 assert "표지 = 토스 카드" in o176.getvalue() and not mc176 and I176.open(st176["jpg"]).size == (1080, 1350) and I176.open(st176["jpg"]).format == "JPEG" and cp176[-1][0] == "igtoss", o176.getvalue()
 assert [x["url"] for x in cp176[-1][1]["items"]] == ["https://toss.shopping/_m/I1", "https://toss.shopping/_m/I2", "https://toss.shopping/_m/I3"] and st176["img"] == [x[1] for x in its176]  # 카드 순서 = 뒤 사진 장 순서
-H.card_png = lambda kind, d, short="": None
+H.card_png = lambda kind, d, short="", root=None: None
 with contextlib.redirect_stdout(io.StringIO()):
     H.ig_toss({}, "tok", "uid", TK("2026-11-08 15:15"))
 assert len(mc176) == 1 and mc176[0][1] == "11월 8일"  # 렌더 실패 = 글자 표지(지금 방식)
-H.card_png = lambda kind, d, short="": "docs/cards/mall/c176.png"; mc176[:] = []
+H.card_png = lambda kind, d, short="", root=None: "docs/cards/mall/c176.png"; mc176[:] = []
 H.ig_toss_items = lambda seen, posts, now: its176 + [(dict(P176("쿠팡 대비 싼 세제", 4)), "https://static.toss.im/i4.jpg", [4, 40])]
 with contextlib.redirect_stdout(io.StringIO()):
     H.ig_toss({}, "tok", "uid", TK("2026-11-08 15:15"))
 assert len(mc176) == 1  # 카드에서 상품이 빠지면(4 → 3) 뒤 사진 장과 번호가 어긋남 = 글자 표지
-(H.ig_toss_items, H.card_png, time.time) = sv176i; C176.make = mk176
+(H.ig_toss_items, H.card_png, H.card_fixed, time.time) = sv176i; C176.make = mk176
 os.chdir(cwd176); shutil.rmtree(d176t, ignore_errors=True)
 # 9-177 (11/9 오전 진우 '저기 썸네일에 제품 사진이 나오게 만들어 줘' — 홈 '🔥 오늘의 카드 딜' 줄 썸네일이 몰 로고·품목 아이콘): pick_thumb·site_img
 #   ① 쿠팡 img 없음 = 같은 글 API 사진(seen cpq i) → 같은 pid(글 pid·events pid·cp_links/cp_sub 거꾸로) cp_img.json · 쿠팡 사진 서버만 ② 토스 = own_end 1일 안 확인한 토스 원본 사진(TIMG — toss_noimg X) · 원본 비율·위에 배지 X · 목록 아래 '사진: 토스쇼핑'
@@ -15781,7 +15781,7 @@ th212, sc212 = [], []
 H.E.update(THREADS_TOKEN="tk"); H.DAYCARD_CHAR, H.series_pick = True, (lambda seen, key, theme: "a")
 H.http, H.tg = (lambda url, *a, **k: b""), (lambda *a, **k: {"message_id": 1})
 H.th_bundle = lambda seen, kind, text, link=None, image=None, topic=None, alt=None: th212.append((kind, text, image)) or {"id": f"R{len(th212)}"}
-H.series_card = lambda kind, title, pairs, episode="", theme="", topic="", pose=None, meta=None: sc212.append((kind, title, [p["url"] for p, _ in pairs], pose, theme)) or (meta.update(th="market", pose=pose) or "https://hotdealpick.kr/cards/mall/x_day.png")
+H.series_card = lambda kind, title, pairs, episode="", theme="", topic="", pose=None, meta=None, checked="": sc212.append((kind, title, [p["url"] for p, _ in pairs], pose, theme)) or (meta.update(th="market", pose=pose) or "https://hotdealpick.kr/cards/mall/x_day.png")
 s212 = {}
 with contextlib.redirect_stdout(io.StringIO()):
     H.threads(s212)
@@ -16004,7 +16004,7 @@ th218, sc218 = [], []
 H.E.update(THREADS_TOKEN="tk"); H.series_pick = lambda seen, key, theme: "a"
 H.http, H.tg = (lambda url, *a, **k: b""), (lambda *a, **k: {"message_id": 1})
 H.th_bundle = lambda seen, kind, text, link=None, image=None, topic=None, alt=None: th218.append((kind, text, image)) or {"id": f"R{len(th218)}"}
-H.series_card = lambda kind, title, pairs, episode="", theme="", topic="", pose=None, meta=None: sc218.append((kind, title, [p["url"] for p, _ in pairs])) or (meta.update(th="market", pose=pose) or f"https://hotdealpick.kr/cards/mall/x_{kind}.png")
+H.series_card = lambda kind, title, pairs, episode="", theme="", topic="", pose=None, meta=None, checked="": sc218.append((kind, title, [p["url"] for p, _ in pairs])) or (meta.update(th="market", pose=pose) or f"https://hotdealpick.kr/cards/mall/x_{kind}.png")
 s218 = {}
 time.time = lambda: TK("2026-12-03 12:25")
 with contextlib.redirect_stdout(io.StringIO()) as o218:
@@ -16495,6 +16495,30 @@ with contextlib.redirect_stdout(io.StringIO()): H.ig_toss(s230, "tok", "uid", ti
 cap230 = s230["igtoss_2026-12-06"]["cap"]
 assert cap230.count("💰 9,900원 (12/6 0시 확인)") == 3 and cap230.count("⚠️ 결제 전 최종가 확인") == 1 and "게시 시점" not in cap230 and "확인 가격" not in cap230 and cap230.rstrip().endswith(H.PHOTO_CREDIT), cap230
 assert cap230.index("⚠️ 결제 전 최종가 확인") > cap230.rindex("💰") and s230["igtoss_2026-12-06"]["pr"] == [[None, 9900]] * 3, cap230  # 맨 아래(가격 줄 뒤) 1번
+# 12/6 23:3x Cowork ①: 표지(토스 카드)도 캡션처럼 — tools/card 사본 글자만 '확인 가격'(+ 보충 후보 = 'M/D H시') · 시각 = 예약 글 확인 시각 · 렌더 X = 글자 표지(cards.make)
+assert [x[4] for x in H.ig_toss_entries({}, its230)] == [TK("2026-12-06 00:00")] * 2, H.ig_toss_entries({}, its230)
+from PIL import Image
+png230, sv230c = os.path.join(d230, "c.png"), (H.card_fixed, H.card_png); Image.new("RGB", (4, 4)).save(png230)
+for ok230 in (True, False):
+    r230, s230b = [], {"igtossu": {"m": {str(TK("2026-12-03 15:30")): [U230[7]]}}}
+    H.TOSS_CARD, H.card_fixed = True, (lambda fx: r230.append(fx) or tempfile.mkdtemp())
+    H.card_png = lambda kind, d, short="", root=None: r230.append((kind, d["checked"], {x["checked"] for x in d["items"]}, root)) or (png230 if ok230 else None)
+    with contextlib.redirect_stdout(io.StringIO()): H.ig_toss(s230b, "tok", "uid", time.time())
+    jpg230 = open(s230b["igtoss_2026-12-06"]["jpg"], "rb").read()
+    assert r230[0] == H.IGT_FIX + H.IGT_HOUR and r230[1][:3] == ("igtoss", "2026-12-06 00:00", {"2026-12-06 00:00"}) and not os.path.exists(r230[1][3]), r230  # 사본 = 렌더 뒤 지움
+    assert (jpg230[:2] == b"\xff\xd8") if ok230 else jpg230 == b"jpg", jpg230[:4]  # 렌더 X = 글자 표지 그대로
+H.card_fixed, H.card_png = sv230c
+H.pw_ready, sv230d = (lambda env, root=None: None), (H.CARD_DIR, H.pw_ready)
+H.CARD_DIR = os.path.join(os.path.dirname(os.path.abspath(H.__file__)), "tools", "card")  # 저장소 카드 폴더 그대로(글자가 바뀌면 사본 X = 글자 표지)
+o230 = H.card_fixed(H.IGT_FIX + H.IGT_HOUR)
+f230, c230 = open(f"{o230}/assets/fill.js", encoding="utf-8").read(), open(f"{o230}/assets/card.js", encoding="utf-8").read()
+assert "게시 시점" not in f230 and "게시 시점" not in c230 and f230.count("확인 가격") >= 2 and "${+m[4].slice(0, 2)}시" in f230 and os.path.islink(f"{o230}/node_modules") and not os.path.islink(f"{o230}/assets/fill.js"), o230
+assert "게시 시점 가격" in open(f"{H.CARD_DIR}/assets/fill.js", encoding="utf-8").read(), "저장소 원본 그대로"
+H.shutil.rmtree(o230)
+with contextlib.redirect_stdout(io.StringIO()) as e230:
+    assert H.card_fixed((("assets/fill.js", "없는 글자 230", "x"),)) is None
+assert "card fixed X" in e230.getvalue(), e230.getvalue()
+H.CARD_DIR, H.pw_ready = sv230d
 cards.make, (H.TOSS_CARD, H.ig_room) = mk230, sv230b
 (time.time, H.POSTS, H.EVENTS, S.EVENTS, cwd230) = sv230; os.chdir(cwd230)
 print("9-230 OK")
@@ -16527,3 +16551,37 @@ assert "ds_used(seen, now) | th_near(seen, posts, now)" in inspect.getsource(H.d
     and "| near" in inspect.getsource(H.threads)  # 새벽·점심 모음 · 21:20·22:20 토스 리스트 · 밤 캐릭터 카드 = 같은 3시간 기준
 (H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, time.time, E231) = sv231; H.E.clear(); H.E.update(E231); os.chdir(cwd231)
 print("9-231 OK")
+
+# 9-232 (12/6 23:3x Cowork ②): 밤 모음 글자 카드(미리 만든 그림)가 3시간 안 다른 Threads 글과 겹침 = 겹치지 않는 상품으로 밤 모음 카드 새로
+#   — 한 몰만(토스 = 토스판 series_card · 토스 문구 · 오늘 채널 글(mid)만 · 진열·어제 글 X · '게시 시점' = 맨 먼저 올린 채널 글) · 사이트에 안 뜨면 글만(글자 카드 그림 X) · 토스 카드 = 쿠팡 글과 15분
+cwd232, sv232 = os.getcwd(), (H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, H.series_card, time.time, H.TOSS_GAP, dict(H.E))
+os.chdir(tempfile.mkdtemp()); os.makedirs("docs/cards")
+T232, N232 = (lambda k: f"https://toss.shopping/_m/nd{k}"), ["가나 칫솔 4개", "다라 밀폐용기 3개", "마바 주방세제 2L", "사아 물티슈 10팩", "자차 수세미 5개", "카타 행주 6장", "파하 고무장갑 3켤레"]
+tp232 = lambda k, t="2026-12-06 20:00", **kw: {"t": t, "text": f"{H.TOSS_NOTE}\n\n🔥 [토스] {N232[k]} (9,900원)", "url": T232(k), "own": 1, **kw}
+P232 = [tp232(0), tp232(1, mid=11), tp232(2, "2026-12-06 19:10", mid=12), tp232(3, mid=13), tp232(4, "2026-12-06 21:00", mid=14), tp232(5, "2026-12-05 23:30", mid=15), tp232(6, mid=16, shelf=1)]
+n232 = TK("2026-12-06 22:16")
+json.dump(P232, open("posts.json", "w"), ensure_ascii=False); json.dump(list(range(7)), open("docs/cards/2026-12-06.json", "w")); open("docs/cards/2026-12-06.png", "wb").write(b"p")
+th232, sc232 = [], []
+H.E.update(THREADS_TOKEN="tk"); H.DAYCARD_CHAR, time.time = True, (lambda: n232)
+H.http, H.tg = (lambda url, *a, **k: b""), (lambda *a, **k: {"message_id": 1})
+H.th_bundle = lambda seen, kind, text, link=None, image=None, topic=None, alt=None: th232.append((kind, image, text)) or {"id": f"R{len(th232)}"}
+H.series_card = lambda kind, title, pairs, episode="", theme="", topic="", pose=None, meta=None, checked="": sc232.append((kind, title, [p["url"] for p, _ in pairs], theme, checked)) or f"{S.BASE}cards/series/x.png"
+s232 = {"thtl": {"h": [[n232 - 3300, [T232(1)]]]}}  # 21:20 토스 카드 = 1번 상품
+with contextlib.redirect_stdout(io.StringIO()) as o232:
+    H.threads(s232)
+assert sc232 == [("day", H.DAYCARD_TITLE, [T232(k) for k in (4, 3, 2)] if False else sc232[0][2], "market", "2026-12-06 19:10")] and sorted(sc232[0][2]) == [T232(k) for k in (2, 3, 4)], sc232  # 0 = mid X · 1 = 겹침 · 5 = 어제 · 6 = 진열
+q232 = s232["mcard"]["q"]
+assert len(q232) == 1 and "text0" not in q232[0] and "img0" not in q232[0] and q232[0]["img"] == f"{S.BASE}cards/series/x.png" and q232[0]["slot"] == "night" and q232[0]["ck"] == "series", q232
+assert q232[0]["text"].startswith(H.TOSS_NOTE + "\n\n📋 12/6 오늘의 핫딜 모음") and "⚠️ 12/6 19:10 게시 시점 가격" in q232[0]["text"] and "쿠팡" not in q232[0]["text"], q232[0]["text"]
+assert "threads 하루 모음 새 카드(글자 카드 상품 1개 겹침) toss 3개 series" in o232.getvalue() and not th232, o232.getvalue()
+H.http = lambda url, *a, **k: (_ for _ in ()).throw(OSError("404"))  # 사이트에 아직 X
+time.time, s232["thmall"], H.TOSS_GAP = (lambda: n232 + 2760), {"cp": n232 + 2700}, 15 * 60  # 45분↑ 뒤 · 쿠팡 글 1분 전
+with contextlib.redirect_stdout(io.StringIO()) as o232b:
+    H.mall_card_post(s232)
+assert not th232 and "mall card toss gap 미룸" in o232b.getvalue() and s232["mcard"]["q"] == q232, o232b.getvalue()
+s232["thmall"] = {"cp": n232}
+with contextlib.redirect_stdout(io.StringIO()) as o232c:
+    H.mall_card_post(s232)
+assert [x[:2] for x in th232] == [("card", None)] and th232[0][2] == q232[0]["text"] and "글만(카드가 사이트에 안 뜸)" in o232c.getvalue(), (th232, o232c.getvalue())  # 글자 카드 그림(겹침) X
+(H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, H.series_card, time.time, H.TOSS_GAP, E232) = sv232; H.E.clear(); H.E.update(E232); os.chdir(cwd232)
+print("9-232 OK")
