@@ -1,21 +1,26 @@
 {
  "google": {
-  "at": "2026-12-07 03:00",
+  "at": "2026-12-07 04:10",
   "items": [
+   {
+    "t": "해외축구",
+    "n": "100+",
+    "news": "축구 예측 적중률: 최근 30일 결과"
+   },
    {
     "t": "무료중계",
     "n": "100+",
-    "news": "알와슬 vs 알이티하드 중계 – AFC 챔피언스리그 엘리트 실시간 무료 생중계 | All Football"
+    "news": "Grosseto vs 아탈란타 U-23 중계 – 세리에C 실시간 무료 생중계 | All Football"
    },
    {
     "t": "spurs vs arsenal",
     "n": "500+",
-    "news": "Team news: Rice, Havertz and Eze start the derby"
+    "news": "Tottenham Hotspur vs Arsenal: Premier League preview, team…"
    },
    {
     "t": "토트넘 대 아스널",
     "n": "20000+",
-    "news": "북런던 더비: 사카 없이 아스널은 토트넘 홈구장에서 46년 만의 무패 기록을 세우는 꿈을 꾼다."
+    "news": "'환상적인 선제골→골대 두 차례 강타' 토트넘 아스날 잡을 기회 놓쳤다! 북런던 더비 1-1…"
    },
    {
     "t": "정성호",
@@ -35,7 +40,7 @@
    {
     "t": "athletic vs real madrid",
     "n": "2000+",
-    "news": "Bellingham vuelve al once y Mbappé es suplente en San Mamés"
+    "news": "Athletic - Real Madrid: resumen, resultado y goles | Última…"
    },
    {
     "t": "이다해",
@@ -43,14 +48,9 @@
     "news": "눈물 뚝뚝…이다해♥세븐, 뭉클한 부모 된 순간 \"못 걷겠는데 온 힘다해 일으켜\""
    },
    {
-    "t": "박은영",
+    "t": "rc 셀타 포르투나 대 마요르카",
     "n": "200+",
-    "news": "'중식여신' 박은영 셰프, 내년 4월 엄마 된다…\"태명은 수사자\""
-   },
-   {
-    "t": "샬케 대 도르트문트",
-    "n": "1000+",
-    "news": "보루시아 도르트문트, 샬케 04에 1-0 승리…황희찬 교체 출전 유효슈팅 2개 기록 : 해외축구"
+    "news": "Vermont Catamounts vs. Florida Gators: Game Highlights"
    }
   ]
  },
