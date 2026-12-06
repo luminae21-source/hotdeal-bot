@@ -16474,17 +16474,56 @@ print("9-229 OK")
 # 9-230 (12/6 Cowork): 인스타 토스 넘기기 후보 — tossid 사진이 없을 때(토스 상품 조회 끔 = 11/30~ 매일 '후보 0') = 오늘 채널에 나간 진우 토스 예약 글
 #        (events img = shopping.toss.im 원본만 · '게시 시점 가격' 줄 · 하루특가는 오늘 것만 · 사이트 진열 글 X · 7일 안 같은 url X) · ids 없음 · 표지·캡션·3~5개·칸 그대로
 sv230 = (time.time, H.POSTS, H.EVENTS, S.EVENTS, os.getcwd()); d230 = tempfile.mkdtemp(); os.chdir(d230); H.EVENTS = S.EVENTS = "events.json"
-U230 = [f"https://toss.shopping/_m/J{k}" for k in range(9)]
+U230 = [f"https://toss.shopping/_m/J{k}" for k in range(11)]
 json.dump([{"at": "2026-12-06 07:00", "url": u, "img": "https://evil.example/a.jpg" if k == 5 else TI228.replace(".jpeg", ".png") if k == 8 else TI228} for k, u in enumerate(U230)], open("events.json", "w"))
-def tp230(k, t="2026-12-06 07:06", extra="", when=True, **kw):
-    return {"t": t, "own": 1, "url": U230[k], **kw, "text": f"{H.TOSS_NOTE}\n\n💙 토스 특가 🛒\n상품{k} 500ml 2개\n9,900원\n{extra}⚠️ 확인할 점: 12/6 0시 확인 가격 · 결제 전 최종가 확인"
+def tp230(k, t="2026-12-06 07:06", extra="", when=True, chk=True, **kw):
+    return {"t": t, "own": 1, "url": U230[k], **kw, "text": f"{H.TOSS_NOTE}\n\n💙 토스 특가 🛒\n상품{k} 500ml 2개\n9,900원\n{extra}⚠️ 확인할 점: " + ("12/6 0시 확인 가격 · " if chk else "") + "결제 전 최종가 확인"
                                                        + (f"\n⚠️ {int(t[5:7])}/{int(t[8:10])} {t[11:]} 게시 시점 가격" if when else "")}
 P230 = [tp230(0), tp230(1, extra="✔ 토스 하루특가(12/6만)\n"), tp230(2, extra="✔ 토스 하루특가(12/5만)\n"), tp230(3, t="2026-12-05 21:06"), tp230(4, shelf=1),
-        tp230(5), tp230(6, when=False), tp230(7), tp230(0, t="2026-12-06 09:06"), tp230(8)]  # J8 = png(인스타 image_url JPEG만)
+        tp230(5), tp230(6, when=False), tp230(7), tp230(0, t="2026-12-06 09:06"), tp230(8), tp230(9, chk=False)]  # J8 = png(인스타 image_url JPEG만) · J9 = 확인 시각 줄 X(12/6 22:4x 캡션 = 예약 글 확인 시각)
 time.time = lambda: TK("2026-12-06 15:20")
 its230 = H.ig_toss_items({"igtossu": {"m": {str(TK("2026-12-03 15:30")): [U230[7]]}}}, P230, time.time())
 assert sorted((p["url"][-2:], p["t"][11:], img, ids) for p, img, ids in its230) == [("J0", "09:06", TI228, [None, None]), ("J1", "07:06", TI228, [None, None])], its230
 assert [x[:3] for x in H.ig_toss_entries({}, its230)] == [(f"상품{k} 500ml 2개", 9900, U230[k]) for k in (0, 1)]  # 표지 재료 = 게시 시점 가격 · 최근 글 먼저
-assert H.ig_toss_recheck({"pr": [[x[2][0], 9900] for x in its230]}) == "캡션 가격 기록 없음"  # ids 없음 = 1시간↑ 미뤄지면 그날 X(가격 다시 확인 못 함)
+assert H.ig_toss_recheck({"pr": [[x[2][0], 9900] for x in its230]}) == "" and H.ig_toss_recheck({"pr": []}) == "캡션 가격 기록 없음"  # 12/6 22:4x Cowork: id 없음(보충 후보) = 다시 확인 X
+assert '"pr": [[x[2][0]' in inspect.getsource(H.ig_toss) and "pr = [x for x in v.get(\"pr\") or [] if x and x[0]]" in inspect.getsource(H.ig_toss_recheck)  # id 있는 칸 = 지금처럼 API 다시 확인
+H.POSTS, sv230b = "posts.json", (H.TOSS_CARD, H.ig_room); json.dump(P230 + [tp230(10)], open(H.POSTS, "w"), ensure_ascii=False)  # 3개↑ = 표지·캡션
+import cards
+mk230 = cards.make; cards.make = lambda items, d, out, **k: open(out, "wb").write(b"jpg")
+H.TOSS_CARD, H.ig_room, s230 = False, (lambda seen, now, toss=False: 1), {"igtossu": {"m": {str(TK("2026-12-03 15:30")): [U230[7]]}}}
+with contextlib.redirect_stdout(io.StringIO()): H.ig_toss(s230, "tok", "uid", time.time())
+cap230 = s230["igtoss_2026-12-06"]["cap"]
+assert cap230.count("💰 9,900원 (12/6 0시 확인)") == 3 and cap230.count("⚠️ 결제 전 최종가 확인") == 1 and "게시 시점" not in cap230 and "확인 가격" not in cap230 and cap230.rstrip().endswith(H.PHOTO_CREDIT), cap230
+assert cap230.index("⚠️ 결제 전 최종가 확인") > cap230.rindex("💰") and s230["igtoss_2026-12-06"]["pr"] == [[None, 9900]] * 3, cap230  # 맨 아래(가격 줄 뒤) 1번
+cards.make, (H.TOSS_CARD, H.ig_room) = mk230, sv230b
 (time.time, H.POSTS, H.EVENTS, S.EVENTS, cwd230) = sv230; os.chdir(cwd230)
 print("9-230 OK")
+
+# 9-231 (12/6 22:4x Cowork ③): 22:18 밤 하루 모음 = 글자 카드(쿠팡 2 = 캐릭터 카드 X → 미리 만든 하루 카드 그림 · 토스 5) 중 2개가 1분 전 21:20 토스 카드와 겹침
+#   — 438cc744ab7 '토스 안 고름'은 캐릭터 카드만이었음 → th_near(3시간 안 Threads 묶음·토스 리스트·카드·쿠팡 묶음·하루 모음·개별 글) = 밤·새벽·점심 모음 캐릭터 카드에서 뺌
+#   · 글자 카드(그림이라 상품 못 뺌)가 겹치면 그날 밤 모음 X · 21:20·22:20 토스 리스트도 3시간 안 하루 모음 상품 뺌
+cwd231, sv231 = os.getcwd(), (H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, time.time, dict(H.E))
+os.chdir(tempfile.mkdtemp()); os.makedirs("docs/cards")
+T231, C231 = (lambda k: f"https://toss.shopping/_m/nt{k}"), (lambda k: f"https://link.coupang.com/a/nc{k}")
+P231 = [{"t": "2026-12-06 20:00", "text": f"{H.TOSS_NOTE}\n\n🔥 [토스] 토스상품{k} (9,900원)", "url": T231(k), "own": 1} for k in range(3)] \
+     + [{"t": "2026-12-06 20:30", "text": f"{H.DISCLOSURE}\n\n🔥 [쿠팡] 쿠팡상품 (9,900원)", "url": C231(0), "own": 1, "th": 1}]
+n231 = TK("2026-12-06 22:16")
+s231 = {"thtl": {"h": [[n231 - 3300, [T231(1)]], [n231 - 4 * 3600, [T231(2)]]]}, "cpmix": {"h": [[n231 - 600, [C231(5)]]]}, "thds": {"h": [[n231 - 3600, "noon", [C231(6)]]]},
+        "thlist": {"h": [[n231 - 7200, [C231(7)], 12, []]]}}
+assert H.th_near(s231, P231, n231) == {T231(1), C231(0), C231(5), C231(6), C231(7)}, H.th_near(s231, P231, n231)  # 4시간 전 토스 리스트(nt2) = 3시간 밖
+json.dump(P231, open("posts.json", "w"), ensure_ascii=False); json.dump([0, 1, 2, 3], open("docs/cards/2026-12-06.json", "w")); open("docs/cards/2026-12-06.png", "wb").write(b"p")
+th231 = []
+H.E.update(THREADS_TOKEN="tk"); H.DAYCARD_CHAR, time.time = True, (lambda: n231)
+H.http, H.tg = (lambda url, *a, **k: b""), (lambda *a, **k: {"message_id": 1})
+H.th_bundle = lambda seen, kind, text, link=None, image=None, topic=None, alt=None: th231.append((kind, image)) or {"id": f"R{len(th231)}"}
+with contextlib.redirect_stdout(io.StringIO()) as o231:
+    H.threads(s231)
+assert not th231 and "threads 하루 모음 X — 글자 카드 상품 2개가 3시간 안 다른 Threads 글과 겹침" in o231.getvalue() and "threads_20261206" in s231, o231.getvalue()  # 겹침 = 그날 밤 모음 X(다시 시도 X)
+json.dump(P231[:3] + [{**P231[3], "t": "2026-12-06 18:00"}], open("posts.json", "w"), ensure_ascii=False)  # 개별 글 4시간 전
+with contextlib.redirect_stdout(io.StringIO()) as o231b:
+    H.threads({"thtl": {"h": [[n231 - 4 * 3600, [T231(1)]]]}})
+assert th231 == [("card", f"{S.BASE}cards/2026-12-06.png")] and "하루 모음 글자 카드" in o231b.getvalue(), (th231, o231b.getvalue())  # 3시간 밖 = 글자 카드 그대로
+assert "ds_used(seen, now) | th_near(seen, posts, now)" in inspect.getsource(H.day_slots) and "| th_near(seen, posts, now)" in inspect.getsource(H.toss_own_list) \
+    and "| near" in inspect.getsource(H.threads)  # 새벽·점심 모음 · 21:20·22:20 토스 리스트 · 밤 캐릭터 카드 = 같은 3시간 기준
+(H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, time.time, E231) = sv231; H.E.clear(); H.E.update(E231); os.chdir(cwd231)
+print("9-231 OK")

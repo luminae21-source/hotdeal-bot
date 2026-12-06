@@ -1546,7 +1546,7 @@ def toss_own_list(seen):
         return
     seen[f"tol_{day}_{slot}"] = now
     posts, cap, hs = load(POSTS, []), th_cap(seen, "toss", now), seen.get("thtl", {}).get("h", [])
-    rot = {u for h in hs if now - h[0] < (TH_ROT_H * 3600 if TH_DIVERSE else now - kst_ts(f"{day} 00:00")) for u in h[1]}
+    rot = {u for h in hs if now - h[0] < (TH_ROT_H * 3600 if TH_DIVERSE else now - kst_ts(f"{day} 00:00")) for u in h[1]} | th_near(seen, posts, now)  # 12/6: 3시간 안 하루 모음·묶음 상품 X
     its, bs = [], set()
     for i, p in enumerate(posts):
         if not (p.get("own") and p.get("mid") and not p.get("th") and p["t"][:10] == day and toss_share(p.get("url") or "") and p["url"] not in rot
@@ -9332,6 +9332,7 @@ def ig_live(stem, now):
     json.dump(led, open(IG_LIVE, "w"), ensure_ascii=False)
 
 
+TOSS_CHK_RX = r"(\d{1,2}/\d{1,2} \d{1,2}시) 확인"  # 진우 토스 예약 글 '12/6 13시 확인 가격' — 인스타 피드 토스 보충 후보 캡션 '(12/6 13시 확인)'
 IG_TOSS_RECHECK = 3600  # 11/7 Cowork: 토스 넘기기 발행이 캡션 가격 확인보다 1시간↑ 늦으면 발행 직전 다시 확인
 
 
@@ -9340,7 +9341,9 @@ def ig_toss_recheck(v):
     로그 = 개수·이유만(API 가격·이름 X — 공개 로그)."""
     if "pr" not in v:  # 11/7 배포 전 컨테이너(캡션 가격 기록 없음) = 확인 X(그대로)
         return ""
-    pr = [x for x in v.get("pr") or [] if x and x[0]]
+    pr = [x for x in v.get("pr") or [] if x and x[0]]  # 상품 id 없는 칸 = 12/6 보충 후보(예약 글 가격·확인 시각) — 다시 확인 X(12/6 Cowork · id 있는 칸만 API로)
+    if not pr and v.get("pr"):
+        return ""
     if not pr or not all(x[1] for x in pr):
         return "캡션 가격 기록 없음"
     try:
@@ -10050,7 +10053,7 @@ def ig_toss_items(seen, posts, now):
     """인스타 토스 넘기기 후보 = 진우 토스 쉐어링크 상품(own · 봇 API 상품 X)만: 사진(own_end 1일 안 확인 · toss_noimg.txt X — build_site.toss_imgs) · 판매 중(ok)
     · 오늘 확인된 게시 시점 가격(pick_price) · 사이트에서 뺀 글(nosite) X · IG_TOSS_DAYS일 안 올린 상품 X -> [(글, 사진, ids)] 🔥 먼저 · 최근 글 먼저.
     · 12/6 Cowork: tossid 사진이 없는 상품(토스 상품 조회 끈 동안 = 후보 0) = 오늘 채널에 나간 진우 토스 예약 글(events img — 쉐어링크 웹 원본 shopping.toss.im ·
-      JPEG만 · '게시 시점 가격' 줄 · 하루특가는 오늘 것만) · ids 없음 = 발행이 1시간↑ 미뤄지면 가격 다시 확인 못 함 → 그날 X(ig_toss_recheck 그대로)."""
+      JPEG만 · '게시 시점 가격' 줄 · 'M/D H시 확인' 줄 · 하루특가는 오늘 것만) · ids 없음 = 캡션 '(M/D H시 확인)' + '⚠️ 결제 전 최종가 확인' · 발행 전 다시 확인 X(12/6 22:4x Cowork)."""
     ti = seen.get("tossid", {}).get("m", {})
     used = {u for d, us in (seen.get("igtossu", {}).get("m") or {}).items() if now - float(d) < IG_TOSS_DAYS * 86400 for u in us}
     imgs, last, ev, kst = S_toss_imgs(ti, now), {}, ev_info(), time.gmtime(now + 9 * 3600)
@@ -10061,7 +10064,7 @@ def ig_toss_items(seen, posts, now):
         if (u := p.get("url")) in imgs and u not in fb:
             last[u] = p
         elif (not p.get("shelf") and p["t"][:10] == day and (im := tev_img(p, ev)) and re.search(r"\.jpe?g$", urllib.parse.urlsplit(im).path, re.I)  # 인스타 image_url = JPEG만(원본 그대로 — png 바꿔 올리기 X)
-              and re.search(r"\d{1,2}/\d{1,2} \d{1,2}:\d{2} 게시 시점", p["text"])
+              and re.search(r"\d{1,2}/\d{1,2} \d{1,2}:\d{2} 게시 시점", p["text"]) and re.search(TOSS_CHK_RX, p["text"])
               and all(x == md for x in re.findall(r"하루특가\((\d{1,2}/\d{1,2})만\)", p["text"]))):
             last[u], imgs[u] = p, im
             fb.add(u)
@@ -10114,7 +10117,8 @@ def ig_toss(seen, tok, uid, now):
                 print("ig toss 표지 = 토스 카드")
             else:
                 cards.make([{"title": clip(parse(title_of(p["text"]))[1], 40), "unit": ""} for p, _, _ in its], f"{kst.tm_mon}월 {kst.tm_mday}일", jpg, head="💙 토스에서 살 만한 것", label="토스 모음", png=False)
-            rows = [f"{NUM[k]} {clip(parse(title_of(p['text']))[1], 40)}\n💰 {pick_price(p, seen).replace(' 게시 시점 가격', ' 확인 가격')}" for k, (p, _, _) in enumerate(its)]  # 11/7 Cowork: 발행은 칸·간격으로 미뤄질 수 있음 = '게시 시점' X · 'M/D HH:MM 확인 가격
+            rows = [f"{NUM[k]} {clip(parse(title_of(p['text']))[1], 40)}\n💰 " + (f"{pick_price(p, seen).rsplit(' · ⚠️', 1)[0]} ({c[1]} 확인)" if not ids[0] and (c := re.search(TOSS_CHK_RX, p['text'])) else pick_price(p, seen).replace(' 게시 시점 가격', ' 확인 가격'))
+                    for k, (p, _, ids) in enumerate(its)] + (["⚠️ 결제 전 최종가 확인"] if any(not x[2][0] for x in its) else [])  # 12/6 22:4x Cowork: 보충 후보(id 없음) = 예약 글 확인 시각 그대로 · 인스타 '게시 시점' X  # 11/7 Cowork: 발행은 칸·간격으로 미뤄질 수 있음 = '게시 시점' X · 'M/D HH:MM 확인 가격
             cap = f"{TOSS_NOTE}\n\n💙 토스에서 살 만한 것 {len(its)}개 ({kst.tm_mon}/{kst.tm_mday})\n\n" + "\n\n".join(rows) + f"\n\n🛒 프로필 링크 → {ig_link_name(today, '토스 상품 바로 가기')}\n\n{PHOTO_CREDIT}"
             seen[key] = {"t": now, "jpg": jpg, "img": [x[1] for x in its], "u": [p["url"] for p, _, _ in its], "ids": [i for x in its for i in x[2] if i], "cap": cap[:2200],
                          "pr": [[x[2][0], (lambda v: v[5] if len(v) > 5 and v[5] else won(pick_price(x[0], seen) or ""))(seen.get("tossid", {}).get("m", {}).get(x[0]["url"]) or [])] for x in its], "pc": now}  # 캡션 때 가격(그룹 id·원 — own_end 상세 확인가 먼저) · 발행이 1시간↑ 미뤄지면 같은 API로 다시 비교(ig_publish)
@@ -10422,7 +10426,8 @@ def threads(seen):
 
     body = lambda notes, rows, when: day_body(notes, rows, when, kst)
     text, now, posts = body(cap.split("\n\n")[0], rows, when), time.time(), load(POSTS, [])
-    skip = ds_used(seen, now) if TH_DAYSLOT else frozenset()  # 12/3 앞 회차(새벽·점심 모음) 상품 = 뺌
+    near = th_near(seen, posts, now)
+    skip = (ds_used(seen, now) if TH_DAYSLOT else frozenset()) | near  # 12/3 앞 회차(새벽·점심 모음) 상품 = 뺌 · 12/6 3시간 안 다른 Threads 글 상품도
     mall, ps = day_char_pick(posts, today, now, seen, skip) if DAYCARD_CHAR else ("", [])
     if DAYCARD_CHAR and skip and len(ps) < 3:  # 빼서 3개 밑 = 최근 24시간 딜로 채움(점심·새벽과 같은 재료)
         mall, ps = day_char_pick(posts, today, now, seen, skip, ds_pool(posts, now))
@@ -10432,6 +10437,8 @@ def threads(seen):
         ds_mark(seen, "night", ps, now)
         seen["mcard"] = {"t": now, "q": seen.get("mcard", {}).get("q", []) + [{"t": now, "kind": "card", "text": text2, "link": None, "img": img, "ck": ck, "text0": text, "img0": url, "slot": "night", **meta}]}
         return print("threads 하루 모음 캐릭터 카드", mall, f"{len(ps)}개", ck)
+    if dup := [p for _, p in order[:CARD_N] if p.get("url") in near]:  # 글자 카드 = 미리 만든 하루 카드 그림(상품 못 뺌) → 겹치면 그날 밤 모음 X(12/6 Cowork ③)
+        return print(f"threads 하루 모음 X — 글자 카드 상품 {len(dup)}개가 {TH_NEAR // 3600}시간 안 다른 Threads 글과 겹침" + (f" · 캐릭터 카드 X({mall or '몰 없음'} {len(ps)}개)" if DAYCARD_CHAR else ""))
     print("threads 하루 모음 글자 카드" + (f" — 캐릭터 카드 X({mall or '몰 없음'} {len(ps)}개)" if DAYCARD_CHAR else ""))
     ds_mark(seen, "night", [p for _, p in order[:CARD_N]], now)  # 글자 카드 = 하루 카드 상품(새벽 모음에서 뺌)
     rid = (th_bundle(seen, "card", text, image=url) or {}).get("id")
@@ -10508,6 +10515,15 @@ def ds_used(seen, now):
     return frozenset(u for t, _, us in seen.get("thds", {}).get("h", []) if now - t < TH_DS_SKIP for u in us)
 
 
+TH_NEAR = 3 * 3600  # 12/6 Cowork ③: 같은 상품이 몇 시간 안 Threads 두 글에 겹치지 않게(12/6 22:18 밤 하루 모음 글자 카드 = 1분 전 21:20 토스 카드 상품 2개)
+
+
+def th_near(seen, posts, now):
+    """TH_NEAR 안 Threads에 나간(줄 선 것 포함) 상품 주소 — 묶음 thlist · 토스 리스트·카드 thtl · 쿠팡 묶음 cpmix · 하루 모음 thds · 개별 글(posts th)."""
+    near = {u for k, i in (("thlist", 1), ("thtl", 1), ("cpmix", 1), ("thds", 2)) for x in seen.get(k, {}).get("h", []) if now - x[0] < TH_NEAR for u in x[i]}
+    return frozenset(near | {p["url"] for p in posts if p.get("th") and p.get("url") and now - kst_ts(p["t"][:16]) < TH_NEAR})
+
+
 def ds_mark(seen, slot, ps, now):
     """하루 모음 회차 상품 기록 -> seen thds h [[시각, 회차, [주소…]]](2일 보관)."""
     h = [x for x in seen.get("thds", {}).get("h", []) if now - x[0] < 2 * 86400]
@@ -10553,8 +10569,7 @@ def day_slots(seen):
             continue
         seen[key] = now  # 그 회차 1번(3개 밑·카드 못 만듦도 그날 X)
         posts = load(POSTS, [])
-        bun = {u for h in seen.get("thlist", {}).get("h", []) if now - h[0] < 3 * 3600 for u in h[1]}  # 방금(3시간 안) 01·12시 묶음 상품도 X(연달아 같은 상품 X)
-        mall, ps = day_char_pick(posts, today, now, seen, ds_used(seen, now) | bun, ds_pool(posts, now))
+        mall, ps = day_char_pick(posts, today, now, seen, ds_used(seen, now) | th_near(seen, posts, now), ds_pool(posts, now))  # 3시간 안 01·12시 묶음·토스 리스트·개별 글 상품도 X(연달아 같은 상품 X)
         img, ck, meta = day_char_card(seen, today, mall, ps, now, f"day{slot}") if len(ps) >= 3 else (None, "", {})
         if not img:
             print(f"th dayslot {slot} 건너뜀 — " + (f"{mall or '몰 없음'} {len(ps)}개(3개 밑)" if len(ps) < 3 else "카드 못 만듦"))
