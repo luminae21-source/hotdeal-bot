@@ -1,33 +1,33 @@
 {
-"at": "2026-12-07 00:24",
-"posts": 7194,
-"site": 1804,
+"at": "2026-12-07 00:39",
+"posts": 7213,
+"site": 1823,
 "mall": {
+"toss": 40,
 "coupang": 1728,
-"toss": 21,
 "naver": 55
 },
 "cat": {
+"kitchen": 168,
+"coffee": 102,
+"food": 283,
+"life": 306,
+"snack": 99,
 "fashion": 74,
 "digital": 44,
-"food": 272,
 "pet": 31,
-"snack": 97,
 "heat": 149,
-"life": 304,
 "laundry": 86,
-"coffee": 100,
 "season": 155,
 "beauty": 212,
 "home": 85,
-"kitchen": 166,
 "car": 24,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 198,
-"sitemap": 1321,
+"sitemap": 1325,
 "days": {
 "2026-11-29": {
 "site": 2322,
@@ -108,11 +108,11 @@
 }
 },
 "2026-12-07": {
-"site": 1804,
-"sitemap": 1321,
+"site": 1823,
+"sitemap": 1325,
 "mall": {
+"toss": 40,
 "coupang": 1728,
-"toss": 21,
 "naver": 55
 }
 }
@@ -127,7 +127,21 @@
 "n": 5,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "주방",
+"mall": "toss",
+"n": 3,
+"slot": "",
+"k": "mix"
+},
+{
+"name": "커피",
+"mall": "toss",
+"n": 3,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 1 · 기존 상품 구성 0"
+"nset_n": "새 구성 3 · 기존 상품 구성 0"
 }
