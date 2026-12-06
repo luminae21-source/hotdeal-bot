@@ -1,13 +1,14 @@
 {
-"at": "2026-12-06 14:15",
-"posts": 7166,
-"site": 1819,
+"at": "2026-12-06 14:30",
+"posts": 7169,
+"site": 1821,
 "mall": {
 "toss": 47,
-"coupang": 1717,
+"coupang": 1719,
 "naver": 55
 },
 "cat": {
+"kitchen": 165,
 "digital": 45,
 "snack": 101,
 "food": 285,
@@ -15,11 +16,10 @@
 "heat": 149,
 "life": 303,
 "laundry": 87,
-"kitchen": 165,
 "coffee": 100,
 "season": 155,
 "beauty": 212,
-"home": 83,
+"home": 85,
 "fashion": 74,
 "car": 24,
 "etc": 5
@@ -109,11 +109,11 @@
 }
 },
 "2026-12-06": {
-"site": 1819,
+"site": 1821,
 "sitemap": 1323,
 "mall": {
 "toss": 47,
-"coupang": 1717,
+"coupang": 1719,
 "naver": 55
 }
 }
@@ -184,7 +184,14 @@
 "n": 3,
 "slot": "",
 "k": "new"
+},
+{
+"name": "생활",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 9 · 기존 상품 구성 0"
+"nset_n": "새 구성 10 · 기존 상품 구성 0"
 }
