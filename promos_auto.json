@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-12-06 09:18",
+ "updated": "2026-12-07 06:04",
  "promos": [
   {
    "id": "au-b3dc3889ae14",
@@ -51,6 +51,23 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261130_0003889539",
    "chk": "2026-12-01 09:27",
+   "kw": null
+  },
+  {
+   "id": "au-e493dc9ec442",
+   "mall": "lotteon",
+   "mall_name": "롯데온",
+   "sub": null,
+   "name": "퍼스트앱더블데이",
+   "start": "2026-12-07",
+   "end": "2026-12-08",
+   "pre": null,
+   "benefit": "1만원 미만 특가·겨울 먹거리 할인",
+   "tag": null,
+   "url": "https://www.lotteon.com",
+   "cta": null,
+   "src": "https://www.newsis.com/view/NISX20261206_0003897644",
+   "chk": "2026-12-07 06:04",
    "kw": null
   }
  ]
