@@ -21,6 +21,8 @@
 | Sunny Snow (12/5 플레이리스트에서 뺌 — 지난 릴스 기록) | Turning_Pages | https://pixabay.com/music/lofi-sunny-snow-448295/ |
 | Simple Birthday Beat (12/5 플레이리스트에서 뺌 — 지난 릴스 기록) | Turning_Pages | https://pixabay.com/music/lofi-simple-birthday-beat-501745/ |
 | Northern Wind (12/5 플레이리스트에서 뺌 — 지난 릴스 기록) | Turning_Pages | https://pixabay.com/music/christmas-northern-wind-449160/ |
+| Party Over | beatwaves | https://pixabay.com/music/upbeat-party-over-262693/ |
+| Shorts Project 1 | VarsYNemo | https://pixabay.com/music/house-shorts-project-1-598155/ |
 
 **라이선스: Pixabay Content License** (https://pixabay.com/service/license-summary/)
 - 상업 이용 가능 · 출처 표기 의무 없음(캡션에 🎵 곡명 (Pixabay)는 예의로 적음) · 영상에 넣어 쓰는 건 허용
