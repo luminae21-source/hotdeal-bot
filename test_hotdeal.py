@@ -11300,6 +11300,7 @@ for k in ("cpn", "cpu", "cpo"):
 # 9-114) KKK-A(10/30 진우 '깃허브에서 작업 가능한 것은 이관하자' — Cowork 14:13 크롬 진열 → 봇 14:30): 베스트 응답(cp_best가 가격 추적에 받은 것) + docs/plan.json 오늘 품목 낱말
 #   -> events·cp_fail에 없는 pid · 효능 낱말 X · 사진 · 순위 순 4~6개 -> auto_events.json 진열(Cowork 틀 · 👍 근거 = 쿠팡 <칸> 베스트 N위 = 응답 rank 그대로 · 🔥 = 기록 최저보다 내려감만) · 끔 스위치 · 추가 호출 X
 cwd114, sv114 = os.getcwd(), (time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, dict(H.AUTO_ON), H.http, H.HAS_CP, dict(H.E)); os.chdir(tempfile.mkdtemp()); os.makedirs("docs")
+sv114g = (H.AUTO_SHELF_N, H.AUTO_SHELF_G); H.AUTO_SHELF_N, H.AUTO_SHELF_G = (4, 6), 1  # 12/7 전 값(이 블록 = 품목마다 4~6개 · group마다 1품목) — 새 값은 9-234
 H.POSTS, H.EVENTS, S.EVENTS = "posts.json", "events.json", "events.json"
 json.dump([], open("posts.json", "w")); json.dump([{"at": "2026-10-20 10:00", "url": "https://www.coupang.com/vp/products/11", "pid": "11", "text": "x", "shelf": True}], open("events.json", "w"))
 json.dump([{"pid": "12", "n": "실패 상품"}], open("cp_fail.json", "w")); json.dump({"20:I20": [["26102510", 9000, "", "cw"]]}, open("price_hist.json", "w"))
@@ -11398,7 +11399,7 @@ assert cp114 == ["라면"] and "auto shelf '라면': 맞는 상품 3개(4개 밑
 H.http = lambda url, *a, **k: json.dumps({"rCode": "0", "data": [{"productName": "A"}, {"productName": "앱솔루트 분유"}, {"productName": "C", "rank": 7}, {"productName": "D"}]}); H.RUN["cpu"] = {}; H.RUN["cpn"] = [0, 0]
 with contextlib.redirect_stdout(io.StringIO()):
     assert [(x["productName"], x["rank"]) for x in H.coupang("GET", "/products/bestcategories/1011?limit=100")] == [("A", 1), ("C", 7), ("D", 4)]  # rank 없음 = 응답 순서(막기 전 — 'N위' 안 밀림)
-(time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS) = sv114[:5]; H.AUTO_ON.clear(); H.AUTO_ON.update(sv114[5]); H.http, H.HAS_CP = sv114[6:8]; H.E.clear(); H.E.update(sv114[8]); H.RUN["cpu"] = {}; H.RUN.pop("cpn", None); os.chdir(cwd114)
+(time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS) = sv114[:5]; H.AUTO_ON.clear(); H.AUTO_ON.update(sv114[5]); H.http, H.HAS_CP = sv114[6:8]; H.E.clear(); H.E.update(sv114[8]); H.RUN["cpu"] = {}; H.RUN.pop("cpn", None); os.chdir(cwd114); H.AUTO_SHELF_N, H.AUTO_SHELF_G = sv114g
 # 9-115) KKK-B(Cowork 9:10 크롬 재게시 → 봇 20:35·20:45·20:55): 사이트 진열 🔥 중 마지막 채널 게시 3일↑ · 지금가(price_hist 마지막 확인) ≤ 처음 소개가 +5% · 24시간 안 확인 → 싼 순 '🔁 다시 소개' 칸마다 1개 · 끔 스위치
 cwd115, sv115 = os.getcwd(), (time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, dict(H.AUTO_ON)); os.chdir(tempfile.mkdtemp())
 H.POSTS, H.EVENTS, S.EVENTS = "posts.json", "events.json", "events.json"
@@ -16604,3 +16605,48 @@ ei233 = S.ev_info(E233)
 assert ei233["https://toss.shopping/_m/SO1"]["tev"] == "2026-12-08 21:00"  # 🔥 · 하루특가·BEST 기한 · 확인 가격 · 홈 💙 칸 = 9-227 규칙 그대로
 (time.time, H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS) = sv233
 print("9-233 OK")
+# 9-234 (12/7 23:1x 진우 결정) ① 쿠팡 자동 진열 C안 = plan group마다 하루 2품목 · 품목마다 3~8개 ② Meta 토큰 '알림만'(만료 7일 전 · 토큰 오류로 게시 실패 — 관리봇 하루 1번) ③ igd 버린 토스 넘기기 = ❌
+cwd234, sv234 = os.getcwd(), (time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS, dict(H.AUTO_ON), H.HAS_CP, H.ai_json, dict(H.E), dict(H.RUN))
+os.chdir(tempfile.mkdtemp()); os.makedirs("docs"); H.POSTS, H.EVENTS, S.EVENTS = "posts.json", "events.json", "events.json"
+json.dump([], open("posts.json", "w")); json.dump([], open("events.json", "w"))
+assert (H.AUTO_SHELF_N, H.AUTO_SHELF_G, H.AUTO_KEEP) == ((3, 8), 2, 45)
+json.dump({"shelf": [{"kw": k, "group": g, "words": [k]} for k, g in (("생수", "food"), ("라면", "food"), ("과자", "food"), ("물티슈", "hygiene"), ("휴지", "life"))]
+          + [{"kw": "치약", "group": "hygiene", "words": ["치약"], "date": "2026-12-09"}]}, open("docs/plan.json", "w"), ensure_ascii=False)
+assert [[x["kw"] for x in H.plan_today(TK(f"2026-12-{d:02d} 14:40"))] for d in (8, 9)] == [["생수", "라면", "물티슈", "휴지"], ["과자", "생수", "치약", "물티슈", "휴지"]]  # 하루 2개씩 돌림 · date 먼저 · 1개뿐인 group = 1개(같은 것 2번 X)
+IMG234 = "https://thumbnail.coupangcdn.com/x.jpg"
+json.dump({"shelf": [{"kw": "생수", "group": "food", "words": ["생수"], "date": "2026-12-08"}]}, open("docs/plan.json", "w"), ensure_ascii=False)
+s234 = {"cpbest": {"r": {"1012": [[str(60 + i), "", f"맑은 생수 2L {6 + i}개", 5000 + i * 100, IMG234, i + 1, True] for i in range(3)]}}}
+H.tg, H.HAS_CP, H.ai_json = (lambda m, **p: {"message_id": 1}), False, (lambda prompt, props: (_ for _ in ()).throw(OSError("x")))
+H.AUTO_ON["shelf"] = True; time.time = lambda: TK("2026-12-08 14:40")
+with contextlib.redirect_stdout(io.StringIO()):
+    H.auto_shelf(s234)
+assert [e["pid"] for e in json.load(open("auto_events.json"))] == ["60", "61", "62"]  # 3개 = 올림(12/7 전 = 4개 밑 X)
+# ② 토큰 알림 — 값은 로그·seen에 X
+tg234, H.tg = [], lambda m, **p: tg234.append(p["text"]) or {"message_id": 1}
+H.E.update(THREADS_TOKEN="THSECRETA1", IG_TOKEN="IGSECRETA1"); H.RUN.pop("tokbad", None); s234t = {}
+time.time = lambda: TK("2026-12-07 23:20")
+with contextlib.redirect_stdout(io.StringIO()) as o234:
+    H.tok_watch(s234t)
+    assert not tg234 and set(s234t["tokw"]) == {"th", "ig"}  # 처음 본 시각만
+    e234 = urllib.error.HTTPError(H.THREADS + "/me/threads?access_token=THSECRETA1", 400, "Bad", {}, io.BytesIO(b'{"error":{"message":"Error validating access token: Session has expired","type":"OAuthException","code":190,"error_subcode":463}}'))
+    uo234, H.urllib.request.urlopen = H.urllib.request.urlopen, lambda *a, **k: (_ for _ in ()).throw(e234)
+    try:
+        H.http(H.THREADS + "/me/threads?access_token=THSECRETA1")
+    except urllib.error.HTTPError:
+        pass
+    H.urllib.request.urlopen = uo234
+    assert H.RUN["tokbad"] == {"th": "400 sub 463"}
+    H.tok_watch(s234t); H.tok_watch(s234t)
+    assert len(tg234) == 1 and "Threads 토큰 오류(400 sub 463)로 게시 실패" in tg234[0] and "THREADS_TOKEN" in tg234[0]  # 하루 1번
+    time.time = lambda: TK("2027-01-29 23:30"); H.RUN.pop("tokbad")
+    H.tok_watch(s234t); H.tok_watch(s234t)
+    assert len(tg234) == 3 and all("만료 예정 2/5쯤" in x and "처음 본 12/7" in x for x in tg234[1:]) and {x.split()[1] for x in tg234[1:]} == {"THREADS_TOKEN", "IG_TOKEN"}, tg234  # 7일 전 · 하루 1번
+    time.time = lambda: TK("2027-01-30 09:00"); H.tok_watch(s234t); assert len(tg234) == 5  # 다음 날 다시
+    H.E["THREADS_TOKEN"] = "THSECRETB2"; time.time = lambda: TK("2027-01-31 09:00"); H.tok_watch(s234t)
+    assert len(tg234) == 6 and "IG_TOKEN" in tg234[-1] and s234t["tokw"]["th"]["t"] == TK("2027-01-31 09:00")  # 시크릿 바뀜 = 새로 셈(Threads 알림 멈춤)
+assert not any(x in o234.getvalue() + json.dumps(s234t) + "".join(tg234) for x in ("THSECRET", "IGSECRET"))  # 토큰 값 X
+assert "for f in (watch, tok_watch):" in inspect.getsource(H.main)
+# ③ igd: 버린 토스 넘기기 = '그날 X'(done 1 = 만듦 ✅로 남던 것)
+assert 'seen[tk] = {**(seen.get(tk) or {}), "done": "X", "why": f"미룬 뒤 가격 다시 확인 X({why})"}' in inspect.getsource(H.ig_publish)
+(time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS) = sv234[:5]; H.AUTO_ON.clear(); H.AUTO_ON.update(sv234[5]); H.HAS_CP, H.ai_json = sv234[6:8]; H.E.clear(); H.E.update(sv234[8]); H.RUN.clear(); H.RUN.update(sv234[9]); os.chdir(cwd234)
+print("9-234 OK")

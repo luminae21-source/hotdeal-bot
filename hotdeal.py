@@ -217,6 +217,8 @@ def http(url, body=None, headers=None, method=None):
         e.body = e.read().decode("utf-8", "replace")[:300]  # 로그에서 원인 바로 보이게
         if url.startswith(ANTHROPIC_URL) and e.code in (401, 403):  # 11/4 키 만료(11/3 UTC) -> 조용히 기본값으로만 돎 = 관리봇 알림(api_check)
             API_ST.setdefault("claude", f"fail HTTPError {e.code}")
+        if e.code in (400, 401) and re.search(TOK_ERR, e.body) and (ch := "th" if url.startswith(THREADS) else "ig" if url.startswith(IG) else ""):  # 12/7 토큰 만료 = 관리봇(tok_watch)
+            RUN.setdefault("tokbad", {})[ch] = f"{e.code}" + "".join(f" sub {x}" for x in re.findall(r'"error_subcode":\s*(\d+)', e.body)[:1])
         print("HTTP", e.code, url.split("/bot")[0].split("?")[0], re.sub(r"\?[^\s\"'<>]*", "?…", e.body))  # 주소·오류 글의 쿼리(토큰·키·프로젝트 번호) = 공개 로그 X(10/25 리뷰)
         raise
 
@@ -505,12 +507,13 @@ def cp_best(seen):
 
 
 AUTO_ON = {"shelf": True, "repost": True, "pick5": True, "status": True, "event": True}  # 10/30 Cowork 크롬 루틴 이관(진우 '깃허브에서 작업 가능한 것은 이관하자') — 끔 스위치: False = 그 기능 X(Cowork 크롬 그대로) · 쿠팡 API 상한 그대로
-AUTO_SHELF_AT, AUTO_SHELF_N, AUTO_KEEP, CP_BEST_KEEP, AUTO_SHELF_V = "14:30", (4, 6), 45, 60, 3  # V = 바꾸면 그날 못 올린 품목만 1번 더(10/30: 2 = 첫날 0개 고친 뒤 · 3 = 화장솜·면봉 낱말 검색) · A 진열 자동: 하루 1번 이 시각 뒤 · 4~6개(4개 밑 = 안 올림) · auto_events 진열 45일 보관 · 베스트 응답 칸마다 위 60개만 보관
+AUTO_SHELF_G = 2  # 12/7 진우 C안: plan group마다 하루 2품목(전 1 — 하루 ~15~20개)
+AUTO_SHELF_AT, AUTO_SHELF_N, AUTO_KEEP, CP_BEST_KEEP, AUTO_SHELF_V = "14:30", (3, 8), 45, 60, 3  # 12/7 진우 C안: 품목마다 3~8개(전 4~6) ·  V = 바꾸면 그날 못 올린 품목만 1번 더(10/30: 2 = 첫날 0개 고친 뒤 · 3 = 화장솜·면봉 낱말 검색) · A 진열 자동: 하루 1번 이 시각 뒤 · 4~6개(4개 밑 = 안 올림) · auto_events 진열 45일 보관 · 베스트 응답 칸마다 위 60개만 보관
 CP_BEST_NAME = {1001: "여성패션", 1010: "뷰티", 1011: "출산/유아동", 1012: "식품", 1013: "주방용품", 1014: "생활용품", 1015: "홈인테리어", 1016: "가전디지털", 1018: "자동차용품", 1021: "문구/오피스", 1024: "헬스/건강식품", 1029: "반려동물용품"}  # 쿠팡 파트너스 카테고리 번호 -> 이름('쿠팡 <카테고리> 베스트 N위')
 
 
 def plan_today(now=None):
-    """docs/plan.json(Cowork — 품목 돌림·💡 한 줄·행사·검색어) -> 오늘 진열 품목 [{kw, words, tip}] group마다 1개(10/30 진우 '3품목으로 하자' — food·hygiene·life, plan에 나온 순서):
+    """docs/plan.json(Cowork — 품목 돌림·💡 한 줄·행사·검색어) -> 오늘 진열 품목 [{kw, words, tip}] group마다 AUTO_SHELF_G개(12/7 2개 · 10/30 진우 '3품목으로 하자' — food·hygiene·life, plan에 나온 순서):
     그 group에 date가 오늘인 항목이 있으면 그것, 없으면 날짜 없는 것을 10/30부터 하루씩 돌림 · group 없는 항목 = 'default' 한 묶음(예전 1품목) · 없음·깨짐 = []."""
     today = time.strftime("%Y-%m-%d", time.gmtime((now or time.time()) + 9 * 3600))
     pl = load(PLAN, {})
@@ -519,8 +522,12 @@ def plan_today(now=None):
     for g in dict.fromkeys(str(x.get("group") or "default") for x in xs):
         gx = [x for x in xs if str(x.get("group") or "default") == g]
         rot = [x for x in gx if not x.get("date")]
-        x = next((x for x in gx if x.get("date") == today), None) or (rot[(calendar.timegm(time.strptime(today, "%Y-%m-%d")) // 86400 - 20756) % len(rot)] if rot else None)  # 20756 = 2026-10-30(돌림 첫날)
-        if x:
+        d = calendar.timegm(time.strptime(today, "%Y-%m-%d")) // 86400 - 20756  # 20756 = 2026-10-30(돌림 첫날)
+        pick = [x for x in gx if x.get("date") == today]
+        for i in range(AUTO_SHELF_G * d, AUTO_SHELF_G * (d + 1)) if rot else ():
+            if rot[i % len(rot)] not in pick:
+                pick.append(rot[i % len(rot)])
+        for x in pick[:AUTO_SHELF_G]:  # 그날 date 품목 먼저 · 나머지 = 돌림에서 하루 AUTO_SHELF_G개씩
             out.append({"kw": str(x["kw"]), "words": [str(w) for w in x.get("words") or [x["kw"]] if str(w).strip()], "tip": str(x.get("tip") or ""), "group": g,
                         "tips": [str(t) for t in x.get("tips") or [] if str(t).strip()] or ([str(x["tip"])] if x.get("tip") else [])})  # 11/5 tips 6개 = 💡 돌려 쓰기
     return out
@@ -793,9 +800,9 @@ def copy_rep(posts, n=50):
 
 
 def auto_shelf(seen):
-    """A(10/30 Cowork 14:13 크롬 진열 이관): 하루 1번 AUTO_SHELF_AT 뒤 — 카테고리 베스트 응답(cp_best가 가격 추적에 받은 것 — 추가 호출 X)에서 plan.json 오늘 품목(group마다 1개 — 3품목이면 최대 18개) 낱말과 맞는 상품
-    -> events·auto_events·cp_fail에 없는 pid · 가격·사진 있음 · 이름 막기(SHELF_BLOCK — 분유·성인용품·성인 기저귀) X(11/7 효능 낱말 이름 거르기 X) · 순위 순 AUTO_SHELF_N(품목마다 4~6개) -> auto_events.json 진열(Cowork 진열 틀 그대로)
-    · 베스트에서 4개 밑 = 그 품목만 kw를 '·'로 나눈 낱말 하나씩 쿠팡 검색(4개 채우면 멈춤 — 검색 상한 그대로, 넘으면 다음 실행에 이어서)으로 채움(같은 필터) · 그래도 4개 밑 = 그 품목만 안 올림 + 관리봇 1줄 · 품목마다 로그 1줄(후보 칸별 · 빠진 이유별 수)
+    """A(10/30 Cowork 14:13 크롬 진열 이관): 하루 1번 AUTO_SHELF_AT 뒤 — 카테고리 베스트 응답(cp_best가 가격 추적에 받은 것 — 추가 호출 X)에서 plan.json 오늘 품목(group마다 AUTO_SHELF_G개 — 12/7: 6품목 × 최대 8 = 48개) 낱말과 맞는 상품
+    -> events·auto_events·cp_fail에 없는 pid · 가격·사진 있음 · 이름 막기(SHELF_BLOCK — 분유·성인용품·성인 기저귀) X(11/7 효능 낱말 이름 거르기 X) · 순위 순 AUTO_SHELF_N(품목마다 3~8개 — 12/7 전 4~6) -> auto_events.json 진열(Cowork 진열 틀 그대로)
+    · 베스트에서 AUTO_SHELF_N[0]개 밑 = 그 품목만 kw를 '·'로 나눈 낱말 하나씩 쿠팡 검색(채우면 멈춤 — 검색 상한 그대로, 넘으면 다음 실행에 이어서)으로 채움(같은 필터) · 그래도 4개 밑 = 그 품목만 안 올림 + 관리봇 1줄 · 품목마다 로그 1줄(후보 칸별 · 빠진 이유별 수)
     · 순위 = 응답 rank(없으면 응답 순서 — 10/30 첫날 베스트 응답에 rank가 없어 0개) · 근거 = '쿠팡 <카테고리> 베스트 N위' / 검색으로 채운 것 = '쿠팡 '<검색어>' 검색 N위'(API엔 리뷰 수·할인 표시 X)
     · 🔥 = price_hist 30일 기록보다 내려갔을 때만('30일 기록 중 가장 낮은 가격'), 아니면 👍 · 🚀 로켓 = 응답 isRocket만 · 💡 = 첫 상품 plan tips 돌림 + 나머지 근거 줄(shelf_tips) · ⚠️ = 확인할 것 1개(warn_line) · seen autoshelf = 그날 끝낸 품목·검색 결과(AUTO_SHELF_V 바꾸면 그날 못 올린 품목만 1번 더)."""
     kst = time.gmtime(time.time() + 9 * 3600)
@@ -816,7 +823,7 @@ def auto_shelf(seen):
         return
     pids, fails = {e.get("pid") for e in ev_info().values()}, {str(x.get("pid")) for x in load(CP_FAIL, []) if isinstance(x, dict)}
     h, chk = ph_load(), time.strftime("%Y-%m-%d %H:%M", kst)
-    for k, pl in enumerate(pls):  # 품목마다 4~6개 · 같은 pid = 앞 품목만 · at = 14:30·14:31·14:32(events '분마다 1개'와 안 겹치게)
+    for k, pl in enumerate(pls):  # 품목마다 AUTO_SHELF_N개 · 같은 pid = 앞 품목만 · at = 14:30부터 품목마다 1분씩(events '분마다 1개'와 안 겹치게)
         if pl["kw"] in st["done"]:
             continue
         best, why = {}, collections.Counter()
@@ -9435,6 +9442,8 @@ def ig_publish(seen):
             continue
         if toss and st != "PUBLISHED" and not failed and now - v.get("pc", v["t"]) > IG_TOSS_RECHECK and (why := ig_toss_recheck(v)):  # 11/7 Cowork: 1시간↑ 미뤄짐 = 발행 직전 가격 다시(바뀜·품절·확인 X = 그날 X — 다시 시도 X)
             seen.pop(k)
+            tk = "igtoss_" + time.strftime("%Y-%m-%d", time.gmtime(v["t"] + 9 * 3600))  # 12/7 운영: 12/6 버렸는데 igd '피드 토스 ✅' — done 1(만듦)을 '그날 X'로
+            seen[tk] = {**(seen.get(tk) or {}), "done": "X", "why": f"미룬 뒤 가격 다시 확인 X({why})"}
             print("ig toss 미룬 뒤 가격 다시 확인 ->", why, "-> 그날 X", k)
             continue
         if isinstance(v, dict) and v.get("fresh") and st != "PUBLISHED" and not failed and now - v["fresh"] > IG_FUN_FRESH:  # 11/8 재미 질문 곁들임 가격이 미뤄져 24시간 넘음 = 그 글 X(다시 시도 X)
@@ -15198,6 +15207,29 @@ def top_mark(seen, now, iid):
     seen["topb"] = {"t": now, "d": day, "ids": ids + [iid] if iid not in ids else ids}
 
 
+TOK_DAYS, TOK_WARN = 60, 7  # 12/7 진우 '알림만'(자동 갱신은 나중에 PAT랑): Meta 장기 토큰 60일 · 만료 7일 전부터 관리봇
+TOK_ERR = r'"code":\s*190\b|Error validating access token'  # Meta 토큰 오류(만료·세션 끊김 — OAuthException 190)
+
+
+def tok_watch(seen):
+    """12/7 진우: THREADS_TOKEN·IG_TOKEN — ① 만료 7일 전 ② 토큰 오류(http가 RUN tokbad에 표시)로 게시 실패 = 관리봇 하루 1번(토큰·종류마다).
+    만료일 = 그 토큰을 처음 본 시각 + 60일(추정) · 시크릿 바뀜 = sha256 앞 12자가 달라짐 → 새로 셈 · seen엔 해시·시각만(토큰 값 X)."""
+    now, st = time.time(), seen.setdefault("tokw", {})
+    day, md = time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600)), lambda t: "{0.tm_mon}/{0.tm_mday}".format(time.gmtime(t + 9 * 3600))
+    for ch, name, label in (("th", "THREADS_TOKEN", "Threads"), ("ig", "IG_TOKEN", "인스타")):
+        if not E.get(name):
+            continue
+        h = hashlib.sha256(E[name].encode()).hexdigest()[:12]
+        s = st[ch] = st[ch] if (st.get(ch) or {}).get("h") == h else {"h": h, "t": now}
+        tail = f"재발급해서 GitHub 시크릿 {name} 바꿔 줘(바뀌면 알림 멈춤 · 하루 1번)"
+        if (code := (RUN.get("tokbad") or {}).get(ch)) and s.get("err") != day and tg("sendMessage", chat_id=ADMIN, text=f"⚠️ {label} 토큰 오류({code})로 게시 실패 — 만료·세션 끊김이면 {tail}"):
+            s["err"] = day
+            print("token watch", ch, "오류 알림", code)
+        if now >= (exp := s["t"] + TOK_DAYS * 86400) - TOK_WARN * 86400 and s.get("exp") != day and tg("sendMessage", chat_id=ADMIN, text=f"⏳ {name} 만료 예정 {md(exp)}쯤(추정 — 이 토큰 처음 본 {md(s['t'])} + {TOK_DAYS}일). {tail}"):
+            s["exp"] = day
+            print("token watch", ch, "만료 알림", md(exp))
+
+
 def watch(seen):
     """실행 끝 감시(10/13 진우): ① 텔레그램 채널 글 실패 -> 바로 알림 ② 실패했던 채널이 다시 올라가면 '✅ 다시 올라감' 1줄
     ③ 8~24시 Threads 글(개별·묶음·댓글) QUIET_TH(2시간) 넘게 0개 -> '⏸' 1번(다시 올라가기 전까지 반복 X) ④ 예약 글이 시각 + QUIET_EV(20분) 넘게 안 나감 -> 예약마다 1번."""
@@ -15470,10 +15502,11 @@ def main():
         print("toss api", dict(RUN.get("tc") or {}) or "호출 없음", "· 상품 조회", "켬" if TOSS_PROD else "끔")
     if RUN.get("cpsid"):
         print("subid 붙음 {}/{}".format(*RUN["cpsid"]))  # ④ 채널 링크 만든 실행만
-    try:
-        watch(seen)
-    except Exception as e:  # 감시가 실패해도 seen은 저장
-        print("watch", repr(e))
+    for f in (watch, tok_watch):
+        try:
+            f(seen)
+        except Exception as e:  # 감시가 실패해도 seen은 저장
+            print(f.__name__, repr(e))
     if RUN["ch_last"]:
         seen["ch_last"] = {"t": RUN["ch_last"]}
     seen_save(seen)  # hold_ = 딜째 보관
