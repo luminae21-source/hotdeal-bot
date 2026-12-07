@@ -16631,7 +16631,7 @@ with contextlib.redirect_stdout(io.StringIO()) as o234:
     e234 = urllib.error.HTTPError(H.THREADS + "/me/threads?access_token=THSECRETA1", 400, "Bad", {}, io.BytesIO(b'{"error":{"message":"Error validating access token: Session has expired","type":"OAuthException","code":190,"error_subcode":463}}'))
     uo234, H.urllib.request.urlopen = H.urllib.request.urlopen, lambda *a, **k: (_ for _ in ()).throw(e234)
     try:
-        H.http(H.THREADS + "/me/threads?access_token=THSECRETA1")
+        http_real(H.THREADS + "/me/threads?access_token=THSECRETA1")  # 앞 셀프체크가 H.http를 바꿔 둠 — 진짜 http
     except urllib.error.HTTPError:
         pass
     H.urllib.request.urlopen = uo234
