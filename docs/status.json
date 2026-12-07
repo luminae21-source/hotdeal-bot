@@ -1,17 +1,17 @@
 {
-"at": "2026-12-07 11:16",
-"posts": 7223,
-"site": 1823,
+"at": "2026-12-07 11:30",
+"posts": 7227,
+"site": 1826,
 "mall": {
 "toss": 40,
-"coupang": 1728,
+"coupang": 1731,
 "naver": 55
 },
 "cat": {
 "food": 283,
 "kitchen": 168,
 "coffee": 102,
-"life": 306,
+"life": 308,
 "snack": 99,
 "fashion": 74,
 "digital": 44,
@@ -19,14 +19,14 @@
 "heat": 149,
 "laundry": 86,
 "season": 155,
-"beauty": 212,
+"beauty": 213,
 "home": 85,
 "car": 24,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
-"cp_fail": 198,
+"cp_fail": 199,
 "sitemap": 1323,
 "days": {
 "2026-11-29": {
@@ -108,17 +108,17 @@
 }
 },
 "2026-12-07": {
-"site": 1823,
+"site": 1826,
 "sitemap": 1323,
 "mall": {
 "toss": 40,
-"coupang": 1728,
+"coupang": 1731,
 "naver": 55
 }
 }
 },
 "warn": [
-"쿠팡 변환 실패 198개(cp_fail.json)"
+"쿠팡 변환 실패 199개(cp_fail.json)"
 ],
 "nset": [
 {
@@ -162,7 +162,14 @@
 "n": 3,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "화장품",
+"mall": "coupang",
+"n": 5,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 6 · 기존 상품 구성 0"
+"nset_n": "새 구성 7 · 기존 상품 구성 0"
 }
