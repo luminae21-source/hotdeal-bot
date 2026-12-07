@@ -1,33 +1,33 @@
 {
-"at": "2026-12-08 00:29",
-"posts": 7267,
-"site": 1809,
+"at": "2026-12-08 00:43",
+"posts": 7321,
+"site": 1862,
 "mall": {
-"toss": 12,
-"coupang": 1742,
+"toss": 66,
+"coupang": 1741,
 "naver": 55
 },
 "cat": {
-"laundry": 86,
-"snack": 98,
-"food": 265,
-"heat": 152,
-"season": 154,
-"coffee": 100,
-"life": 310,
+"food": 293,
+"season": 161,
+"coffee": 102,
+"life": 314,
+"kitchen": 168,
+"car": 25,
+"snack": 100,
+"heat": 153,
+"beauty": 216,
+"laundry": 87,
+"digital": 44,
 "fashion": 78,
-"digital": 43,
 "pet": 31,
-"beauty": 212,
 "home": 85,
-"kitchen": 166,
-"car": 24,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 199,
-"sitemap": 1337,
+"sitemap": 1338,
 "days": {
 "2026-11-30": {
 "site": 2340,
@@ -108,11 +108,11 @@
 }
 },
 "2026-12-08": {
-"site": 1809,
-"sitemap": 1337,
+"site": 1862,
+"sitemap": 1338,
 "mall": {
-"toss": 12,
-"coupang": 1742,
+"toss": 66,
+"coupang": 1741,
 "naver": 55
 }
 }
@@ -141,7 +141,28 @@
 "n": 3,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "식품",
+"mall": "toss",
+"n": 5,
+"slot": "",
+"k": "new"
+},
+{
+"name": "제철 먹거리",
+"mall": "toss",
+"n": 3,
+"slot": "",
+"k": "mix"
+},
+{
+"name": "생필품",
+"mall": "toss",
+"n": 4,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 3 · 기존 상품 구성 0"
+"nset_n": "새 구성 6 · 기존 상품 구성 0"
 }
