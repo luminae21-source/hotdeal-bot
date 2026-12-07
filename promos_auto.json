@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-12-07 06:04",
+ "updated": "2026-12-07 10:19",
  "promos": [
   {
    "id": "au-b3dc3889ae14",
@@ -68,6 +68,23 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261206_0003897644",
    "chk": "2026-12-07 06:04",
+   "kw": null
+  },
+  {
+   "id": "au-5fa8f75978d8",
+   "mall": "gmarket",
+   "mall_name": "G마켓",
+   "sub": null,
+   "name": "올인 오뚜기",
+   "start": "2026-12-07",
+   "end": "2026-12-07",
+   "pre": null,
+   "benefit": "오뚜기 인기 먹거리 최대 60% 할인",
+   "tag": null,
+   "url": "https://www.gmarket.co.kr",
+   "cta": null,
+   "src": "https://www.newsis.com/view/NISX20261207_0003897966",
+   "chk": "2026-12-07 10:19",
    "kw": null
   }
  ]
