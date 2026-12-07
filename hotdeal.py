@@ -27,7 +27,8 @@ CLIEN_LIST = "https://www.clien.net/service/board/jirum"  # 클리앙 알뜰구�
 KST = timezone(timedelta(hours=9))
 SEEN, POSTS = "seen.json", "posts.json"  # posts.json: 채널에 게시된 딜 -> build_site.py가 웹사이트로 만듦
 SEEN_COLD = E.get("COLD_START") == "true"  # seen.json(Actions 캐시)을 못 받으면 실행을 건너뜀(10/23 16:22 KST 캐시 받기가 85%에서 멈춤 -> 빈 seen으로 골드박스·간식 또 게시). 캐시가 다 지워졌을 때만 Run workflow의 cold_start로 처음부터
-toss_ev_ch = lambda e: isinstance(e, dict) and bool(e.get("shelf") and e.get("name")) and str(e.get("at", "")) >= TOSS_EV_CH_FROM and toss_share(str(e.get("url") or ""))  # 진우 토스 예약(쉐어링크) = shelf 있어도 채널 예약
+toss_ev = lambda e: isinstance(e, dict) and bool(e.get("shelf") and e.get("name")) and str(e.get("at", "")) >= TOSS_EV_CH_FROM and toss_share(str(e.get("url") or ""))  # 진우 토스 예약(쉐어링크) = 사이트 at 날짜 00시부터 진열
+toss_ev_ch = lambda e: toss_ev(e) and not e.get("site_only")  # shelf 있어도 채널 예약 · 12/7 진우 "site_only": true = 채널·Threads X, 사이트만
 EVENTS = "events.json"  # 예약 게시(쿠가세 같은 행사): [{"at": "YYYY-MM-DD HH:MM"(KST), "text": HTML, "button", "url": 파트너스 링크}] — Claude가 저장소에 넣음
 CP_NEWS = "https://newsis.com/RSS/industry.xml"  # 뉴시스 산업 RSS(기사 전문) -> 쿠팡 행사(○○데이·기획전) 자동 게시 — cp_events(). 쿠팡 뉴스룸은 GitHub 서버 403(10/9, 우회 안 함)
 CP_HOME, CP_FRESH = "https://link.coupang.com/a/hHgmfLTIUm", "https://link.coupang.com/a/hHgxjTMio8"  # 파트너스 간편 링크(10/9 진우, 이름 붙여 보낸 것): 쿠팡 홈·로켓프레시 — 행사 글 버튼
@@ -3794,7 +3795,7 @@ def shelf_posts(seen):
             have[p.get("url")] = max(have.get(p.get("url"), ""), p["t"])  # url -> 최근 진우 글 시각(토스 예약 = 그 날짜 이후 글만 같은 글로 봄)
     pids, n = {ev[u]["pid"] for u in have if ev.get(u, {}).get("pid")} | {p["pid"] for p in posts if p.get("own") and p.get("pid")}, 0  # 글에 남긴 pid = 링크가 바뀌어도 같은 상품(11/2)
     for e in ev_list(EVENTS):
-        if not (isinstance(e, dict) and e.get("shelf") and isinstance(e.get("url"), str) and e.get("text") and str(e.get("at", "9"))[:10 if toss_ev_ch(e) else 16] <= now[:10 if toss_ev_ch(e) else 16]) or e["url"] in have and not (toss_ev_ch(e) and have[e["url"]][:10] < e["at"][:10]) or e.get("pid") and e["pid"] in pids:  # 12/4 운영: 진우 토스 예약 = at 날짜 00시부터 사이트(채널 글은 events가 시각에 — 나가면 같은 url 카드 1개)
+        if not (isinstance(e, dict) and e.get("shelf") and isinstance(e.get("url"), str) and e.get("text") and str(e.get("at", "9"))[:10 if toss_ev(e) else 16] <= now[:10 if toss_ev(e) else 16]) or e["url"] in have and not (toss_ev(e) and have[e["url"]][:10] < e["at"][:10]) or e.get("pid") and e["pid"] in pids:  # 12/4 운영: 진우 토스 예약 = at 날짜 00시부터 사이트(채널 글은 events가 시각에 — 나가면 같은 url 카드 1개)
             continue
         e = {**e, "deal": True}  # 진열 = 상품 글 틀(몰별 머리 줄·[광고] 첫 줄)
         t, ents = html_ents(ev_head(e) + ev_view(e)[0])

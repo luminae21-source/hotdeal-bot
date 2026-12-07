@@ -16340,7 +16340,7 @@ json.dump(E225, open("events.json", "w"), ensure_ascii=False)
 assert [H.toss_ev_ch(e) for e in E225] == [True, True, False, False] and H.TOSS_EV_CH_FROM == "2026-12-04"  # 10월 토스 진열·쿠팡 진열 = 그대로 사이트만
 l225 = H.load(H.EVENTS, [])
 assert [e["at"] for e in l225] == ["2026-12-04 15:00", "2026-12-04 15:35"] and not any("shelf" in e for e in l225), l225  # shelf 뺀 채널 예약으로
-assert "[:10 if toss_ev_ch(e) else 16]" in inspect.getsource(H.shelf_posts)  # 12/4 밤: at 날짜 00시부터 사이트 진열로도 기록
+assert "[:10 if toss_ev(e) else 16]" in inspect.getsource(H.shelf_posts)  # 12/4 밤: at 날짜 00시부터 사이트 진열로도 기록
 # 15:16 쿠팡 채널 글 4분 뒤 = 토스 예약 미룸(로그) · 그동안 ev_near = 쿠팡 자동 글 쉼
 sent225, s225 = [], {}
 H.tg = lambda m, **p: sent225.append((m, p)) or {"message_id": 70 + len(sent225), "text": p.get("text", ""), "entities": []}
@@ -16585,3 +16585,22 @@ with contextlib.redirect_stdout(io.StringIO()) as o232c:
 assert [x[:2] for x in th232] == [("card", None)] and th232[0][2] == q232[0]["text"] and "글만(카드가 사이트에 안 뜸)" in o232c.getvalue(), (th232, o232c.getvalue())  # 글자 카드 그림(겹침) X
 (H.DAYCARD_CHAR, H.http, H.tg, H.th_bundle, H.series_card, time.time, H.TOSS_GAP, E232) = sv232; H.E.clear(); H.E.update(E232); os.chdir(cwd232)
 print("9-232 OK")
+# 9-233 (12/7 21:5x Cowork ①: 진우 '토스 나머지 몽땅 다 사이트에') — 토스 예약 "site_only": true = 채널·Threads 예약 X · 사이트만 at 날짜 00시부터 진열(tev 규칙 그대로)
+sv233 = (time.time, H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS)
+H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS = "posts.json", "events.json", "events.json", "cp_links233.json"; json.dump([], open("posts.json", "w")); json.dump({}, open("cp_links233.json", "w"))
+ev233 = lambda at, u, **k: {"at": at, "url": u, "deal": True, "shelf": True, "name": "토스 " + u[-3:], "button": "🛒 6,360원 구매하기", "text": f"🛒 <b>[토스] 토스 {u[-3:]} (6,360원)</b>\n\n⚠️ 확인할 점: 12/8 0시 확인 가격", **k}
+E233 = [ev233("2026-12-08 09:00", "https://toss.shopping/_m/CH1"), ev233("2026-12-08 21:00", "https://toss.shopping/_m/SO1", site_only=True)]
+json.dump(E233, open("events.json", "w"), ensure_ascii=False)
+assert [H.toss_ev(e) for e in E233] == [True, True] and [H.toss_ev_ch(e) for e in E233] == [True, False]
+assert [e["url"] for e in H.load(H.EVENTS, [])] == ["https://toss.shopping/_m/CH1"]  # site_only = 채널(events()) 예약 X
+time.time = lambda: TK("2026-12-07 23:50")
+with contextlib.redirect_stdout(io.StringIO()): H.shelf_posts({"dup1102": True})
+assert H.load(H.POSTS, []) == []  # 전날 = X
+time.time = lambda: TK("2026-12-08 00:20")
+with contextlib.redirect_stdout(io.StringIO()): H.shelf_posts({"dup1102": True})
+p233 = H.load(H.POSTS, [])
+assert sorted(p["url"] for p in p233) == ["https://toss.shopping/_m/CH1", "https://toss.shopping/_m/SO1"] and all(p.get("own") and p.get("shelf") and not p.get("mid") for p in p233), p233  # 둘 다 00시 사이트 진열
+ei233 = S.ev_info(E233)
+assert ei233["https://toss.shopping/_m/SO1"]["tev"] == "2026-12-08 21:00"  # 🔥 · 하루특가·BEST 기한 · 확인 가격 · 홈 💙 칸 = 9-227 규칙 그대로
+(time.time, H.POSTS, H.EVENTS, S.EVENTS, H.CP_LINKS) = sv233
+print("9-233 OK")
