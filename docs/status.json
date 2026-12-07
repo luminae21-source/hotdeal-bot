@@ -1,6 +1,6 @@
 {
-"at": "2026-12-07 20:42",
-"posts": 7259,
+"at": "2026-12-07 20:56",
+"posts": 7260,
 "site": 1838,
 "mall": {
 "coupang": 1742,
@@ -8,6 +8,7 @@
 "naver": 55
 },
 "cat": {
+"season": 155,
 "heat": 152,
 "coffee": 102,
 "life": 313,
@@ -18,7 +19,6 @@
 "digital": 44,
 "pet": 31,
 "laundry": 86,
-"season": 155,
 "beauty": 212,
 "home": 85,
 "car": 24,
