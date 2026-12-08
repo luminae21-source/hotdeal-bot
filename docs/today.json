@@ -1,30 +1,24 @@
 {
- "date": "2026-12-08",
- "updated": "2026-12-08 07:03 봇",
+ "date": "2026-12-09",
+ "updated": "2026-12-09 06:41 봇",
  "items": [
   {
-   "fact": "서울 아침 7도 · 비 올 확률 100%",
+   "fact": "서울 아침 4도 · 비 올 확률 92%",
    "kind": "weather",
    "src": "https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&timezone=Asia%2FSeoul&daily=temperature_2m_min&hourly=temperature_2m",
    "fit": [
-    "율무차",
-    "둥굴레차·현미녹차",
-    "밀크티·라떼 스틱"
+    "출퇴근 겨울템 2026",
+    "핫초코·코코아",
+    "율무차"
    ]
   },
   {
-   "fact": "동지(12/22)까지 14일",
+   "fact": "동지(12/22)까지 13일",
    "kind": "cal",
    "src": "",
    "fit": [
     "동지 팥죽 2026"
    ]
-  },
-  {
-   "fact": "퍼스트앱더블데이 12/8까지",
-   "kind": "cal",
-   "src": "",
-   "fit": []
   }
  ]
 }
