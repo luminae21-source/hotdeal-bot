@@ -1,15 +1,15 @@
 {
-"at": "2026-12-08 15:06",
-"posts": 7434,
-"site": 1950,
+"at": "2026-12-08 15:21",
+"posts": 7438,
+"site": 1954,
 "mall": {
 "toss": 129,
-"coupang": 1766,
+"coupang": 1770,
 "naver": 55
 },
 "cat": {
 "food": 335,
-"coffee": 104,
+"coffee": 108,
 "life": 323,
 "laundry": 92,
 "season": 170,
@@ -27,7 +27,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 205,
-"sitemap": 1363,
+"sitemap": 1365,
 "days": {
 "2026-11-30": {
 "site": 2340,
@@ -108,11 +108,11 @@
 }
 },
 "2026-12-08": {
-"site": 1950,
-"sitemap": 1363,
+"site": 1954,
+"sitemap": 1365,
 "mall": {
 "toss": 129,
-"coupang": 1766,
+"coupang": 1770,
 "naver": 55
 }
 }
@@ -267,7 +267,14 @@
 "n": 3,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "커피",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 21 · 기존 상품 구성 0"
+"nset_n": "새 구성 22 · 기존 상품 구성 0"
 }
