@@ -16645,8 +16645,37 @@ with contextlib.redirect_stdout(io.StringIO()) as o234:
     H.E["THREADS_TOKEN"] = "THSECRETB2"; time.time = lambda: TK("2027-01-31 09:00"); H.tok_watch(s234t)
     assert len(tg234) == 6 and "IG_TOKEN" in tg234[-1] and s234t["tokw"]["th"]["t"] == TK("2027-01-31 09:00")  # 시크릿 바뀜 = 새로 셈(Threads 알림 멈춤)
 assert not any(x in o234.getvalue() + json.dumps(s234t) + "".join(tg234) for x in ("THSECRET", "IGSECRET"))  # 토큰 값 X
-assert "for f in (watch, tok_watch):" in inspect.getsource(H.main)
+assert "for f in (watch, tok_watch, ev_archive):" in inspect.getsource(H.main)
 # ③ igd: 버린 토스 넘기기 = '그날 X'(done 1 = 만듦 ✅로 남던 것)
 assert 'seen[tk] = {**(seen.get(tk) or {}), "done": "X", "why": f"미룬 뒤 가격 다시 확인 X({why})"}' in inspect.getsource(H.ig_publish)
 (time.time, H.tg, H.POSTS, H.EVENTS, S.EVENTS) = sv234[:5]; H.AUTO_ON.clear(); H.AUTO_ON.update(sv234[5]); H.HAS_CP, H.ai_json = sv234[6:8]; H.E.clear(); H.E.update(sv234[8]); H.RUN.clear(); H.RUN.update(sv234[9]); os.chdir(cwd234)
 print("9-234 OK")
+
+# 9-235 (12/8 운영 급함) events.json 2MiB 넘음(GitHub 웹 편집기 한도) → 30일 지난 앞쪽 항목을 events_old.json 끝으로 · 읽기 = events_old + events(+ auto) = 예전 events.json 그대로 · 1.6MB 넘거나 매월 1일 자동
+cwd235, sv235 = os.getcwd(), (time.time, H.tg, H.EVENTS, S.EVENTS, H.EV_OLD_MAX)
+os.chdir(tempfile.mkdtemp()); H.EVENTS, S.EVENTS = "events.json", "events.json"; tg235 = []; H.tg = lambda m, **k: tg235.append(k.get("text", "")) or True
+EV235 = [{"at": "2026-10-01 09:00", "url": "https://x/a", "text": "a", "shelf": True}, {"at": "2026-10-05 09:00", "url": "https://x/b", "text": "b1", "deal": True, "now": "1,000원"},
+         {"at": "2026-11-20 09:00", "url": "https://x/c", "text": "c"}, {"at": "2026-10-02 09:00", "url": "https://x/b", "text": "b2 — 뒤 항목이 덮음", "now": "2,000원"}, {"at": "2026-12-05 09:00", "url": "https://x/e", "text": "e"}]
+wr235 = lambda x: open("events.json", "w").write(json.dumps(x, ensure_ascii=False, indent=1) + "\n"); wr235(EV235)
+ld235, li235, inf235 = H.load(H.EVENTS, []), S.ev_list(), S.ev_info()
+time.time = lambda: TK("2026-12-08 10:00"); s235 = {}; H.ev_archive(s235)
+assert not os.path.exists("events_old.json") and s235 == {}  # 1.6MB 밑 · 1일 아님 = 그대로
+H.EV_OLD_MAX = 10; o235 = io.StringIO()
+with contextlib.redirect_stdout(o235):
+    H.ev_archive(s235)
+assert json.load(open("events_old.json")) == EV235[:2] and json.load(open("events.json")) == EV235[2:] and open("events.json").read() == json.dumps(EV235[2:], ensure_ascii=False, indent=1) + "\n"  # 앞에서부터 30일 지난 것(at < 11-08)만 · 11-20에서 멈춤(뒤 10-02는 그대로 — 순서 지킴)
+assert (H.load(H.EVENTS, []), S.ev_list(), S.ev_info()) == (ld235, li235, inf235) and inf235["https://x/b"]["now"] == "2,000원"  # 합쳐 읽으면 예전과 같음
+assert "events old: 2개 옮김(at < 2026-11-08)" in o235.getvalue() and "멈춘 항목 2026-11-20 09:00" in o235.getvalue() and s235["evold"] == "2026-12"
+assert len(tg235) == 1 and "1.6MB 넘음" in tg235[0] and s235["evoldw"] == "2026-12-08"; H.ev_archive(s235); assert len(tg235) == 1 and json.load(open("events_old.json")) == EV235[:2]  # 알림 하루 1번 · 더 옮길 것 X
+H.EV_OLD_MAX = sv235[4]; time.time = lambda: TK("2027-01-01 09:00"); H.ev_archive(s235)  # 매월 1일 = 크기 상관없이 한 번(at < 12-02)
+assert json.load(open("events_old.json")) == EV235[:4] and json.load(open("events.json")) == EV235[4:] and s235["evold"] == "2027-01" and S.ev_list() == li235
+wr235(EV235[4:] + [{"at": "2026-12-06 09:00", "text": "f"}]); H.ev_archive(s235); assert len(json.load(open("events.json"))) == 2  # 같은 달 두 번째 = X
+open("events_old.json", "w").write("[깨짐"); wr235(EV235[:1] + EV235[4:]); H.EV_OLD_MAX = 10
+try:
+    H.ev_archive(s235); raise AssertionError("깨진 events_old.json 덮어씀")
+except ValueError:
+    pass
+assert open("events_old.json").read() == "[깨짐" and len(json.load(open("events.json"))) == 2  # 깨진 events_old면 아무것도 안 바꿈
+assert "for f in (watch, tok_watch, ev_archive):" in inspect.getsource(H.main) and "for f in (EVENTS_OLD, EVENTS)" in inspect.getsource(H.new_sets) and "git add events_old.json events.json" in open(os.path.join(os.path.dirname(os.path.abspath(H.__file__)), ".github/workflows/hotdeal.yml")).read()
+(time.time, H.tg, H.EVENTS, S.EVENTS, H.EV_OLD_MAX) = sv235; os.chdir(cwd235)
+print("9-235 OK")

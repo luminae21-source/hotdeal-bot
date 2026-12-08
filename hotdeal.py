@@ -7,7 +7,7 @@ import base64, calendar, collections, glob, hashlib, hmac, html, itertools, json
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from build_site import MALL_IMG_HOSTS, THREADS as TH_HOME, bundle_of, SERIES_BY, SERIES_EPS, series_head, series_of, topic_slug, INDEXNOW_KEY, day_end, BASE as SITE, BLOG, GOLDBOX, NOTE_STARTS, title_of, split_title, parse, react, TOSS_HOSTS, NAVER_HOSTS, AFF_HOSTS, OY_HOSTS, toss_share, day_deals, card_order, saving, buy_label, aff, MALL_HEAD, mall_title, CATS, CARD_N, SLOT_NAMES, card_name, SAVE_STORES, STEM, unit_of, strip_cmp, OTHER_STORES, CMP_WORDS, shop_of, price_won, FOOD, CHANNEL_WEB, price_records, PRICE_MIN, DAY_ONLY, cat_of, SHELF_CATS, ev_info, ev_list, CP_LINKS, CP_PROD, CP_SHORT, CP_SUB, CP_LINK_RE, cp_swap, icon_of, md_h as S_md_h, toss_imgs as S_toss_imgs, CAT_META, GC_CODE, per_unit as S_per_unit, items as shelf_items, PRICE_ITEMS, PRICE_NOT, price_item, LINK_AB, PROMOS, PROMOS_AUTO as PROMO_AUTO, PROMO_LINKS, promo_list, promo_span, promo_days, promo_pre, site_ok, home_pool, img_of, drops, c_url, md_of, won, end_at, KAKAO_OPENCHAT_URL, season_item, season_off, PRICE_HIST, PH_DUE, TOSS_EV_CH_FROM, ph_load, ph_key, ph_t, ph_add, ph_events, ph_posts, ph_trim, ph_last, ph_n, ph_now, ph_stat, AUTO_EVENTS, PLAN, WOMEN, guides_load, guide_url  # 제휴 도메인은 사이트와 같이 씀
+from build_site import MALL_IMG_HOSTS, THREADS as TH_HOME, bundle_of, SERIES_BY, SERIES_EPS, series_head, series_of, topic_slug, INDEXNOW_KEY, day_end, BASE as SITE, BLOG, GOLDBOX, NOTE_STARTS, title_of, split_title, parse, react, TOSS_HOSTS, NAVER_HOSTS, AFF_HOSTS, OY_HOSTS, toss_share, day_deals, card_order, saving, buy_label, aff, MALL_HEAD, mall_title, CATS, CARD_N, SLOT_NAMES, card_name, SAVE_STORES, STEM, unit_of, strip_cmp, OTHER_STORES, CMP_WORDS, shop_of, price_won, FOOD, CHANNEL_WEB, price_records, PRICE_MIN, DAY_ONLY, cat_of, SHELF_CATS, ev_info, ev_list, EVENTS_OLD, CP_LINKS, CP_PROD, CP_SHORT, CP_SUB, CP_LINK_RE, cp_swap, icon_of, md_h as S_md_h, toss_imgs as S_toss_imgs, CAT_META, GC_CODE, per_unit as S_per_unit, items as shelf_items, PRICE_ITEMS, PRICE_NOT, price_item, LINK_AB, PROMOS, PROMOS_AUTO as PROMO_AUTO, PROMO_LINKS, promo_list, promo_span, promo_days, promo_pre, site_ok, home_pool, img_of, drops, c_url, md_of, won, end_at, KAKAO_OPENCHAT_URL, season_item, season_off, PRICE_HIST, PH_DUE, TOSS_EV_CH_FROM, ph_load, ph_key, ph_t, ph_add, ph_events, ph_posts, ph_trim, ph_last, ph_n, ph_now, ph_stat, AUTO_EVENTS, PLAN, WOMEN, guides_load, guide_url  # 제휴 도메인은 사이트와 같이 씀
 
 E = {k: "".join(v.split()) for k, v in os.environ.items()}  # 시크릿 붙여넣을 때 섞인 공백·줄바꿈 전부 제거
 ADMIN, CHANNEL = E.get("TG_ADMIN_ID", ""), E.get("TG_CHANNEL", "")
@@ -5259,7 +5259,7 @@ def ev_tags():
 
 def ev_tags_c():
     """ev_tags() 실행 안 캐시(events·auto_events 파일이 그대로면 다시 안 읽음 — 후보마다 부르는 ev_off용)."""
-    k = (os.getcwd(),) + tuple((os.path.getmtime(f), os.path.getsize(f)) if os.path.exists(f) else 0 for f in (EVENTS, AUTO_EVENTS))
+    k = (os.getcwd(),) + tuple((os.path.getmtime(f), os.path.getsize(f)) if os.path.exists(f) else 0 for f in (EVENTS_OLD, EVENTS, AUTO_EVENTS))
     if RUN.get("evtc", (None,))[0] != k:
         RUN["evtc"] = (k, ev_tags())
     return RUN["evtc"][1]
@@ -5359,7 +5359,7 @@ def new_sets(seen):
     if short and any(now - x[0] < 60 for x in np):  # 이번 실행에 새 상품이 들어왔을 때만(15분마다 같은 줄 X)
         print("새 구성 모자람 · " + " · ".join(short[:6]))
     sets += made
-    cow = {e.get("at") for e in (json.load(open(EVENTS)) if os.path.exists(EVENTS) else []) if isinstance(e, dict) and e.get("curation")}  # Cowork 큐레이션 = 먼저(자리 있으면 자동 X)
+    cow = {e.get("at") for f in (EVENTS_OLD, EVENTS) if os.path.exists(f) for e in json.load(open(f)) if isinstance(e, dict) and e.get("curation")}  # Cowork 큐레이션 = 먼저(자리 있으면 자동 X)
     taken = cow | {e.get("at") for e in load(AUTO_EVENTS, []) or [] if isinstance(e, dict) and e.get("curation")}
     rp = NSET_REPOST.get(today) if today not in seen.get("nsetrp", {}) else None
     keep = {f"{today} {t}" for t in rp[3]} if rp else set()  # 11/6: 다시 올릴 글 칸 = 새벽 자동 구성이 먼저 차지 X(11/6 12:40·18:40을 쿠팡 구성이 다 가져가 재게시 못 함)
@@ -15207,6 +15207,27 @@ def top_mark(seen, now, iid):
     seen["topb"] = {"t": now, "d": day, "ids": ids + [iid] if iid not in ids else ids}
 
 
+EV_OLD_MAX, EV_OLD_DAYS = 1_600_000, 30  # 12/8 운영: events.json(웹 편집기 한도 2MiB · 하루 ~40KB 늘어남) — 1.6MB 넘거나 매월 1일이면 30일 지난 앞쪽 항목을 events_old.json으로
+
+
+def ev_archive(seen):
+    """12/8 운영: events.json 맨 앞부터 at이 30일 지난 항목을 events_old.json 끝으로 옮김 — 안 지난 항목을 처음 만나면 멈춤(순서 그대로 → 합쳐 읽으면 예전 events.json과 같음).
+    언제 = 1.6MB 넘음(실행마다 봄) 또는 매월 1일(한 번) · 글 모양 = Cowork 웹 편집과 같은 indent 1(앞쪽만 빠진 diff) · 옮긴 뒤에도 1.6MB 넘으면 관리봇 하루 1번."""
+    now = time.time() + 9 * 3600
+    day, mon = time.strftime("%Y-%m-%d", time.gmtime(now)), time.strftime("%Y-%m", time.gmtime(now))
+    if not os.path.exists(EVENTS) or os.path.getsize(EVENTS) <= EV_OLD_MAX and (time.gmtime(now).tm_mday != 1 or seen.get("evold") == mon):
+        return
+    ev, cut, dump = json.load(open(EVENTS)), time.strftime("%Y-%m-%d", time.gmtime(now - EV_OLD_DAYS * 86400)), lambda x, f: open(f, "w").write(json.dumps(x, ensure_ascii=False, indent=1) + "\n")
+    k = next((i for i, e in enumerate(ev) if not (isinstance(e, dict) and isinstance(e.get("at"), str) and e["at"] < cut)), len(ev))
+    if k:
+        dump((json.load(open(EVENTS_OLD)) if os.path.exists(EVENTS_OLD) else []) + ev[:k], EVENTS_OLD)  # 깨진 events_old면 여기서 멈춤(덮어써서 잃지 않게)
+        dump(ev[k:], EVENTS)
+    seen["evold"] = mon
+    print(f"events old: {k}개 옮김(at < {cut}) · events.json {os.path.getsize(EVENTS):,}B · events_old.json {os.path.getsize(EVENTS_OLD) if os.path.exists(EVENTS_OLD) else 0:,}B" + (f" · 멈춘 항목 {ev[k].get('at') if isinstance(ev[k], dict) else '?'}" if k < len(ev) else ""))
+    if os.path.getsize(EVENTS) > EV_OLD_MAX and seen.get("evoldw") != day and tg("sendMessage", chat_id=ADMIN, text=f"⚠️ events.json {os.path.getsize(EVENTS):,}B — 30일 지난 앞쪽 항목을 옮겨도 1.6MB 넘음(웹 편집기 한도 2MiB). 맨 앞쪽에 새 날짜 항목이 있는지 봐 줘"):
+        seen["evoldw"] = day
+
+
 TOK_DAYS, TOK_WARN = 60, 7  # 12/7 진우 '알림만'(자동 갱신은 나중에 PAT랑): Meta 장기 토큰 60일 · 만료 7일 전부터 관리봇
 TOK_ERR = r'"code":\s*190\b|Error validating access token'  # Meta 토큰 오류(만료·세션 끊김 — OAuthException 190)
 
@@ -15502,7 +15523,7 @@ def main():
         print("toss api", dict(RUN.get("tc") or {}) or "호출 없음", "· 상품 조회", "켬" if TOSS_PROD else "끔")
     if RUN.get("cpsid"):
         print("subid 붙음 {}/{}".format(*RUN["cpsid"]))  # ④ 채널 링크 만든 실행만
-    for f in (watch, tok_watch):
+    for f in (watch, tok_watch, ev_archive):
         try:
             f(seen)
         except Exception as e:  # 감시가 실패해도 seen은 저장

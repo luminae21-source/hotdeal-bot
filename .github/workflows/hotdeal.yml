@@ -141,6 +141,7 @@ jobs:
           [ ! -f series_eps.json ] || git add series_eps.json   # 시리즈 회차 기록(Cowork 큐레이션 — 분석·1개 값·이번 주: 시리즈·회차·첫 줄·사이트 쪽 링크·사진 주소)
           [ ! -f price_hist.json ] || git add price_hist.json   # 쿠팡 가격 추적(상품 키 -> [시각, 가격, 와우·쿠폰 표시, 출처] — 공개 가격만, 토스 X)
           [ ! -f auto_events.json ] || git add auto_events.json   # 봇이 만든 진열·예약(10/30 Cowork 크롬 이관 — events.json은 Cowork 것 그대로)
+          [ ! -f events_old.json ] || git add events_old.json events.json   # 12/8 events.json 2MiB 넘음(웹 편집기 한도) → 봇이 30일 지난 앞쪽 항목을 events_old.json으로(hotdeal.ev_archive)
           [ ! -f nset.json ] || git add nset.json   # 오늘 새 구성(이름·몰·상품 수 — 10/31 진우 '새 제품 나오면 새 구성' · status.json nset)
           [ ! -f gc_day.json ] || git add gc_day.json   # 11/16 어제 GoatCounter 이벤트(쇼핑 달력 구독·📅 추가 · 인스타 유입 — 07:00 보고 · 수만)
           [ ! -f ig_base.json ] || git add ig_base.json   # 11/16 인스타 개편 전(11/1~14) 릴스 기준값(조회 중간값·저장·공유·평균 시청 시간 — 11/29 비교)
