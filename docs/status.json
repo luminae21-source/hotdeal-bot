@@ -1,10 +1,10 @@
 {
-"at": "2026-12-08 16:44",
-"posts": 7457,
-"site": 1970,
+"at": "2026-12-08 16:59",
+"posts": 7458,
+"site": 1971,
 "mall": {
 "toss": 129,
-"coupang": 1786,
+"coupang": 1787,
 "naver": 55
 },
 "cat": {
@@ -14,7 +14,7 @@
 "life": 326,
 "laundry": 95,
 "home": 90,
-"snack": 108,
+"snack": 109,
 "kitchen": 170,
 "beauty": 220,
 "fashion": 79,
@@ -108,11 +108,11 @@
 }
 },
 "2026-12-08": {
-"site": 1970,
+"site": 1971,
 "sitemap": 1366,
 "mall": {
 "toss": 129,
-"coupang": 1786,
+"coupang": 1787,
 "naver": 55
 }
 }
@@ -281,7 +281,14 @@
 "n": 3,
 "slot": "",
 "k": "new"
+},
+{
+"name": "과자",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 23 · 기존 상품 구성 0"
+"nset_n": "새 구성 24 · 기존 상품 구성 0"
 }
