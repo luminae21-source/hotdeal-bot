@@ -1,25 +1,25 @@
 {
-"at": "2026-12-08 14:37",
-"posts": 7427,
-"site": 1945,
+"at": "2026-12-08 14:51",
+"posts": 7432,
+"site": 1950,
 "mall": {
 "toss": 129,
-"coupang": 1761,
+"coupang": 1766,
 "naver": 55
 },
 "cat": {
-"food": 332,
+"food": 335,
 "coffee": 104,
 "life": 323,
 "laundry": 92,
-"season": 169,
+"season": 170,
 "home": 90,
 "snack": 108,
 "kitchen": 170,
 "beauty": 218,
 "fashion": 79,
 "heat": 154,
-"car": 26,
+"car": 27,
 "digital": 44,
 "pet": 31,
 "etc": 5
@@ -27,7 +27,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 205,
-"sitemap": 1359,
+"sitemap": 1363,
 "days": {
 "2026-11-30": {
 "site": 2340,
@@ -108,11 +108,11 @@
 }
 },
 "2026-12-08": {
-"site": 1945,
-"sitemap": 1359,
+"site": 1950,
+"sitemap": 1363,
 "mall": {
 "toss": 129,
-"coupang": 1761,
+"coupang": 1766,
 "naver": 55
 }
 }
@@ -260,7 +260,14 @@
 "n": 3,
 "slot": "",
 "k": "new"
+},
+{
+"name": "제철 먹거리",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 20 · 기존 상품 구성 0"
+"nset_n": "새 구성 21 · 기존 상품 구성 0"
 }
