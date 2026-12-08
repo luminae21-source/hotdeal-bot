@@ -1,7 +1,17 @@
 {
  "google": {
-  "at": "2026-12-09 03:08",
+  "at": "2026-12-09 04:05",
   "items": [
+   {
+    "t": "비야레알 대 sabah",
+    "n": "200+",
+    "news": "비야레알 vs 사바 FA 프리뷰: 좋은 컨디션을 유지하고 있는 두 팀의 맞대결."
+   },
+   {
+    "t": "al-gharafa vs al-nassr",
+    "n": "200+",
+    "news": "MD6: Al Gharafa SC (QAT) 1-3 Al Nassr Club (KSA)"
+   },
    {
     "t": "fomc",
     "n": "100+",
@@ -15,12 +25,12 @@
    {
     "t": "알가라파 대 알나스르",
     "n": "500+",
-    "news": "Preview: Al Gharafa SC (QAT) v Al Nassr Club (KSA)"
+    "news": "알나스르, 알가라파 원정 3-1 승리…펠릭스 결승골·호날두는 침묵"
    },
    {
     "t": "교통",
     "n": "200+",
-    "news": "\"매일 길에서 1시간 넘게 버렸는데…\" 수도권 직장인 '들썩'"
+    "news": "2040년 광역철도 3000km로…대광위, 권역별 ‘60분 생활권’ 추진"
    },
    {
     "t": "장현성",
@@ -40,17 +50,7 @@
    {
     "t": "핫픽스",
     "n": "200+",
-    "news": "WoW: Forever’s First Big Balancing Pass Hugely Nerfs One…"
-   },
-   {
-    "t": "로키",
-    "n": "200+",
-    "news": "Esquire Exclusive: Michael Waldron Will Launch Marvel Back…"
-   },
-   {
-    "t": "김민재",
-    "n": "2000+",
-    "news": "김민재와 작별→또 韓 국가대표와 한솥밥?...'日 국대' 이토 뮌헨 탈출 가능성 급부상, 분데스리가에…"
+    "news": "WoW Forever flings out a round of class tuning while retail…"
    }
   ]
  },
