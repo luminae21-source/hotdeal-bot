@@ -1,7 +1,12 @@
 {
  "google": {
-  "at": "2026-12-09 02:11",
+  "at": "2026-12-09 03:08",
   "items": [
+   {
+    "t": "fomc",
+    "n": "100+",
+    "news": "今週のFOMCは新たな強気材料に、年末にかけ相場上昇へ－モルガンS"
+   },
    {
     "t": "닥터둠",
     "n": "100+",
@@ -10,7 +15,7 @@
    {
     "t": "알가라파 대 알나스르",
     "n": "500+",
-    "news": "How to Watch Al Gharafa vs. Al Nassr Online for Free? Start…"
+    "news": "Preview: Al Gharafa SC (QAT) v Al Nassr Club (KSA)"
    },
    {
     "t": "교통",
@@ -33,19 +38,14 @@
     "news": "서울시 7급 시험 고득점자 16배 증가…“AI 부정행위 전수점검 필요”"
    },
    {
-    "t": "김용빈",
-    "n": "5000+",
-    "news": "\"AI엔 없는 무대 위 절실함… 올♥의 감동 돌려드릴게요\""
-   },
-   {
     "t": "핫픽스",
     "n": "200+",
-    "news": "Space Marine 2 Hotfix 16.1 Rebalances PvE Weapons, Vanguard…"
+    "news": "WoW: Forever’s First Big Balancing Pass Hugely Nerfs One…"
    },
    {
     "t": "로키",
     "n": "200+",
-    "news": "5 Versions of Loki That Prove He Is Even a Bigger Master of…"
+    "news": "Esquire Exclusive: Michael Waldron Will Launch Marvel Back…"
    },
    {
     "t": "김민재",
