@@ -70,6 +70,13 @@
 "n": 5,
 "slot": "",
 "k": "new"
+},
+{
+"name": "자동차",
+"mall": "coupang",
+"n": 5,
+"slot": "",
+"k": "mix"
 }
 ]
 }
