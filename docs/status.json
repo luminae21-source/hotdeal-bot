@@ -1,13 +1,14 @@
 {
-"at": "2026-12-09 00:47",
-"posts": 7522,
+"at": "2026-12-09 01:03",
+"posts": 7523,
 "site": 2009,
 "mall": {
-"toss": 167,
 "coupang": 1787,
+"toss": 167,
 "naver": 55
 },
 "cat": {
+"heat": 154,
 "season": 179,
 "snack": 113,
 "fashion": 83,
@@ -21,7 +22,6 @@
 "sport": 1,
 "coffee": 108,
 "home": 90,
-"heat": 154,
 "pet": 30,
 "etc": 5
 },
@@ -111,8 +111,8 @@
 "site": 2009,
 "sitemap": 1375,
 "mall": {
-"toss": 167,
 "coupang": 1787,
+"toss": 167,
 "naver": 55
 }
 }
@@ -155,7 +155,14 @@
 "n": 5,
 "slot": "",
 "k": "new"
+},
+{
+"name": "식품",
+"mall": "toss",
+"n": 5,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 5 · 기존 상품 구성 0"
+"nset_n": "새 구성 6 · 기존 상품 구성 0"
 }
