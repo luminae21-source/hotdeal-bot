@@ -1,14 +1,15 @@
 {
-"at": "2026-12-09 11:11",
-"posts": 7532,
-"site": 2009,
+"at": "2026-12-09 11:25",
+"posts": 7542,
+"site": 2019,
 "mall": {
-"coupang": 1787,
+"coupang": 1796,
 "toss": 167,
+"": 1,
 "naver": 55
 },
 "cat": {
-"heat": 154,
+"heat": 158,
 "food": 352,
 "season": 179,
 "fashion": 83,
@@ -16,19 +17,19 @@
 "kitchen": 175,
 "digital": 45,
 "car": 29,
-"life": 328,
+"life": 331,
 "laundry": 96,
 "beauty": 221,
 "sport": 1,
 "coffee": 108,
-"home": 90,
+"home": 93,
 "pet": 30,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 205,
-"sitemap": 1377,
+"sitemap": 1385,
 "days": {
 "2026-12-01": {
 "site": 2358,
@@ -108,11 +109,12 @@
 }
 },
 "2026-12-09": {
-"site": 2009,
-"sitemap": 1377,
+"site": 2019,
+"sitemap": 1385,
 "mall": {
-"coupang": 1787,
+"coupang": 1796,
 "toss": 167,
+"": 1,
 "naver": 55
 }
 }
@@ -176,7 +178,21 @@
 "n": 3,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "생필품",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
+},
+{
+"name": "겨울 난방",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 8 · 기존 상품 구성 0"
+"nset_n": "새 구성 10 · 기존 상품 구성 0"
 }
