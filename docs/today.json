@@ -1,9 +1,9 @@
 {
- "date": "2026-12-09",
- "updated": "2026-12-09 06:41 봇",
+ "date": "2026-12-10",
+ "updated": "2026-12-10 06:32 봇",
  "items": [
   {
-   "fact": "서울 아침 4도 · 비 올 확률 92%",
+   "fact": "서울 아침 3도 · 비 올 확률 100%",
    "kind": "weather",
    "src": "https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&timezone=Asia%2FSeoul&daily=temperature_2m_min&hourly=temperature_2m",
    "fit": [
@@ -13,7 +13,7 @@
    ]
   },
   {
-   "fact": "동지(12/22)까지 13일",
+   "fact": "동지(12/22)까지 12일",
    "kind": "cal",
    "src": "",
    "fit": [
