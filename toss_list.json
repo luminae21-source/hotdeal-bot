@@ -1,8 +1,8 @@
 {
- "at": "2026-12-09 07:11",
+ "at": "2026-12-10 07:01",
  "n": {
-  "hot": 1701,
-  "wait": 1407,
+  "hot": 1697,
+  "wait": 1411,
   "out": 220,
   "gone": 57
  },
@@ -67,13 +67,13 @@
   "어가찬 국내산 햇 다시멸치, 국물용, 육수용, 1.5kg, 1개"
  ],
  "new": {
-  "2026-12-02": 0,
   "2026-12-03": 0,
   "2026-12-04": 20,
   "2026-12-05": 62,
   "2026-12-06": 54,
   "2026-12-07": 46,
-  "2026-12-08": 148
+  "2026-12-08": 148,
+  "2026-12-09": 65
  },
  "check": [
   "토스 링크 거리 10개 (12:20 DM)"
@@ -195,15 +195,6 @@
    "stdy": true,
    "last": "2026-10-24",
    "url": "https://toss.shopping/_m/ZOICgbI3"
-  },
-  {
-   "n": "이롬 국내산 약콩 무가당 두유 190ml 64개",
-   "st": "hot",
-   "tgt": "29,900원",
-   "chk": "11/25 13시",
-   "stdy": true,
-   "last": "2026-12-09",
-   "url": "https://toss.shopping/_m/JOboyH1w"
   },
   {
    "n": "에브리워터 무라벨 500ml 20개",
@@ -1295,15 +1286,6 @@
    "url": "https://toss.shopping/_m/HMkjKiRa"
   },
   {
-   "n": "청우 쫀득초코칩 800g 1개",
-   "st": "hot",
-   "tgt": "10,500원",
-   "chk": "11/25 16시",
-   "stdy": true,
-   "last": "2026-12-09",
-   "url": "https://toss.shopping/_m/zF49L9GD"
-  },
-  {
    "n": "던킨 미니도넛, 딸기 듬뿍 250g 1팩 + 바바리안 250g 1팩 + 글레이즈드 150g 1팩, 3팩",
    "st": "hot",
    "tgt": "24,900원",
@@ -1500,15 +1482,6 @@
    "stdy": true,
    "last": "2026-11-09",
    "url": "https://toss.shopping/_m/vOm9yQlC"
-  },
-  {
-   "n": "스파클 생수 무라벨 500ml 60병",
-   "st": "hot",
-   "tgt": "12,480원",
-   "chk": "11/25 6시",
-   "stdy": true,
-   "last": "2026-12-09",
-   "url": "https://toss.shopping/_m/J8T2pCew"
   },
   {
    "n": "펩시 제로 슈거 라임향, 355ml, 24개",
@@ -12158,15 +12131,6 @@
    "url": "https://toss.shopping/_m/bmWuivFA"
   },
   {
-   "n": "아나바 조절 덤벨 바벨 세트 20kg 1세트",
-   "st": "hot",
-   "tgt": "28,033원",
-   "chk": "11/25 5시",
-   "stdy": false,
-   "last": "2026-12-09",
-   "url": "https://toss.shopping/_m/1ysS2Y0f"
-  },
-  {
    "n": "국내산 돈육 한입 비엔나, 240g, 2팩",
    "st": "hot",
    "tgt": "8,200원",
@@ -16199,6 +16163,15 @@
    "url": "https://toss.shopping/_m/Dj6ttR6q"
   },
   {
+   "n": "이롬 국내산 약콩 무가당 두유 190ml 64개",
+   "st": "wait",
+   "tgt": "29,900원",
+   "chk": "11/25 13시",
+   "stdy": true,
+   "last": "2026-12-09",
+   "url": "https://toss.shopping/_m/JOboyH1w"
+  },
+  {
    "n": "이선별 밀크카스테라 1kg 1박스",
    "st": "wait",
    "tgt": "15,900원",
@@ -17612,6 +17585,15 @@
    "url": "https://toss.shopping/_m/1COk9n4r"
   },
   {
+   "n": "청우 쫀득초코칩 800g 1개",
+   "st": "wait",
+   "tgt": "10,500원",
+   "chk": "11/25 16시",
+   "stdy": true,
+   "last": "2026-12-09",
+   "url": "https://toss.shopping/_m/zF49L9GD"
+  },
+  {
    "n": "청우 오즈랜드 유자치즈케익 608g 1개",
    "st": "wait",
    "tgt": "10,500원",
@@ -18051,6 +18033,15 @@
    "stdy": true,
    "last": "2026-11-09",
    "url": "https://toss.shopping/_m/HnGjQpe7"
+  },
+  {
+   "n": "스파클 생수 무라벨 500ml 60병",
+   "st": "wait",
+   "tgt": "12,480원",
+   "chk": "11/25 6시",
+   "stdy": true,
+   "last": "2026-12-09",
+   "url": "https://toss.shopping/_m/J8T2pCew"
   },
   {
    "n": "애슐리 볶음밥 올인원 10종 세트, 2개",
@@ -25386,6 +25377,15 @@
    "stdy": false,
    "last": "2026-11-18",
    "url": "https://toss.shopping/_m/1AVUEH6d"
+  },
+  {
+   "n": "아나바 조절 덤벨 바벨 세트 20kg 1세트",
+   "st": "wait",
+   "tgt": "28,033원",
+   "chk": "11/25 5시",
+   "stdy": false,
+   "last": "2026-12-09",
+   "url": "https://toss.shopping/_m/1ysS2Y0f"
   },
   {
    "n": "산지직송 제주 감귤, 중대과(L-2L), 5kg, 1박스",
