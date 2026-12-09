@@ -1,25 +1,25 @@
 {
-"at": "2026-12-09 23:56",
+"at": "2026-12-10 00:11",
 "posts": 7583,
-"site": 2040,
+"site": 2036,
 "mall": {
 "coupang": 1817,
-"toss": 167,
+"toss": 163,
 "": 1,
 "naver": 55
 },
 "cat": {
 "heat": 158,
-"food": 358,
+"food": 357,
 "coffee": 109,
-"life": 342,
+"life": 341,
 "season": 179,
-"snack": 113,
+"snack": 112,
 "fashion": 83,
 "kitchen": 177,
 "digital": 45,
 "car": 29,
-"laundry": 96,
+"laundry": 95,
 "beauty": 222,
 "sport": 1,
 "home": 93,
@@ -31,16 +31,6 @@
 "cp_fail": 206,
 "sitemap": 1399,
 "days": {
-"2026-12-01": {
-"site": 2358,
-"sitemap": 1339,
-"mall": {
-"coupang": 1680,
-"toss": 622,
-"": 1,
-"naver": 55
-}
-},
 "2026-12-02": {
 "site": 2366,
 "sitemap": 1342,
@@ -117,124 +107,21 @@
 "": 1,
 "naver": 55
 }
+},
+"2026-12-10": {
+"site": 2036,
+"sitemap": 1399,
+"mall": {
+"coupang": 1817,
+"toss": 163,
+"": 1,
+"naver": 55
+}
 }
 },
 "warn": [
 "쿠팡 변환 실패 206개(cp_fail.json)"
 ],
-"nset": [
-{
-"name": "화장품",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "toss",
-"n": 5,
-"slot": "",
-"k": "new"
-},
-{
-"name": "과자",
-"mall": "toss",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "주방",
-"mall": "toss",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "제철 먹거리",
-"mall": "toss",
-"n": 5,
-"slot": "",
-"k": "new"
-},
-{
-"name": "식품",
-"mall": "toss",
-"n": 5,
-"slot": "",
-"k": "new"
-},
-{
-"name": "세탁",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "패션",
-"mall": "toss",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "겨울 난방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "new"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-}
-],
-"nset_n": "새 구성 16 · 기존 상품 구성 0"
+"nset": [],
+"nset_n": "새 구성 0 · 기존 상품 구성 0"
 }
