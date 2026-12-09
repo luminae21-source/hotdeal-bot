@@ -1,5 +1,5 @@
 {
-"at": "2026-12-10 00:11",
+"at": "2026-12-10 00:24",
 "posts": 7583,
 "site": 2036,
 "mall": {
@@ -29,7 +29,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 206,
-"sitemap": 1399,
+"sitemap": 1398,
 "days": {
 "2026-12-02": {
 "site": 2366,
@@ -110,7 +110,7 @@
 },
 "2026-12-10": {
 "site": 2036,
-"sitemap": 1399,
+"sitemap": 1398,
 "mall": {
 "coupang": 1817,
 "toss": 163,
@@ -122,6 +122,21 @@
 "warn": [
 "쿠팡 변환 실패 206개(cp_fail.json)"
 ],
-"nset": [],
-"nset_n": "새 구성 0 · 기존 상품 구성 0"
+"nset": [
+{
+"name": "생활",
+"mall": "coupang",
+"n": 5,
+"slot": "",
+"k": "mix"
+},
+{
+"name": "자동차",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "mix"
+}
+],
+"nset_n": "새 구성 2 · 기존 상품 구성 0"
 }
