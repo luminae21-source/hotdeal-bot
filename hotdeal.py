@@ -15207,24 +15207,28 @@ def top_mark(seen, now, iid):
     seen["topb"] = {"t": now, "d": day, "ids": ids + [iid] if iid not in ids else ids}
 
 
-EV_OLD_MAX, EV_OLD_DAYS = 1_600_000, 30  # 12/8 운영: events.json(웹 편집기 한도 2MiB · 하루 ~40KB 늘어남) — 1.6MB 넘거나 매월 1일이면 30일 지난 앞쪽 항목을 events_old.json으로
+EV_OLD_MAX, EV_OLD_GOAL, EV_OLD_DAYS, EV_OLD_MIN = 1_600_000, 1_200_000, 30, 7  # 12/8 운영: events.json(웹 편집기 한도 2MiB) — 매월 1일 = 30일 지난 앞쪽 항목 · 1.6MB 넘음 = 7일 지난 앞쪽 항목을 1.2MB 될 때까지(12/9: 토스 하루특가로 하루 ~110KB → 30일 = 3MB라 크기 기준)
 
 
 def ev_archive(seen):
-    """12/8 운영: events.json 맨 앞부터 at이 30일 지난 항목을 events_old.json 끝으로 옮김 — 안 지난 항목을 처음 만나면 멈춤(순서 그대로 → 합쳐 읽으면 예전 events.json과 같음).
-    언제 = 1.6MB 넘음(실행마다 봄) 또는 매월 1일(한 번) · 글 모양 = Cowork 웹 편집과 같은 indent 1(앞쪽만 빠진 diff) · 옮긴 뒤에도 1.6MB 넘으면 관리봇 하루 1번."""
+    """12/8 운영: events.json 맨 앞부터 오래된 항목을 events_old.json 끝으로 옮김 — 덜 오래된 항목을 처음 만나면 멈춤(순서 그대로 → 합쳐 읽으면 예전 events.json과 같음).
+    언제·얼마나 = 1.6MB 넘음(실행마다 봄) → 7일 지난 것을 1.2MB 될 때까지 · 매월 1일(한 번) → 30일 지난 것 다 · 글 모양 = Cowork 웹 편집과 같은 indent 1(앞쪽만 빠진 diff) · 옮긴 뒤에도 1.6MB 넘으면 관리봇 하루 1번."""
     now = time.time() + 9 * 3600
     day, mon = time.strftime("%Y-%m-%d", time.gmtime(now)), time.strftime("%Y-%m", time.gmtime(now))
     if not os.path.exists(EVENTS) or os.path.getsize(EVENTS) <= EV_OLD_MAX and (time.gmtime(now).tm_mday != 1 or seen.get("evold") == mon):
         return
-    ev, cut, dump = json.load(open(EVENTS)), time.strftime("%Y-%m-%d", time.gmtime(now - EV_OLD_DAYS * 86400)), lambda x, f: open(f, "w").write(json.dumps(x, ensure_ascii=False, indent=1) + "\n")
-    k = next((i for i, e in enumerate(ev) if not (isinstance(e, dict) and isinstance(e.get("at"), str) and e["at"] < cut)), len(ev))
+    big, js = os.path.getsize(EVENTS) > EV_OLD_MAX, lambda x: json.dumps(x, ensure_ascii=False, indent=1)
+    ev, cut, dump = json.load(open(EVENTS)), time.strftime("%Y-%m-%d", time.gmtime(now - (EV_OLD_MIN if big else EV_OLD_DAYS) * 86400)), lambda x, f: open(f, "w").write(js(x) + "\n")
+    k, rest = 0, os.path.getsize(EVENTS)
+    while k < len(ev) and isinstance(ev[k], dict) and isinstance(ev[k].get("at"), str) and ev[k]["at"] < cut and not (big and rest <= EV_OLD_GOAL):
+        rest -= len(js(ev[k]).encode()) + js(ev[k]).count("\n") + 3  # 목록 안 한 항목 = 글 + 줄마다 앞 칸 1 + ",\n"
+        k += 1
     if k:
         dump((json.load(open(EVENTS_OLD)) if os.path.exists(EVENTS_OLD) else []) + ev[:k], EVENTS_OLD)  # 깨진 events_old면 여기서 멈춤(덮어써서 잃지 않게)
         dump(ev[k:], EVENTS)
     seen["evold"] = mon
     print(f"events old: {k}개 옮김(at < {cut}) · events.json {os.path.getsize(EVENTS):,}B · events_old.json {os.path.getsize(EVENTS_OLD) if os.path.exists(EVENTS_OLD) else 0:,}B" + (f" · 멈춘 항목 {ev[k].get('at') if isinstance(ev[k], dict) else '?'}" if k < len(ev) else ""))
-    if os.path.getsize(EVENTS) > EV_OLD_MAX and seen.get("evoldw") != day and tg("sendMessage", chat_id=ADMIN, text=f"⚠️ events.json {os.path.getsize(EVENTS):,}B — 30일 지난 앞쪽 항목을 옮겨도 1.6MB 넘음(웹 편집기 한도 2MiB). 맨 앞쪽에 새 날짜 항목이 있는지 봐 줘"):
+    if os.path.getsize(EVENTS) > EV_OLD_MAX and seen.get("evoldw") != day and tg("sendMessage", chat_id=ADMIN, text=f"⚠️ events.json {os.path.getsize(EVENTS):,}B — 7일 지난 앞쪽 항목을 옮겨도 1.6MB 넘음(웹 편집기 한도 2MiB). 맨 앞쪽에 새 날짜 항목이 있는지 봐 줘"):
         seen["evoldw"] = day
 
 
