@@ -1,6 +1,6 @@
 {
  "note": "Cowork가 매일 17:30 갱신하는 쇼핑몰 기획전 목록(10/25 진우 '스스로 여러 기획전 찾아서 깔끔하고 이쁘게'). 기간·혜택 = 기사 근거(src). url = 제휴 링크가 있으면 그것, 없으면 몰 홈. tag = events shelf tag(사이트 상품 사진·개수). end 없음 = 종료일 미발표. kw = tag 없을 때 상품 이름 검색어. 10/25 19:5x 진우 '수수료 안 주는 곳은 빼자' → 제휴(수수료) 되는 몰만: 쿠팡(파트너스)·G마켓·옥션·롯데온·이마트몰(링크프라이스)·토스·네이버(쇼핑커넥트 상품)·올리브영(큐레이터). 11번가·SSG.COM 등 제휴 없는 몰은 넣지 않음.",
- "updated": "2026-12-07 17:32",
+ "updated": "2026-12-10 17:39",
  "promos": [
   {
    "id": "lo-ttaenggyeoyo-2611",
@@ -111,6 +111,40 @@
    },
    "src": "https://www.techm.kr/news/articleView.html?idxno=158118",
    "chk": "2026-12-07 17:32",
+   "kw": null
+  },
+  {
+   "id": "cp-fashionsale-2612",
+   "mall": "coupang",
+   "mall_name": "쿠팡",
+   "sub": "패션",
+   "name": "쿠팡 패션 세일",
+   "start": null,
+   "end": "2026-12-13",
+   "pre": null,
+   "benefit": "겨울 인기 패션 상품을 한데 모은 하반기 마지막 대규모 패션 기획전 · 겨울 인기 상품 5만여 개",
+   "tag": null,
+   "url": null,
+   "cta": null,
+   "src": "https://www.news1.kr/industry/distribution/6379718",
+   "chk": "2026-12-10 17:39",
+   "kw": null
+  },
+  {
+   "id": "cp-smallbizfair-2612",
+   "mall": "coupang",
+   "mall_name": "쿠팡",
+   "sub": "소상공인",
+   "name": "전국 소상공인 브랜드 페어",
+   "start": null,
+   "end": "2026-12-18",
+   "pre": null,
+   "benefit": "착한상점에서 진행 · 전국 소상공인 180여개사가 참여 · 기획전 상품을 구매할 때 10% 할인 쿠폰 · 할인 한도는 최대 1만원",
+   "tag": null,
+   "url": null,
+   "cta": null,
+   "src": "https://www.newspim.com/news/view/20261208001033",
+   "chk": "2026-12-10 17:39",
    "kw": null
   }
  ]
