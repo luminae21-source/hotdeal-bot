@@ -1,8 +1,8 @@
 {
- "at": "2026-12-10 07:01",
+ "at": "2026-12-11 07:08",
  "n": {
   "hot": 1697,
-  "wait": 1411,
+  "wait": 1414,
   "out": 220,
   "gone": 57
  },
@@ -67,13 +67,13 @@
   "어가찬 국내산 햇 다시멸치, 국물용, 육수용, 1.5kg, 1개"
  ],
  "new": {
-  "2026-12-03": 0,
   "2026-12-04": 20,
   "2026-12-05": 62,
   "2026-12-06": 54,
   "2026-12-07": 46,
   "2026-12-08": 148,
-  "2026-12-09": 65
+  "2026-12-09": 65,
+  "2026-12-10": 20
  },
  "check": [
   "토스 링크 거리 10개 (12:20 DM)"
@@ -854,12 +854,12 @@
    "url": "https://toss.shopping/_m/DSXMsOSl"
   },
   {
-   "n": "셰프초이스 육즙가득 도톰도톰 떡갈비, 2kg, 1개",
+   "n": "셰프초이스 육즙가득 도톰도톰 떡갈비 2kg 1개",
    "st": "hot",
    "tgt": "20,900원",
    "chk": "11/25 5시",
    "stdy": true,
-   "last": "2026-11-06",
+   "last": "2026-12-10",
    "url": "https://toss.shopping/_m/Nd1iFGSg"
   },
   {
@@ -1511,12 +1511,12 @@
    "url": "https://toss.shopping/_m/TzR2TKp2"
   },
   {
-   "n": "농심 신라면, 120g, 20개",
+   "n": "농심 신라면 120g 20개",
    "st": "hot",
    "tgt": "17,900원",
    "chk": "11/25 10시",
    "stdy": true,
-   "last": "2026-11-09",
+   "last": "2026-12-10",
    "url": "https://toss.shopping/_m/DjTAXYGf"
   },
   {
@@ -16204,7 +16204,7 @@
    "tgt": "13,900원",
    "chk": "11/23 4시",
    "stdy": true,
-   "last": "2026-10-24",
+   "last": "2026-12-10",
    "url": "https://toss.shopping/_m/rUZaLBEz"
   },
   {
@@ -16955,12 +16955,12 @@
    "url": "https://toss.shopping/_m/pIdtlZ1w"
   },
   {
-   "n": "초록매실 스파클링 제로, 350ml, 20개",
+   "n": "초록매실 스파클링 제로 350ml 20개",
    "st": "wait",
    "tgt": "9,490원",
    "chk": "11/25 7시",
    "stdy": true,
-   "last": "2026-11-06",
+   "last": "2026-12-10",
    "url": "https://toss.shopping/_m/rYLqHRT6"
   },
   {
@@ -17450,12 +17450,12 @@
    "url": "https://toss.shopping/_m/hKXntSf8"
   },
   {
-   "n": "셰프애찬 청양 맵짤이, 225g, 2개",
+   "n": "셰프애찬 청양 맵짤이 225g 2개",
    "st": "wait",
    "tgt": "11,400원",
    "chk": "11/17 11시",
    "stdy": true,
-   "last": "2026-11-08",
+   "last": "2026-12-10",
    "url": "https://toss.shopping/_m/rW9hb6Gy"
   },
   {
@@ -17675,12 +17675,12 @@
    "url": "https://toss.shopping/_m/jpdhOoAt"
   },
   {
-   "n": "맛꾼 메추리알 장조림, 1kg, 2개",
+   "n": "맛꾼 메추리알 장조림 1kg 2개",
    "st": "wait",
    "tgt": "14,200원",
    "chk": "11/19 4시",
    "stdy": true,
-   "last": "2026-11-08",
+   "last": "2026-12-10",
    "url": "https://toss.shopping/_m/hcANsJd3"
   },
   {
@@ -19628,12 +19628,12 @@
    "url": "https://toss.shopping/_m/7a4LqGJb"
   },
   {
-   "n": "농심 안성탕면, 125g, 20개",
+   "n": "농심 안성탕면 125g 20개",
    "st": "wait",
    "tgt": "12,177원",
    "chk": "11/25 16시",
    "stdy": true,
-   "last": "2026-11-21",
+   "last": "2026-12-10",
    "url": "https://toss.shopping/_m/9fzq8xYp"
   },
   {
@@ -28050,6 +28050,33 @@
    "stdy": false,
    "last": "2026-12-09",
    "url": "https://toss.shopping/_m/TalAleNg"
+  },
+  {
+   "n": "햇반 백미밥 210g 12개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-10",
+   "url": "https://toss.shopping/_m/T5P95hEB"
+  },
+  {
+   "n": "동원 통그릴 비엔나 1kg 2봉",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-10",
+   "url": "https://toss.shopping/_m/To9ZMCqg"
+  },
+  {
+   "n": "동아오츠카 나랑드사이다 제로 오리지널 345ml 24개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-10",
+   "url": "https://toss.shopping/_m/3JKL3sak"
   },
   {
    "n": "데이그린 여성 골지 민소매 티셔츠 3장(블랙·그레이·화이트)",
