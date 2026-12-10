@@ -10990,6 +10990,73 @@ def th_watch(seen):
         print("th watch 답글 알림", n)
 
 
+TH_AUTO_REPLY, TH_AR_DAYS, TH_AR_POSTS, TH_AR_MAX, TH_AR_GAP = True, 2, 60, 5, 30 * 60  # 12/10 진우 '이런건 자동으로 응답 가능하게': 우리 글 댓글에 봇이 바로 답글 · 2일 안 댓글만 · 최근 글 60개(하루 넘게 — 며칠 된 글 댓글도) · 실행당 5개 · 30분마다
+TH_AR_PROMPT = """Threads 글에 달린 댓글에 핫딜픽(쇼핑 정보 계정)이 달 답글 1개를 써 주세요. 친구한테 말하듯 짧게(60자 안팎)·해요체·이모지 0~1개.
+- 우리 글: {post}
+- 댓글: {text}
+- 아는 사실(우리 글 안 정보)만. 가격·숫자·날짜를 새로 지어내지 않기. 효능·최저가 단정, 써 본 척, 다른 계정·다른 몰 언급 X. 구매를 묻지 않으면 구매 권유 X.
+- 더 비교해 달라·다른 구성도 알려 달라 같은 요청이면 고맙다고 하고 '정리해 볼게요' 정도로만(언제까지 X) -> todo = true.
+- 광고·욕설·스팸·답할 필요 없는 댓글 -> skip = true(reply는 빈 칸)."""
+
+
+def th_auto_reply(seen):
+    """12/10 진우: 우리 Threads 글(최근 TH_AR_POSTS개)에 다른 사람이 단 댓글(TH_AR_DAYS일 안 · 우리가 아직 답 안 한 것)에 Claude 답글을 바로 달고 관리자에게 사본 1번.
+    금지어(IGT_BAN)·실패·skip = 답글 X(알림만 — 진우가 직접) · todo(더 정리해 달라는 요청) = 알림에 📝 표시. 본 댓글 id = seen thar(7일). 공개 로그엔 개수만."""
+    tok = E.get("THREADS_TOKEN")
+    if not (TH_AUTO_REPLY and tok and E.get("ANTHROPIC_API_KEY")) or not th_reply_ok(seen):
+        return
+    now = time.time()
+    if now - seen.get("thar", {}).get("t", 0) < TH_AR_GAP:
+        return
+    ar = seen["thar"] = {"t": now, "ids": {k: v for k, v in seen.get("thar", {}).get("ids", {}).items() if v > now - 7 * 86400}}
+    ts = lambda x: datetime.strptime(str(x)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
+    try:
+        me = json.loads(http(f"{THREADS}/me?fields=id,username&access_token={tok}"))
+        ps = json.loads(http(f"{THREADS}/{me['id']}/threads?fields=id,text,permalink,timestamp&limit={TH_AR_POSTS}&access_token={tok}")).get("data", [])
+    except Exception as e:
+        print("th 자동 답글 글 목록 X", type(e).__name__)
+        return
+    sent = held = 0
+    for p in ps:
+        if sent + held >= TH_AR_MAX or not p.get("timestamp") or now - ts(p["timestamp"]) > (TH_AR_DAYS + 5) * 86400:
+            continue
+        try:
+            rs = json.loads(http(f"{THREADS}/{p['id']}/conversation?fields=id,text,username,timestamp,replied_to&access_token={tok}")).get("data", [])
+        except Exception as e:
+            print("th 자동 답글 댓글 읽기 X", type(e).__name__)
+            continue
+        done = {(r.get("replied_to") or {}).get("id") for r in rs if r.get("username") == me.get("username")}  # 우리가 이미 답한 댓글(진우가 손으로 단 것도)
+        for r in rs:
+            if sent + held >= TH_AR_MAX:
+                break
+            if r.get("username") == me.get("username") or r["id"] in ar["ids"] or r["id"] in done or not r.get("timestamp") or now - ts(r["timestamp"]) > TH_AR_DAYS * 86400:
+                continue
+            ar["ids"][r["id"]] = now
+            text = clip(r.get("text") or "", 300)
+            try:
+                d = ai_json(TH_AR_PROMPT.format(post=clip(p.get("text") or "", 600), text=text), {"reply": {"type": "string"}, "todo": {"type": "boolean"}, "skip": {"type": "boolean"}})
+                reply = clip(str(d["reply"]).strip(), 150)
+            except Exception as e:
+                d, reply = {"skip": True}, ""
+                print("th 자동 답글 초안 X", type(e).__name__)
+            ok = bool(reply) and not d.get("skip") and not re.search(IGT_BAN, reply)
+            if ok:
+                try:
+                    th_reply(tok, r["id"], reply)
+                except Exception as e:
+                    ok = False
+                    print("th 자동 답글 올리기 X", type(e).__name__)
+            sent, held = sent + ok, held + (not ok)
+            head = ("📝 더 정리해 달라는 요청 — 후속 글 거리\n" if d.get("todo") else "") + ("🤖 Threads 댓글에 자동 답글 보냄" if ok else "💬 Threads 댓글 — 자동 답글 안 보냄(직접 답해 주세요)")
+            try:
+                tg("sendMessage", chat_id=ADMIN, text=f"{head}\n{p.get('permalink') or ''}\n\n@{r.get('username') or '?'}: {text}" + (f"\n\n↳ 보낸 답글: {reply}" if ok else (f"\n\n(초안: {reply})" if reply else "")),
+                   link_preview_options={"is_disabled": True})
+            except Exception as e:
+                print("th 자동 답글 알림 X", type(e).__name__)
+    if sent or held:
+        print("th 자동 답글", sent, "· 보류", held)
+
+
 def th_retry(seen):
     """실패한 묶음 글 Threads를 같은 날 다음 실행에 1번만 더."""
     tok, today = E.get("THREADS_TOKEN"), time.strftime("thretry_%Y%m%d_", time.gmtime(time.time() + 9 * 3600))
@@ -15569,7 +15636,7 @@ def main():
     except Exception as e:
         print("focus_post", repr(e))
         step_alert(seen, focus_post, e)
-    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
+    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
         if RUN.get("tstop") and step in (toss_shelf, toss_site_preview, toss_ideas, toss_wait, toss_relink, toss_picks, toss_solo, toss_soldout, toss_takedown, toss_fix_channel, toss_reopen, toss_stock, toss_roster):
             continue  # CCC 토스 점검 = 토스 단계 쉼(점검 중엔 링크·API로 할 게 없음 — toss_deals는 lambda라 그 안에서)
         try:

@@ -28,7 +28,8 @@ cpre0, H.CPRE_HOURS, cps0, H.CPS_HOUR = H.CPRE_HOURS, (), H.CPS_HOUR, 99  # E �
 rs0, H.reel_samples = H.reel_samples, (lambda s: None)  # 릴스 샘플(영상 만들기·관리자 업로드)은 맨 아래 9-62에서만
 clp0, H.clip_post = H.clip_post, (lambda s: None)  # 네이버 클립(영상 만들기·관리자 업로드)은 맨 아래 9-75에서만
 ac0, cb0, H.api_check, H.cp_best = H.api_check, H.cp_best, (lambda s: None), (lambda s: None); tp0, H.th_pics = H.th_pics, (lambda s: None)  # Threads 가로 그림(쿠팡 사진 받기)은 9-119에서만  # 키 확인 알림·카테고리 베스트 사진은 맨 아래 9-63에서만
-tc0, tw0, H.TH_C, H.th_watch = H.TH_C, H.th_watch, False, (lambda s: None)  # Threads C·3장면·첫 30분 답글 알림(10/25)은 맨 아래 9-64에서만
+tc0, tw0, H.TH_C, H.th_watch = H.TH_C, H.th_watch, False, (lambda s: None)
+tar0, H.th_auto_reply = H.th_auto_reply, (lambda s: None)  # 12/10 Threads 자동 답글 = 맨 아래 따로  # Threads C·3장면·첫 30분 답글 알림(10/25)은 맨 아래 9-64에서만
 igh0, H.IG_H, rpb0, H.REEL_PUBLIC = H.IG_H, False, H.REEL_PUBLIC, False  # H·L·M(10/26 인스타 피드 형식·스토리)·릴스 공개(J-1)는 맨 아래 9-73에서만
 ipk0, H.ig_peek = H.ig_peek, (lambda s: None)  # 인스타 숫자 로그(G-4)는 맨 아래 9-72에서만
 tph0, H.TOSS_PHOTO = H.TOSS_PHOTO, False  # 토스 사진 글(10/26 켬 — 텔레그램·Threads만)은 맨 아래 9-66·9-69에서만
@@ -3324,7 +3325,7 @@ del H.E["THREADS_TOKEN"], H.E["IG_TOKEN"], H.E["IG_USER_ID"]; time.time = lambda
 d10 = json.load(open(H.METRICS)); assert list(d10) == ["2026-10-16", "2026-10-14"] and d10["2026-10-16"]["miss"] == {"tg": "채널 웹에서 그날 글 0개(페이지 모양 바뀜?)", "th": "THREADS_TOKEN 없음", "ig": "IG_TOKEN·IG_USER_ID 없음"}
 json.dump({f"2026-09-{d:02d}": {"at": "", "miss": {}, "rows": []} for d in range(1, 21)}, open(H.METRICS, "w")); H.metrics({})
 assert list(json.load(open(H.METRICS)))[:2] == ["2026-10-16", "2026-09-20"] and len(json.load(open(H.METRICS))) == H.METRICS_KEEP == 14
-assert H.tg_num("1.2K") == 1200 and H.tg_num("15") == 15 and H.tg_num("2M") == 2000000 and "th_reply_ok, th_verify, th_watch, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):" in inspect.getsource(H.main)
+assert H.tg_num("1.2K") == 1200 and H.tg_num("15") == 15 and H.tg_num("2M") == 2000000 and "th_reply_ok, th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):" in inspect.getsource(H.main)
 wf10 = open(os.path.join(os.path.dirname(os.path.abspath(H.__file__)), ".github/workflows/hotdeal.yml"), encoding="utf-8").read(); assert "git add metrics.json" in wf10 and "METRICS_DAY: ${{ inputs.metrics_day }}" in wf10 and "metrics_day:" in wf10
 os.remove(H.METRICS); json.dump([], open("posts.json", "w")); H.http, time.time, H.POSTS = sv10
 # 9-12) 10/15 23:40 진우 '날씨·계절 추천 · 간식 · 일상(정직하게)': Open-Meteo 하루 1번 캐시 → 7:30 날씨 글·15:30 간식 3(채널 + Threads), 20:30 운영 일지(Threads, 사실만·금지어 X),
@@ -5880,7 +5881,7 @@ H.http = lambda url, *a, **k: json.dumps({"data": [{"id": str(n), "timestamp": "
 seen43 = {"thids": {"l": [[t43 - 3600, "222"]]}}; o43 = io.StringIO()
 with contextlib.redirect_stdout(o43): H.th_verify(seen43)
 assert "목록에 없음" not in o43.getvalue()  # 목록 25개가 다 그보다 새 글 = 밀려난 것(안 셈)
-assert "th_reply_ok, th_verify, th_watch, metrics" in inspect.getsource(H.main) and "top=False)[\"id\"]" in inspect.getsource(H.th_reply)
+assert "th_reply_ok, th_verify, th_watch, th_auto_reply, metrics" in inspect.getsource(H.main) and "top=False)[\"id\"]" in inspect.getsource(H.th_reply)
 H.http, H.tg, time.time = sv43; H.RUN["thids"] = []
 if tk43 is None: H.E.pop("THREADS_TOKEN")
 else: H.E["THREADS_TOKEN"] = tk43
@@ -6616,7 +6617,7 @@ json.dump([{**p, "now": "12,000원"} if p["url"] == U58("A") and p.get("now") el
 time.time = lambda: TK("2026-10-27 09:40"); H.drop_check(sd58); assert len(sent58) == 2 and sent58[1][1]["text"] == f"· {L58[:24]} 20,000→12,000원 ▼40% (pid 600)\n옵션 바뀜 의심 — 사이트 📉 칸엔 안 올림. 쿠팡 = events item(옵션 itemId) 확인해 줘", sent58[1][1]["text"]  # 지금가 바뀐 줄만
 json.dump([p for p in P58d if p["url"] not in (U58("A"), U58("J"), "https://naver.me/D")], open("posts.json", "w"), ensure_ascii=False)
 time.time = lambda: TK("2026-10-28 09:40"); H.drop_check(sd58); assert len(sent58) == 2 and sd58["dropchk"]["d"] == "2026-10-28"  # 없음 = DM X(그날 끝)
-assert "th_verify, th_watch, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster" in inspect.getsource(H.main) and "gc_top" not in H.ALERT_STEPS and "drop_check" not in H.ALERT_STEPS  # 올리는 단계 아님 = 업로드 알림 X
+assert "th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster" in inspect.getsource(H.main) and "gc_top" not in H.ALERT_STEPS and "drop_check" not in H.ALERT_STEPS  # 올리는 단계 아님 = 업로드 알림 X
 assert "[ ! -f gc_top.json ] || git add gc_top.json" in open(os.path.join(os.path.dirname(os.path.abspath(H.__file__)), ".github/workflows/hotdeal.yml"), encoding="utf-8").read()
 H.http, H.tg, time.time, H.POSTS, H.EVENTS, H.HAS_TOSS, S.EVENTS = sv58[:7]; H.E.clear(); H.E.update(sv58[7]); os.chdir(cwd58)
 # 9-59) (10/24 Cowork 포털형 홈 + 변경 찾기) 홈 = 몰 버튼·품목 아이콘 12칸 → 🔥 실시간 핫딜(가격 근거 3일 안 🔥만 · 기획전 X · 같은 브랜드 1개 · 전체 = 몰 돌아가며 · 몰 탭 · 🆕 올린 순 · 빈 탭 X)
@@ -16754,3 +16755,40 @@ assert "events, toss_page_th, preview" in inspect.getsource(H.main)
 (time.time, H.tg, H.th_post, H.th_recent, H.POSTS, H.EVENTS, S.EVENTS, ru236, tk236, H.TOSS_GAP) = sv236; H.RUN.clear(); H.RUN.update(ru236); os.chdir(cwd236)
 H.E.pop("THREADS_TOKEN", None) if tk236 is None else H.E.update(THREADS_TOKEN=tk236)
 print("9-236 OK")
+
+# 9-237 12/10 진우 '이런건 자동으로 응답 가능하게': 우리 Threads 글 댓글 = 봇이 바로 답글 + 관리자 사본 · 이미 답한 것·2일 넘은 것·우리 댓글 X · 금지어·skip = 답글 X(알림만) · 30분마다
+sv237 = (time.time, H.http, H.ai_json, H.th_reply, H.tg, H.th_reply_ok, H.E.get("THREADS_TOKEN"), H.E.get("ANTHROPIC_API_KEY"))
+H.th_auto_reply = tar0; now237 = TK("2026-12-10 21:00"); time.time = lambda: now237
+TS237 = lambda h: time.strftime("%Y-%m-%dT%H:%M:%S+0000", time.gmtime(now237 - h * 3600))
+cv237 = {"p1": [{"id": "c0", "username": "hotdealpick.kr", "text": "👉 링크", "timestamp": TS237(5), "replied_to": {"id": "p1"}},
+                {"id": "c1", "username": "kim", "text": "캡형만 묶으면 순위 달라져요?", "timestamp": TS237(1)},
+                {"id": "c2", "username": "lee", "text": "감사해요", "timestamp": TS237(2)}, {"id": "c3", "username": "hotdealpick.kr", "text": "네~", "timestamp": TS237(1), "replied_to": {"id": "c2"}},
+                {"id": "c4", "username": "old", "text": "예전 댓글", "timestamp": TS237(60)}, {"id": "c5", "username": "spam", "text": "최저가 여기", "timestamp": TS237(1)}]}
+def http237(url, body=None, headers=None, method=None):
+    if "/me?fields=id,username" in url: return json.dumps({"id": "777", "username": "hotdealpick.kr"})
+    if "/777/threads?fields=id,text,permalink,timestamp" in url: return json.dumps({"data": [{"id": "p1", "text": "물티슈 팩당 가격 순", "permalink": "https://www.threads.com/@hotdealpick.kr/post/AAA", "timestamp": TS237(6)}]})
+    m = re.search(r"/(p\d)/conversation\?fields=id,text,username,timestamp,replied_to", url)
+    if m: return json.dumps({"data": cv237[m[1]]})
+    raise AssertionError(url)
+ai237 = {"캡형만 묶으면 순위 달라져요?": {"reply": "좋은 질문이에요, 캡형만 따로 정리해 볼게요 🙂", "todo": True, "skip": False}, "최저가 여기": {"reply": "최저가 맞아요", "todo": False, "skip": False}}
+rp237, al237 = [], []
+H.http, H.th_reply_ok = http237, (lambda s: True); H.E.update(THREADS_TOKEN="tk", ANTHROPIC_API_KEY="ak")
+H.ai_json = lambda prompt, props, img=None: ai237[re.search(r"- 댓글: (.*)\n", prompt)[1]]
+H.th_reply = lambda tok, to, text, link=None, image=None: rp237.append((to, text)) or "r1"
+H.tg = lambda m, **p: al237.append(p.get("text")) or {"message_id": 1}
+s237, o237 = {}, io.StringIO()
+with contextlib.redirect_stdout(o237): H.th_auto_reply(s237)
+assert rp237 == [("c1", "좋은 질문이에요, 캡형만 따로 정리해 볼게요 🙂")], rp237  # 이미 답한 c2·2일 넘은 c4·우리 댓글 c0 X · 금지어(c5 '최저') = 안 보냄
+assert len(al237) == 2 and al237[0].startswith("📝 더 정리해 달라는 요청") and "🤖 Threads 댓글에 자동 답글 보냄" in al237[0] and "↳ 보낸 답글: 좋은 질문이에요" in al237[0] and "자동 답글 안 보냄" in al237[1] and "@spam" in al237[1], al237
+assert o237.getvalue() == "th 자동 답글 1 · 보류 1\n" and set(s237["thar"]["ids"]) == {"c1", "c5"}  # 공개 로그 = 개수만
+H.th_auto_reply(s237); assert len(rp237) == 1 and len(al237) == 2  # 30분 안 = 안 봄
+now237 += 31 * 60; H.th_auto_reply(s237); assert len(rp237) == 1 and len(al237) == 2  # 본 댓글 = 다시 X
+cv237["p1"].append({"id": "c6", "username": "park", "text": "광고 클릭", "timestamp": TS237(0.1)}); ai237["광고 클릭"] = {"reply": "", "todo": False, "skip": True}
+now237 += 31 * 60; H.th_auto_reply(s237); assert len(rp237) == 1 and len(al237) == 3 and "자동 답글 안 보냄" in al237[-1]  # skip = 답글 X(알림만)
+H.ai_json = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x")); cv237["p1"].append({"id": "c7", "username": "yoon", "text": "어디서 사요?", "timestamp": TS237(0.1)})
+now237 += 31 * 60; H.th_auto_reply(s237); assert len(rp237) == 1 and "@yoon" in al237[-1] and "자동 답글 안 보냄" in al237[-1]  # 초안 실패 = 답글 X
+assert "th_watch, th_auto_reply, metrics" in inspect.getsource(H.main)
+(time.time, H.http, H.ai_json, H.th_reply, H.tg, H.th_reply_ok, tk237, ak237) = sv237
+for k237, v237 in (("THREADS_TOKEN", tk237), ("ANTHROPIC_API_KEY", ak237)):
+    H.E.pop(k237, None) if v237 is None else H.E.update({k237: v237})
+print("9-237 OK")
