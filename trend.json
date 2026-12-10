@@ -1,7 +1,22 @@
 {
  "google": {
-  "at": "2026-12-11 04:04",
+  "at": "2026-12-11 05:02",
   "items": [
+   {
+    "t": "유로파리그",
+    "n": "100+",
+    "news": "[오피셜] '맨유 화들짝' 깜짝 공식발표, '韓 에이스' 이강인 노렸던 유로파 최다 우승 명장, 빌라와…"
+   },
+   {
+    "t": "오모니아 대 셀틱",
+    "n": "200+",
+    "news": "마르세유 vs 셀타 비고 예측: 원정팀이 부진을 끝내기 위해 필사적으로 노력할 것이다."
+   },
+   {
+    "t": "링컨 레드임프스 대 미트윌란",
+    "n": "200+",
+    "news": "Lincoln Red Imps vs Midtjylland: UEFA Conference League…"
+   },
    {
     "t": "하포엘 베르셰바 대 유벤투스",
     "n": "200+",
@@ -10,12 +25,17 @@
    {
     "t": "oath",
     "n": "200+",
-    "news": "10 new officers accept oath"
+    "news": "Church Takes Oath Of Office As New Alexander County Attorney"
    },
    {
     "t": "야기엘로니아 비아위스토크 대 크리스털 팰리스",
     "n": "500+",
     "news": "Jagiellonia Bialystok vs Crystal Palace: UEFA Europa League…"
+   },
+   {
+    "t": "여객기",
+    "n": "100+",
+    "news": "187명 태운 진에어 여객기서 부장·부기장 물리적 충돌…조사 착수"
    },
    {
     "t": "bangladesh vs south africa",
@@ -31,26 +51,6 @@
     "t": "avgo",
     "n": "100+",
     "news": "Broadcom's AI chip growth fuels competition between Samsung…"
-   },
-   {
-    "t": "남영호",
-    "n": "100+",
-    "news": "'꼬꼬무' 남영호 침몰 56년의 비밀 추적…해저에서 발견된 세 척의 침선"
-   },
-   {
-    "t": "대한광통신",
-    "n": "200+",
-    "news": "[ANDA 포커스] 대한광통신, 레이저용 특수광섬유 상용화…\"4분기 납품 진행\""
-   },
-   {
-    "t": "보그",
-    "n": "500+",
-    "news": "An Exclusive First Look at Lisa Kudrow and Mira Sorvino in…"
-   },
-   {
-    "t": "우마무스메",
-    "n": "200+",
-    "news": "[배종찬의 보안 빅데이터] 고객 신뢰 무참히 날려버린 페이코 해킹 사태"
    }
   ]
  },
