@@ -5190,28 +5190,6 @@
 "auto": "shelf"
 },
 {
-"at": "2026-12-07 12:40",
-"curation": true,
-"topic": "식품",
-"link": "https://hotdealpick.kr/c/s/20261207-1240-coupang-food.html",
-"set": "20261207-1240-coupang-food",
-"cat": "food",
-"urls": [
-"https://link.coupang.com/a/jepJTgQ6Q8",
-"https://link.coupang.com/a/ifyk92s4AK",
-"https://link.coupang.com/a/itkwS8uR2G",
-"https://link.coupang.com/a/iLX1dqbDno"
-],
-"set_title": "쿠팡 상품 모음 · 식품 (12/7)",
-"text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n🧺 다시 보는 쿠팡 식품 4개 · 2,180~11,720원\n\n1️⃣ 🆕 코코팜 화이트 요구르트 340ml 24개 · 11,720원\n↳ 간식 넉넉히 두고 싶은 집에 어울려요\n\n2️⃣ 신선한 대란 30구 1박스 · 7,680원 (12/6 18시 확인)\n↳ 계란요리 자주 하는 분께 좋아요\n\n3️⃣ 제스프리 썬골드키위 1kg(8~10입) · 10,750원 (12/6 12시 확인)\n↳ 입 가벼운 후식 찾을 때 좋아요\n\n4️⃣ 곰곰 우유식빵 · 2,180원 (12/6 18시 확인)\n↳ 로켓배송이라 아침 준비가 편해요\n\n⚠️ 12/7 12:40 게시 시점 가격\n\n점심 후 꼭 챙기는 후식 있나요?",
-"img": [
-"https://img2a.coupangcdn.com/image/1025_amir_coupang_oct_80k/316d/6262fa64e13b4344cf33980399519eb5c7b2d25baac2bd9a33b7a5a7c762.jpg",
-"https://image8.coupangcdn.com/image/retail/images/190724374365413-85b6335e-689a-4842-875b-06df3de67010.jpg",
-"https://img3c.coupangcdn.com/image/retail/images/6157372505607-3006a655-1ae8-4083-8d24-173ef11266ec.jpg"
-],
-"auto": "nset"
-},
-{
 "at": "2026-12-07 18:40",
 "curation": true,
 "topic": "생활",
@@ -6175,5 +6153,50 @@
 "https://link.coupang.com/a/jje8xfEYlo"
 ],
 "auto": "day"
+},
+{
+"at": "2026-12-10 14:31",
+"button": "🛒 구매하러 가기",
+"url": "https://www.coupang.com/vp/products/9719241632?itemId=29068139475",
+"deal": true,
+"shelf": true,
+"tag": "쌀",
+"pid": "9719241632",
+"item": "29068139475",
+"now": "69,800원",
+"chk": "2026-12-10 14:36",
+"img": "https://ads-partners.coupang.com/image1/dN802vtwYVVN1A1tdIoRnkFEeWGM_XqNNxj1BVa_VMODXTeVCVoI3A-bVr_MmMh1IIeqOOWPJ7Sja4OwhBmhNXCDpceViiYONzxs3eFpMLFueb4O_baXydqONcjeMw8HxdSJOSRFZxBWb4tgMsR_kNDteNuA4iryqYSfBw8nd9L3aCamhXRrCBFvJrLpYVWW_tM76bigF0DDtVEvfNK-aO417iHNF6Lm51L4zO3J9GZ4kGlN7UknocxaJB4lCXI90i_73dT28wcamj58LOI9PHypa51lTD1CcJ6F83oOxLhv-a7ltQ-Jm2DtK74UNd3kUA8CdKbNWNUASlQLtgAqpmiw9x_l6hn8_yHZukgtmuOvGlO-CcuRTo5KM37kvJL48dVPLnsQyx-eSipT6tpdcwZfNwVS_iBIBCk49oz9JWYQJFuMFIPbuUYNDG8sRk7uaUXjBC1HIPBox8oCBtUn-l0Bjau09j3dI9pl8n4Jm7ene99vaepM7B3_4id6_7BEc3BoluTAT2AfmHjLJxMJq8Aw0KQfZ63L",
+"text": "👍 <b>[쿠팡] [26년 햅쌀] 대왕님표 여주쌀 진상미 [백화점 납품용 프리미엄쌀], 10kg, 1개, 상등급 (69,800원)</b>\n\n✔ 쿠팡 '쌀' 검색 3위 · 로켓배송\n여주쌀 10kg, 밥솥 앞에서 진상 받는 기분이에요\n💡 식구 많은 집이면 이 정도 양이 편해요\n⚠️ 확인할 점: 유통기한 · 결제 전 최종가 확인 (12/10 14시 가격)",
+"auto": "shelf"
+},
+{
+"at": "2026-12-10 14:31",
+"button": "🛒 구매하러 가기",
+"url": "https://www.coupang.com/vp/products/9844439100?itemId=20173553077",
+"deal": true,
+"shelf": true,
+"tag": "쌀",
+"pid": "9844439100",
+"item": "20173553077",
+"now": "35,900원",
+"chk": "2026-12-10 14:36",
+"img": "https://ads-partners.coupang.com/image1/ZAOBDFRNxjyhG2n5ZAHoZufqXLZoKzj3Bodm0qRrAkGmsjxUfM_LbuzOJfVaYiaUGTReKUmk6f3SofBGuqGWx3bb5S6wl2RVml_DGXOCusK31-rujeUx5RrOPnd5PM0wLjBCOdiMRFftQ8bsoGrbnaFBlwTBf3atWFhw2eMVs1ctCWZVdAWHliOPn8wehh3VzEmdDPzfi4IsDWEhwIv81N4xrTF3dYgBLkNjNRZFQh96az9UD3fOfbuJ6gSHyct1ylLrKP-YpLe_LpNV0JqDr9InK5wcHR-P5T2eEA3W0FQRdQZZFESu2TY7ERUayXkYhYehU-Q4QmclqGC_KBYqQfoOPOXSU64eQh0i063EfLGS3xlVZ7P0mJZCblBkU6M0fKmkmN4Fq3P74_EEtWmUmDNqkaKFuNN9oIg60hnUpIHjmb9vWt8xDS3h94Nbd1i5mUR5udCRKodq8nU5fb7ku98e7WJSeZ8peqZiRBTTsj1zhB9DrqBZiLy2Ao9200y5ZhITASSPinaKWrEsyISUhczbdA==",
+"text": "👍 <b>[쿠팡] 청원생명농협 2026년산 햅쌀 왕의밥상 백미 상등급 (35,900원)</b>\n\n✔ 쿠팡 '쌀' 검색 8위 · 로켓배송\n💡 왕의 밥상이라니, 수저만 올리면 되겠어요\n⚠️ 확인할 점: 유통기한 · 결제 전 최종가 확인 (12/10 14시 가격)",
+"auto": "shelf"
+},
+{
+"at": "2026-12-10 14:31",
+"button": "🛒 구매하러 가기",
+"url": "https://www.coupang.com/vp/products/7694925663?itemId=24859607479",
+"deal": true,
+"shelf": true,
+"tag": "쌀",
+"pid": "7694925663",
+"item": "24859607479",
+"now": "34,900원",
+"chk": "2026-12-10 14:36",
+"img": "https://ads-partners.coupang.com/image1/Ih3u0e2gO5tpBuRlImSh9Jh64t0pTvVa5XgzsJXOgNMkBmKIu-mcra6pAC3_nXzUnc5P3vNElQGa8dyn92-oCObZ3mlPCLDpXvbRp7nKeddJfguGCRaCer-cp1tIWouJ0s3xLfm41Omhx5anLQjwxmA8RvP1Unrdd4A_Dcx9VGrw8kiqBpDHlulrvpACZGlLfjDGnlG9_QtpnjdFxYINlC7MGNC0keJ_ntY8-QOg8xzWkNkCdeRW4H022psbK2UPScBwVYOv-p76DuHfLL2auGTCEDtX02wTxA4QLVM0PR4MfzqfQM6Ubcjv0RkYyeaWx_ZEV17U36lGWG8X8U3eJLT42bc06VVseB15kDNLhRAjJQXr39zXSrLWe5mFC-6ttffb2SW2C2P3aRG5QnX6_7LZj6oEKUlwBeebrimrF-cprTmdek-A1Wff3bqYyiet_C1OkTDoZ7-8rcKz9B3n2E_ZRSAFD_QYeu7oXX6UHC5sVlodOTHE36P9lZkRYjhpnhaHUXZJLT2S0N-3JdFn7WnF",
+"text": "👍 <b>[쿠팡] 창녕군농협 2026년산 햅쌀 억만금 황금 메뚜기쌀 상등급 (34,900원)</b>\n\n✔ 쿠팡 '쌀' 검색 10위 · 로켓배송\n💡 메뚜기쌀이라 밥알이 팔짝 뛰어오를 것 같아요\n⚠️ 확인할 점: 유통기한 · 결제 전 최종가 확인 (12/10 14시 가격)",
+"auto": "shelf"
 }
 ]

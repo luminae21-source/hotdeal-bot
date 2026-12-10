@@ -1,6 +1,6 @@
 {
-"at": "2026-12-10 14:21",
-"posts": 7620,
+"at": "2026-12-10 14:36",
+"posts": 7621,
 "site": 2064,
 "mall": {
 "coupang": 1834,
@@ -29,7 +29,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 208,
-"sitemap": 1430,
+"sitemap": 1434,
 "days": {
 "2026-12-02": {
 "site": 2366,
@@ -110,7 +110,7 @@
 },
 "2026-12-10": {
 "site": 2064,
-"sitemap": 1430,
+"sitemap": 1434,
 "mall": {
 "coupang": 1834,
 "toss": 173,
