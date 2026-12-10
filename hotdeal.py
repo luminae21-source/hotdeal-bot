@@ -1479,7 +1479,7 @@ def dup_req(url, body, method):
         q = dict(urllib.parse.parse_qsl(url.partition("?")[2], keep_blank_values=True))
         if not q.get("text") or "reply_to_id" in q:  # 캐러셀 사진 칸·댓글 = X
             return None
-        k, us = dup_key(q["text"]), th_urls(q["text"])
+        k, us = dup_key(q["text"]), th_urls(q["text"]) - {RUN.get("tpage")}  # 12/9 토스 지면 링크 글 = 매일 같은 링크(본문 같으면 그대로 막음)
         hs = {h for t, h in seen.get("thh", {}).get("h", []) if now - t < DUP_DAYS * 86400}
         if k and dup_h(k) in hs or us and dup_h(sorted(us)) in hs or any(k and k == dup_key(t) or us and us == th_urls(t) for t in th_recent(q.get("access_token"))):
             print("dup_guard th 같은 글 막음 ·", clip(k, 40))
@@ -1535,7 +1535,7 @@ def toss_why(text, links=(), kind="", reply=False):
     prod = [u for u in us if host(u) not in TOSS_HOSTS and not re.search(NOT_PROD, u) and host(u) not in TH_NOT_PROD and not (u.startswith(SITE) and "/p/" not in u)]
     now = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 9 * 3600))
     m = re.search(TOSS_OTHER, flat)
-    return [w for w, bad in (("a 첫 줄 토스 대가성 문구 X", not reply and not any(TOSS_NOTE in l for l in lines[:k])), ("b 게시 시점 줄 X", not reply and "게시 시점" not in raw),
+    return [w for w, bad in (("a 첫 줄 토스 대가성 문구 X", not reply and not any(TOSS_NOTE in l for l in lines[:k])), ("b 게시 시점 줄 X", not reply and "게시 시점" not in raw and not RUN.get("tpage")),  # 12/9 지면 링크 글 = 가격 없음
                              (f"c 다른 몰 '{m and m[0]}'", bool(m)), ("d 토스 아닌 상품과 1개 값 순", bool(prod) and bool(re.search(TOSS_ORDER_KINDS, kind or "") or re.search(TOSS_ORDER, flat))),
                              ("e 토스 점검 기간", TOSS_PAUSE[0] <= now <= TOSS_PAUSE[1]), ("f 쿠팡과 한 글", cpmix)) if bad]
 
@@ -3828,6 +3828,9 @@ def events(seen):
         if ev.get("list"):
             list_post(seen, ev, key)
             continue
+        if ev.get("toss_page"):
+            toss_page(seen, ev, key)
+            continue
         if tdead(ev.get("url")):  # CCC 토스 점검 중 토스 예약 = 안 올림(공유한 링크도 안 열림 — 진우 10/29 '건너뛰기')
             seen[key] = time.time()
             print("events 안 올림(토스 점검 중)", ev["at"])
@@ -3867,6 +3870,61 @@ def events(seen):
                 record(*(html_ents(ev_head(ev) + body) if eph else (m.get("text", ""), m.get("entities", []))), ev["url"], m["message_id"], extra={"tag": ev.get("tag"), "own": 1, **({"ph": 1} if eph else {})})  # 사진 글 = 캡션(+사진 출처 줄) 말고 본문 그대로  # "tag": "정품" -> 사이트 정품 배지·칸(10/10)
             if ev.get("pin"):  # 10/10 채널 고정 글(사용법). 봇에 고정 권한이 없으면 글만 남음 -> 진우가 길게 눌러 고정
                 tg("pinChatMessage", chat_id=CHANNEL, message_id=m["message_id"], disable_notification=True)
+
+
+TPAGE_BTN, TPAGE_TH_H = "💙 토스 선착순특가 보기", 6  # 12/9 진우: 토스 PC 가격 표시 끝 → 가격 없는 '선착순특가' 지면 링크 글 하루 1개(events "toss_page": true)
+
+
+def toss_page(seen, ev, key):
+    """12/9 진우 — 토스 지면 링크 글(events {"at", "toss_page": true, "url": 토스 쉐어링크, "text": Cowork 글(HTML · 가격·효능 X), "button"?}):
+    채널 = 토스 대가성 문구 첫 줄 + 본문 + 버튼(사진·게시 시점 줄 X — toss_guard b 예외) · 쿠팡 채널 글 15분 뒤(tg_gap — 그동안 쿠팡 자동 글 쉼)
+    → Threads 글자 글은 줄(tpth_)에 두고 toss_page_th가 올림 · posts.json 기록 X = 사이트 카드·/c/toss/·홈 💙·인스타·밤 모음·토스 리스트 후보 X."""
+    now, url = time.time(), str(ev.get("url") or "")
+    if not toss_share(url) or not str(ev.get("text") or "").strip():
+        seen[key] = now
+        return print("events 토스 지면 안 올림(토스 쉐어링크·본문 X)", ev["at"])
+    if w := tg_gap(seen, now):
+        print("events 토스 지면 미룸 · 쿠팡 채널 글과 15분", ev["at"], f"약 {w // 60 + 1}분 뒤")
+        return seen.setdefault("tevw", {}).setdefault(key, now)
+    body = f"<i>{TOSS_NOTE}</i>\n\n{ev['text'].strip()}"
+    RUN["tpage"] = url
+    try:
+        m = tg("sendMessage", chat_id=CHANNEL, parse_mode="HTML", link_preview_options={"is_disabled": True}, text=body,
+               reply_markup={"inline_keyboard": [[{"text": str(ev.get("button") or TPAGE_BTN), "url": url}]]})
+    finally:
+        RUN.pop("tpage", None)
+    print("events 토스 지면", ev["at"], "채널 " + ("ok" if m else "실패(다음 실행)"))
+    if m:
+        seen[key] = now
+        seen.get("tevw", {}).pop(key, None)
+        seen["tpth_" + key] = {"t": now, "text": f"{TOSS_NOTE}\n\n{plain_of(ev['text']).strip()}\n\n👉 {url}", "url": url}
+
+
+def toss_page_th(seen):
+    """toss_page 줄 -> Threads 글자 글(링크 미리보기 · 사진 X): 쿠팡 Threads 글과 15분(toss_gap)·힘 준 글 20분(th_hold) 뒤 · TPAGE_TH_H시간 넘으면 버림 ·
+    보류(toss_guard·dup_guard 같은 본문) = 버림 · 그 밖 실패 = 다음 실행 · 토스 개별 몫(th_cap 'toss')엔 안 셈(예약 글과 같게 — 하루 전체 수엔 들어감)."""
+    now, tok = time.time(), E.get("THREADS_TOKEN")
+    for k in [k for k, v in seen.items() if k.startswith("tpth_") and isinstance(v, dict)]:
+        v = seen[k]
+        if now - v["t"] > TPAGE_TH_H * 3600 or len(v["text"]) > 500:
+            seen.pop(k)
+            print("th 토스 지면 안 올림", k[5:], "500자 넘음" if len(v["text"]) > 500 else f"{TPAGE_TH_H}시간 지남")
+            continue
+        if not tok or th_hold(seen) or (w := toss_gap(seen, now)):
+            print("th 토스 지면 미룸", k[5:], f"쿠팡 글과 15분 — 약 {w // 60 + 1}분 뒤" if tok and not th_hold(seen) else "힘 준 글·토큰")
+            continue
+        RUN["tpage"] = v["url"]
+        try:
+            th_post(tok, v["text"], v["url"])
+            seen.pop(k)
+            print("th 토스 지면 ok", k[5:])
+        except TossHold as e:
+            seen.pop(k)
+            print("th 토스 지면 보류", k[5:], e)
+        except Exception as e:
+            print("th 토스 지면 실패(다음 실행)", k[5:], err_brief(e))
+        finally:
+            RUN.pop("tpage", None)
 
 
 LIST_NUM, LIST_MIN, LIST_WAIT, LIST_MAX = NUM + "6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟".split(), 3, 30 * 60, 4000  # 행사 목록 글: 번호(11번부터 '11.') · 쿠팡 링크로 바뀐 상품 3개↑ · 안 바뀐 게 남아도 예약 30분 지나면 바뀐 것만 · 텔레그램 글 1개 글자 수(넘으면 나눔)
@@ -15511,7 +15569,7 @@ def main():
     except Exception as e:
         print("focus_post", repr(e))
         step_alert(seen, focus_post, e)
-    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
+    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
         if RUN.get("tstop") and step in (toss_shelf, toss_site_preview, toss_ideas, toss_wait, toss_relink, toss_picks, toss_solo, toss_soldout, toss_takedown, toss_fix_channel, toss_reopen, toss_stock, toss_roster):
             continue  # CCC 토스 점검 = 토스 단계 쉼(점검 중엔 링크·API로 할 게 없음 — toss_deals는 lambda라 그 안에서)
         try:

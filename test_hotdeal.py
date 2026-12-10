@@ -3184,7 +3184,7 @@ json.dump([{"t": f"{D7} 10:{k % 60:02d}", "text": f"🔥 [G마켓] 딜{k} (1,000
 sent7.clear(); dg7 = {}; H.digest(dg7, json.load(open("posts.json"))); d7 = [p["text"] for m, p in sent7 if m == "sendMessage" and p["chat_id"] == H.CHANNEL][0]
 hr7 = re.findall(r'href="([^"]*)"', d7); assert sum(map(len, hr7)) <= 5000 and len(hr7) == 60 and all(h.startswith(H.SITE + "p/") for h in hr7)  # 긴 주소(400자) 60개 -> 사이트 딜 페이지로(다 들어감, 10/11 21:39 ENTITIES_TOO_LONG)  # 딜 130개: 텔레그램 서식 100개 한도 안으로 줄임(10/11 21시 ENTITIES_TOO_LONG)
 sys.modules.pop("cards"); cm7 and sys.modules.__setitem__("cards", cm7)
-assert "for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, preview, playlist," in inspect.getsource(H.main) and "preview" in H.ALERT_STEPS  # 토스 22시 회차보다 먼저 · 실패 알림(바로)
+assert "for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist," in inspect.getsource(H.main) and "preview" in H.ALERT_STEPS  # 토스 22시 회차보다 먼저 · 실패 알림(바로)
 time.time = tt7; del H.E["THREADS_TOKEN"]
 if ev7 is not None: open("events.json", "w").write(ev7)
 else: os.remove("events.json")
@@ -16679,3 +16679,78 @@ assert open("events_old.json").read() == "[깨짐" and len(json.load(open("event
 assert "for f in (watch, tok_watch, ev_archive):" in inspect.getsource(H.main) and "for f in (EVENTS_OLD, EVENTS)" in inspect.getsource(H.new_sets) and "git add events_old.json events.json" in open(os.path.join(os.path.dirname(os.path.abspath(H.__file__)), ".github/workflows/hotdeal.yml")).read()
 (time.time, H.tg, H.EVENTS, S.EVENTS, H.EV_OLD_MAX, H.EV_OLD_GOAL) = sv235; os.chdir(cwd235)
 print("9-235 OK")
+# 9-236 (12/9 운영 · 진우 OK) 토스 PC 가격 표시 끝 → 가격 없는 '선착순특가 지면 링크' 글 하루 1개(events "toss_page": true):
+#        채널 = 토스 대가성 첫 줄 + Cowork 본문 + 버튼(사진·게시 시점 줄 X) · 쿠팡 채널 글 15분 뒤 · Threads 글자 글 = 쿠팡 Threads 글 15분 뒤 · 같은 링크 7일 규칙 = 이 글만 예외(본문 같으면 그대로 막음) · posts.json 기록 X
+sv236 = (time.time, H.tg, H.th_post, H.th_recent, H.POSTS, H.EVENTS, S.EVENTS, dict(H.RUN), H.E.get("THREADS_TOKEN"), H.TOSS_GAP)
+cwd236 = os.getcwd(); os.chdir(tempfile.mkdtemp())
+H.TOSS_GAP, H.POSTS, H.EVENTS, S.EVENTS, H.E["THREADS_TOKEN"] = 15 * 60, "posts.json", "events.json", "events.json", "tk"
+json.dump([], open("posts.json", "w"))
+U236 = "https://toss.shopping/_m/rYOuCwN3"
+E236 = [{"at": "2026-12-10 07:00", "toss_page": True, "url": U236, "text": "💙 <b>토스쇼핑 선착순특가</b>\n\n오늘 열린 선착순특가 칸이에요. 수량이 정해져 있어요."},
+        {"at": "2026-12-10 07:30", "toss_page": True, "url": "https://www.coupang.com/vp/products/1", "text": "쿠팡 주소"}]
+json.dump(E236, open("events.json", "w"), ensure_ascii=False)
+assert [e["at"] for e in H.load(H.EVENTS, [])] == ["2026-12-10 07:00", "2026-12-10 07:30"]  # load(EVENTS)가 빼지 않음
+sent236, s236 = [], {}
+H.tg = lambda m, **p: sent236.append((m, p)) or {"message_id": 90 + len(sent236)}
+# 07:05 · 쿠팡 채널 글 06:58 = 15분 안 → 미룸(tevw = 쿠팡 자동 글 쉼)
+time.time = lambda: TK("2026-12-10 07:05"); H.RUN["tgmall"] = {"cp": TK("2026-12-10 06:58")}; o236 = io.StringIO()
+with contextlib.redirect_stdout(o236): H.events(s236)
+assert not sent236 and "ev_2026-12-10 07:00" not in s236 and "events 토스 지면 미룸 · 쿠팡 채널 글과 15분 2026-12-10 07:00 약 9분 뒤" in o236.getvalue(), o236.getvalue()
+assert list(s236["tevw"]) == ["ev_2026-12-10 07:00"] and H.ev_near(s236, TK("2026-12-10 07:06"))
+# 07:31 → 채널 1글(대가성 첫 줄 · 게시 시점 줄 X · 사진 X · 미리보기 X · 버튼 = 지면 링크) · posts.json 기록 X · Threads 줄 · 07:30 쿠팡 주소 = 안 올림(로그)
+time.time = lambda: TK("2026-12-10 07:31"); H.RUN["tgmall"] = {}; o236 = io.StringIO()
+with contextlib.redirect_stdout(o236): H.events(s236)
+assert [m for m, p in sent236] == ["sendMessage"], sent236
+p236 = sent236[0][1]
+assert p236["chat_id"] == H.CHANNEL and p236["text"].startswith("<i>" + H.TOSS_NOTE + "</i>\n\n💙 <b>토스쇼핑 선착순특가") and "게시 시점" not in p236["text"] and "사진" not in p236["text"], p236
+assert p236["link_preview_options"] == {"is_disabled": True} and p236["reply_markup"]["inline_keyboard"] == [[{"text": "💙 토스 선착순특가 보기", "url": U236}]]
+assert "ev_2026-12-10 07:00" in s236 and "ev_2026-12-10 07:30" in s236 and s236["tevw"] == {} and H.load(H.POSTS, []) == []  # 사이트·인스타·밤 모음·토스 리스트 후보 X
+assert "events 토스 지면 2026-12-10 07:00 채널 ok" in o236.getvalue() and "events 토스 지면 안 올림(토스 쉐어링크·본문 X) 2026-12-10 07:30" in o236.getvalue(), o236.getvalue()
+q236 = s236["tpth_ev_2026-12-10 07:00"]
+assert q236["url"] == U236 and q236["text"] == f"{H.TOSS_NOTE}\n\n💙 토스쇼핑 선착순특가\n\n오늘 열린 선착순특가 칸이에요. 수량이 정해져 있어요.\n\n👉 {U236}", q236
+with contextlib.redirect_stdout(io.StringIO()): H.events(s236)
+assert len(sent236) == 1  # 같은 예약 2번 X
+# toss_guard: 게시 시점 줄 X = 이 글만 통과(RUN tpage) · 다른 토스 글은 그대로 b
+txt236 = html.unescape(re.sub(r"<[^>]+>", "", p236["text"])) + "\n" + U236
+assert any(w.startswith("b ") for w in H.toss_why(txt236))
+H.RUN["tpage"] = U236; assert H.toss_why(txt236) == [], H.toss_why(txt236); H.RUN.pop("tpage")
+# dup_guard: 같은 링크 7일 = 이 글만 예외 · 본문 앞 120자 같으면 그대로 막음
+H.th_recent = lambda tok: []
+H.RUN["seen"] = sd236 = {"thh": {"h": [[TK("2026-12-09 07:10"), H.dup_h(sorted({U236}))], [TK("2026-12-09 07:10"), H.dup_h(H.dup_key(f"{H.TOSS_NOTE}\n\n어제 지면 글 본문\n\n👉 {U236}"))]]}}
+th236 = lambda t: H.THREADS + "/me/threads?" + urllib.parse.urlencode({"media_type": "TEXT", "text": t, "access_token": "tk"})
+try:
+    H.dup_req(th236(f"{H.TOSS_NOTE}\n\n오늘 지면 글\n\n👉 {U236}"), None, "POST"); raise AssertionError("막혀야 함")
+except H.DupHold:
+    pass
+H.RUN["tpage"] = U236
+assert H.dup_req(th236(f"{H.TOSS_NOTE}\n\n오늘 지면 글\n\n👉 {U236}"), None, "POST")[0] == "th"
+try:
+    H.dup_req(th236(f"{H.TOSS_NOTE}\n\n어제 지면 글 본문\n\n👉 {U236}"), None, "POST"); raise AssertionError("본문 같으면 막혀야 함")
+except H.DupHold:
+    pass
+H.RUN.pop("tpage"); H.RUN.pop("seen")
+# Threads: 쿠팡 Threads 글 15분 안 = 미룸 → 지나면 글자 글(링크 미리보기) · 부르는 동안 RUN tpage
+tp236 = []
+H.th_post = lambda tok, text, link=None, image=None, tag="핫딜", alt=None: tp236.append((text, link, image, H.RUN.get("tpage"))) or {"id": "TP1"}
+time.time = lambda: TK("2026-12-10 07:32"); H.RUN["thmall"] = {"cp": TK("2026-12-10 07:25")}; o236 = io.StringIO()
+with contextlib.redirect_stdout(o236): H.toss_page_th(s236)
+assert not tp236 and "tpth_ev_2026-12-10 07:00" in s236 and "th 토스 지면 미룸 ev_2026-12-10 07:00 쿠팡 글과 15분 — 약 9분 뒤" in o236.getvalue(), o236.getvalue()
+time.time = lambda: TK("2026-12-10 07:41"); H.RUN["thmall"] = {}; o236 = io.StringIO()
+with contextlib.redirect_stdout(o236): H.toss_page_th(s236)
+assert tp236 == [(q236["text"], U236, None, U236)] and not any(k.startswith("tpth_") for k in s236) and "tpage" not in H.RUN and "th 토스 지면 ok ev_2026-12-10 07:00" in o236.getvalue(), (tp236, o236.getvalue())
+# 보류(TossHold) = 버림 · 그 밖 실패 = 다음 실행 · 6시간 지남 = 버림
+def thx236(e):
+    def f(*a, **k):
+        raise e
+    return f
+s236["tpth_a"], s236["tpth_b"], s236["tpth_c"] = dict(q236, t=TK("2026-12-10 07:40")), dict(q236, t=TK("2026-12-10 07:40")), dict(q236, t=TK("2026-12-10 01:00"))
+H.th_post = thx236(H.TossHold("a 첫 줄"))
+with contextlib.redirect_stdout(io.StringIO()): H.toss_page_th(s236)
+assert not any(k.startswith("tpth_") for k in s236)  # a·b 보류 = 버림 · c 6시간 지남 = 버림
+s236["tpth_d"] = dict(q236, t=TK("2026-12-10 07:40")); H.th_post = thx236(OSError("net"))
+with contextlib.redirect_stdout(io.StringIO()): H.toss_page_th(s236)
+assert "tpth_d" in s236 and "tpage" not in H.RUN
+assert "events, toss_page_th, preview" in inspect.getsource(H.main)
+(time.time, H.tg, H.th_post, H.th_recent, H.POSTS, H.EVENTS, S.EVENTS, ru236, tk236, H.TOSS_GAP) = sv236; H.RUN.clear(); H.RUN.update(ru236); os.chdir(cwd236)
+H.E.pop("THREADS_TOKEN", None) if tk236 is None else H.E.update(THREADS_TOKEN=tk236)
+print("9-236 OK")
