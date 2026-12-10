@@ -1,9 +1,9 @@
 {
-"at": "2026-12-10 15:03",
-"posts": 7627,
-"site": 2068,
+"at": "2026-12-10 15:18",
+"posts": 7630,
+"site": 2071,
 "mall": {
-"coupang": 1838,
+"coupang": 1841,
 "toss": 173,
 "": 2,
 "naver": 55
@@ -19,10 +19,10 @@
 "kitchen": 178,
 "digital": 45,
 "car": 29,
-"laundry": 98,
+"laundry": 99,
 "beauty": 226,
 "sport": 1,
-"home": 93,
+"home": 95,
 "pet": 30,
 "etc": 5
 },
@@ -109,10 +109,10 @@
 }
 },
 "2026-12-10": {
-"site": 2068,
+"site": 2071,
 "sitemap": 1435,
 "mall": {
-"coupang": 1838,
+"coupang": 1841,
 "toss": 173,
 "": 2,
 "naver": 55
@@ -178,7 +178,14 @@
 "n": 3,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "세탁",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 8 · 기존 상품 구성 0"
+"nset_n": "새 구성 9 · 기존 상품 구성 0"
 }
