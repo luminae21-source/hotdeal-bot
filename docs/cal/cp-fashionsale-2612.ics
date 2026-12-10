@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//hotdealpick.kr//shopping calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:쿠팡 쿠팡 패션 세일
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:cp-fashionsale-2612@hotdealpick.kr
+DTSTAMP:20261210T083900Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:쿠팡 쿠팡 패션 세일
+DESCRIPTION:겨울 인기 패션 상품을 한데 모은 하반기 마지
+ 막 대규모 패션 기획전 · 겨울 인기 상품 5만여 개 · 기
+ 간·혜택은 기사 기준이라 바뀔 수 있어요 · https://hotdeal
+ pick.kr/events/#cp-fashionsale-2612
+URL:https://hotdealpick.kr/events/#cp-fashionsale-2612
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:쿠팡 쿠팡 패션 세일 내일 마감
+TRIGGER:-PT6H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
