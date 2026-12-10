@@ -1,21 +1,36 @@
 {
  "google": {
-  "at": "2026-12-11 03:06",
+  "at": "2026-12-11 04:04",
   "items": [
    {
+    "t": "하포엘 베르셰바 대 유벤투스",
+    "n": "200+",
+    "news": "하포엘 베르셰바 vs 유벤투스 예측: 선두 자리를 노릴 기회"
+   },
+   {
+    "t": "oath",
+    "n": "200+",
+    "news": "10 new officers accept oath"
+   },
+   {
+    "t": "야기엘로니아 비아위스토크 대 크리스털 팰리스",
+    "n": "500+",
+    "news": "Jagiellonia Bialystok vs Crystal Palace: UEFA Europa League…"
+   },
+   {
     "t": "bangladesh vs south africa",
-    "n": "100+",
+    "n": "200+",
     "news": "Bangladesh desperate to break duck as gruelling tour moves…"
    },
    {
     "t": "실버팰리스",
-    "n": "1000+",
+    "n": "2000+",
     "news": "中 서브컬처 신작 공세… K-게임 ‘복잡한 속내’"
    },
    {
     "t": "avgo",
     "n": "100+",
-    "news": "Broadcom Raises AI Chip Sales Forecast to $125 Billion"
+    "news": "Broadcom's AI chip growth fuels competition between Samsung…"
    },
    {
     "t": "남영호",
@@ -36,21 +51,6 @@
     "t": "우마무스메",
     "n": "200+",
     "news": "[배종찬의 보안 빅데이터] 고객 신뢰 무참히 날려버린 페이코 해킹 사태"
-   },
-   {
-    "t": "이재명 임기",
-    "n": "200+",
-    "news": "이 대통령 ‘대통령의 Y’ 증시 질문에 \"가슴이 콱 막힌다···산 높으면 골이 깊어, 이제 조정국면인 것"
-   },
-   {
-    "t": "한지현",
-    "n": "100+",
-    "news": "한지현, 운동장서 뜨거운 러닝 열정"
-   },
-   {
-    "t": "이윤석",
-    "n": "100+",
-    "news": "'국민 약골' 이윤석 건강 악화...가발 바꾸고 석달 만에 외출"
    }
   ]
  },
