@@ -16793,6 +16793,7 @@ H.ai_json = lambda prompt, props, img=None: ap237.append(prompt) or q237[re.sear
 cv237["p1"] += [{"id": "c8", "username": "choi", "text": "또 와요?", "timestamp": TS237(0.1)}, {"id": "c9", "username": "han", "text": "포장은요?", "timestamp": TS237(0.1)}]
 now237 += 31 * 60; H.th_auto_reply(s237)
 assert rp237[1:] == [("c8", "곧 또 모아 볼게요 ㅎㅎ")] and len(ap237) == 4 and "너무 길어요" in ap237[1] and "@han" in al237[-1] and "자동 답글 안 보냄" in al237[-1] and len(H.TH_AR_PROMPT) > 0, (rp237, al237[-1])  # 길면 1번 다시 · 그래도 길면 알림만
+assert all(H.TH_HUMAN in x for x in (H.TH_FUN, H.TH_FRIEND, H.TH_AR_PROMPT)) and "여러분" not in H.TH_LIST_Q[0]  # 12/12 사람 말투 = Threads Claude 줄 전부
 assert "th_watch, th_auto_reply, metrics" in inspect.getsource(H.main)
 (time.time, H.http, H.ai_json, H.th_reply, H.tg, H.th_reply_ok, tk237, ak237) = sv237
 for k237, v237 in (("THREADS_TOKEN", tk237), ("ANTHROPIC_API_KEY", ak237)):
