@@ -10996,7 +10996,10 @@ def th_watch(seen):
 
 
 TH_AUTO_REPLY, TH_AR_DAYS, TH_AR_POSTS, TH_AR_MAX, TH_AR_GAP = True, 2, 60, 5, 30 * 60  # 12/10 진우 '이런건 자동으로 응답 가능하게': 우리 글 댓글에 봇이 바로 답글 · 2일 안 댓글만 · 최근 글 60개(하루 넘게 — 며칠 된 글 댓글도) · 실행당 5개 · 30분마다
-TH_AR_PROMPT = """Threads 글에 달린 댓글에 핫딜픽(쇼핑 정보 계정)이 달 답글 1개를 써 주세요. 친구한테 말하듯 짧게(60자 안팎)·해요체·이모지 0~1개.
+TH_AR_LEN = 40  # 12/12 진우 '댓글도 사람이 하는 것처럼 짧게': 답글 이 글자 수 넘으면 1번 더 짧게 · 그래도 길면 안 보냄(알림에 초안)
+TH_AR_PROMPT = """Threads 글에 달린 댓글에 핫딜픽(쇼핑 정보 계정)이 달 답글 1개를 써 주세요. 사람이 폰으로 바로 치듯 아주 짧게 — 한 문장, 20자 안팎(길어도 40자 안), 해요체(~요·~죠), 'ㅎㅎ'나 이모지는 가끔 1개.
+- 한 가지만 받아치기. 인사 틀('댓글 감사합니다'·'소중한 의견'), 댓글 되풀이, 설명 늘어놓기 X.
+- 결 예시: '감사해요' → '저도 감사해요 ㅎㅎ' · '캡형만 따로는요?' → '오 그것도 궁금하네요, 정리해 볼게요!' · '이거 싸네요' → '그쵸, 이 값 잘 안 나와요 👀'
 - 우리 글: {post}
 - 댓글: {text}
 - 아는 사실(우리 글 안 정보)만. 가격·숫자·날짜를 새로 지어내지 않기. 효능·최저가 단정, 써 본 척, 다른 계정·다른 몰 언급 X. 구매를 묻지 않으면 구매 권유 X.
@@ -11041,10 +11044,13 @@ def th_auto_reply(seen):
             try:
                 d = ai_json(TH_AR_PROMPT.format(post=clip(p.get("text") or "", 600), text=text), {"reply": {"type": "string"}, "todo": {"type": "boolean"}, "skip": {"type": "boolean"}})
                 reply = clip(str(d["reply"]).strip(), 150)
+                if len(reply) > TH_AR_LEN and not d.get("skip"):  # 길면 1번만 다시(그래도 길면 아래 ok X = 알림만)
+                    d = ai_json(TH_AR_PROMPT.format(post=clip(p.get("text") or "", 600), text=text) + f"\n- 방금 쓴 '{reply}'는 너무 길어요. {TH_AR_LEN}자 안 한 문장으로 다시.", {"reply": {"type": "string"}, "todo": {"type": "boolean"}, "skip": {"type": "boolean"}})
+                    reply = clip(str(d["reply"]).strip(), 150)
             except Exception as e:
                 d, reply = {"skip": True}, ""
                 print("th 자동 답글 초안 X", type(e).__name__)
-            ok = bool(reply) and not d.get("skip") and not re.search(IGT_BAN, reply)
+            ok = bool(reply) and len(reply) <= TH_AR_LEN and not d.get("skip") and not re.search(IGT_BAN, reply)
             if ok:
                 try:
                     th_reply(tok, r["id"], reply)

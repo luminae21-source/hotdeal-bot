@@ -16787,6 +16787,12 @@ cv237["p1"].append({"id": "c6", "username": "park", "text": "광고 클릭", "ti
 now237 += 31 * 60; H.th_auto_reply(s237); assert len(rp237) == 1 and len(al237) == 3 and "자동 답글 안 보냄" in al237[-1]  # skip = 답글 X(알림만)
 H.ai_json = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x")); cv237["p1"].append({"id": "c7", "username": "yoon", "text": "어디서 사요?", "timestamp": TS237(0.1)})
 now237 += 31 * 60; H.th_auto_reply(s237); assert len(rp237) == 1 and "@yoon" in al237[-1] and "자동 답글 안 보냄" in al237[-1]  # 초안 실패 = 답글 X
+L237 = "좋은 질문이에요! 이 글은 팩당 가격으로 줄 세운 거라서 캡형만 따로 보면 순위가 조금 달라질 수 있어요"  # 12/12 짧은 답글(TH_AR_LEN)
+q237, ap237 = {"또 와요?": [{"reply": L237, "todo": False, "skip": False}, {"reply": "곧 또 모아 볼게요 ㅎㅎ", "todo": False, "skip": False}], "포장은요?": [{"reply": L237, "todo": False, "skip": False}] * 2}, []
+H.ai_json = lambda prompt, props, img=None: ap237.append(prompt) or q237[re.search(r"- 댓글: (.*)\n", prompt)[1]].pop(0)
+cv237["p1"] += [{"id": "c8", "username": "choi", "text": "또 와요?", "timestamp": TS237(0.1)}, {"id": "c9", "username": "han", "text": "포장은요?", "timestamp": TS237(0.1)}]
+now237 += 31 * 60; H.th_auto_reply(s237)
+assert rp237[1:] == [("c8", "곧 또 모아 볼게요 ㅎㅎ")] and len(ap237) == 4 and "너무 길어요" in ap237[1] and "@han" in al237[-1] and "자동 답글 안 보냄" in al237[-1] and len(H.TH_AR_PROMPT) > 0, (rp237, al237[-1])  # 길면 1번 다시 · 그래도 길면 알림만
 assert "th_watch, th_auto_reply, metrics" in inspect.getsource(H.main)
 (time.time, H.http, H.ai_json, H.th_reply, H.tg, H.th_reply_ok, tk237, ak237) = sv237
 for k237, v237 in (("THREADS_TOKEN", tk237), ("ANTHROPIC_API_KEY", ak237)):
