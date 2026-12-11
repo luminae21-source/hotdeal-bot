@@ -14526,7 +14526,7 @@ H.coupang = sv183[0]; H.RUN.pop("cpsid", None)
 cwd184, d184 = os.getcwd(), tempfile.mkdtemp(); os.chdir(d184)
 sv184 = (H.th_post, H.th_poll, H.th_reply, H.ai_json, H.review, H.price_records, H.promo_list, H.cur_events, H.chat_ai_prep, H.x_stats, H.th_reply_ok, H.mall_card_make, H.http, H.busy, H.th_hold, H.day_wait,
          H.alert, time.time, H.POSTS, H.DAYS_FILE, H.EVENTS, H.CLIP_DIR, dict(H.E), dict(H.RUN), H.TOSS_GAP)
-assert v12 == ((21, 0), (), 59 * 60, True, True, True, True)
+assert v12 == ((21, 0), ((13, 10), (22, 50)), 59 * 60, True, True, True, True)
 H.CHAT_AT, H.CHAT_MORE, H.CHAT_LATE, H.CHAT_POLL, H.X_V2, H.DAY_TH, H.REEL_CLIP = v12
 H.POSTS, H.DAYS_FILE, H.EVENTS, H.CLIP_DIR = "posts184.json", "days184.json", "ev184.json", "clips184"; json.dump([], open("posts184.json", "w")); json.dump([], open("ev184.json", "w"))
 H.E["THREADS_TOKEN"] = "tk"; H.RUN.update(ok=set()); H.RUN.pop("thmall", None); H.busy, H.th_hold, H.day_wait = (lambda seen, cap=True: False), (lambda seen: False), (lambda seen, now: 0)
