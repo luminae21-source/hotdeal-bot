@@ -1,19 +1,20 @@
 {
- "date": "2026-12-11",
- "updated": "2026-12-11 06:40 봇",
+ "date": "2026-12-12",
+ "updated": "2026-12-12 06:31 봇",
  "items": [
   {
-   "fact": "서울 아침 2도",
+   "fact": "서울 아침 영하 2도",
    "kind": "weather",
    "src": "https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&timezone=Asia%2FSeoul&daily=temperature_2m_min&hourly=temperature_2m",
    "fit": [
     "출퇴근 겨울템 2026",
+    "겨울 머플러",
     "핫초코·코코아",
     "율무차"
    ]
   },
   {
-   "fact": "동지(12/22)까지 11일",
+   "fact": "동지(12/22)까지 10일",
    "kind": "cal",
    "src": "",
    "fit": [
@@ -21,7 +22,7 @@
    ]
   },
   {
-   "fact": "크리스마스(12/25)까지 14일",
+   "fact": "크리스마스(12/25)까지 13일",
    "kind": "cal",
    "src": "",
    "fit": [
