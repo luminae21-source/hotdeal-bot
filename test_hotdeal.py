@@ -16810,3 +16810,39 @@ assert H.pv_when([{"url": "https://link.coupang.com/a/x"}], "\n") == ""  # 쿠�
 (time.time, H.tg, H.th_bundle, H.EVENTS, S.EVENTS, H.PV_CARD, H.pv_names, H.busy, tk238, ru238, H.TOSS_NO_CMP) = sv238; H.RUN.clear(); H.RUN.update(ru238); os.chdir(cwd238)
 H.E.pop("THREADS_TOKEN", None) if tk238 is None else H.E.update(THREADS_TOKEN=tk238)
 print("9-238 OK")
+# 9-239 (12/12 진우 '쓰레드 사진도 인스타처럼' · 운영: 토스 카드 = 몰 글자 '토스쇼핑' + '사진: 토스쇼핑') Threads 상품 1개 카드(cards.th_card · 진우 OK 전 TH_CARD False):
+# 글 값 그대로(가격·💰 첫 값·할인 70% 이하·확인 시각) · 쿠팡/토스 아님·시각 없음 = 카드 X · 게시 때 카드 숫자 ⊆ 본문 숫자일 때만 카드(아니면 지금 그림) · 토스 API 상품(tids) X
+from PIL import Image as IM239, ImageDraw as ID239
+import cards as C239
+sv239, cwd239 = (H.th_get, H.http, ID239.ImageDraw.text), os.getcwd(); os.chdir(tempfile.mkdtemp())
+tt239 = {"url": "https://toss.shopping/_m/VgaHxjEs", "t": "2026-12-11 23:26", "text": f"{H.TOSS_NOTE}\n\n💙 토스 특가 🛒\n정성 곳간 뼈없는 갈비탕 800g 6개\n21,430원\n💰 1개당 3,572원꼴\n✔ 평점 4.3 · 리뷰 1,439\n⚠️ 확인할 점: 800g · 6개 · 12/11 8시 확인 가격 · 결제 전 최종가 확인\n⚠️ 12/11 23:26 게시 시점 가격"}
+cp239 = {"url": "https://link.coupang.com/a/x", "t": "2026-12-10 11:30", "text": f"{H.DISCLOSURE}\n\n📦 쿠팡 🔥\n세수 올인원 식기세척기 세제 타블렛형 20g × 60개\n13,890원\n💰 1정당 232원꼴 · 100g당 1,158원 · 37% 할인 표시\n⚠️ 확인할 점: 결제 전 최종가 확인 (12/10 11시 가격)"}
+it239 = H.th_card_it(tt239)
+assert it239 and it239["mall"] == "토스쇼핑" and it239["credit"] == "사진: 토스쇼핑" and it239["price"] == "21,430원" and it239["chips"][0] == "1개당 3,572원꼴" and it239["when"] == "12/11 23:26 게시 시점 가격", it239
+ic239 = H.th_card_it(cp239)
+assert ic239 and ic239["mall"] == "쿠팡" and ic239["credit"] == "" and ic239["chips"] == ["1정당 232원꼴", "37% 할인"] and ic239["when"] == "12/10 11시 가격", ic239
+assert H.th_card_it({**cp239, "text": cp239["text"].replace("37%", "75%")})["chips"] == ["1정당 232원꼴", ""]  # 70% 넘는 할인율 = X
+assert H.th_card_it({**tt239, "text": tt239["text"].replace("⚠️ 12/11 23:26 게시 시점 가격", "")}) is None  # 토스 게시 시점 없음 = 카드 X
+assert H.th_card_it({**cp239, "text": cp239["text"].replace(" (12/10 11시 가격)", "")}) is None and H.th_card_it({**cp239, "url": "https://smartstore.naver.com/x", "text": cp239["text"].replace("📦 쿠팡 🔥", "🔥")}) is None
+ph239 = IM239.new("RGB", (900, 700), "white"); ph239.paste(IM239.new("RGB", (500, 600), (190, 70, 60)), (200, 50)); H.th_get = lambda u: (lambda b: ph239.save(b, "JPEG") or b.getvalue())(io.BytesIO())
+drawn239 = []
+ID239.ImageDraw.text = lambda self, xy, text, *a, **k: drawn239.append(str(text)) or sv239[2](self, xy, text, *a, **k)
+st239 = {}
+with contextlib.redirect_stdout(io.StringIO()):
+    c239 = H.th_card_make(tt239, "https://shopping.toss.im/live/x.jpeg", st239)  # 첫 카드 = k 1 = B · 다음 = P · A
+    k239 = H.th_card_make(cp239, "https://thumbnail.coupangcdn.com/y.jpg", st239)
+assert c239 and k239 and c239["f"].startswith("c_") and os.path.exists(f"{H.TH_PIC_DIR}/{c239['f']}") and st239["k"] == 2
+assert IM239.open(f"{H.TH_PIC_DIR}/{c239['f']}").size == (1080, 1350)
+assert "토스쇼핑" in drawn239 and "12/11 23:26 게시 시점 가격 · 사진: 토스쇼핑" in drawn239 and "21,430원" in drawn239 and "1개당 3,572원꼴" in drawn239, drawn239  # 토스 = 몰 글자 + 사진 출처
+assert "쿠팡" in drawn239 and "12/10 11시 가격" in drawn239 and not any("쿠팡" in x for x in drawn239[:drawn239.index("쿠팡")]), drawn239  # 쿠팡 카드 = 글자 '쿠팡'(토스 카드엔 쿠팡 X)
+assert not any("쿠팡" in x or "로켓" in x for x in drawn239[:drawn239.index("12/11 23:26 게시 시점 가격 · 사진: 토스쇼핑") + 1])  # 토스 카드 = 다른 몰 이름 X
+H.http = lambda *a, **k: b""
+s239 = {"thpic": {"c": {"https://shopping.toss.im/live/x.jpeg": c239}}}
+body239 = H.th_ab(tt239["text"], tt239["url"])[0]
+with contextlib.redirect_stdout(io.StringIO()):
+    assert H.th_pic("https://shopping.toss.im/live/x.jpeg", body239, s239) == f"{H.SITE}cards/th/{c239['f']}"  # 숫자 같음 = 카드
+    assert H.th_pic("https://shopping.toss.im/live/x.jpeg", body239.replace("21,430원", "21,930원"), s239) == "https://shopping.toss.im/live/x.jpeg"  # 숫자 다름 = 카드 X(토스 = 원래 사진)
+    assert H.th_pic("https://shopping.toss.im/live/x.jpeg", body239) == "https://shopping.toss.im/live/x.jpeg"  # seen 안 줌(묶음·후기 등) = 카드 X
+assert "None if tids else seen" in inspect.getsource(H.th_deal) and H.TH_CARD is False  # 토스 API 상품 = 카드 X · 진우 OK 전 = 꺼짐
+(H.th_get, H.http, ID239.ImageDraw.text) = sv239; os.chdir(cwd239)
+print("9-239 OK")
