@@ -8657,7 +8657,7 @@ def th_pics(seen):
             m[os.path.basename(f)], made = now, 1
         n += made
     if n:
-        print("th pic", f"가로 그림·카드 {n}건(카드 {nc}) · 보관 {len(m)}장")
+        print("th pic", f"가로 그림 {n}장" + (f"(카드 {nc}장 포함)" if nc else "") + f" · 보관 {len(m)}장")  # 카드 꺼짐 = 예전 줄 그대로
 
 
 def th_img(tok, me, text, image, tag="핫딜", seen=None):
