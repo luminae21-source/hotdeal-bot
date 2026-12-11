@@ -4032,6 +4032,11 @@ def night_deals(seen, since, until):
     return out
 
 
+def pv_when(ds, sep):
+    """12/11 22시 미리보기가 토스 예약만일 때 toss_guard b(게시 시점 줄 X)로 보류됨 → 토스 상품이 있으면 게시 시점 줄(다른 토스 묶음 글과 같게)."""
+    return f"{sep}{toss_when()}" if TOSS_NO_CMP and any(is_toss(d["url"]) for d in ds) else ""
+
+
 def night_window(now):
     """미리보기 범위: 지금(KST) ~ 다음 아침 8시."""
     kst = time.gmtime(now + 9 * 3600)
@@ -4259,7 +4264,7 @@ def preview(seen):
     notes = "\n".join(f"<i>{n}</i>" for n in dict.fromkeys(aff_note(d["url"]) for d in ds) if n)
     rows = [night_line(d) for d in ds[:20]]
     text = (notes + "\n\n" if notes else "") + f"🌙 <b>오늘 밤 특가 미리보기</b> ({kst.tm_mon}/{kst.tm_mday} · {len(ds)}개)\n시간이 되면 하나씩 채널에 올라와요 — 미리 찜해 두세요\n\n" \
-        + "\n".join(rows) + (f"\n… 외 {len(ds) - len(rows)}개" if len(ds) > len(rows) else "") + "\n\n🔔 매일 밤 10시 미리보기 · 알림 켜두면 안 놓쳐요"
+        + "\n".join(rows) + (f"\n… 외 {len(ds) - len(rows)}개" if len(ds) > len(rows) else "") + pv_when(ds, "\n\n") + "\n\n🔔 매일 밤 10시 미리보기 · 알림 켜두면 안 놓쳐요"
     m = tg("sendMessage", chat_id=CHANNEL, parse_mode="HTML", link_preview_options={"is_disabled": True}, text=text)
     if not m:
         return  # 다음 실행에 다시(10시대 안에서)
@@ -4277,7 +4282,7 @@ def preview(seen):
     link = f"{SITE}?ref=th"  # 11/11 진우 '쓰레드 링크는 본문에 — 터치도 귀찮은 게 사람들 마음': 댓글 X · 본문 끝 사이트 링크 1개 + 링크 카드
 
     def body():
-        end = f"\n\n🛍 오늘 밤 딜 한눈에 보기 👉 {link}"
+        end = pv_when(ds, "\n") + f"\n\n🛍 오늘 밤 딜 한눈에 보기 👉 {link}"
         for k in range(len(rows), 0, -1):  # Threads 500자(th_len — 이모지 = UTF-8 바이트): 넘치면 뒷줄을 빼고 '🧺 그리고 N개 더…' 1줄(댓글로 밀지 X)
             text = f"{note}\n\n{PV_HELLO[kst.tm_wday]}\n🌙 오늘 밤 딜 {len(ds)}개, 먼저 살짝 보여드려요\n\n" + "\n".join(rows[:k]) \
                 + (f"\n🧺 그리고 {len(rows) - k}개 더 있어요, 시간 맞춰 올려드릴게요" if k < len(rows) else "") + end

@@ -3084,7 +3084,7 @@ def http7b(url, body=None, headers=None, method=None):
 H.http, H.TOSS_NO_CMP = http7b, True; at7("22:05", sv={"threply": {"t": 1, "ok": 1}})
 assert len(rp7) == 1 and rp7[0][0] is None, rp7  # 11/11 진우 '쓰레드 링크는 본문에' = 댓글 되는 토큰이어도 글 1개(댓글 X)
 (_, b7, l7, _), = rp7
-rb7 = b7.split("\n\n")[2].split("\n")
+rb7 = [l for l in b7.split("\n\n")[2].split("\n") if "게시 시점 가격" not in l]; assert "게시 시점 가격" in b7  # 12/11 토스 든 미리보기 = 게시 시점 줄(pv_when)
 assert l7 == f"{H.SITE}?ref=th" and H.th_len(b7) <= 500 and b7.startswith(H.TOSS_NOTE + "\n" + H.DISCLOSURE + "\n\n") and "\n🌙 오늘 밤 딜 21개, 먼저 살짝 보여드려요\n\n22:10 메르헨트 상품 0번" in b7 and b7.count("메르헨트") == 2, b7  # 링크 카드 = 사이트 · 같은 브랜드도 시각 순 그대로
 assert b7.endswith(f"\n\n🛍 오늘 밤 딜 한눈에 보기 👉 {H.SITE}?ref=th") and [l[:5] for l in rb7[:-1]] == sorted(l[:5] for l in rb7[:-1]) and rb7[-1] == f"🧺 그리고 {21 - (len(rb7) - 1)}개 더 있어요, 시간 맞춰 올려드릴게요" and "쌈" not in b7 and b7.count("http") == 1 and "댓글" not in b7  # 본문 링크 1개 · 댓글 말 X
 def http7d(url, body=None, headers=None, method=None):
@@ -16792,3 +16792,21 @@ assert "th_watch, th_auto_reply, metrics" in inspect.getsource(H.main)
 for k237, v237 in (("THREADS_TOKEN", tk237), ("ANTHROPIC_API_KEY", ak237)):
     H.E.pop(k237, None) if v237 is None else H.E.update({k237: v237})
 print("9-237 OK")
+# 9-238 (12/11 22시 점검) 22시 미리보기가 토스 예약만(가격 있는 진우 앱 캡처 3개)이면 toss_guard b(게시 시점 줄 X)로 채널·Threads 다 보류 → 토스 상품 있으면 게시 시점 줄
+sv238 = (time.time, H.tg, H.th_bundle, H.EVENTS, S.EVENTS, H.PV_CARD, H.pv_names, H.busy, H.E.get("THREADS_TOKEN"), dict(H.RUN), H.TOSS_NO_CMP)
+cwd238 = os.getcwd(); os.chdir(tempfile.mkdtemp())
+TS238 = lambda at, n, u, p: {"at": f"2026-12-11 {at}", "deal": True, "button": f"🛒 {p} 구매하기", "url": f"https://toss.shopping/_m/{u}", "text": f"🛒 <b>[토스] {n} ({p})</b>\n\n💰 1개당 83원꼴"}
+json.dump([TS238("22:25", "코코넛 크래커 40개입 2개", "nvWTnKmk", "6,620원"), TS238("22:55", "햅푸드 구운계란 대란 30구 2개", "jrR4f5Cq", "13,800원"), TS238("23:25", "정성 곳간 갈비탕 800g 6개", "VgaHxjEs", "21,430원")], open("events.json", "w"), ensure_ascii=False)
+H.EVENTS, S.EVENTS, H.PV_CARD, H.pv_names, H.busy, H.E["THREADS_TOKEN"], H.TOSS_NO_CMP = "events.json", "events.json", False, lambda f: list(f), lambda *a, **k: False, "tk", True  # 셀프체크 머리 False -> 운영 값
+tg238, th238, s238 = [], [], {}
+H.tg = lambda m, **p: tg238.append(p) or {"message_id": 7}
+H.th_bundle = lambda seen, kind, text, link=None, **k: th238.append(text) or {"id": "PV1"}
+time.time = lambda: TK("2026-12-11 22:03")
+with contextlib.redirect_stdout(io.StringIO()): H.preview(s238)
+plain238 = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t))
+assert len(tg238) == 1 and "⚠️ 12/11 22:03 게시 시점 가격" in tg238[0]["text"] and H.toss_why(plain238(tg238[0]["text"])) == [], (tg238, H.toss_why(plain238(tg238[0]["text"])))
+assert len(th238) == 1 and th238[0].startswith(H.TOSS_NOTE) and "게시 시점 가격" in th238[0] and H.toss_why(th238[0]) == [] and H.th_len(th238[0]) <= 500, th238
+assert H.pv_when([{"url": "https://link.coupang.com/a/x"}], "\n") == ""  # 쿠팡만 = 그대로
+(time.time, H.tg, H.th_bundle, H.EVENTS, S.EVENTS, H.PV_CARD, H.pv_names, H.busy, tk238, ru238, H.TOSS_NO_CMP) = sv238; H.RUN.clear(); H.RUN.update(ru238); os.chdir(cwd238)
+H.E.pop("THREADS_TOKEN", None) if tk238 is None else H.E.update(THREADS_TOKEN=tk238)
+print("9-238 OK")
