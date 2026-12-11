@@ -8489,7 +8489,7 @@ def th_deal(seen, tok, me, text, link, src=None, cat=None, image=None, tids=None
     try:
         if image and not reply:  # LL(10/26 진우 '글이 이상하게 올라간다' — K-1 글 1/2·댓글 2/2에 문구·사진 2번): 사진 글 = 글 1개(댓글 X) — 대가성 첫 줄·내용 그대로 + '👉 구매 링크 주소'(본문 — 눌러서 열림) + 토스 = 끝 '사진: 토스쇼핑' + 사진(쿠팡 실사·토스 썸네일 주소 그대로)
             pbody = th_ab(body, link)[0].replace(TH_AB_MARK, f"👉 구매 링크 {link}") + (f"\n\n{PHOTO_CREDIT}" if tids or toss_src(image) else "")
-            ph = th_len(pbody) <= 500 and th_img(tok, me, pbody, image, topic)  # 사진 실패·500자 = 지금처럼 글 + 링크 카드(사진 없이)
+            ph = th_len(pbody) <= 500 and th_img(tok, me, pbody, image, topic, None if tids else seen)  # 12/12 카드 = posts 글(쿠팡·진우 토스 예약)만 — 토스 API 상품(tids) X  # 사진 실패·500자 = 지금처럼 글 + 링크 카드(사진 없이)
         pid, rid = (ph or th_text(tok, me, body, None if reply else link, topic) or {}).get("id"), None
     finally:
         RUN.pop("thc", None)
@@ -8521,6 +8521,22 @@ def th_pic_file(u):
     return f"{TH_PIC_DIR}/{hashlib.md5(u.encode()).hexdigest()[:12]}.jpg" if u.startswith("https://") and (host == "coupang.com" or host.endswith((".coupang.com", ".coupangcdn.com"))) else ""
 
 
+def th_photo(u):
+    """사진 주소 -> 흰 여백 잘린 RGB 그림(투명 = 흰 바탕) — th_pic_make·th_card_make 같이."""
+    from io import BytesIO
+    from PIL import Image, ImageChops
+    im = Image.open(BytesIO(th_get(u)))
+    im.load()
+    if im.mode in ("RGBA", "LA", "P") or "transparency" in im.info:  # 투명 = 흰 바탕
+        rgba = im.convert("RGBA")
+        bg = Image.new("RGB", rgba.size, "white")
+        bg.paste(rgba, mask=rgba.split()[3])
+        im = bg
+    im = im.convert("RGB")
+    box = ImageChops.difference(im, Image.new("RGB", im.size, "white")).convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()  # 거의 흰 여백 = 잘라냄
+    return im.crop(box) if box else im
+
+
 def th_pic_make(u):
     """쿠팡 사진 -> 1200×630 바탕 TH_PIC_BG · 흰 여백 잘라냄(trim) · 높이 86%(넓은 사진은 폭 92%까지) 가운데 · 글자·로고 X -> 파일 / 못 만듦 = None(원래 사진 그대로)."""
     f = th_pic_file(u)
@@ -8529,18 +8545,8 @@ def th_pic_make(u):
     if os.path.exists(f):
         return f
     try:
-        from io import BytesIO
-        from PIL import Image, ImageChops
-        im = Image.open(BytesIO(th_get(u)))
-        im.load()
-        if im.mode in ("RGBA", "LA", "P") or "transparency" in im.info:  # 투명 = 흰 바탕
-            rgba = im.convert("RGBA")
-            bg = Image.new("RGB", rgba.size, "white")
-            bg.paste(rgba, mask=rgba.split()[3])
-            im = bg
-        im = im.convert("RGB")
-        box = ImageChops.difference(im, Image.new("RGB", im.size, "white")).convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()  # 거의 흰 여백 = 잘라냄
-        im = im.crop(box) if box else im
+        from PIL import Image
+        im = th_photo(u)
         k = min(630 * 0.86 / im.height, 1200 * 0.92 / im.width)
         im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
         out = Image.new("RGB", (1200, 630), TH_PIC_BG)
@@ -8553,8 +8559,62 @@ def th_pic_make(u):
         return None
 
 
-def th_pic(u):
-    """Threads 사진 1장 글에 쓸 주소: 미리 만든 가로 그림(th_pics)이 사이트에 떠 있으면(HEAD 200) 그 주소, 아니면 원래 사진 그대로(글이 안 나가는 일 X)."""
+TH_CARD, TH_CARD_KEEP = False, 2 * 86400  # 진우 OK 전 = False(카드 안 만듦 · 지금 그림 그대로) · OK 뒤 True · 12/12 진우 '쓰레드 사진도 인스타처럼 디자인': 상품 1개 사진 글 = 카드(cards.th_card · A·B·P 돌림) · 카드 기록(seen thpic c) 2일
+th_nums = lambda s: set(re.findall(r"\d[\d,]*", s or ""))  # 카드 숫자 ⊆ 글 숫자 비교(같은 값에서 만들었는지)
+
+
+def th_card_it(p):
+    """posts 글 -> th_card 재료(사진 빼고) — 글에 있는 값 그대로: 짧은 이름 · 가격 · 💰 단위값 · 할인율(70% 이하) · 확인 시각(쿠팡 'M/D H시 가격' · 토스 'M/D HH:MM 게시 시점 가격').
+    쿠팡·토스 아님 · 가격·시각 없음 = None(카드 X)."""
+    t, plain = title_of(p["text"]), p["text"]
+    mall = mall_of(p.get("url"), t)
+    price = parse(t)[2].partition("/")[0].strip()
+    when = (re.search(r"(\d{1,2}/\d{1,2} \d{1,2}:\d{2}) 게시 시점 가격", plain) if mall == "toss" else
+            re.search(r"\((\d{1,2}/\d{1,2} \d{1,2}시) 가격\)|(\d{1,2}/\d{1,2} \d{1,2}시) 확인", plain))
+    if mall not in ("coupang", "toss") or not re.fullmatch(r"[\d,]+원", price) or not when:
+        return None
+    unit = re.search(r"\n💰 ([^\n·]{2,24})", plain)  # 첫 값만('1정당 197원꼴 · 100g당 … · 22% 할인 표시' -> '1정당 197원꼴')
+    dr = mall_dr(plain)
+    dr = f"{dr[0]} {dr[1]}% 할인".strip() if dr[1] and int(dr[1]) <= 70 else ""
+    return {"short": short_name(t), "price": price, "mall": "토스쇼핑" if mall == "toss" else "쿠팡", "chips": [unit[1].strip() if unit else "", dr],
+            "when": f"{next(g for g in when.groups() if g)} {'게시 시점 가격' if mall == 'toss' else '가격'}", "credit": PHOTO_CREDIT if mall == "toss" else ""}
+
+
+def th_card_make(p, u, st):
+    """posts 글 1개 + 사진 주소 -> docs/cards/th/c_….jpg(디자인 = st k 돌림 A·B·P) -> {f, nums, t} / 못 만듦 = None(그 글은 지금 그림·원래 사진)."""
+    import cards
+    it = th_card_it(p)
+    if not it:
+        return None
+    nums = th_nums(" ".join([it["short"], it["price"], *it["chips"], it["when"]]))
+    f = f"{TH_PIC_DIR}/c_{hashlib.md5((u + '|' + '|'.join(sorted(nums))).encode()).hexdigest()[:12]}.jpg"  # c_ = 가로 그림(16진 12자) 이름과 안 겹치게
+    try:
+        if not os.path.exists(f):
+            src = os.path.join(tempfile.gettempdir(), "thc_" + os.path.basename(f))
+            th_photo(u).save(src, "JPEG", quality=95)
+            k = st["k"] = st.get("k", 0) + 1
+            os.makedirs(TH_PIC_DIR, exist_ok=True)
+            cards.th_card("ABP"[k % 3], {**it, "photo": src}, f)
+        return {"f": os.path.basename(f), "nums": sorted(nums), "t": time.time()}
+    except Exception as e:
+        print("th card 못 만듦", type(e).__name__, clip(str(e), 60))
+        return None
+
+
+def th_pic(u, text=None, seen=None):
+    """Threads 사진 1장 글에 쓸 주소: 카드(th_card_make — seen·글을 줄 때만 · 카드 숫자가 다 글에 있을 때만)가 사이트에 떠 있으면 그 주소 ->
+    미리 만든 가로 그림(th_pics)이 떠 있으면 그 주소 -> 아니면 원래 사진 그대로(글이 안 나가는 일 X)."""
+    c = (seen or {}).get("thpic", {}).get("c", {}).get(u)
+    if c and text is not None:
+        if os.path.exists(f"{TH_PIC_DIR}/{c['f']}") and set(c["nums"]) <= th_nums(text):
+            try:
+                http(SITE + TH_PIC_DIR[len("docs/"):] + "/" + c["f"], method="HEAD")
+                print("th card", c["f"])
+                return SITE + TH_PIC_DIR[len("docs/"):] + "/" + c["f"]
+            except Exception:
+                print("th card 사이트에 안 뜸 -> 그림")
+        else:
+            print("th card 숫자 다름·파일 X -> 그림")
     f = th_pic_file(u)
     if not (f and os.path.exists(f)):
         return u
@@ -8580,21 +8640,30 @@ def th_pics(seen):
             m.pop(f)
             if os.path.exists(f"{TH_PIC_DIR}/{f}"):
                 os.remove(f"{TH_PIC_DIR}/{f}")
-    since, n = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - 86400)), 0
+    cm = st["c"] = {u: c for u, c in st.get("c", {}).items() if c["f"] in m and now - c["t"] < TH_CARD_KEEP}
+    since, n, nc = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - 86400)), 0, 0
     for p in posts[-400:][::-1]:  # 최근 글(posts = 대체로 시간순 — 진열 글이 섞여도 400개 안)
         if n >= TH_PIC_RUN:
             break
-        f = p["t"] >= since and not p.get("th") and th_pic_file(img_of(p))
-        if f and not os.path.exists(f) and th_pic_make(img_of(p)):
-            m[os.path.basename(f)], n = now, n + 1
+        if p["t"] < since or p.get("th"):
+            continue
+        u, made = img_of(p) or tev_img(p), 0
+        if TH_CARD and u and (u not in cm or not os.path.exists(f"{TH_PIC_DIR}/{cm[u]['f']}")) and (c := th_card_make(p, u, st)):  # 12/12 카드(쿠팡 사진·토스 예약 사진)
+            if c["f"] not in m:
+                m[c["f"]], made, nc = now, 1, nc + 1
+            cm[u] = c
+        f = th_pic_file(img_of(p))
+        if f and not os.path.exists(f) and th_pic_make(img_of(p)):  # 카드 숫자가 글과 다를 때·카드 못 만들 때 = 지금 그림
+            m[os.path.basename(f)], made = now, 1
+        n += made
     if n:
-        print("th pic", f"가로 그림 {n}장 · 보관 {len(m)}장")
+        print("th pic", f"가로 그림·카드 {n}건(카드 {nc}) · 보관 {len(m)}장")
 
 
-def th_img(tok, me, text, image, tag="핫딜"):
+def th_img(tok, me, text, image, tag="핫딜", seen=None):
     """Threads 사진 글 1개(IMAGE — 쿠팡 사진은 미리 만든 가로 1200×630 그림(th_pic — 없거나 안 뜨면 원래 사진) · 링크는 본문) -> 결과 / 실패 = None(부르는 쪽이 글만으로)."""
     try:
-        image = th_pic(image)
+        image = th_pic(image, text, seen)
         q = urllib.parse.urlencode({"media_type": "IMAGE", "image_url": image, "text": text, "topic_tag": tag, "access_token": tok})
         cid = json.loads(http(f"{THREADS}/{me}/threads?{q}", method="POST"))["id"]
         time.sleep(30)  # 미디어 처리 대기(공식 권장)

@@ -896,7 +896,8 @@ IG_PAIRS = {  # 인스타 새 카드에 쓰는 글자색·바탕색 전부(셀�
     "P 표지 날짜·부제·안내(라벤더 끝)": (SUBA, LAV), "P 표지 날짜·부제·안내(핑크 끝)": (SUBA, BLUSH), "P 칩 이름": (INKA, "white"), "P 칩 가격": (BERRY, "white"),
     "A 종류 칸 핑크": (INKA, ATILES[0]), "A 종류 칸 피치": (INKA, ATILES[1]), "A 종류 칸 민트": (INKA, ATILES[2]), "A 종류 칸 라벤더": (INKA, ATILES[3]),
     "B 제목·가격(먹색)": (INKB, PAPER), "B 형광펜 위": (INKB, MARK), "B 타일·폴라로이드 글자": (INKB, "white"), "B 날짜·안내·몰 줄(갈색)": (BROWN, PAPER), "B 더보기 알약": ("white", INKB),
-    "B 종류 칸 라벤더": (INKB, TILES[0]), "B 종류 칸 피치": (INKB, TILES[1]), "B 종류 칸 핑크": (INKB, TILES[2]), "B 가격 스티커": (INKB, STICKER), "B 말풍선": (INKB, "white")}
+    "B 종류 칸 라벤더": (INKB, TILES[0]), "B 종류 칸 피치": (INKB, TILES[1]), "B 종류 칸 핑크": (INKB, TILES[2]), "B 가격 스티커": (INKB, STICKER), "B 말풍선": (INKB, "white"),
+    "T A 몰 알약(Threads 카드)": (NAVY, PINK2)}
 
 
 def _sized(text, weight, sizes, width):
@@ -1237,7 +1238,67 @@ def ig_photo_card(it, n, out):
     return _save(im, out)
 
 
-TCREAM, TORANGE, TINK, TSUB, TDARK, TTILE = (255, 248, 238), (255, 90, 54), (34, 30, 28), (102, 92, 84), (33, 29, 38), (246, 242, 236)  # 10/26 H 테마 넘기기(진우 확정 시안: 크림 표지·주황 #ff5a36·흰 상품 장·진한 마지막 장)
+def th_card(design, it, out):
+    """Threads 상품 1개 글 카드(1080x1350 JPEG · 12/12 진우 '쓰레드 사진도 인스타처럼' — 인스타 카드는 그대로): 인스타 표지 A 남색 · B 핑크 스티커 · P 파스텔 색 +
+    ig_photo_card 틀(위 알약·핫딜픽·동물 · 흰 칸 사진 크게(비율 그대로) · 짧은 이름 · 큰 가격 · 칩 · 아래 확인 시각). 몰 = 글자 알약('쿠팡'·'토스쇼핑' — 로고·로켓 그림 X).
+    it = {"photo"(경로·흰 여백 잘린 것), "short", "price", "mall", "chips"[단위값·'N% 할인' · 📉 = '같은 구성 · M/D 기록 대비'], "when"('12/11 1시 가격'), "credit"('사진: 토스쇼핑'), 📉 = "was"·"pct"} -> out"""
+    from PIL import ImageChops
+    pal = {"A": dict(bg=NAVY, pill=PINK2, pink=NAVY, hd=PINK, ink="white", sub=MIST, chip=NAVY2, chink=PINK2, edge=None),
+           "B": dict(bg=PAPER, pill=INKB, pink="white", hd=BROWN, ink=INKB, sub=BROWN, chip="white", chink=INKB, edge=EDGE),
+           "P": dict(bg=LAV, pill=PLUM, pink="white", hd=BERRY, ink=INKA, sub=SUBA, chip="white", chink=BERRY, edge=None)}[design]
+    if design == "P":  # P 표지처럼 라벤더 -> 핑크 대각선
+        g = Image.linear_gradient("L")
+        im = Image.composite(Image.new("RGBA", (W, H), BLUSH + (255,)), Image.new("RGBA", (W, H), LAV + (255,)), ImageChops.add(g.rotate(90).resize((W, H)), g.resize((W, H)), scale=2))
+    else:
+        im = Image.new("RGBA", (W, H), _hex(pal["bg"]) + (255,))
+    d, P = ImageDraw.Draw(im), 56
+    fb = pf("ExtraBold", 48); s = f"▼{it['pct']}%" if it.get("was") else it["mall"]; w = int(fb.getlength(s)) + 64
+    d.rounded_rectangle((P, 48, P + w, 136), radius=44, fill=pal["pill"])
+    d.text((P + 32, 60), s, font=fb, fill=pal["pink"])
+    f = pf("ExtraBold", 40); d.text((P + w + 20, 70), "핫딜픽", font=f, fill=pal["hd"])
+    _buddy(im, sum(map(ord, it["short"])), W - P - 84, 46)  # 말풍선 X(재촉처럼 읽히는 말 없이 동물만)
+    x0, y0, x1, y1 = P, 164, W - P, 940
+    if design == "B":  # 스티커처럼 그림자 + 테두리 + ✦
+        d.rounded_rectangle((x0 + 6, y0 + 12, x1 + 6, y1 + 12), radius=28, fill=SHADOW)
+        _sparkle(d, x1 - 10, y0 - 6, 26, STICKER)
+    d.rounded_rectangle((x0, y0, x1, y1), radius=28, fill="white", outline=pal["edge"], width=3 if pal["edge"] else 0)
+    _contain(im, it["photo"], (x0, y0, x1, y1), "white")
+    if pal["edge"]:
+        d.rounded_rectangle((x0, y0, x1, y1), radius=28, outline=pal["edge"], width=3)
+    X, y = 76, 962
+    fn = pf("Bold", 46)
+    d.text((X, y), _fit(fn, it["short"], W - 2 * X), font=fn, fill=pal["ink"])
+    price, x = it["price"], X
+    if it.get("was"):  # 기록가(취소선) → 지금가 — ig_photo_card와 같은 그림
+        fw, was = pf("SemiBold", 52), f"{it['was']:,}원"
+        x = X + int(fw.getlength(was + " → ")) + 8
+    fp = pf("ExtraBold", _sized(price, "ExtraBold", (100, 92, 84, 76, 68, 60), W - X - x))
+    py = y + 60
+    if design == "B":
+        _marker(d, (x, py), price, fp, INKB, MARK)
+    else:
+        d.text((x, py), price, font=fp, fill=pal["ink"])
+    if it.get("was"):
+        base = py + fp.getmetrics()[0]
+        b = d.textbbox((X, base), was, font=fw, anchor="ls")
+        d.text((X, base), was + " →", font=fw, fill=pal["sub"], anchor="ls")
+        d.line([(b[0] - 4, (b[1] + b[3]) // 2), (b[2] + 4, (b[1] + b[3]) // 2)], fill=pal["sub"], width=5)
+    pb = d.textbbox((x, py), price or "0", font=fp)
+    fc, cx, cy = pf("Bold", 40), pb[2] + 24, (pb[1] + pb[3]) // 2 - 32
+    for c in [c for c in it.get("chips") or [] if c][:2]:
+        c = _fit(fc, c, W - 2 * X - 48)
+        cw = int(fc.getlength(c)) + 48
+        if cx + cw > W - X:  # 가격 옆에 안 들어가면 아랫줄
+            cx, cy = X, max(cy + 80, pb[3] + 22)
+        d.rounded_rectangle((cx, cy, cx + cw, cy + 64), radius=32, fill=pal["chip"], outline=pal["edge"], width=2 if pal["edge"] else 0)
+        d.text((cx + 24, cy + 10), c, font=fc, fill=pal["chink"])
+        cx += cw + 16
+    fs = pf("SemiBold", 40)
+    d.text((X, H - 76), _fit(fs, " · ".join(x for x in (it["mall"] if it.get("was") else "", it["when"], it.get("credit")) if x), W - 2 * X), font=fs, fill=pal["sub"])  # 📉 = 알약이 ▼% -> 몰은 아래 줄
+    return _save(im, out)
+
+
+TCREAM, TORANGE, TINK, TSUB, TDARK, TTILE =(255, 248, 238), (255, 90, 54), (34, 30, 28), (102, 92, 84), (33, 29, 38), (246, 242, 236)  # 10/26 H 테마 넘기기(진우 확정 시안: 크림 표지·주황 #ff5a36·흰 상품 장·진한 마지막 장)
 
 
 def _contain(im, src, box, bg):
