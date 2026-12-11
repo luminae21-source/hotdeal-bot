@@ -7641,7 +7641,7 @@ at68 = lambda d: setattr(time, "time", lambda: calendar.timegm(time.strptime(d, 
 t68, c68, hd68 = [], [], {"ok": False}
 H.tg = lambda m, **k: c68.append((m, k)) or {"message_id": 501}
 H.http = lambda url, body=None, headers=None, method=None: (url.endswith("/me?fields=id&access_token=tk") and '{"id": "me1"}') or (method == "HEAD" and (hd68["ok"] or (_ for _ in ()).throw(OSError("404"))) and "") or ""
-H.th_img = lambda tok, me, text, image, tag="핫딜": t68.append(("img", text, image, tag)) or {"id": "I1"}
+H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: t68.append(("img", text, image, tag)) or {"id": "I1"}
 H.th_carousel = lambda tok, me, text, images, tag="핫딜": t68.append(("car", text, images, tag)) or {"id": "C1"}
 H.th_text = lambda tok, me, text, link, tag="핫딜": t68.append(("text", text, link, tag)) or {"id": "T1"}
 H.busy, H.bundled, H.E["THREADS_TOKEN"] = (lambda seen, cap=True: False), (lambda seen: None), "tk"
@@ -7973,13 +7973,13 @@ assert e66[777][0] == "editMessageCaption" and "⛔" in e66[777][1]["caption"] a
 H.TH_VOICE, t66, thr66, tro66, H.th_reply_ok = False, [], H.th_reply, H.th_reply_ok, (lambda seen: True)  # 사진 글 = 링크 첫 댓글(K-1) — 댓글 되는 토큰
 H.th_reply = lambda tok, to, text, link=None: t66.append(("reply", to, text, link)) or "R1"
 H.th_text = lambda tok, me, text, link, tag="핫딜": t66.append(("text", text, link)) or {"id": "T1"}
-H.th_img = lambda tok, me, text, image, tag="핫딜": t66.append(("img", text, image)) or {"id": "P1"}
+H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: t66.append(("img", text, image)) or {"id": "P1"}
 s66t = {}; assert H.th_deal(s66t, "tk", "me", "💙 토스 특가\n상품\n👉 https://toss.im/_m/x", "https://toss.im/_m/x", image=X66["thumbnailUrl"], tids=(77, 7)) == "P1" and t66 == [("img", "💙 토스 특가\n상품\n\n👉 구매 링크 https://toss.im/_m/x\n\n사진: 토스쇼핑", X66["thumbnailUrl"])], t66
 assert [r["ids"] + [r.get("th")] for r in s66t["tphoto"]["m"]] == [["77", "7", "P1"]]  # 사진 글 = 상품 id별 기록(셀러 요청 내림)
 open(H.TOSS_NOIMG, "w").write("# 셀러 요청\n7  # 그룹 id\n"); t66.clear()
 assert H.th_deal(s66t, "tk", "me", "상품 https://toss.im/_m/x", "https://toss.im/_m/x", image=X66["thumbnailUrl"], tids=[77, 7]) == "T1" and [x[0] for x in t66] == ["text"]  # 줄에 선 사이 toss_noimg.txt = 글만
 os.remove(H.TOSS_NOIMG)
-H.th_img = lambda tok, me, text, image, tag="핫딜": t66.append(("img", text, image)) and None; t66.clear()
+H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: t66.append(("img", text, image)) and None; t66.clear()
 assert H.th_deal(s66t, "tk", "me", "상품 https://toss.im/_m/x", "https://toss.im/_m/x", image=X66["thumbnailUrl"]) == "T1" and [x[0] for x in t66] == ["img", "text"] and t66[1][2] == "https://toss.im/_m/x"  # 사진 실패 = 글 + 링크 카드
 t66.clear(); H.th_deal(s66t, "tk", "me", "상품 https://toss.im/_m/x", "https://toss.im/_m/x"); assert [x[0] for x in t66] == ["text"]
 t66.clear(); H.th_deal(s66t, "tk", "me", "가" * 495 + "\n👉 https://toss.im/_m/x", "https://toss.im/_m/x", image=X66["thumbnailUrl"]); assert [x[0] for x in t66] == ["text"]  # 500자 넘음 = 사진 X(글 그대로)
@@ -8481,7 +8481,7 @@ H.ai_voice = lambda prompt: pv74.append(prompt) or vv74.pop(0)
 # LL(10/26 진우 '글이 이상하게 올라간다' — K-1 글 1/2 + 댓글 2/2 대신): 사진 글 = 글 1개(IMAGE) — 대가성 첫 줄·내용 그대로 + '👉 구매 링크 주소'(본문) + 토스 = 끝 '사진: 토스쇼핑' · 댓글 X · 사진 실패·500자 = 지금처럼 글 + 링크 카드
 t74 = []; H.TH_VOICE, H.th_reply_ok = False, (lambda seen: True)
 H.th_text = lambda tok, me, text, link, tag="핫딜": t74.append(("text", text, link)) or {"id": "T1"}
-H.th_img = lambda tok, me, text, image, tag="핫딜": t74.append(("img", text, image)) or {"id": "P1"}
+H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: t74.append(("img", text, image)) or {"id": "P1"}
 H.th_reply = lambda tok, to, text, link=None: t74.append(("reply", to, text, link)) or "R1"
 B74 = f"{H.DISCLOSURE}\n\n🚀 쿠팡 로켓 🔥\n핫팩 30개\n💰 8,860원\n\n⏰ 10/26 10시 가격 · 결제 전 확인\n\n이 구성 괜찮네요\n\n👉 https://link.coupang.com/a/k74"
 s74 = {}
@@ -8493,7 +8493,7 @@ t74.clear()
 with contextlib.redirect_stdout(io.StringIO()):
     H.th_deal({}, "tk", "me", B74, "https://toss.shopping/_m/k74", image="https://static.toss.im/k74.jpg", tids=(74, 7))
 assert [x[0] for x in t74] == ["img"] and t74[0][1].endswith("\n\n👉 구매 링크 https://toss.shopping/_m/k74\n\n사진: 토스쇼핑") and t74[0][1].count(H.DISCLOSURE) == 1 and "첫 댓글" not in t74[0][1]  # 토스 = 끝 '사진: 토스쇼핑' 
-H.th_img = lambda tok, me, text, image, tag="핫딜": t74.append(("img", text, image)) and None; t74.clear()
+H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: t74.append(("img", text, image)) and None; t74.clear()
 with contextlib.redirect_stdout(io.StringIO()):
     assert H.th_deal({}, "tk", "me", B74, "https://link.coupang.com/a/k74", image="https://thumbnail.coupangcdn.com/k74.jpg") == "T1"
 assert [x[0] for x in t74] == ["img", "text"] and t74[1][1] == B74  # 사진 실패 = 지금처럼(본문 링크)
@@ -8501,7 +8501,7 @@ s74t = {}
 with contextlib.redirect_stdout(io.StringIO()):
     H.th_deal(s74t, "tk", "me", B74, "https://toss.shopping/_m/k74", image="https://static.toss.im/k74.jpg", tids=(74, 7))
 assert "tphoto" not in s74t  # 토스 사진 실패 = 사진 글 기록 X(내림 요청 목록은 사진 나간 글만)
-H.th_reply_ok, t74[:] = (lambda seen: False), []; H.th_img = lambda tok, me, text, image, tag="핫딜": t74.append(("img", text, image)) or {"id": "P1"}
+H.th_reply_ok, t74[:] = (lambda seen: False), []; H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: t74.append(("img", text, image)) or {"id": "P1"}
 with contextlib.redirect_stdout(io.StringIO()):
     H.th_deal({}, "tk", "me", B74, "https://link.coupang.com/a/k74", image="https://thumbnail.coupangcdn.com/k74.jpg")
     H.th_reply_ok, H.TH_REPLY = (lambda seen: True), False; H.th_deal({}, "tk", "me", B74, "https://link.coupang.com/a/k74", image="https://thumbnail.coupangcdn.com/k74.jpg"); H.TH_REPLY = True
@@ -11074,7 +11074,7 @@ tg109, th109 = [], []
 H.tg = lambda m, **p: tg109.append((m, p)) or {"message_id": 55}
 H.http = lambda url, *a, **k: '{"id": "me1"}'
 H.th_topic = lambda seen, text=None, base=None, cat=None: "생활"
-H.th_img = lambda tok, me, text, image, tag="핫딜": th109.append(("img", text, image, tag)) or {"id": "T1"}
+H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: th109.append(("img", text, image, tag)) or {"id": "T1"}
 H.th_post = lambda tok, text, link=None, image=None, tag="핫딜": th109.append(("text", text)) or {"id": "T2"}
 H.th_reply = lambda tok, to, text, link=None, image=None: th109.append(("reply", to, text)) or "R1"
 s109 = {}; time.time = lambda: TK("2026-10-30 20:07")
@@ -11109,7 +11109,7 @@ tg110, th110 = [], []
 H.tg = lambda m, **k: tg110.append(k) or {"message_id": 110}
 H.http = lambda url, body=None, headers=None, method=None: ('{"id": "me1"}' if "/me?fields=id" in url else '{"permalink": "https://www.threads.com/@hotdealpick.kr/post/PW1"}' if "fields=permalink" in url else "")
 H.cur_img = lambda u: "docs/cards/cur/p110.jpg"
-H.th_img = lambda tok, me, text, image, tag="핫딜": th110.append(("img", text)) or {"id": "PW1" if "20:30" in text else "N1"}
+H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: th110.append(("img", text)) or {"id": "PW1" if "20:30" in text else "N1"}
 H.th_carousel = lambda tok, me, text, images, tag="핫딜": th110.append(("car", text)) or {"id": "C1"}
 H.th_text = lambda tok, me, text, link, tag="핫딜": th110.append(("text", text)) or {"id": "T1"}
 H.th_post = lambda tok, text, link=None, image=None, tag="핫딜": th110.append(("post", text)) or {"id": "B1"}
@@ -13781,7 +13781,7 @@ mk169, t169, hd169x = [], [], {"ok": True}
 H.ai_img_make = lambda seen, key, theme, where, now=None: mk169.append((key, theme)) or sv169[15](seen, key, theme, where, now)
 H.tg = lambda m, **k: {"message_id": 7}
 H.http = lambda url, body=None, headers=None, method=None: (url.endswith("/me?fields=id&access_token=tk") and '{"id": "me1"}') or (method == "HEAD" and (hd169x["ok"] or (_ for _ in ()).throw(OSError("404"))) and "") or ""
-H.th_img = lambda tok, me, text, image, tag="핫딜": t169.append(("img", text, [image])) or {"id": "I9"}
+H.th_img = lambda tok, me, text, image, tag="핫딜", seen=None: t169.append(("img", text, [image])) or {"id": "I9"}
 H.th_carousel = lambda tok, me, text, images, tag="핫딜": t169.append(("car", text, images)) or {"id": "C9"}
 H.th_text = lambda tok, me, text, link, tag="핫딜": t169.append(("text", text, [])) or {"id": "T9"}
 H.busy, H.bundled, H.E["THREADS_TOKEN"], H.IG_AUTO = (lambda seen, cap=True: False), (lambda seen: None), "tk", False
