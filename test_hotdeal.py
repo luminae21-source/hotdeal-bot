@@ -16810,3 +16810,15 @@ assert H.pv_when([{"url": "https://link.coupang.com/a/x"}], "\n") == ""  # 쿠�
 (time.time, H.tg, H.th_bundle, H.EVENTS, S.EVENTS, H.PV_CARD, H.pv_names, H.busy, tk238, ru238, H.TOSS_NO_CMP) = sv238; H.RUN.clear(); H.RUN.update(ru238); os.chdir(cwd238)
 H.E.pop("THREADS_TOKEN", None) if tk238 is None else H.E.update(THREADS_TOKEN=tk238)
 print("9-238 OK")
+
+# 9-239 (12/12 진우 '인스타 A1~A5 진행' → 데이터 다시 본 뒤 A1·A2): 릴스 표지 늘 실사진(IG_COVER_AB 끔) + 표지 맨 위 '{주제} N가지 비교' · 22시 테마 상품 = 가격 확인 48시간 안 먼저
+assert H.IG_COVER_AB is False and H.IG_COVER_TOP and H.IG_THEME_FRESH == 48 * 3600
+assert 'top=f"{clip(lb, 14)} {n}가지 비교" if IG_COVER_TOP else ""' in inspect.getsource(H.reel_am_video)
+assert 'top=f"{clip(lb, 14)} {len(its)}가지 비교" if IG_COVER_TOP else ""' in inspect.getsource(H.igf_make) and "igt_fresh(pool, day) if kd == \"theme\" and IG_THEME_FRESH else pool" in inspect.getsource(H.igf_make)
+P239 = lambda u, chk: (u, {"t": "2026-12-01 10:00", "url": u, "chk": chk, "text": "x"})
+pool239 = [P239("a", "12/1 10시"), P239("b", "12/11 9시"), P239("c", "12/5 10시"), P239("d", "12/12 8시"), P239("e", "12/9 10시")]
+time239, time.time = time.time, lambda: TK("2026-12-12 11:40")
+assert [u for u, _ in H.igt_fresh(pool239, "2026-12-12")] == ["b", "d", "e", "c", "a"], H.igt_fresh(pool239, "2026-12-12")  # 12/10 22:30 뒤 확인(b·d) = 진열 순서 · 넘은 것 = 최근 확인 순
+assert [u for u, _ in H.igt_fresh(pool239[:1], "2026-12-12")] == ["a"]  # 오래된 것만 있어도 그대로(빈 목록 X)
+time.time = time239
+print("9-239 OK")

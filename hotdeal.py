@@ -9979,7 +9979,7 @@ def reel_am_video(its, lb, card, kst, d, out, v2=None, music=None):
     if cov == "text":
         cards.theme_end(lb, k0 + 5, f"{d}/rc.jpg", top=f"{lb} 1개 값,\n{min(ws):,}원부터", mark=False)
     else:
-        cards.photo_cover(its[0]["photo"], f"1번 · {its[0]['price']}", ad="광고·제휴").save(f"{d}/rc.jpg", quality=88)
+        cards.photo_cover(its[0]["photo"], f"1번 · {its[0]['price']}", top=f"{clip(lb, 14)} {n}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴").save(f"{d}/rc.jpg", quality=88)
     pv = None
     if v2:
         try:
@@ -12701,7 +12701,8 @@ def drop_post(seen):
 IG_H = True  # 10/26 H·L·M(진우 '노출이 너무 적고 보고 싶을 수준 X' · '광고처럼 보여, 소통하고 싶어' · '꾸준하게 제품도 시간마다'): 피드 = IG_FEED 4칸 형식 돌림 · 시간대·하루 카드·📉 = 스토리 · False = 예전(칸 카드 피드)
 IG_FEED = {"11": (11, 0), "14": (14, 0), "17": (17, 0), "20": (20, 0)}
 IG_V2, IG_FEED_V2, IG_TOSS_AT_V2, REEL_DAY = True, {"19": (19, 0)}, ("15:30",), (12, 14)
-IG_COVER_AB, IG_REEL_BAN = True, r"최저가|역대\s*최저|효능|효과|치료|무조건|지금\s*바로|서두르"  # 11/16 ③ 첫 화면 A/B(홀수 날 글자 · 짝수 날 실사진) · ⑥ 품질 문 = 릴스 캡션 금지어(지금 기준 — 더 엄격하게 X)  # 11/15~16 진우 인스타 개편: 하루 4개 = 릴스 2(REEL_DAY 12~13시 클립 · 22시 테마) + 피드 2(토스 1 · 19시 쿠팡 테마 1) · False = 예전 일정
+IG_COVER_AB, IG_REEL_BAN = False, r"최저가|역대\s*최저|효능|효과|치료|무조건|지금\s*바로|서두르"  # 11/16 ③ 첫 화면 A/B(홀수 날 글자 · 짝수 날 실사진) · ⑥ 품질 문 = 릴스 캡션 금지어(지금 기준 — 더 엄격하게 X)  # 11/15~16 진우 인스타 개편: 하루 4개 = 릴스 2(REEL_DAY 12~13시 클립 · 22시 테마) + 피드 2(토스 1 · 19시 쿠팡 테마 1) · False = 예전 일정
+IG_COVER_TOP, IG_THEME_FRESH = True, 48 * 3600  # 12/12 진우 '인스타 A1~A5 진행'(데이터 다시 본 뒤 A1·A2만): IG_COVER_AB 끔 = 표지 늘 실사진(11/28~12/11 08·22시 릴스 조회 가운데 값 실사진 27·14 vs 글자 4·3) + 표지 맨 위 작은 줄 = 주제·상품 수('{lb} N가지 비교' — 첫 1초에 무슨 영상인지) · 22시 테마(19시 피드 같은 상품) = 22:30 기준 가격 확인 48시간 안 상품 먼저(모자라면 최근 확인 순 — 상품 3개 밑으로 릴스 쉬지 않게) · False/None = 예전처럼
 IG_LINKIN, IG_TOUCH, IG_JIT2, IG_ME = True, True, True, True  # 11/16 개편 ④ 링크 유입(끝 장·캡션 2줄·/link 맨 위·GoatCounter) · ⑧ 사람 손길(장 길이·전환·끝 장 말풍선·태그·캡션 틀·진우 한마디) · ⑧ 게시 ±10~25분 · ⑧ '#릴스' 사진
 IG_JIT2_S, REEL_LEN, REEL_SEC, REEL_END_SEC, REEL_FX = (600, 1500), (9, 12, 15, 18, 20, 8), (1.2, 2.0), 1.5, ("fade", "slide", "zoom")  # 릴스 길이 8~20초 돌림(장 수 안에서 맞춤)
 REEL_PIN, REEL_TAGS, JW_DAYS = "docs/cards/reel.json", ("#핫딜픽", "#쇼핑정보", "#살림템", "#가성비템", "#장보기", "#쟁여템", "#생활꿀템", "#오늘의특가"), 14
@@ -12860,6 +12861,12 @@ def ig_ask_tally(seen, tok):
     return k, a["names"][k - 1] if k <= len(a["names"]) else "", sum(c.values())
 
 
+def igt_fresh(pool, day):
+    """12/12 A2(22시 테마 릴스·19시 피드 상품): 22:30 기준 가격 확인 IG_THEME_FRESH(48시간) 안 = 진열 순서 그대로 앞 · 넘은 것 = 뒤에 최근 확인 순(모자라도 릴스는 그대로 나감)."""
+    lim = kst_ts(f"{day} 22:30") - IG_THEME_FRESH
+    return sorted(pool, key=lambda ip: (0, 0) if chk_ts(ip[1]) >= lim else (1, -chk_ts(ip[1])))
+
+
 def igf_make(seen, kind, stem, kst):
     """피드 칸 카드 만들기(그 시각 IGF_PREP 전부터 — 이 실행 커밋 -> 사이트). 형식(L·M):
     theme = 표지(사진 3장·공감 제목) + 상품 장 3~5 + 저장 장 · one = 수미상관(첫 장·캡션 첫 줄 문장 -> 끝 장·캡션 끝에서 받기) 3장 · vs = 사진 2장 나란히 + 'A vs B' ·
@@ -12887,7 +12894,8 @@ def igf_make(seen, kind, stem, kst):
         elif kd == "one":
             its = take(igt_pool(seen, posts, None, day, one=True), 1)
         else:
-            its = take(igt_pool(seen, posts, cats, day), {"theme": IGT_N, "vs": 2, "ask": 4, "check": 3, "guess": 1}[kd])
+            pool = igt_pool(seen, posts, cats, day)
+            its = take(igt_fresh(pool, day) if kd == "theme" and IG_THEME_FRESH else pool, {"theme": IGT_N, "vs": 2, "ask": 4, "check": 3, "guess": 1}[kd])
         need = {"theme": IGT_MIN, "top": IGT_MIN, "vs": 2, "ask": 4, "check": 2, "fun": 0}.get(kd, 1)
         if kd == "check":  # 확인할 점이 다른 상품만(같은 줄 X) -> 'N가지' = 보이는 줄 수
             its = [x for k, x in enumerate(its) if x["check"] and x["check"] not in [y["check"] for y in its[:k]]][:4]
@@ -12910,7 +12918,7 @@ def igf_make(seen, kind, stem, kst):
                 cards.theme_end(lb, k0 + 5, f"{d}/rc.jpg", top=f"{lb} 1개 값,\n{lo:,}원부터", mark=False)
             else:
                 cov = "photo"
-                cards.photo_cover(its[0]["photo"], f"1번 · {(its[0]['unit'] or '').lstrip('💰 ').split(' (')[0] or its[0]['price']}", ad="광고·제휴").save(f"{d}/rc.jpg", quality=88)
+                cards.photo_cover(its[0]["photo"], f"1번 · {(its[0]['unit'] or '').lstrip('💰 ').split(' (')[0] or its[0]['price']}", top=f"{clip(lb, 14)} {len(its)}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴").save(f"{d}/rc.jpg", quality=88)
             extra = {"rc": f"{d}/rc.jpg", "cov": cov, "rl": {"n": len(its), "lo": lo, "hi": max([won(x["price"]) or 0 for x in its]), "when": its[0]["when"].replace(" 확인", ""), "same": len({x["when"] for x in its}) == 1, "lb": lb, "seo": cp["seo"], "say": cp["say"], "q": cp["q"],
                                                              "rows": rows, "notes": notes, "tags": cp["tags"]},
                      "v2": [{"n": n, **{k: x[k] for k in ("photo", "name", "price", "fact", "when")}} for n, x in enumerate(its, 1)]}  # 11/16 ④⑧ 릴스 캡션 재료 · 11/18 v2 장 재료(가격 = 넘기기 장과 같은 값)  # FF: 릴스 첫 장 = 1위 실사진 꽉 + 숫자 훅 띠(피드 넘기기엔 X)
