@@ -11573,7 +11573,7 @@ json.dump([], open("posts.json", "w"))
 with contextlib.redirect_stdout(io.StringIO()):
     tp0(s119)
 assert not os.path.exists(f119) and s119["thpic"]["m"] == {}  # 14일 지난 그림 지움
-assert "image = th_pic(image)" in inspect.getsource(H.th_img) and "th_pic" not in inspect.getsource(H.th_carousel) and "price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):" in inspect.getsource(H.main)  # 캐러셀 그대로
+assert "image = th_pic(image, text, seen)" in inspect.getsource(H.th_img) and "th_pic" not in inspect.getsource(H.th_carousel) and "price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):" in inspect.getsource(H.main)  # 캐러셀 그대로
 (time.time, H.http, H.th_get, H.POSTS) = sv119; os.chdir(cwd119)
 # 9-120) 이름 막기(10/30 진우 규칙 — 분유 광고 X(조제분유·성장기용 조제유) · 기저귀는 아기용만): NAME_BLOCK 한 곳 — 쿠팡·토스 API 목록·커뮤니티 딜·쿠팡 진열 후보·재게시·5개가 같이 봄
 #   · 진열 자동(이관 A)만 SHELF_BLOCK(+성인용품·성인 기저귀 — 11/8) · 막으면 로그 1줄(실행마다 같은 이름 1번) · 이미 events에 있는 건 그대로
