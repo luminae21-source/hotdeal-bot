@@ -49,6 +49,13 @@
 "n": 4,
 "slot": "",
 "k": "new"
+},
+{
+"name": "가전",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
 }
 ]
 }
