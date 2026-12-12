@@ -9981,7 +9981,7 @@ def reel_am_video(its, lb, card, kst, d, out, v2=None, music=None):
     if cov == "text":
         cards.theme_end(lb, k0 + 5, f"{d}/rc.jpg", top=f"{lb} 1개 값,\n{min(ws):,}원부터", mark=False)
     else:
-        cards.photo_cover(its[0]["photo"], f"1번 · {its[0]['price']}", top=f"{clip(lb, 14)} {n}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴").save(f"{d}/rc.jpg", quality=88)
+        cards.photo_cover(its[0]["photo"], f"1번 · {its[0]['price']}", top=f"{clip(lb, 14)} {n}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴", top_big=True).save(f"{d}/rc.jpg", quality=88)
     pv = None
     if v2:
         try:
@@ -12927,7 +12927,7 @@ def igf_make(seen, kind, stem, kst):
                 cards.theme_end(lb, k0 + 5, f"{d}/rc.jpg", top=f"{lb} 1개 값,\n{lo:,}원부터", mark=False)
             else:
                 cov = "photo"
-                cards.photo_cover(its[0]["photo"], f"1번 · {(its[0]['unit'] or '').lstrip('💰 ').split(' (')[0] or its[0]['price']}", top=f"{clip(lb, 14)} {len(its)}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴").save(f"{d}/rc.jpg", quality=88)
+                cards.photo_cover(its[0]["photo"], f"1번 · {(its[0]['unit'] or '').lstrip('💰 ').split(' (')[0] or its[0]['price']}", top=f"{clip(lb, 14)} {len(its)}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴", top_big=True).save(f"{d}/rc.jpg", quality=88)
             extra = {"rc": f"{d}/rc.jpg", "cov": cov, "rl": {"n": len(its), "lo": lo, "hi": max([won(x["price"]) or 0 for x in its]), "when": its[0]["when"].replace(" 확인", ""), "same": len({x["when"] for x in its}) == 1, "lb": lb, "seo": cp["seo"], "say": cp["say"], "q": cp["q"],
                                                              "rows": rows, "notes": notes, "tags": cp["tags"]},
                      "v2": [{"n": n, **{k: x[k] for k in ("photo", "name", "price", "fact", "when")}} for n, x in enumerate(its, 1)]}  # 11/16 ④⑧ 릴스 캡션 재료 · 11/18 v2 장 재료(가격 = 넘기기 장과 같은 값)  # FF: 릴스 첫 장 = 1위 실사진 꽉 + 숫자 훅 띠(피드 넘기기엔 X)

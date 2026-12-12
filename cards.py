@@ -210,7 +210,7 @@ def _ph(src):
     return ph.convert("RGB")
 
 
-def photo_cover(src, hook, w=RW, h=RH, top="", ad=""):
+def photo_cover(src, hook, w=RW, h=RH, top="", ad="", top_big=False):
     """FF(10/26 진우 '릴스는 늘 실제 사진으로, 가짜 사진으로 하면 사람들이 안 봐'): 첫 화면 = 1위 상품 실사진을 화면 꽉 —
     뒤 = 그 사진을 채워 흐리게, 가운데 = 폭 꽉·비율 그대로(판매 페이지 사진 자르기 X) + 사진 아래쪽 숫자 훅 띠(어두운 띠·흰 글자) + 맨 위 작은 줄(top) + 사진 위 '광고·제휴' 라벨(ad).
     띠 아래 끝 = h - 630 위(릴스 자막·인스타 아래 UI 칸 밖 — 켄번스 줌 몫까지). -> RGB Image(w x h)"""
@@ -231,7 +231,9 @@ def photo_cover(src, hook, w=RW, h=RH, top="", ad=""):
     ImageDraw.Draw(band).rounded_rectangle((0, 0, band.width - 1, band.height - 1), radius=36, fill=INK2 + (236,))
     band.alpha_composite(hk, (32, 28))
     im.alpha_composite(band, (X0 - 20, min(y0 + fg.height - band.height // 2, h - 630 - band.height)))  # 630 = 600 + 릴스 켄번스 줌(1.06배)에 밀리는 몫
-    for s, (x, y), f in ((top, (X0 - 20, 300), pf("SemiBold", 38)), (ad, (w - X0 + 20, y0 + 28), pf("SemiBold", 34))):  # 맨 위 줄 = 릴스 '광고·제휴'와 같은 줄(왼쪽) — 줌해도 진행 막대(150px) 밑
+    room = w - 2 * X0 - 8 - ((pf("SemiBold", 34).getlength(ad) + 62) if ad else 0)  # top_big(12/12 인스타 릴스 주제 줄 크게): 오른쪽 '광고·제휴' 칸과 안 겹치는 가장 큰 글씨 · 안 맞으면 38 그대로
+    tf = next((z for z in (56, 48) if top_big and pf("SemiBold", z).getlength(top) <= room), 38)
+    for s, (x, y), f in ((top, (X0 - 20, 300), pf("SemiBold", tf)), (ad, (w - X0 + 20, y0 + 28), pf("SemiBold", 34))):  # 맨 위 줄 = 릴스 '광고·제휴'와 같은 줄(왼쪽) — 줌해도 진행 막대(150px) 밑
         if s:  # 사진·흐린 바탕 위에서도 읽히게 = 흰 둥근 칸 + 먹색 글자
             bw = f.getlength(s) + 48
             x = x - bw if x > w / 2 else x

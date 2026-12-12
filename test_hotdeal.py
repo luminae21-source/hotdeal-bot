@@ -16829,3 +16829,14 @@ assert [u for u, _ in H.igt_fresh(pool239, "2026-12-12")] == ["b", "d", "e", "c"
 assert [u for u, _ in H.igt_fresh(pool239[:1], "2026-12-12")] == ["a"]  # 오래된 것만 있어도 그대로(빈 목록 X)
 time.time = time239
 print("9-239 OK")
+
+# 9-240 (12/12 12시대 첫 표지 확인 — 주제 줄이 폰에서 너무 작음): photo_cover top_big = '광고·제휴' 칸과 안 겹치는 가장 큰 글씨(56 → 48) · 안 맞으면 38 그대로 · top_big 없는 호출(클립 표지) = 예전 그대로
+import cards as C240
+from PIL import Image as I240, ImageChops as X240
+ph240 = os.path.join(tempfile.mkdtemp(), "ph240.jpg"); I240.new("RGB", (600, 600), "white").save(ph240)
+cov240 = lambda top, **k: C240.photo_cover(ph240, "1번 · 21,100원", top=top, ad="광고·제휴", **k)
+same240 = lambda a, b: X240.difference(a, b).getbbox() is None
+assert not same240(cov240("따뜻한 간식·차 5가지 비교", top_big=True), cov240("따뜻한 간식·차 5가지 비교"))  # 짧은 주제 = 커짐
+assert same240(cov240("가나다라마바사아자차카타파하 5가지 비교", top_big=True), cov240("가나다라마바사아자차카타파하 5가지 비교"))  # 긴 주제 = 38 그대로(겹침 X)
+assert inspect.getsource(H.reel_am_video).count("top_big=True") == 1 and inspect.getsource(H.igf_make).count("top_big=True") == 1
+print("9-240 OK")
