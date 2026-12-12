@@ -2673,6 +2673,256 @@ def admin_deal(lines, link, mid, seen=None):
     return True
 
 
+TCAP, TCAP_POST, TCAP_MAX, TCAP_EFFORT, TCAP_LINKS = True, False, 30, "low", "toss_links.json"  # 12/13 진우 '봇 + Sonnet': 관리자 봇에 보낸 토스 앱 캡처(BEST·하루특가 목록) 읽기 -> 표로 답장 · TCAP_POST = 표의 OK 버튼으로 게시 줄 넣기(운영 시험 '가격 틀린 줄 0' 뒤 켬) · 한 실행 30장까지(나머지 다음 실행) · toss_links.json = 운영이 채우는 '앱 상품 이름: 쉐어링크' 표
+TCAP_FROM, TCAP_TO, TCAP_GAP, TCAP_DAYS, TCAP_WD = "10:00", "23:55", 30 * 60, 7, "월화수목금토일"  # 게시 줄 빈 칸: 오늘 10:00~23:55 5분 칸 · 토스 채널 예약끼리 30분 · 다른 채널 예약과 TOSS_GAP(15분) · 7일 안 같은 상품 = 사이트만
+TCAP_PROMPT = """토스 앱(토스쇼핑) 화면 캡처 한 장이에요. 보이는 상품 줄을 위에서 아래로 화면 글자 그대로 옮겨 주세요.
+- name: 상품 이름 글자 그대로(추측·보충 X — 잘려서 '…'로 끝나면 '…'까지)
+- price: 그 줄의 판매가(원 단위 정수 — 취소선 가격·할인 전 가격 X). 안 보이면 0
+- discount: 할인율 % 앞 숫자, 없으면 0
+- arrival: 도착 문구 그대로('내일(월) 도착' 등), 없으면 빈 글
+- cut: 화면 위·아래 끝에 걸려 이름이나 가격이 잘린 줄이면 true
+- 배너·광고·탭 이름은 줄로 넣지 않기
+is_toss: 토스 앱 쇼핑 상품 목록 화면이면 true · kind: 화면 위 탭·제목이 BEST(베스트)면 BEST, 하루특가면 하루특가, 모르면 모름"""
+TCAP_PROPS = {"is_toss": {"type": "boolean"}, "kind": {"type": "string", "enum": ["BEST", "하루특가", "모름"]},
+              "rows": {"type": "array", "items": {"type": "object", "required": ["name", "price", "discount", "arrival", "cut"], "properties": {
+                  "name": {"type": "string"}, "price": {"type": "integer"}, "discount": {"type": "integer"}, "arrival": {"type": "string"}, "cut": {"type": "boolean"}}}}}
+
+
+def tc_norm(s):
+    """캡처 상품 이름 비교 키: 공백 빼고 소문자 · 끝 '…'(앱이 자름) 뗌."""
+    s = re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(s or ""))).lower()
+    return s[:-3] if s.endswith("...") else s
+
+
+def tcap_in(seen, m, text, skip):
+    """진우 토스 앱 캡처(사진·앨범·그림 파일 — 캡션 없음 또는 '#토스…') -> 읽을 줄(seen tcap q). '#일상' 같은 캡션 든 앨범의 나머지 사진(skip) = X."""
+    doc = m.get("document") or {}
+    fid = m["photo"][-1]["file_id"] if m.get("photo") else doc.get("file_id") if doc.get("mime_type", "").startswith("image/") else None
+    if not (TCAP and fid and seen is not None and str(m.get("from", {}).get("id")) == ADMIN) or (text.strip() and not text.lstrip().startswith("#토스")) \
+            or m.get("media_group_id") in skip:
+        return False
+    q = seen.setdefault("tcap", {}).setdefault("q", [])
+    if all(x["mid"] != m["message_id"] for x in q):
+        q.append({"f": fid, "mid": m["message_id"], "d": m.get("date") or time.time(), "c": text.strip()})
+    return True
+
+
+def tcap_read(path, use):
+    """캡처 1장 읽기(실패 = 1번 더) -> 답 dict 또는 None."""
+    for _ in range(2):
+        try:
+            return ai_json(TCAP_PROMPT, TCAP_PROPS, img=path, effort=TCAP_EFFORT, use=use)
+        except Exception as e:
+            err = e
+    print("toss cap 읽기 실패", type(err).__name__)
+    return None
+
+
+def tcap_check(a, b, wd):
+    """같은 캡처 두 번 읽은 답 -> (줄 [{n, p, dr, k, why}], 캡처째 뺄 이유 · '' = 통과). why '' = 통과.
+    날짜 = 도착 문구 '오늘/내일/모레(요일)'이 오늘 요일(wd · 월=0)과 맞아야(상태 줄 시각 X)."""
+    if not a or not b:
+        return [], "읽기 실패"
+    if not (a.get("is_toss") and b.get("is_toss")):
+        return [], "토스 목록 화면 아님"
+    kind = a["kind"] if a["kind"] == b["kind"] != "모름" else ""
+    rb, rows = {}, []
+    for r in b["rows"]:
+        rb.setdefault(tc_norm(r["name"]), []).append(r)
+    for r in a["rows"]:
+        o = rb[k].pop(0) if rb.get(k := tc_norm(r["name"])) else None
+        why = "두 번 읽기 다름(이름)" if not o else "화면 끝 잘림" if r["cut"] or o["cut"] else "가격 안 보임" if min(r["price"], o["price"]) <= 0 \
+            else f"두 번 읽기 다름(가격 {r['price']:,}/{o['price']:,})" if r["price"] != o["price"] else ""
+        rows.append({"n": r["name"].strip(), "p": r["price"], "dr": r["discount"] if o and r["discount"] == o["discount"] and 0 < r["discount"] <= 70 else 0, "k": kind, "why": why})
+    rows += [{"n": r["name"].strip(), "p": r["price"], "dr": 0, "k": kind, "why": "두 번 읽기 다름(이름)"} for v in rb.values() for r in v]
+    arr = [x for r in a["rows"] + b["rows"] for x in re.findall(r"(오늘|내일|모레)\s*\(?\s*([월화수목금토일])", r["arrival"])]
+    bad = next((f"{d}({w})" for d, w in arr if TCAP_WD[(wd + ("오늘", "내일", "모레").index(d)) % 7] != w), None)
+    return rows, f"오늘 캡처 아님('{bad} 도착' — 오늘은 {TCAP_WD[wd]}요일)" if bad else "" if arr else "날짜 확인 안 됨(도착 문구 없음)"
+
+
+def tcap_rows(caps, wd, test):
+    """캡처들의 두 읽기 -> (표 줄, 캡처째 메모). 여러 장에 겹친 같은 상품 = 1개(c = 캡처 번호들 · 가격 다르면 다 뺌) · 금지 낱말(SHELF_BLOCK) 뺌.
+    test('#토스시험') = 날짜 검사는 메모만(지난 캡처로 시험)."""
+    out, note = [], []
+    for i, (a, b) in enumerate(caps, 1):
+        rows, day = tcap_check(a, b, wd)
+        if day and not (test and rows):
+            note.append(f"[{i}] {day}" + (f" — {len(rows)}줄 뺌" if rows else ""))
+            continue
+        if day:
+            note.append(f"[{i}] 🧪 {day} — 시험이라 그대로 읽음")
+        out += [dict(r, c=[i]) for r in rows]
+    diff = {tc_norm(r["n"]) for r in out if r["why"].startswith("두 번 읽기 다름(가격")}
+    by = {}
+    for r in out:
+        if not r["why"] and tc_norm(r["n"]) in diff:
+            r["why"] = "다른 캡처에서 두 번 읽기 다름"
+        if not r["why"]:
+            by.setdefault(tc_norm(r["n"]), []).append(r)
+    for v in by.values():
+        if len({r["p"] for r in v}) > 1:
+            for r in v:
+                r["why"] = "캡처끼리 가격 다름"
+        else:
+            v[0]["c"] = sorted({c for r in v for c in r["c"]})
+            for r in v[1:]:
+                r["why"] = "겹침"
+    for r in out:
+        if not r["why"] and name_block(r["n"], "토스 캡처", SHELF_BLOCK):
+            r["why"] = "금지 낱말"
+    okk = {tc_norm(r["n"]) for r in out if not r["why"]}  # 화면 끝에 잘린 줄이 다음 캡처에 온전히 있으면 그 줄은 표에서도 뺌
+    return [r for r in out if r["why"] != "겹침" and not (r["why"] in ("화면 끝 잘림", "가격 안 보임") and tc_norm(r["n"]) in okk)], note
+
+
+def tcap_link(name, links):
+    """캡처 이름 -> (대응표 이름, 쉐어링크, 사진) · 없으면 None. 같은 이름(공백 무시) 1개 · 앱이 '…'로 자른 이름 = 앞부분이 맞는 게 1개일 때만."""
+    k, cut = tc_norm(name), str(name).rstrip().endswith(("…", "..."))
+    hit = [n for n in links if tc_norm(n) == k] or ([n for n in links if tc_norm(n).startswith(k)] if cut and len(k) >= 6 else [])
+    v = links[hit[0]] if len(hit) == 1 else None
+    v = {"url": v} if isinstance(v, str) else v if isinstance(v, dict) else {}
+    return (hit[0], v["url"], str(v.get("img") or "")) if toss_share(str(v.get("url") or "")) else None
+
+
+def tcap_links():
+    v = load(TCAP_LINKS, {})
+    return v if isinstance(v, dict) else {}
+
+
+def tcap_text(nm, r, h):
+    """예약 글(운영 토스 예약 꼴 — 평점·단위가 줄 없이)."""
+    src = {"BEST": "베스트", "하루특가": "하루특가"}.get(r.get("k"), "앱")
+    return (f"🛒 <b>[토스] {esc(re.sub(r'\s*,\s*', ' ', nm).strip())} ({r['p']:,}원)</b>\n\n✔ 토스 {src}({h} 앱 화면)\n"
+            f"⚠️ 확인할 점: {h} 확인 가격 · 사람마다 가격이 다를 수 있음 · 결제 전 최종가 확인")
+
+
+def tcap_plan(todo, h, now):
+    """[(표 줄, (이름, 쉐어링크, 사진))] -> (auto_events 줄, 이미 넣음 이름). 채널 = 오늘 TCAP_FROM~TO 5분 칸 중 토스 채널 예약과 30분·다른 채널 예약과
+    TOSS_GAP 떨어진 첫 칸(지금 + 15분부터) · 7일 안 같은 상품(쉐어링크·이름)이나 칸 없음 = 사이트만(지금) · 오늘 같은 쉐어링크 이미 있음 = 안 넣음."""
+    kst = lambda t: time.strftime("%Y-%m-%d %H:%M", time.gmtime(t + 9 * 3600))
+    today = kst(now)[:10]
+    evs = [e for e in ev_list(EVENTS) if isinstance(e, dict) and isinstance(e.get("at"), str) and re.match(r"\d{4}-\d\d-\d\d \d\d:\d\d", e["at"])]
+    chan = lambda e: not e.get("site_only") and (not e.get("shelf") or toss_ev_ch(e))
+    toss = [kst_ts(e["at"]) for e in evs if e["at"][:10] == today and toss_ev_ch(e)]
+    other = [kst_ts(e["at"]) for e in evs if e["at"][:10] == today and chan(e) and not toss_ev_ch(e)]
+    have = {e.get("url") for e in evs if e["at"][:10] == today and toss_ev(e)}
+    past = [(e.get("url"), tc_norm(e.get("name")), kst_ts(e["at"])) for e in evs if toss_ev_ch(e)] + \
+           [(p.get("url"), "", kst_ts(p["t"])) for p in load(POSTS, []) if isinstance(p, dict) and p.get("url") and re.match(r"\d{4}-\d\d-\d\d \d\d:\d\d", str(p.get("t", "")))]
+    t0, end = max(now + TOSS_GAP, kst_ts(f"{today} {TCAP_FROM}")), kst_ts(f"{today} {TCAP_TO}")
+    t0 = -(-t0 // 300) * 300
+    es, dup = [], []
+    for r, (nm, url, img) in todo:
+        if url in have:
+            dup.append(nm)
+            continue
+        k, at = tc_norm(nm), None
+        if not any(u == url or k and kk == k for u, kk, t in past if abs(t - now) <= TCAP_DAYS * 86400):
+            t = t0
+            while t <= end and not (all(abs(t - x) >= TCAP_GAP for x in toss) and all(abs(t - x) >= TOSS_GAP for x in other)):
+                t += 300
+            at = t if t <= end else None
+        es.append({"at": kst(at or now), "button": f"🛒 {r['p']:,}원 구매하기", "url": url, "deal": True, "shelf": True, "name": nm,
+                   "text": tcap_text(nm, r, h), **({"img": img} if img else {}), **({} if at else {"site_only": True})})
+        have.add(url)
+        past.append((url, k, at or now))
+        toss += [at] if at else []
+    return es, dup
+
+
+def tcap_ok(seen, m, data):
+    """표의 버튼(tc:묶음:ok|x) — ok = 링크 있는 상품을 게시 줄에(auto_events · 다시 누르면 대응표에 새로 채운 것만 더)."""
+    _, bid, act = (data.split(":") + ["", ""])[:3]
+    b = ((seen or {}).get("tcap") or {}).get("b", {}).get(bid) or {}
+    b = b if b.get("kb") == m["message_id"] else {}
+    today, again = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600)), False
+    if not b:
+        mark = "⚠️ 지난 버튼(기록 없음)"
+    elif act == "x" or b.get("x"):
+        b["x"], mark = 1, "❌ 안 넣음"
+    elif not TCAP_POST:
+        mark = "🧪 게시 줄 넣기 꺼짐(운영 시험 중)"
+    elif b["day"] != today:
+        mark = "⚠️ 지난 캡처라 안 넣어요(오늘 캡처만)"
+    else:
+        links = tcap_links()
+        todo = [(r, hit) for r in b["rows"] if r["n"] not in b["add"] and (hit := tcap_link(r["n"], links))]
+        es, dup = tcap_plan(todo, b["h"], time.time())
+        auto_add(es, "tcap")
+        b["add"] += [r["n"] for r, _ in todo]
+        nl = [r["n"] for r in b["rows"] if r["n"] not in b["add"]]
+        ch, so = [e for e in es if not e.get("site_only")], [e for e in es if e.get("site_only")]
+        tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": m["message_id"]}, text="\n".join(
+            [f"✅ 게시 줄에 넣음 — 채널 {len(ch)}개 · 사이트만 {len(so)}개" + (f" · 오늘 이미 있음 {len(dup)}개" if dup else "")]
+            + [f"{e['at'][11:]} {clip(e['name'], 40)}" for e in ch] + [f"사이트만 · {clip(e['name'], 40)}" for e in so]
+            + ([f"🔗 링크 없음 {len(nl)}개(대응표 채우고 다시 누르면 더 넣어요): " + " / ".join(clip(n, 30) for n in nl)] if nl else [])))
+        mark, again = f"✅ 넣음 {len(b['add'])}개 · 🔁 링크 채운 것 더 넣기", True
+    tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
+       reply_markup={"inline_keyboard": [[{"text": mark, "callback_data": f"tc:{bid}:ok" if again else "-"}]]})
+
+
+def tcap_run(seen):
+    """줄에 쌓인 토스 캡처 읽기(한 실행 TCAP_MAX장): 텔레그램에서 받기 -> 장마다 Sonnet 두 번(동시에) -> tcap_rows -> 대응표 -> 진우에게 표 + 버튼.
+    토큰 = 로그 1줄 + 표 끝 1줄(오늘 누적 — seen tcap tok)."""
+    tc = (seen or {}).get("tcap")
+    if not tc:
+        return
+    now = time.time()
+    today = time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600))
+    tc["b"] = {k: v for k, v in tc.get("b", {}).items() if now - v.get("t", 0) < 2 * 86400}
+    tc["tok"] = {d: v for d, v in tc.get("tok", {}).items() if d >= time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600 - 7 * 86400))}
+    job, tc["q"] = (tc.get("q") or [])[:TCAP_MAX], (tc.get("q") or [])[TCAP_MAX:]
+    if not job:
+        return
+    from concurrent.futures import ThreadPoolExecutor
+    from PIL import Image
+    test, d, paths, use = any(x["c"].startswith("#토스시험") for x in job), tempfile.mkdtemp(), [], []
+    try:
+        for x in job:
+            p = f"{d}/{x['mid']}.jpg"
+            try:
+                f = tg("getFile", file_id=x["f"])
+                with urllib.request.urlopen(f"https://api.telegram.org/file/bot{E['TG_TOKEN']}/{f['file_path']}", timeout=60) as r:  # 봇 토큰 든 주소 = 로그 X
+                    open(p + ".raw", "wb").write(r.read())
+                im = Image.open(p + ".raw").convert("RGB")
+                im.thumbnail((1568, 1568))  # Claude가 어차피 긴 변 1568로 줄임
+                im.save(p, "JPEG", quality=90)
+                paths.append(p)
+            except Exception as e:
+                print("toss cap 받기 실패", type(e).__name__)
+                paths.append(None)
+        with ThreadPoolExecutor(10) as ex:
+            res = list(ex.map(lambda p: p and tcap_read(p, use), [p for p in paths for _ in (0, 1)]))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    kt = time.gmtime(min(x["d"] for x in job) + 9 * 3600)
+    h = f"{kt.tm_mon}/{kt.tm_mday} {kt.tm_hour}시"
+    rows, note = tcap_rows(list(zip(res[0::2], res[1::2])), time.gmtime(now + 9 * 3600).tm_wday, test)
+    links = tcap_links()
+    for r in rows:
+        r["url"] = bool(not r["why"] and tcap_link(r["n"], links))
+    i, o = sum(u[0] for u in use), sum(u[1] for u in use)
+    day = tc.setdefault("tok", {}).setdefault(today, [0, 0, 0])
+    day[0], day[1], day[2] = day[0] + len(use), day[1] + i, day[2] + o
+    usd = lambda a, b: (a * 2 + b * 10) / 1e6  # Sonnet 5.5 $2 / $10 (100만 토큰)
+    print("toss cap 읽기", f"캡처 {len(job)}장 · 호출 {len(use)} · 토큰 in {i} · out {o} · 약 ${usd(i, o):.2f} · 오늘 호출 {day[0]} · in {day[1]} · out {day[2]} · 약 ${usd(day[1], day[2]):.2f}")
+    ok, nl, bad = [r for r in rows if not r["why"] and r["url"]], [r for r in rows if not r["why"] and not r["url"]], [r for r in rows if r["why"]]
+    grp = lambda xs: [y for n, x in enumerate(xs) for y in ([""] if n and n % 40 == 0 else []) + [x]]  # tg 4096자 나눔 = 문단 단위
+    line = lambda r: f"[{'·'.join(map(str, r['c']))}] {r['n']} · " + (f"{r['p']:,}원" if r["p"] > 0 else "가격 X") + (f" · {r['dr']}%" if r["dr"] else "") + (f" · {r['k']}" if r["k"] else "")
+    t = [f"📸 토스 캡처 {len(job)}장 읽음({h} 받음{' · 🧪 시험' if test else ''}) — 상품 {len(ok) + len(nl)}개 · 뺀 줄 {len(bad)}개"]
+    t += ["", f"✅ 링크 있음 {len(ok)}개"] + grp([line(r) for r in ok]) if ok else []
+    t += ["", f"🔗 링크 없음 {len(nl)}개 — {TCAP_LINKS}에 '앱 이름: 쉐어링크'를 채우면 OK 때 같이 들어가요"] + grp([line(r) for r in nl]) if nl else []
+    t += ["", f"❌ 뺀 줄 {len(bad)}개"] + grp([f"{line(r)} — {r['why']}" for r in bad]) if bad else []
+    t += ["", "📷 캡처째"] + note if note else []
+    t += ["", f"🧮 이번 읽기 {len(use)}번 · 토큰 in {i:,} · out {o:,}(약 ${usd(i, o):.2f}) · 오늘 누적 {day[0]}번 · in {day[1]:,} · out {day[2]:,}(약 ${usd(day[1], day[2]):.2f})"]
+    if test or not TCAP_POST:
+        t += ["🧪 시험 — 게시 줄엔 안 넣어요" if test else "🧪 게시 줄 넣기는 아직 꺼짐(운영 시험 뒤 켬)"]
+    tg("sendMessage", chat_id=ADMIN, text="\n".join(t))
+    if ok + nl and TCAP_POST and not test:
+        bid = str(job[0]["mid"])
+        k = tg("sendMessage", chat_id=ADMIN, text=f"게시 줄에 넣을까요? 링크 있는 {len(ok)}개 — 토스끼리 30분·다른 채널 글과 15분 띄운 빈 칸에(넘치거나 7일 안 같은 상품 = 사이트만)",
+               reply_markup={"inline_keyboard": [[{"text": f"✅ 넣기 {len(ok)}개", "callback_data": f"tc:{bid}:ok"}, {"text": "❌ 안 넣음", "callback_data": f"tc:{bid}:x"}]]})
+        tc["b"][bid] = {"t": now, "day": today, "h": h, "kb": (k or {}).get("message_id"), "add": [], "rows": [{"n": r["n"], "p": r["p"], "k": r["k"]} for r in ok + nl]}
+
+
 def publish_approved(seen=None):
     """관리자 입력 처리. 텔레그램이 입력을 24시간 보관하므로 15분 주기로 충분.
     1) 사본·초안에 링크로 답장 -> 구매 버튼 교체 (쿠팡·토스·네이버 링크는 답장 없이 링크만 보내도 가장 최근 같은 몰 사본)
@@ -2692,6 +2942,8 @@ def publish_approved(seen=None):
             q["t"] = time.time()
             q["q"].append({"update_id": 0, "message": {**m, "_w": 1}})
         return w
+    tskip = {x.get("media_group_id") for u in ups if (x := u.get("message") or {}).get("media_group_id") and (x.get("caption") or "").strip()
+             and not x["caption"].lstrip().startswith("#토스")}  # '#일상' 같은 캡션 든 앨범의 나머지 사진 = 토스 캡처 X
     for u in ups:
         m = u.get("message") or {}
         doc = m.get("document") or {}
@@ -2710,6 +2962,8 @@ def publish_approved(seen=None):
             continue
         if IG_ME and text.lstrip().startswith("#릴스") and str(m.get("from", {}).get("id")) == ADMIN:  # 11/16 ⑧ 다음 테마 릴스 첫 장
             reel_me_in({} if seen is None else seen, m)
+            continue
+        if tcap_in(seen, m, text, tskip):  # 12/13 진우 토스 앱 캡처(캡션 없음·'#토스') -> 이번 실행 끝에 읽고 표로(tcap_run)
             continue
         rmid = (m.get("reply_to_message") or {}).get("message_id")
         rd = rmid and next((k for k, v in (seen or {}).items() if k.startswith("igrd_") and isinstance(v, dict) and v.get("mid") == rmid), None)
@@ -2804,6 +3058,14 @@ def publish_approved(seen=None):
             v = (seen or {}).get("igrd_" + q["data"][4:]) or {}
             ok, err = (False, "초안 기록 없음") if not v.get("draft") else (True, "") if v.get("done") else ig_reply_send(seen, q["data"][4:], v["draft"])
             tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"], reply_markup={"inline_keyboard": [[{"text": "✅ 보냄" if ok else f"⚠️ {err[:40]}", "callback_data": "-"}]]})
+            continue
+        if m and str(q["from"]["id"]) == ADMIN and str(q.get("data", "")).startswith("tc:") and m["message_id"] not in handled:  # 12/13 토스 캡처 표 ✅/❌
+            handled.add(m["message_id"])
+            try:
+                tcap_ok(seen, m, q["data"])
+            except Exception as e:
+                print("toss cap ok", repr(e))
+                tg("sendMessage", chat_id=ADMIN, reply_parameters={"message_id": m["message_id"]}, text=f"⚠️ 게시 줄에 못 넣었어요: {err_brief(e)} — 다시 눌러줘")
             continue
         if not m or str(q["from"]["id"]) != ADMIN or q.get("data") not in ("ok", "no") or m["message_id"] in handled:
             continue
@@ -7789,16 +8051,18 @@ def strict(s):
     return {**{k: strict(v) for k, v in s.items()}, **({"additionalProperties": False} if s.get("type") == "object" else {})} if isinstance(s, dict) else s
 
 
-def ai_json(prompt, props, img=None):
+def ai_json(prompt, props, img=None, effort="low", use=None):
     """Claude 답을 JSON으로(구조화 출력 — props = 칸 이름: JSON 스키마, 전부 필수). 10/22 08:00 강제 tool_choice가 이 모델에서 400 -> 이 방식.
     effort low = 짧은 글이라 빨리(http 30초 안). 다 못 끝냄·거절 = 실패(부른 곳이 지금 틀로). img = JPEG 경로(사진 보고 답 — BB 동물 사진 확인, 계절 줄 X)."""
     content = prompt + season_note("\n\n") if not img else [
         {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(open(img, "rb").read()).decode()}}, {"type": "text", "text": prompt}]
     r = json.loads(http("https://api.anthropic.com/v1/messages", {
-        "model": MODEL, "max_tokens": 4000, "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": {
+        "model": MODEL, "max_tokens": 4000, "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": {
             "type": "object", "required": list(props), "additionalProperties": False, "properties": strict(props)}}},
         "messages": [{"role": "user", "content": content}],
     }, {"x-api-key": E["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"}))
+    if use is not None:  # 12/13 토스 캡처: 쓴 토큰(입력, 출력) — 로그·관리자 1줄
+        use.append((r.get("usage", {}).get("input_tokens", 0), r.get("usage", {}).get("output_tokens", 0)))
     if r.get("stop_reason") != "end_turn":
         raise RuntimeError(f"Claude 답 안 끝남({r.get('stop_reason')})")
     return json.loads(next(c["text"] for c in r["content"] if c["type"] == "text"))
@@ -15574,6 +15838,11 @@ def main():
         publish_approved(seen)
     except (urllib.error.URLError, ConnectionError, TimeoutError) as e:  # 11/10: 11/9 15:06Z 텔레그램 getUpdates 연결 끊김(Errno 104)이 실행 전체를 죽임 -> 관리자 입력은 다음 실행에(확인 안 한 입력은 텔레그램이 24시간 보관)
         print("publish_approved 네트워크 -> 다음 실행", err_brief(e))
+    try:
+        tcap_run(seen)  # 12/13 진우 토스 캡처 읽기 -> 표(관리자 봇)
+    except Exception as e:  # 캡처는 줄에서 이미 뺐음 -> 다시 보내 달라고(같은 캡처를 실행마다 다시 읽어 토큰 쓰지 않게)
+        print("toss cap", repr(e))
+        tg("sendMessage", chat_id=ADMIN, text=f"⚠️ 토스 캡처를 못 읽었어요: {err_brief(e)} — 다시 보내줘")
     new, keys = [], set()
     deals = fetch_deals()
     mark_hot(deals)

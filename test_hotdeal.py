@@ -16840,3 +16840,110 @@ assert not same240(cov240("따뜻한 간식·차 5가지 비교", top_big=True),
 assert same240(cov240("가나다라마바사아자차카타파하 5가지 비교", top_big=True), cov240("가나다라마바사아자차카타파하 5가지 비교"))  # 긴 주제 = 38 그대로(겹침 X)
 assert inspect.getsource(H.reel_am_video).count("top_big=True") == 1 and inspect.getsource(H.igf_make).count("top_big=True") == 1
 print("9-240 OK")
+
+# 9-241 (12/13 진우 '봇 + Sonnet' 토스 캡처 읽기): 같은 캡처 두 번 읽기(이름·가격 다름 = 뺌) · 잘림·가격 없음 · 날짜 = 도착 요일 · 여러 장 겹침 1개 · 금지 낱말 · 대응표 · 빈 칸(토스 30분·다른 채널 15분) · 7일 = 사이트만 · 토큰 줄 · 봇 토큰 로그 X
+import itertools as T241, threading as R241, urllib.request as U241
+from PIL import Image as I241
+sv241 = (time.time, H.tg, H.ai_json, U241.urlopen, H.EVENTS, S.EVENTS, H.TCAP_POST, H.TOSS_GAP, H.E.get("TG_TOKEN"), H.ADMIN)
+cwd241 = os.getcwd(); os.chdir(tempfile.mkdtemp())
+H.EVENTS, S.EVENTS, H.ADMIN, H.E["TG_TOKEN"], H.TOSS_GAP = "events.json", "events.json", "777", "SECRET241", 15 * 60  # 셀프체크 맨 위 TOSS_GAP 0 -> 실제 15분
+R = lambda n, p, arr="내일(월) 도착", cut=False, dr=0: {"name": n, "price": p, "discount": dr, "arrival": arr, "cut": cut}
+A = lambda *rows, kind="BEST", toss=True: {"is_toss": toss, "kind": kind, "rows": list(rows)}
+# 두 번 읽기: 가격 다름·이름 다름·잘림·가격 없음 · 할인율 다르면 할인율만 0
+rows, day = H.tcap_check(A(R("햇반 210g 24개", 23900, dr=30), R("크리넥스 키친타월", 9900), R("신라면 5봉", 3980, cut=True), R("우유 24개", 0), R("김 32봉", 7900, dr=12)),
+                         A(R("햇반 210g 24개", 23900, dr=30), R("크리넥스 키친타올", 9900), R("신라면 5봉", 3980), R("우유 24개", 0), R("김 32봉", 7900, dr=21)), 6)
+assert day == "" and [(r["n"], r["why"], r["dr"]) for r in rows] == [("햇반 210g 24개", "", 30), ("크리넥스 키친타월", "두 번 읽기 다름(이름)", 0), ("신라면 5봉", "화면 끝 잘림", 0),
+                                                                     ("우유 24개", "가격 안 보임", 0), ("김 32봉", "", 0), ("크리넥스 키친타올", "두 번 읽기 다름(이름)", 0)], rows
+assert H.tcap_check(A(R("a b", 1000)), A(R("a b", 1100)), 6)[0][0]["why"] == "두 번 읽기 다름(가격 1,000/1,100)"
+assert H.tcap_check(A(R("가", 1000, "내일(일) 도착")), A(R("가", 1000, "내일(일) 도착")), 6)[1] == "오늘 캡처 아님('내일(일) 도착' — 오늘은 일요일)"  # 토요일 캡처를 일요일에
+assert H.tcap_check(A(R("가", 1000, "모레 (화) 도착")), A(R("가", 1000, "")), 6)[1] == ""  # 모레(화) = 일요일 캡처
+assert H.tcap_check(A(R("가", 1000, "")), A(R("가", 1000, "")), 6)[1] == "날짜 확인 안 됨(도착 문구 없음)"
+assert H.tcap_check(A(R("가", 1000), toss=False), A(R("가", 1000)), 6) == ([], "토스 목록 화면 아님") and H.tcap_check(None, A(), 6) == ([], "읽기 실패")
+assert H.tcap_check(A(R("가", 1000)), A(R("가", 1000), kind="하루특가"), 6)[0][0]["k"] == ""  # 목록 종류 엇갈림 = 모름
+# 여러 장: 겹침 1개(캡처 번호 모음) · 캡처끼리 가격 다름 = 다 뺌 · 잘린 줄이 다음 장에 온전히 있으면 표에서도 뺌 · 다른 장에서 두 번 읽기 가격 다름 = 뺌 · 금지 낱말 · 날짜 틀린 장 통째로
+c1 = (A(R("햇반 24개", 23900), R("참치 10개", 10900), R("물티슈 10팩", 8900, cut=True)), A(R("햇반 24개", 23900), R("참치 10개", 10900), R("물티슈 10팩", 8900)))
+c2 = (A(R("물티슈 10팩", 8900), R("참치 10개", 11900), R("앱솔루트 분유 3통", 59000), R("김 32봉", 7900)), A(R("물티슈 10팩", 8900), R("참치 10개", 11900), R("앱솔루트 분유 3통", 59000), R("김 32봉", 7900)))
+c3 = (A(R("햇반 24개", 23900, "내일(일) 도착")), A(R("햇반 24개", 23900, "내일(일) 도착")))
+c4 = (A(R("김 32봉", 7900), R("햇반 24개", 23900)), A(R("김 32봉", 8900), R("햇반 24개", 23900)))
+with contextlib.redirect_stdout(io.StringIO()):
+    rows, note = H.tcap_rows([c1, c2, c3, c4], 6, False)
+assert [(r["n"], r["why"], r["c"]) for r in rows] == [("햇반 24개", "", [1, 4]), ("참치 10개", "캡처끼리 가격 다름", [1]), ("물티슈 10팩", "", [2]), ("참치 10개", "캡처끼리 가격 다름", [2]),
+                                                     ("앱솔루트 분유 3통", "금지 낱말", [2]), ("김 32봉", "다른 캡처에서 두 번 읽기 다름", [2]), ("김 32봉", "두 번 읽기 다름(가격 7,900/8,900)", [4])], rows
+assert note == ["[3] 오늘 캡처 아님('내일(일) 도착' — 오늘은 일요일) — 1줄 뺌"], note
+with contextlib.redirect_stdout(io.StringIO()):
+    assert H.tcap_rows([c3], 6, True)[1] == ["[3] 🧪 오늘 캡처 아님('내일(일) 도착' — 오늘은 일요일) — 시험이라 그대로 읽음".replace("[3]", "[1]")]  # '#토스시험' = 지난 캡처도 읽음(메모만)
+# 대응표: 같은 이름(공백 무시) · 앱이 '…'로 자른 이름 = 앞부분 1개만 · 쉐어링크 아니면 X
+LK = {"사조대림 마일드참치, 85g, 10개": {"url": "https://toss.shopping/_m/P0dLMkjt", "img": "https://shopping.toss.im/a.jpeg"}, "곳간 완도 곱창김, 360g, 1봉": "https://toss.shopping/_m/LDUxx1",
+      "곳간 완도 곱창김, 200g, 1봉": "https://toss.shopping/_m/LDUxx2", "아무 상품": "https://www.coupang.com/vp/products/1"}
+assert H.tcap_link("사조대림 마일드참치,85g,10개", LK) == ("사조대림 마일드참치, 85g, 10개", "https://toss.shopping/_m/P0dLMkjt", "https://shopping.toss.im/a.jpeg")
+assert H.tcap_link("사조대림 마일드참치, 85…", LK)[0] == "사조대림 마일드참치, 85g, 10개" and H.tcap_link("곳간 완도 곱창김…", LK) is None and H.tcap_link("곳간 완도 곱창김, 360g, 1봉", LK)[1].endswith("xx1")
+assert H.tcap_link("아무 상품", LK) is None and H.tcap_link("사조대림 마일드참치", LK) is None  # 쿠팡 링크 X · 안 잘린 짧은 이름 = 앞부분 맞춤 X
+# 게시 줄 빈 칸(12/13 일 19:00): 힘 준 글 19:10·20:30·23:40 / 진우 토스 20:45·21:25 / 쿠팡 진열(사이트만)은 안 셈 / 7일 안 같은 상품 = 사이트만 / 오늘 이미 있는 쉐어링크 = 안 넣음
+EV = lambda at, **k: {"at": f"2026-12-13 {at}", "text": "x", **k}
+TE = lambda at, u, **k: EV(at, url=f"https://toss.shopping/_m/{u}", shelf=True, name=u, deal=True, button="b", **k)
+json.dump([EV("19:10"), EV("20:30"), EV("23:40"), TE("20:45", "ZCAzz1"), TE("21:25", "DgZzz1"), TE("09:10", "SITEz1", site_only=True),
+           EV("19:25", url="https://www.coupang.com/vp/products/9", shelf=True, name="쿠팡 진열")], open("events.json", "w"))
+json.dump([{"t": "2026-12-09 21:00", "url": "https://toss.shopping/_m/OLDzz1", "text": "x"}], open("posts.json", "w"))
+r241 = lambda n, p: {"n": n, "p": p, "k": "BEST"}
+todo = [(r241(n, p), (n, f"https://toss.shopping/_m/{u}", "")) for n, p, u in (("가 상품, 1kg, 2개", 12900, "AAAzz1"), ("나 상품", 5000, "OLDzz1"), ("다 상품", 7000, "CCCzz1"),
+                                                                              ("라 상품", 8000, "DDDzz1"), ("마 상품", 9000, "SITEz1"), ("바", 1, "E1zzz1"), ("사", 1, "E2zzz1"), ("아", 1, "E3zzz1"), ("자", 1, "E4zzz1"), ("차", 1, "E5zzz1"))]
+es, dup = H.tcap_plan(todo, "12/13 18시", TK("2026-12-13 19:00"))
+assert dup == ["마 상품"] and [(e["name"], e["at"][11:], bool(e.get("site_only"))) for e in es] == [
+    ("가 상품, 1kg, 2개", "19:25", False), ("나 상품", "19:00", True), ("다 상품", "19:55", False), ("라 상품", "21:55", False), ("바", "22:25", False), ("사", "22:55", False),
+    ("아", "23:25", False), ("자", "23:55", False), ("차", "19:00", True)], es
+assert es[0]["text"] == "🛒 <b>[토스] 가 상품 1kg 2개 (12,900원)</b>\n\n✔ 토스 베스트(12/13 18시 앱 화면)\n⚠️ 확인할 점: 12/13 18시 확인 가격 · 사람마다 가격이 다를 수 있음 · 결제 전 최종가 확인" \
+    and es[0]["button"] == "🛒 12,900원 구매하기" and es[0]["deal"] and es[0]["shelf"] and H.toss_ev_ch(es[0]) and not H.toss_ev_ch(es[1]) and re.search(H.TOSS_CHK_RX, es[0]["text"])
+# 끝에서 끝: 사진 받기(봇 토큰 주소 = 로그·메시지 X) -> 장마다 두 번 읽기 -> 표 + 토큰 줄 -> (켜면) 버튼 -> ✅ = auto_events
+buf241 = io.BytesIO(); I241.new("RGB", (400, 860), "white").save(buf241, "PNG")
+U241.urlopen = lambda u, timeout=None: io.BytesIO(buf241.getvalue())
+n241, lk241 = {}, R241.Lock()
+def ai241(prompt, props, img=None, effort="low", use=None):
+    with lk241:
+        k = os.path.basename(img); n241[k] = c241 = n241.get(k, 0) + 1
+        use.append((1200, 300))
+    if k == "103.jpg":
+        raise RuntimeError("x")  # 두 번 다 실패 = 읽기 실패
+    rows = [R("사조대림 마일드참치, 85g, 10개", 10900), R("곳간 완도 곱창김, 360g, 1봉", 21900 if c241 == 1 or k != "102.jpg" else 22900), R("링크 없는 상품", 5000)]
+    return A(*rows)
+H.ai_json = ai241
+tg241 = []
+H.tg = lambda m, **p: tg241.append((m, p)) or ({"file_path": "photos/f.png"} if m == "getFile" else {"message_id": 900 + len(tg241)})
+json.dump(LK, open("toss_links.json", "w"), ensure_ascii=False)
+s241 = {"tcap": {"q": []}}
+M = lambda mid, cap="", g=None, frm="777": {"message_id": mid, "from": {"id": int(frm)}, "date": TK("2026-12-13 18:58"), "photo": [{"file_id": f"s{mid}"}, {"file_id": f"F{mid}"}], **({"caption": cap} if cap else {}), **({"media_group_id": g} if g else {})}
+assert H.tcap_in(s241, M(101, g="G1"), "", set()) and H.tcap_in(s241, M(102, g="G1"), "", set()) and H.tcap_in(s241, M(103), "#토스", set()) and H.tcap_in(s241, M(103), "", set())
+assert not H.tcap_in(s241, M(104, g="G2"), "", {"G2"}) and not H.tcap_in(s241, M(105), "#일상 산책", set()) and not H.tcap_in(s241, M(106, frm="5"), "", set())
+assert [x["mid"] for x in s241["tcap"]["q"]] == [101, 102, 103] and s241["tcap"]["q"][0]["f"] == "F101"  # 큰 사진 · 같은 메시지 두 번 X
+H.TCAP_POST, time.time = True, lambda: TK("2026-12-13 19:00")
+out241 = io.StringIO()
+with contextlib.redirect_stdout(out241):
+    H.tcap_run(s241)
+log241 = out241.getvalue()
+txt241 = [p["text"] for m, p in tg241 if m == "sendMessage"]
+assert n241 == {"101.jpg": 2, "102.jpg": 2, "103.jpg": 4} and not s241["tcap"]["q"], n241  # 장마다 두 번 · 실패 = 1번 더
+assert "SECRET241" not in log241 + json.dumps(tg241, ensure_ascii=False) + json.dumps(s241, ensure_ascii=False)
+assert "toss cap 읽기 캡처 3장 · 호출 8 · 토큰 in 9600 · out 2400 · 약 $0.04 · 오늘 호출 8 · in 9600 · out 2400 · 약 $0.04" in log241, log241
+t241 = txt241[0]
+assert t241.startswith("📸 토스 캡처 3장 읽음(12/13 18시 받음) — 상품 2개 · 뺀 줄 2개") and "[1·2] 사조대림 마일드참치, 85g, 10개 · 10,900원 · BEST" in t241 and "[1·2] 링크 없는 상품 · 5,000원 · BEST" in t241, t241
+assert "[2] 곳간 완도 곱창김, 360g, 1봉 · 21,900원 · BEST — 두 번 읽기 다름(가격 21,900/22,900)" in t241 or "[2] 곳간 완도 곱창김, 360g, 1봉 · 22,900원 · BEST — 두 번 읽기 다름(가격 22,900/21,900)" in t241, t241  # 두 읽기 중 먼저 끝난 쪽 = 스레드 순서
+assert "[1] 곳간 완도 곱창김, 360g, 1봉 · 21,900원 · BEST — 다른 캡처에서 두 번 읽기 다름" in t241 and "[3] 읽기 실패" in t241 and "🧮 이번 읽기 8번 · 토큰 in 9,600 · out 2,400(약 $0.04) · 오늘 누적 8번" in t241, t241
+kb241 = next(p for m, p in tg241 if m == "sendMessage" and "reply_markup" in p)
+assert [b["callback_data"] for b in kb241["reply_markup"]["inline_keyboard"][0]] == ["tc:101:ok", "tc:101:x"] and s241["tcap"]["b"]["101"]["h"] == "12/13 18시"
+tg241.clear()
+with contextlib.redirect_stdout(io.StringIO()):
+    H.tcap_ok(s241, {"message_id": s241["tcap"]["b"]["101"]["kb"], "chat": {"id": 777}}, "tc:101:ok")
+ae241 = json.load(open("auto_events.json"))
+assert [(e["name"], e["at"], e["auto"], e.get("img")) for e in ae241] == [("사조대림 마일드참치, 85g, 10개", "2026-12-13 19:25", "tcap", "https://shopping.toss.im/a.jpeg")], ae241
+assert "✅ 게시 줄에 넣음 — 채널 1개 · 사이트만 0개" in tg241[0][1]["text"] and "🔗 링크 없음 1개" in tg241[0][1]["text"] and tg241[-1][1]["reply_markup"]["inline_keyboard"][0][0]["callback_data"] == "tc:101:ok"
+LK["링크 없는 상품"] = "https://toss.shopping/_m/NEWzz1"; json.dump(LK, open("toss_links.json", "w"), ensure_ascii=False)  # 운영이 대응표 채우고 다시 누름 = 그것만 더
+with contextlib.redirect_stdout(io.StringIO()):
+    H.tcap_ok(s241, {"message_id": s241["tcap"]["b"]["101"]["kb"], "chat": {"id": 777}}, "tc:101:ok")
+assert [(e["name"], e["at"][11:]) for e in json.load(open("auto_events.json"))] == [("사조대림 마일드참치, 85g, 10개", "19:25"), ("링크 없는 상품", "19:55")]
+H.TCAP_POST = False; tg241.clear()
+with contextlib.redirect_stdout(io.StringIO()):
+    H.tcap_ok(s241, {"message_id": s241["tcap"]["b"]["101"]["kb"], "chat": {"id": 777}}, "tc:101:ok")
+assert tg241[0][1]["reply_markup"]["inline_keyboard"][0][0]["text"] == "🧪 게시 줄 넣기 꺼짐(운영 시험 중)" and len(json.load(open("auto_events.json"))) == 2
+assert 'if tcap_in(seen, m, text, tskip):' in inspect.getsource(H.publish_approved) and "tcap_run(seen)" in inspect.getsource(H.main)
+(time.time, H.tg, H.ai_json, U241.urlopen, H.EVENTS, S.EVENTS, H.TCAP_POST, H.TOSS_GAP, tok241, H.ADMIN) = sv241; os.chdir(cwd241)
+H.E.pop("TG_TOKEN", None) if tok241 is None else H.E.update(TG_TOKEN=tok241)
+print("9-241 OK")
