@@ -1,6 +1,6 @@
 {
  "note": "Cowork가 매일 17:30 갱신하는 쇼핑몰 기획전 목록(10/25 진우 '스스로 여러 기획전 찾아서 깔끔하고 이쁘게'). 기간·혜택 = 기사 근거(src). url = 제휴 링크가 있으면 그것, 없으면 몰 홈. tag = events shelf tag(사이트 상품 사진·개수). end 없음 = 종료일 미발표. kw = tag 없을 때 상품 이름 검색어. 10/25 19:5x 진우 '수수료 안 주는 곳은 빼자' → 제휴(수수료) 되는 몰만: 쿠팡(파트너스)·G마켓·옥션·롯데온·이마트몰(링크프라이스)·토스·네이버(쇼핑커넥트 상품)·올리브영(큐레이터). 11번가·SSG.COM 등 제휴 없는 몰은 넣지 않음.",
- "updated": "2026-12-10 17:39",
+ "updated": "2026-12-12 17:31",
  "promos": [
   {
    "id": "lo-ttaenggyeoyo-2611",
@@ -91,26 +91,6 @@
    "cta": null,
    "src": "https://www.yna.co.kr/view/AKR20261204062500030",
    "chk": "2026-12-06 17:31",
-   "kw": null
-  },
-  {
-   "id": "lo-firstappdouble-2612",
-   "mall": "lotteon",
-   "mall_name": "롯데온",
-   "sub": "앱 전용",
-   "name": "퍼스트앱더블데이",
-   "start": "2026-12-07",
-   "end": "2026-12-08",
-   "pre": null,
-   "benefit": "매월 첫째 주 월·화요일에 여는 앱 전용 행사 · 8일 랩시리즈 단독 정품 증정, 블루독·블루독베이비·래핑차일드 29% 할인, 지누스 최대 33% 연말결산 할인 · 1만원 미만 뷰티·생활용품과 겨울철 먹거리, 소형가전",
-   "tag": null,
-   "url": "https://www.lotteon.com/",
-   "cta": {
-    "text": "행사 보러 가기",
-    "href": "https://www.lotteon.com/"
-   },
-   "src": "https://www.techm.kr/news/articleView.html?idxno=158118",
-   "chk": "2026-12-07 17:32",
    "kw": null
   },
   {
