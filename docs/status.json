@@ -1,9 +1,9 @@
 {
-"at": "2026-12-12 14:33",
-"posts": 7765,
-"site": 1992,
+"at": "2026-12-12 14:47",
+"posts": 7769,
+"site": 1996,
 "mall": {
-"coupang": 1894,
+"coupang": 1898,
 "toss": 42,
 "": 1,
 "naver": 55
@@ -11,7 +11,7 @@
 "cat": {
 "coffee": 109,
 "heat": 159,
-"food": 318,
+"food": 322,
 "snack": 105,
 "digital": 55,
 "life": 327,
@@ -28,7 +28,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 209,
-"sitemap": 1467,
+"sitemap": 1468,
 "days": {
 "2026-12-04": {
 "site": 1785,
@@ -108,10 +108,10 @@
 }
 },
 "2026-12-12": {
-"site": 1992,
-"sitemap": 1467,
+"site": 1996,
+"sitemap": 1468,
 "mall": {
-"coupang": 1894,
+"coupang": 1898,
 "toss": 42,
 "": 1,
 "naver": 55
@@ -191,7 +191,14 @@
 "n": 5,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "식품",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 10 · 기존 상품 구성 0"
+"nset_n": "새 구성 11 · 기존 상품 구성 0"
 }
