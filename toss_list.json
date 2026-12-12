@@ -1,8 +1,8 @@
 {
- "at": "2026-12-12 07:15",
+ "at": "2026-12-13 07:04",
  "n": {
   "hot": 1697,
-  "wait": 1440,
+  "wait": 1457,
   "out": 220,
   "gone": 57
  },
@@ -67,13 +67,13 @@
   "어가찬 국내산 햇 다시멸치, 국물용, 육수용, 1.5kg, 1개"
  ],
  "new": {
-  "2026-12-05": 62,
   "2026-12-06": 54,
   "2026-12-07": 46,
   "2026-12-08": 148,
   "2026-12-09": 65,
   "2026-12-10": 20,
-  "2026-12-11": 58
+  "2026-12-11": 58,
+  "2026-12-12": 30
  },
  "check": [
   "토스 링크 거리 10개 (12:20 DM)"
@@ -562,7 +562,7 @@
    "tgt": "11,990원",
    "chk": "11/25 16시",
    "stdy": true,
-   "last": "2026-10-24",
+   "last": "2026-12-12",
    "url": "https://toss.shopping/_m/zlOvcOBt"
   },
   {
@@ -1664,12 +1664,12 @@
    "url": "https://toss.shopping/_m/DjCLu7HC"
   },
   {
-   "n": "산지로드 홍주부 두바이 쫀득 쿠키, 45g, 10개",
+   "n": "산지로드 홍주부 두바이 쫀득 쿠키 45g 10개",
    "st": "hot",
    "tgt": "20,900원",
    "chk": "11/25 7시",
    "stdy": true,
-   "last": "2026-11-11",
+   "last": "2026-12-12",
    "url": "https://toss.shopping/_m/fXPaKNcA"
   },
   {
@@ -16609,7 +16609,7 @@
    "tgt": "13,500원",
    "chk": "11/17 20시",
    "stdy": true,
-   "last": "2026-10-24",
+   "last": "2026-12-12",
    "url": "https://toss.shopping/_m/r9kQwjKt"
   },
   {
@@ -17135,12 +17135,12 @@
    "url": "https://toss.shopping/_m/JAGNf9en"
   },
   {
-   "n": "페페브루노 엑스트라버진 올리브 오일, 1L, 1개",
+   "n": "페페브루노 엑스트라버진 올리브 오일 1L 1개",
    "st": "wait",
    "tgt": "12,900원",
    "chk": "11/17 8시",
    "stdy": true,
-   "last": "2026-11-07",
+   "last": "2026-12-12",
    "url": "https://toss.shopping/_m/5Pqt8P6x"
   },
   {
@@ -17936,12 +17936,12 @@
    "url": "https://toss.shopping/_m/hKXA2TgC"
   },
   {
-   "n": "인기과자 14종 올인원 세트, 1개",
+   "n": "인기과자 14종 올인원 세트 1개",
    "st": "wait",
    "tgt": "13,150원",
    "chk": "11/18 12시",
    "stdy": true,
-   "last": "2026-11-09",
+   "last": "2026-12-13",
    "url": "https://toss.shopping/_m/zQOJHbdq"
   },
   {
@@ -18836,12 +18836,12 @@
    "url": "https://toss.shopping/_m/BrBdq8E5"
   },
   {
-   "n": "맛춤상회 토시살, 200g, 2팩 + 안창살, 200g, 3팩",
+   "n": "맛춤상회 토시살 200g 2팩 + 안창살 200g 3팩",
    "st": "wait",
    "tgt": "23,500원",
    "chk": "11/17 16시",
    "stdy": true,
-   "last": "2026-11-14",
+   "last": "2026-12-12",
    "url": "https://toss.shopping/_m/7e6BPBt3"
   },
   {
@@ -28313,6 +28313,159 @@
    "url": "https://toss.shopping/_m/TBBFijWh"
   },
   {
+   "n": "하림 치킨너겟II 1kg 2개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/DgZS8nAa"
+  },
+  {
+   "n": "곳간 완도 곱창김 360g 1봉",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/LDUifr15"
+  },
+  {
+   "n": "사조대림 마일드참치 85g 10개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/P0dLMkjt"
+  },
+  {
+   "n": "햇반 찰기가득쌀밥 200g 12개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/JJzNL1jD"
+  },
+  {
+   "n": "크리넥스 안심 키친타월 2겹 120매 4롤 4팩",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/PxmROtlt"
+  },
+  {
+   "n": "이랜드팜앤푸드 냉동 블루베리 1kg 3개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/PYLsyVcw"
+  },
+  {
+   "n": "켄트 오리지널 부드러운 초극세모 칫솔 6개입 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/pIcxONxc"
+  },
+  {
+   "n": "농심 신신너짜 신라면 10봉 + 너구리 5봉 + 짜파게티 5봉 1세트",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/togfgTKn"
+  },
+  {
+   "n": "애슐리 통새우 볶음밥 280g 6개입 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/rel3V3eq"
+  },
+  {
+   "n": "애슐리 크리스피 핫도그 소시지탱글 80g 10개 + 모짜탱글 80g 10개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/pxRXWLww"
+  },
+  {
+   "n": "바른 전라도 열무자박이 김치 1kg 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/nHogwWu2"
+  },
+  {
+   "n": "남양 맛있는 멸균 우유 GT 200ml 24개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/ZeuXyGu7"
+  },
+  {
+   "n": "크리넥스 마이비데 퓨어 캡 40매 9팩",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/Pw0RjCvm"
+  },
+  {
+   "n": "삼천포 건홍합 500g 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/HEcQJdeq"
+  },
+  {
+   "n": "맥심 모카골드 마일드 100T 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/vwsQyudt"
+  },
+  {
+   "n": "셰프초이스 오리 주물럭 1.2kg 1개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/hqNr7P1z"
+  },
+  {
+   "n": "삼양식품 까르보불닭볶음면 큰컵 105g 8개",
+   "st": "wait",
+   "tgt": "",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-12",
+   "url": "https://toss.shopping/_m/leKtkatB"
+  },
+  {
    "n": "데이그린 여성 골지 민소매 티셔츠 3장(블랙·그레이·화이트)",
    "st": "out",
    "tgt": "7,030원",
@@ -28601,12 +28754,12 @@
    "url": "https://toss.shopping/_m/bypWs3bb"
   },
   {
-   "n": "사리원 소불고기, 500g, 4팩",
+   "n": "사리원 소불고기 500g 4팩",
    "st": "out",
    "tgt": "14,900원",
    "chk": "11/17 10시",
    "stdy": true,
-   "last": "2026-11-14",
+   "last": "2026-12-12",
    "url": "https://toss.shopping/_m/ZCAmNNAC"
   },
   {
