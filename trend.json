@@ -1,56 +1,56 @@
 {
  "google": {
-  "at": "2026-12-13 04:00",
+  "at": "2026-12-13 05:11",
   "items": [
+   {
+    "t": "바르셀로나",
+    "n": "100+",
+    "news": "[laliga.review] ‘쉽다 쉬워!’ 리그 선두 바르셀로나, 리그 꼴찌 말라가에 6골 퍼부으며…"
+   },
+   {
+    "t": "묀헨글라트바흐 대 아인트라흐트",
+    "n": "100+",
+    "news": "[bundes.review] ‘韓 국가대표’ 옌스 풀타임 활약! 묀헨글라트바흐, 프랑크푸르트와 2-2…"
+   },
+   {
+    "t": "แมนซิตี พบ เชลซี",
+    "n": "200+",
+    "news": "เออร์ลิง ฮาลันด์ ยิงประตูใน 5 เกมติดต่อกันทุกรายการ"
+   },
+   {
+    "t": "엄지성",
+    "n": "200+",
+    "news": "손흥민 존경하고, 이름은 지성!…엄지성 EPL 입성 보인다…'SON 닮은' 환상 감아차기→新 감독 부임 후…"
+   },
    {
     "t": "seoul weather",
     "n": "100+",
     "news": "MatÃ©rn Model Scores 99.87% at 3°C for Seoul Maximum…"
    },
    {
-    "t": "psg",
-    "n": "200+",
-    "news": "PSG-Paris FC : Marquinhos revient, Dembélé sur le banc"
-   },
-   {
-    "t": "첼시",
-    "n": "500+",
-    "news": "마레스카, \"첼시, 최근 결과로 상승세를 타고 있다\""
-   },
-   {
-    "t": "al nassr",
-    "n": "100+",
-    "news": "Video: Cristiano Ronaldo scores career goal No. 989 for Al…"
-   },
-   {
     "t": "málaga vs barcelona",
-    "n": "500+",
-    "news": "Alineación confirmada del Barça ante el Málaga: los mismos…"
+    "n": "1000+",
+    "news": "Málaga – Barcelona, en vivo, el partido de LaLiga en…"
    },
    {
     "t": "man city vs chelsea",
     "n": "500+",
-    "news": "Premier League predictions & Jones Knows' best bets:…"
+    "news": "Man City 3-3 Chelsea: Palmer and Rogers score and Colwill…"
+   },
+   {
+    "t": "psg vs paris fc",
+    "n": "200+",
+    "news": "PSG-Paris FC : Marquinhos revient, Dembélé sur le banc"
    },
    {
     "t": "웨스트 햄 대 브리스틀 시티",
     "n": "100+",
-    "news": "West Ham United 2-0 Bristol City: Hammers get rare win…"
+    "news": "Louis Carey: Bristol City interim boss reacts to West Ham…"
    },
    {
     "t": "고아성",
     "n": "100+",
-    "news": "김수민 전 아나, 고아성 “결혼이 목표인 사람 불편” 발언에 “결혼 시기·질투하는 친구도 많아” 반박"
-   },
-   {
-    "t": "sa vs ban",
-    "n": "500+",
-    "news": "Jordan Hermann: Chasing 'personal milestones' cost…"
-   },
-   {
-    "t": "seoul universities",
-    "n": "100+",
-    "news": "[Issue Pick] South Korea’s Entrenched University Hierarchy:…"
+    "news": "고아성 “결혼이 인생 목표인 사람과 안 맞아…친한 친구 될 수 없어”"
    }
   ]
  },
