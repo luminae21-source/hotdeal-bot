@@ -1,26 +1,4 @@
 {
-"d": "2026-12-13",
-"items": [
-{
-"name": "반려동물",
-"mall": "coupang",
-"n": 4,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 4,
-"slot": "",
-"k": "new"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-}
-]
+"d": "2026-12-14",
+"items": []
 }
