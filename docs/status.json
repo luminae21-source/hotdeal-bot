@@ -1,9 +1,9 @@
 {
-"at": "2026-12-13 15:34",
-"posts": 7839,
-"site": 2037,
+"at": "2026-12-13 15:48",
+"posts": 7844,
+"site": 2042,
 "mall": {
-"coupang": 1925,
+"coupang": 1930,
 "toss": 56,
 "": 1,
 "naver": 55
@@ -14,7 +14,7 @@
 "beauty": 223,
 "food": 333,
 "snack": 114,
-"life": 334,
+"life": 339,
 "season": 176,
 "kitchen": 184,
 "digital": 55,
@@ -28,7 +28,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 209,
-"sitemap": 1464,
+"sitemap": 1466,
 "days": {
 "2026-12-05": {
 "site": 1811,
@@ -108,10 +108,10 @@
 }
 },
 "2026-12-13": {
-"site": 2037,
-"sitemap": 1464,
+"site": 2042,
+"sitemap": 1466,
 "mall": {
-"coupang": 1925,
+"coupang": 1930,
 "toss": 56,
 "": 1,
 "naver": 55
@@ -128,7 +128,14 @@
 "n": 4,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "생필품",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 1 · 기존 상품 구성 0"
+"nset_n": "새 구성 2 · 기존 상품 구성 0"
 }
