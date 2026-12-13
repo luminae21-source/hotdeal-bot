@@ -20,6 +20,7 @@ jobs:
             metrics.json
             cp_fail.json
             events.json
+            ai_use.json
             tools/health.py
           sparse-checkout-cone-mode: false
       - run: python3 tools/health.py --selftest && python3 tools/health.py

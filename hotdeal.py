@@ -3,7 +3,7 @@
 상품 주소가 있으면(루리웹·클리앙 글) 링크프라이스 승인 몰은 상품 페이지 제휴 링크 자동, 없으면(뽐뿌: GitHub IP 차단) 검색 제휴 링크.
 쿠팡·네이버 등 수동 몰은 관리자에게 사본(+쿠팡은 파트너스 검색 버튼, 네이버는 상품명 복사·쇼핑커넥트 버튼, 그 외 상품 열기 버튼) -> 제휴 링크를 답장(또는 그냥 전송)하면 채널 글 교체. 쿠팡 골드박스는 매일 7시 이후 1번 채널에 바로(키 없으면 골드박스 링크, 있으면 TOP5).
 GitHub Actions에서 15분마다 실행(tick.yml 타이머가 workflow_dispatch로 실행 + 예약 보조). 외부 패키지 없음(파이썬 표준 라이브러리만)."""
-import base64, calendar, collections, glob, hashlib, hmac, html, itertools, json, math, os, random, re, shutil, subprocess, tempfile, time, urllib.error, urllib.parse, urllib.request, unicodedata
+import base64, calendar, collections, glob, hashlib, hmac, html, itertools, json, math, os, random, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request, unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -195,6 +195,39 @@ TOSS_SERIES_HOUR, TOSS_SERIES_N, TOSS_SERIES_CAT, TOSS_TH_LIST, TOSS_TH_BEST, TO
 TOSS_TH_LATER = {("day", 20): "21:20", ("special", 22): "22:20"}  # 10/31 진우 '토스 20:30·22:00에도'(쿠팡과 겹쳐 Cowork 안 21:20·22:20): 그 회차 텔레그램과 같은 상품 = Threads 리스트 1글을 이 시각에(toss_th_later — 3개 밑 = 그 회차 X) → Threads 토스 묶음·리스트 하루 6번  # ⑥ 10/31 진우 '토스도 신경쓰자'(11/5~): 10시 '💙 토스 하루특가' 시리즈 묶음 1개(하루특가 → 모자라면 생활용품 베스트, 5~7개) · 10/31 최종('노출 횟수 줄이지 말아'): Threads 토스 리스트 그대로 + 시각만 13:30·18:45 베스트(TOSS_TH_BEST)·17:10 생필품 = 하루 4번(10시 묶음 포함) · 저녁 하루특가 TOP5 Threads(TOSS_TH_EVE) = 끔(텔레그램 그대로)
 
 
+AI_USE, AI_USE_DAYS, AI_PRICE = "ai_use.json", 14, (3, 15)  # 12/13 진우 '토큰 절약법 확인': Claude API 호출·토큰을 부른 곳별로(실행 로그 'ai use' + 날짜별 파일) · 값 = Sonnet 백만 토큰당 입력·출력 달러(어림)
+
+
+def ai_meter(out):
+    """Claude 답의 usage를 부른 함수 이름별로 RUN['aiu']에 [호출, 입력, 출력] 더함(읽기 실패 = 호출 수만)."""
+    try:
+        u = json.loads(out).get("usage") or {}
+    except ValueError:
+        u = {}
+    f = sys._getframe(1)
+    while f and f.f_code.co_name in ("http", "ai_json", "ai_pick", "<lambda>", "<listcomp>", "<genexpr>"):
+        f = f.f_back
+    c = RUN.setdefault("aiu", {}).setdefault(f.f_code.co_name if f else "?", [0, 0, 0])
+    c[0] += 1
+    c[1] += (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0)
+    c[2] += u.get("output_tokens") or 0
+
+
+def ai_use_save():
+    """실행 끝: 'ai use' 1줄 + ai_use.json 오늘(KST) 칸에 더함(AI_USE_DAYS일만 둠) — health.py가 어제 합계·비싼 곳을 보고."""
+    if not RUN.get("aiu"):
+        return
+    day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600))
+    d = load(AI_USE, {})
+    t = d.setdefault(day, {})
+    for k, (n, i, o) in RUN["aiu"].items():
+        x = t.setdefault(k, [0, 0, 0])
+        x[0], x[1], x[2] = x[0] + n, x[1] + i, x[2] + o
+    d = {k: d[k] for k in sorted(d)[-AI_USE_DAYS:]}
+    open(AI_USE, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1))
+    print("ai use", " · ".join(f"{k} {n}회 {i // 1000}k/{o // 1000}k" for k, (n, i, o) in sorted(RUN["aiu"].items(), key=lambda kv: -kv[1][1])))
+
+
 def http(url, body=None, headers=None, method=None):
     if HAS_CP:  # GGG 채널 글의 봇 쿠팡 링크 = 그 채널 subId 링크
         url, body = cp_sub_req(url, body, method)
@@ -212,6 +245,7 @@ def http(url, body=None, headers=None, method=None):
         dup_done(dk, url, out)
         if url.startswith(ANTHROPIC_URL):
             API_ST.setdefault("claude", "ok")
+            ai_meter(out)
         return out
     except urllib.error.HTTPError as e:
         e.body = e.read().decode("utf-8", "replace")[:300]  # 로그에서 원인 바로 보이게
@@ -16000,6 +16034,10 @@ def main():
         except Exception as e:
             print(step.__name__, repr(e))
             step_alert(seen, step, e)  # 10/13 진우 '업로드 안 되면 바로 알람': 하루 1번 -> 바로(같은 단계·같은 오류는 3시간에 1번), Threads·인스타 + 채널 글 단계(ALERT_STEPS)
+    try:
+        ai_use_save()
+    except Exception as e:
+        print("ai use 저장 X", repr(e))
     if RUN.get("igc"):  # 하루 합계(KST)도 — README 점검 표
         d = seen.setdefault(time.strftime("igapi_%Y%m%d", time.gmtime(time.time() + 9 * 3600)), {"n": 0})
         d.update(t=time.time(), n=d["n"] + RUN["igc"])

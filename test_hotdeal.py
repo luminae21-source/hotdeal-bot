@@ -11869,6 +11869,18 @@ H.toss_page, H.load, H.time.time = sv243
 assert "tpage_auto(seen)" in inspect.getsource(H.toss_page_th)
 print("9-243 OK")
 
+# 9-244) 12/13 진우 '토큰 절약법 확인': Claude API 호출·토큰을 부른 곳별로(ai_meter) → ai_use.json 날짜별 · 워크플로가 커밋
+cwd244, tmp244 = os.getcwd(), tempfile.mkdtemp(); os.chdir(tmp244); H.RUN.pop("aiu", None)
+def caller244(): return H.ai_meter(json.dumps({"usage": {"input_tokens": 1200, "output_tokens": 300, "cache_read_input_tokens": 100}}))
+caller244(); caller244(); H.ai_meter("not json")
+assert H.RUN["aiu"]["caller244"] == [2, 2600, 600] and sum(v[0] for v in H.RUN["aiu"].values()) == 3, H.RUN["aiu"]
+H.ai_use_save(); H.ai_use_save()
+d244 = json.load(open(H.AI_USE)); t244 = d244[max(d244)]
+assert t244["caller244"] == [4, 5200, 1200], t244
+H.RUN.pop("aiu", None); os.chdir(cwd244)
+src244 = open(H.__file__, encoding="utf-8").read(); assert "            ai_meter(out)\n        return out" in src244 and "        ai_use_save()\n" in src244
+assert "[ ! -f ai_use.json ] || git add ai_use.json" in open(os.path.join(os.path.dirname(os.path.abspath(H.__file__)), ".github/workflows/hotdeal.yml"), encoding="utf-8").read()
+print("9-244 OK")
 print("OK: 모든 셀프체크 통과")
 # 9-126) 10/31 진우 '토스도 신경쓰자'(⑥ · 11/5~): 10시 '[💙 토스 하루특가 #N]' 시리즈 묶음(하루특가 → 모자라면 생활용품 베스트 · 5~7개 · 텔레그램 같은 머리 줄 · 다른 몰 X · 게시 시점 줄)
 #        · 예전 Threads 토스 리스트 끔(텔레그램 그대로) · 개별 글 토스 5개↑(채움 칸 토스 먼저 · tz 셈 · 하루 로그 quota 토스 N/5) · 섞인 묶음 = 맨 아래 '💙 토스' 칸 + 게시 시점 줄

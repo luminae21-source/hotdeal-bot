@@ -77,6 +77,23 @@ def check_cp_fail(cp, today):
     return ([f"쿠팡 링크 변환 실패 어제 {n}개 (지난주 같은 요일 {w})"] if n > max(20, 2 * w) else []), [f"cp_fail 어제 {n} · 지난주 같은 요일 {w} · 전체 {len(cp)}"]
 
 
+AI_PRICE = (3, 15)  # Sonnet 백만 토큰당 입력·출력 달러(어림 — hotdeal.AI_PRICE와 같게)
+
+
+def check_ai(u, today):
+    """어제 Claude API 호출·토큰(ai_use.json — 봇이 실행마다 더함): 합계·어림 달러·많이 쓴 곳 3개. 지난 7일 평균의 2배 넘으면 이상."""
+    cost = lambda t: sum(i * AI_PRICE[0] + o * AI_PRICE[1] for _, i, o in t.values()) / 1e6
+    y = (today - timedelta(days=1)).isoformat()
+    if y not in u:
+        return [], ["ai use 어제 기록 없음(12/13부터 모음)"]
+    t = u[y]
+    past = [cost(u[d]) for d in sorted(u) if d < y][-7:]
+    top = sorted(t.items(), key=lambda kv: -(kv[1][1] * AI_PRICE[0] + kv[1][2] * AI_PRICE[1]))[:3]
+    line = f"Claude API 어제 {sum(v[0] for v in t.values())}회 · 약 ${cost(t):.2f} · 많이 쓴 곳 " + ", ".join(f"{k} {v[0]}회" for k, v in top)
+    avg = sum(past) / len(past) if len(past) >= 3 else 0
+    return ([f"{line} (7일 평균 ${avg:.2f}의 2배↑)"] if avg and cost(t) > 2 * avg else []), [line]
+
+
 def check_notice(text):
     ds = re.findall(r'update date="(\d{4}-\d{2}-\d{2})"', text)
     new = sorted(d for d in ds if d > TOSS_NOTICE_SEEN)
@@ -96,6 +113,8 @@ def selftest():
     cp = [{"f": ["2026-12-01"]}] * 70 + [{"f": ["2026-12-08"]}] * 72
     assert check_cp_fail(cp, datetime(2026, 12, 9).date())[0] == [] and check_cp_fail(cp[:5] + [{"f": ["2026-12-08"]}] * 30, datetime(2026, 12, 9).date())[0]
     assert check_notice('update date="2026-12-02"')[0] == [] and check_notice('update date="2027-01-05"')[0]
+    u = {f"2026-12-0{i}": {"ai_pick": [90, 900000, 90000]} for i in range(1, 8)} | {"2026-12-08": {"ai_pick": [90, 900000, 90000], "ai_json_x": [400, 9000000, 900000]}}
+    assert check_ai(u, datetime(2026, 12, 9).date())[0] and not check_ai(u, datetime(2026, 12, 8).date())[0]
     print("health selftest OK")
 
 
@@ -107,6 +126,7 @@ def main():
     for name, fn in (("metrics", lambda: check_metrics(json.load(open("metrics.json")))),
                      ("cp_fail", lambda: check_cp_fail(json.load(open("cp_fail.json")), now.astimezone(KST).date())),
                      ("runs", lambda: check_runs(json.loads(get(f"https://api.github.com/repos/{os.environ.get('GITHUB_REPOSITORY', 'luminae21-source/hotdeal-bot')}/actions/workflows/hotdeal.yml/runs?per_page=100", os.environ.get("GH_TOKEN")))["workflow_runs"], now)),
+                     ("ai", lambda: check_ai(json.load(open("ai_use.json")) if os.path.exists("ai_use.json") else {}, now.astimezone(KST).date())),
                      ("notice", lambda: check_notice(get(TOSS_NOTICE)))):
         try:
             b, i = fn()
