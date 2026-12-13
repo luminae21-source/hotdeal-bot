@@ -1,0 +1,29 @@
+name: health
+# 12/13 진우 '꼭 필요한 것만 토큰': 매일 이상 점검을 봇이(tools/health.py). 이상 = 관리봇 DM + 이 실행 실패(빨간 X).
+# Claude 점검 예약은 이 워크플로 마지막 실행이 실패일 때만 고치러 감(성공이면 바로 끝 — 토큰 거의 0).
+on:
+  schedule:
+    - cron: "13 22 * * *"          # 07:13 KST (metrics 어제 줄은 05시대에 모임)
+    - cron: "13 13 * * *"          # 22:13 KST
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            metrics.json
+            cp_fail.json
+            events.json
+            tools/health.py
+          sparse-checkout-cone-mode: false
+      - run: python3 tools/health.py --selftest && python3 tools/health.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_ADMIN_ID: ${{ secrets.TG_ADMIN_ID }}
