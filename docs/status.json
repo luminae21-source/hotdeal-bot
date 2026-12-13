@@ -1,9 +1,9 @@
 {
-"at": "2026-12-13 14:51",
-"posts": 7824,
-"site": 2023,
+"at": "2026-12-13 15:06",
+"posts": 7836,
+"site": 2034,
 "mall": {
-"coupang": 1911,
+"coupang": 1922,
 "toss": 56,
 "": 1,
 "naver": 55
@@ -13,22 +13,22 @@
 "heat": 159,
 "beauty": 223,
 "food": 330,
-"snack": 109,
+"snack": 114,
 "life": 334,
 "season": 176,
-"kitchen": 180,
+"kitchen": 184,
 "digital": 55,
 "fashion": 84,
 "laundry": 101,
-"home": 99,
-"pet": 30,
+"home": 100,
+"pet": 31,
 "car": 28,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 209,
-"sitemap": 1463,
+"sitemap": 1464,
 "days": {
 "2026-12-05": {
 "site": 1811,
@@ -108,10 +108,10 @@
 }
 },
 "2026-12-13": {
-"site": 2023,
-"sitemap": 1463,
+"site": 2034,
+"sitemap": 1464,
 "mall": {
-"coupang": 1911,
+"coupang": 1922,
 "toss": 56,
 "": 1,
 "naver": 55
@@ -121,6 +121,14 @@
 "warn": [
 "쿠팡 변환 실패 209개(cp_fail.json)"
 ],
-"nset": [],
-"nset_n": "새 구성 0 · 기존 상품 구성 0"
+"nset": [
+{
+"name": "반려동물",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "mix"
+}
+],
+"nset_n": "새 구성 1 · 기존 상품 구성 0"
 }
