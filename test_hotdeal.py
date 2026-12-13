@@ -11845,6 +11845,30 @@ assert f"<loc>{S.BASE}series/stock/</loc>" in open(f"{o125}/sitemap.xml", encodi
 assert H.series_of(x125) == ("stock", 1) and '**({"series": sr[0], "no": sr[1]} if (sr := series_of(text)) else {})' in inspect.getsource(H.metrics_rows)  # metrics 줄 = 시리즈·회차(글 머리에서)
 (H.th_bundle, H.tg, H.POSTS, tk125, time.time, H.ai_json, H.season_adj, H.EVENTS, H.http, H.th_text, H.busy, H.bundled) = sv125
 H.E.pop("THREADS_TOKEN", None) if tk125 is None else H.E.update(THREADS_TOKEN=tk125); os.chdir(cwd125)
+# 9-243) 12/13 진우 '꼭 필요한 것만 토큰': 토스 지면 글을 봇이(tpage_auto) — Cowork 예약 있으면 그것 · 없으면 06:30~12:00 첫 실행 1번 · 본문 날마다 다름
+from datetime import date as D243, timedelta as TD243
+tx243 = [H.tpage_text(D243(2026, 12, 14) + TD243(days=i)) for i in range(21)]
+for i, t in enumerate(tx243):
+    assert "원" not in t and not re.search(r"\d", t) and "최저" not in t and t.startswith("💙 ") and t.count("\n") == 4, t
+    assert all(t.split("\n")[0] != u.split("\n")[0] and t[:120] != u[:120] for u in tx243[max(0, i - 7):i]), i
+    assert t.split("\n")[-1] not in [u.split("\n")[-1] for u in tx243[max(0, i - 7):i]], i  # 질문 7일 안 겹침 X
+sv243 = (H.toss_page, H.load, H.time.time)
+got243 = []
+H.toss_page = lambda seen, ev, key: got243.append((key, ev["at"], ev["url"]))
+H.time.time = lambda: 1797200000 + 0 * 3600  # 고정 시각
+now243 = H.time.gmtime(H.time.time() + 9 * 3600); day243 = H.time.strftime("%Y-%m-%d", now243); hm243 = H.time.strftime("%H:%M", now243)
+H.load = lambda f, d=None: [] if f == H.EVENTS else sv243[1](f, d)
+s243 = {}; H.tpage_auto(s243)
+assert (len(got243) == 1) == (H.TPAGE_FROM[0] <= hm243 <= H.TPAGE_FROM[1]), (hm243, got243)
+H.time.time = lambda: H.calendar.timegm(H.time.strptime(day243 + " 07:00", "%Y-%m-%d %H:%M")) - 9 * 3600
+got243.clear(); H.tpage_auto({}); assert len(got243) == 1 and got243[0][0] == "ev_tpage_auto_" + day243 and got243[0][2] == H.TPAGE_URL
+got243.clear(); H.tpage_auto({"ev_tpage_auto_" + day243: 1}); assert not got243  # 이미 올림
+H.load = lambda f, d=None: [{"at": day243 + " 06:30", "toss_page": True}] if f == H.EVENTS else sv243[1](f, d)
+got243.clear(); H.tpage_auto({}); assert not got243  # Cowork 예약 있는 날 = 그것만
+H.toss_page, H.load, H.time.time = sv243
+assert "tpage_auto(seen)" in inspect.getsource(H.toss_page_th)
+print("9-243 OK")
+
 print("OK: 모든 셀프체크 통과")
 # 9-126) 10/31 진우 '토스도 신경쓰자'(⑥ · 11/5~): 10시 '[💙 토스 하루특가 #N]' 시리즈 묶음(하루특가 → 모자라면 생활용품 베스트 · 5~7개 · 텔레그램 같은 머리 줄 · 다른 몰 X · 게시 시점 줄)
 #        · 예전 Threads 토스 리스트 끔(텔레그램 그대로) · 개별 글 토스 5개↑(채움 칸 토스 먼저 · tz 셈 · 하루 로그 quota 토스 N/5) · 섞인 묶음 = 맨 아래 '💙 토스' 칸 + 게시 시점 줄

@@ -4162,9 +4162,46 @@ def toss_page(seen, ev, key):
         seen["tpth_" + key] = {"t": now, "text": f"{TOSS_NOTE}\n\n{plain_of(ev['text']).strip()}\n\n👉 {url}", "url": url}
 
 
+TPAGE_AUTO, TPAGE_URL, TPAGE_FROM = True, "https://toss.shopping/_m/rYOuCwN3", ("06:30", "12:00")  # 12/13 진우 '꼭 필요한 것만 토큰': 00:45 Claude 예약 대신 봇이 그날 지면 글(Cowork 예약이 그날 있으면 그것 그대로)
+TPAGE_L1 = [  # 6개(7과 서로소) = 같은 요일에도 첫 줄이 다름
+            "자정에 새 상품으로 바뀌었어요", "오늘 상품으로 새로 채워졌어요", "밤사이 목록이 새로 바뀌었어요", "오늘 차례 상품이 올라왔어요",
+            "오늘 몫이 새로 열렸어요", "어제 상품은 내려가고 새 상품이 걸렸어요"]
+TPAGE_L2 = ["수량이 정해진 특가라 먼저 다 나간 상품은 일찍 끝나요", "정해진 수량만 팔아서, 다 팔리면 자정 전에도 닫혀요",
+            "한정 수량이라 인기 있는 건 오전에 끝나기도 해요", "수량이 다 나가면 그 상품은 그날 다시 안 열려요", "선착순이라 늦게 보면 이미 끝난 상품도 있어요"]
+TPAGE_L3 = ["값은 계정마다 다르게 보일 수 있으니 결제 화면에서 한 번 더 확인하세요", "같은 상품도 보이는 값이 다를 수 있으니 결제 전에 확인하고 담으세요",
+            "보이는 값은 사람마다 다를 수 있어요, 결제 화면 값이 최종이에요", "쿠폰·계정에 따라 값이 달라질 수 있으니 결제 화면에서 확인하세요"]
+TPAGE_Q = ["장보기는 한 번에 몰아서 하는 편이세요, 그때그때 하는 편이세요?", "특가 보면 일단 담아 두세요, 하루 고민하고 사세요?",
+           "생필품은 떨어지기 전에 미리 사 두세요, 다 쓰고 사세요?", "아침에 쇼핑 앱부터 여는 편이세요, 밤에 몰아 보세요?",
+           "살 것 목록을 먼저 적어 두세요, 둘러보다가 고르세요?", "택배 받는 날이 정해져 있나요, 오는 대로 받나요?",
+           "큰 용량 하나 사세요, 작은 걸 여러 번 사세요?", "장바구니에 오래 담아 두는 편이세요, 바로 결제하는 편이세요?",
+           "겨울엔 집에 쟁여 두는 게 늘어나는 편이세요?", "같은 걸 계속 사는 편이세요, 매번 새 걸 골라 보세요?",
+           "할인 알림은 켜 두는 편이세요, 다 꺼 두는 편이세요?", "주말 장보기는 미리 해 두세요, 그날 하세요?",
+           "새로 나온 건 먼저 써 보는 편이세요, 후기 보고 사는 편이세요?"]
+
+
+def tpage_text(day):
+    """그날 지면 글 본문(가격·'원'·효능·재촉 X) — 줄마다 다른 길이 목록을 돌려서 첫 줄·앞 120자가 날마다 다름(요일이 첫 줄에 들어감)."""
+    n = day.toordinal()
+    wd = "월화수목금토일"[day.weekday()]
+    return (f"💙 {wd}요일 토스 선착순특가, {TPAGE_L1[n % len(TPAGE_L1)]}\n{TPAGE_L2[n % len(TPAGE_L2)]}\n"
+            f"{TPAGE_L3[n % len(TPAGE_L3)]}\n\n{TPAGE_Q[n % len(TPAGE_Q)]}")
+
+
+def tpage_auto(seen):
+    """그날 events에 toss_page 예약이 없으면 TPAGE_FROM 사이 첫 실행에 봇 글 1개(toss_page 그대로 — 쿠팡 글 15분·Threads 줄 같음)."""
+    now = time.gmtime(time.time() + 9 * 3600)
+    day, hm = time.strftime("%Y-%m-%d", now), time.strftime("%H:%M", now)
+    key = "ev_tpage_auto_" + day
+    if not TPAGE_AUTO or key in seen or not (TPAGE_FROM[0] <= hm <= TPAGE_FROM[1]) or tdead(TPAGE_URL) \
+            or any(ev.get("toss_page") and str(ev.get("at", "")).startswith(day) for ev in load(EVENTS, [])):
+        return
+    toss_page(seen, {"at": f"{day} {hm}", "toss_page": True, "url": TPAGE_URL, "text": tpage_text(datetime(*now[:3]).date())}, key)
+
+
 def toss_page_th(seen):
     """toss_page 줄 -> Threads 글자 글(링크 미리보기 · 사진 X): 쿠팡 Threads 글과 15분(toss_gap)·힘 준 글 20분(th_hold) 뒤 · TPAGE_TH_H시간 넘으면 버림 ·
     보류(toss_guard·dup_guard 같은 본문) = 버림 · 그 밖 실패 = 다음 실행 · 토스 개별 몫(th_cap 'toss')엔 안 셈(예약 글과 같게 — 하루 전체 수엔 들어감)."""
+    tpage_auto(seen)  # 12/13 그날 Cowork 지면 예약이 없으면 봇 글(채널) — Threads 줄은 바로 아래에서
     now, tok = time.time(), E.get("THREADS_TOKEN")
     for k in [k for k, v in seen.items() if k.startswith("tpth_") and isinstance(v, dict)]:
         v = seen[k]
