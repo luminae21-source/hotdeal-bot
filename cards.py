@@ -1399,28 +1399,34 @@ def reel_slide(it, n, out):
     price = (it.get("price") or "").strip()
     m = re.match(r"[\d,]+원", price)
     big, tail = (m[0], price[m.end():].strip()) if m else (price, "")
+    lab, mid = "", ""
+    if it.get("uv"):  # 12/13 릴스 v3 단위 값 장(it uv = ('100g당', '649원')): 큰 숫자 = 단위 값(앞에 단위 라벨) · 실제 가격 = 바로 아래 또렷한 줄('가격 10,390원 와우가' — 사실 줄 자리) · uv 없음 = 예전 그대로
+        (lab, big), tail, mid = it["uv"], "", f"가격 {price}"
     when = f"{it['when']} 가격" if it.get("when") else "게시 시점 가격"
     d0 = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     for ns, ps, ss, nofact in ((56, 168, 38, 0), (52, 160, 36, 0), (48, 156, 36, 0), (44, 154, 34, 0), (44, 154, 34, 1)):  # 마지막 = 사실 줄 뺌(확인 시각·제휴·가격 조건은 늘)
         fn, fs, dia = pf("Bold", ns), pf("SemiBold", ss), round(ns * 1.15)
-        fp = pf("ExtraBold", next((z for z in (ps, 140, 128, 112) if pf("ExtraBold", z).getlength(big) <= R - X), 112))  # 100만 원대(9자↑)만 2배 밑
+        fl, fm = pf("Bold", round(ss * 1.7)), pf("Bold", round(ss * 1.45))  # 단위 라벨 · 실제 가격 줄(uv 장만)
+        lw = round(fl.getlength(lab)) + 18 if lab else 0
+        fp = pf("ExtraBold", next((z for z in ((132, 120, 112) if lab else (ps, 140, 128, 112)) if pf("ExtraBold", z).getlength(big) <= R - X - lw), 112))  # 100만 원대(9자↑)만 2배 밑 · uv 장 = 132부터(글자 3단이라 — 이름·가격 줄이 덜 작아지게)
         words, trim = (it.get("name") or "").split(), 0
         while words and not (lines := _reel_name(d0, " ".join(words), fn, R - X - dia - 16, R - X)):
             words, trim = words[:-1], trim + 1
-        if not words or fp.getlength(big) > R - X:
+        if not words or fp.getlength(big) > R - X - lw or fm.getlength(mid) > R - X:
             continue
-        facts = [x.strip() for x in (it.get("fact") or "").split("·") if x.strip()] * (not nofact)
+        facts = [x.strip() for x in (it.get("fact") or "").split("·") if x.strip()] * (not nofact and not mid)
         while facts and fs.getlength(" · ".join(facts)) > R - X:
             facts = facts[:-1]
         small = ([" · ".join(facts)] if facts else []) + [f"{when} · 제휴 링크(수수료)"]
         if fs.getlength(small[-1]) > R - X:
             small[-1:] = [when, "제휴 링크(수수료)"]
         y = 1084 + 2 * round(ns * 1.22) + 8
-        pb = d0.textbbox((X, y), big, font=fp)
+        pb = d0.textbbox((X + lw, y), big.replace(",", "") if lab else big, font=fp)  # uv 장 = 쉼표 꼬리(아래로 23px)는 높이 셈에서 뺌 — 장마다 글자 크기가 달라지지 않게
         tail_in = bool(tail) and pb[2] + 20 + fs.getlength(tail) <= R
         if tail and not tail_in:
             small = [tail] + small
-        if pb[3] + 16 + len(small) * round(ss * 1.3) <= B:
+        mh = round(fm.size * 1.3) + 6 if mid else 0
+        if pb[3] + 16 + mh + len(small) * round(ss * 1.3) <= B:
             break
     else:
         raise ValueError(f"reel v2 글자 넘침: {it.get('name')}")
@@ -1440,10 +1446,14 @@ def reel_slide(it, n, out):
     for k, ln in enumerate(lines):
         put((X + (dia + 16 if k == 0 and n else 0), y), ln, fn, TINK); y += round(ns * 1.22)
     y = 1084 + 2 * round(ns * 1.22) + 8
-    put((X, y), big, fp, TINK)
+    put((X + lw, y), big, fp, TINK)
+    if lab:
+        put((X, pb[3] - round(fl.size * 1.25)), lab, fl, TSUB)
     if tail_in:
         put((pb[2] + 20, pb[3] - round(ss * 1.25)), tail, fs, TSUB)
     y = pb[3] + 16
+    if mid:
+        put((X, y), mid, fm, TINK); y += mh
     for s_ in small:
         put((X, y), s_, fs, TSUB); y += round(ss * 1.3)
     return _save(im, out)
@@ -1519,9 +1529,10 @@ def ig_story(src, out, top, bottom, hook=None):
         d.text(((W - f.getlength(s)) / 2, y), s, font=f, fill="white")
     return _save(im, out)
 
-def slideshow(images, out, music=None, sec=1.5, secs=None, fx=None):
+def slideshow(images, out, music=None, sec=1.5, secs=None, fx=None, zoom=0.0):
     """H-4 릴스(1080x1920 MP4): 넘기기 장들을 sec초씩(0.3초 전환) — 뒤 = 그 장을 꽉 채워 흐리게, 가운데 = 장 0.92배 · 배경음악(짧으면 반복·앞뒤 페이드). -> out
-    11/16 secs = 장마다 초 · fx = 장마다 들어오는 전환('fade' 겹침 · 'slide' 옆으로 밀기 · 'zoom' 살짝 확대하며 겹침) — 없으면 지금 그대로."""
+    11/16 secs = 장마다 초 · fx = 장마다 들어오는 전환('fade' 겹침 · 'slide' 옆으로 밀기 · 'zoom' 살짝 확대하며 겹침) — 없으면 지금 그대로.
+    12/13 zoom(릴스 v3 — 0.025) = 장마다 천천히 줌인·줌아웃 번갈아(멈춘 그림 X · make_reel 켄번스와 같은 소수점 확대라 글자 안 떨림) · 0 = 예전 그대로."""
     import subprocess
     from PIL import ImageFilter
     SH, fps, xf = 1920, 30, 9
@@ -1539,6 +1550,14 @@ def slideshow(images, out, music=None, sec=1.5, secs=None, fx=None):
     fr = [frame(x) for x in images]
     secs, fx = list(secs or [sec] * len(fr)), list(fx or ["fade"] * len(fr))
     total = sum(secs)
+    AX, AY = W / 2, 1350  # 줌 기준점(상품 장 글자 덩어리 아래쪽 — REEL_SAFE 아래 끝 1500이 4px만 움직임 · 오른쪽 끝 940 -> 950 = 인스타 버튼 줄 960 밖)
+    def shot(k, i):
+        """k번째 장의 i번째 프레임(줌까지) — i가 길이를 넘으면 마지막 그림(전환 때 앞 장)."""
+        if not zoom:
+            return fr[k]
+        t = min(1.0, i / max(1, round(secs[k] * fps) - 1))
+        z = 1 + zoom * (t if k % 2 == 0 else 1 - t)
+        return fr[k].resize((W, SH), Image.BILINEAR, box=(AX - AX / z, AY - AY / z, AX - AX / z + W / z, AY - AY / z + SH / z)) if z > 1.0005 else fr[k]
     def mix(a, b, t, kind):
         if kind == "slide":  # 새 장이 오른쪽에서 밀고 들어옴(앞 장은 왼쪽으로) — t = 0.1~0.9
             x, im = round(W * t), Image.new("RGB", (W, SH))
@@ -1556,9 +1575,10 @@ def slideshow(images, out, music=None, sec=1.5, secs=None, fx=None):
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
-        for k, im in enumerate(fr):
+        for k in range(len(fr)):
             for i in range(round(secs[k] * fps)):
-                f = mix(fr[k - 1], im, (i + 1) / (xf + 1), fx[k]) if k and i < xf else im
+                im = shot(k, i)
+                f = mix(shot(k - 1, 10 ** 6), im, (i + 1) / (xf + 1), fx[k]) if k and i < xf else im
                 proc.stdin.write(f.tobytes())
         proc.stdin.close()
         rc = proc.wait()

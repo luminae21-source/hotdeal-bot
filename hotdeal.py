@@ -10201,6 +10201,31 @@ def reel_am_items(seen, e, now, today):
     return out, why
 
 
+def reel_uv(its):
+    """12/13 릴스 v3 단위 값: 상품마다 진열 글 💰 줄('100g당 649원꼴 …' — 가격 바뀌면 봇이 고치는 줄)에서 (단위, 원). 모든 상품에 있고 · 단위가 같고 · 진열 글 가격 = 릴스에 보이는 가격이고 ·
+    값이 서로 다르고 · 가격과 다른 값이 하나라도 있을 때만(다 1개짜리 = 가격 장 그대로) -> [('100g', 649)…] · 아니면 None(지어내기·셈 X — 예전 가격 장)."""
+    out = []
+    for x in its:
+        m = re.match(r"(\S+?)당?\s+([\d,]+)원꼴", x.get("unit") or "")
+        if not m or won(parse(title_of(x["p"]["text"]))[2]) != won(x["price"]):
+            return None
+        out.append((m[1], int(m[2].replace(",", ""))))
+    return out if len({u for u, _ in out}) == 1 and len({v for _, v in out}) > 1 and any(v != won(x["price"]) for (_, v), x in zip(out, its)) else None
+
+
+def reel_hook(its, yday, uv=None):
+    """12/13 릴스 v3 표지 띠 한 줄(첫 화면 — 숫자는 영상 속 상품에서만): 단위 값(uv) = REEL_HOOKS 날마다 돌림('100g 값 649원부터 945원까지' · 'N배 차이' 틀은 1.2배↑일 때만 — 배수는 버림 X 반올림 1자리)
+    · 없으면 가격대('가격은 7,890원부터 27,000원까지') · 가격 모르는 상품이 있거나 값이 다 같으면 ''(부른 쪽 = 예전 '1번 · 가격')."""
+    ws = [v for _, v in uv] if uv else [won(x["price"]) or 0 for x in its]
+    lo, hi = min(ws), max(ws)
+    if not lo or lo == hi:
+        return ""
+    if not uv:
+        return f"가격은 {lo:,}원부터 {hi:,}원까지"  # '~'로 붙이면 한 낱말이 띠 폭을 넘어 숫자 가운데서 줄이 갈림(cards.wrap)
+    tpl = [t for t in REEL_HOOKS if "{x}" not in t or hi / lo >= 1.2]
+    return tpl[yday % len(tpl)].format(u=uv[0][0], lo=f"{lo:,}", hi=f"{hi:,}", x=f"{hi / lo:.1f}".replace(".0", ""))
+
+
 def reel_secs2(lead, m, rnd):
     """v2 장 시간(초): 앞 장 lead개(표지·진우 사진) REEL_HEAD2[0] · 상품 장 m개 REEL_SEC2(0.9~1.4 — 진우 '장당 시간 짧게') · 끝 장 REEL_END2[0] — 합이 8초(길이 규칙 아래 끝)에 모자라면
     11/18 Cowork: 상품 장에 고르게(상품 3~4개일 때만 장당 REEL_FEW2 1.8초까지 · 5개↑ = 1.4) -> 끝 장(2.5) -> 표지(1.5 — 평균 시청 1.13초라 표지를 길게 X) 순으로 늘림."""
@@ -10240,16 +10265,16 @@ def reel_am_video(its, lb, card, kst, d, out, v2=None, music=None):
     n, rnd, k0 = len(its), random.Random(card), kst.tm_yday + 8
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
-    ws = [won(x["price"]) or 0 for x in its]
+    ws, uv = [won(x["price"]) or 0 for x in its], reel_uv(its) if REEL_V3 and v2 else None
     cov = "text" if IG_COVER_AB and kst.tm_mday % 2 and min(ws) else "photo"
     if cov == "text":
         cards.theme_end(lb, k0 + 5, f"{d}/rc.jpg", top=f"{lb} 1개 값,\n{min(ws):,}원부터", mark=False)
     else:
-        cards.photo_cover(its[0]["photo"], f"1번 · {its[0]['price']}", top=f"{clip(lb, 14)} {n}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴", top_big=True).save(f"{d}/rc.jpg", quality=88)
+        cards.photo_cover(its[0]["photo"], (REEL_V3 and reel_hook(its, kst.tm_yday, uv)) or f"1번 · {its[0]['price']}", top=f"{clip(lb, 14)} {n}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴", top_big=True).save(f"{d}/rc.jpg", quality=88)
     pv = None
     if v2:
         try:
-            pv = reel_v2_imgs([{**x, "n": k} for k, x in enumerate(its, 1)], d)
+            pv = reel_v2_imgs([{**x, "n": k, **({"uv": (f"{uv[k - 1][0]}당", f"{uv[k - 1][1]:,}원")} if uv else {})} for k, x in enumerate(its, 1)], d)
         except Exception as x:
             print("ig reel 08시 v2 장 못 그림 -> v1 장", err_brief(x))
     imgs = [f"{d}/rc.jpg"] + (pv or [cards.theme_slide(x, k, f"{d}/{k:02d}.jpg") for k, x in enumerate(its, 1)]) \
@@ -10261,7 +10286,7 @@ def reel_am_video(its, lb, card, kst, d, out, v2=None, music=None):
         T = min(max(REEL_LEN[k0 % len(REEL_LEN)] - REEL_END_SEC, m * REEL_SEC[0]), m * REEL_SEC[1])
         secs = [round(min(max(T / m + rnd.uniform(-.3, .3), REEL_SEC[0]), REEL_SEC[1]), 2) for _ in range(m)] + [REEL_END_SEC]
     kinds = rnd.sample(REEL_FX, rnd.choice((2, 3)))
-    cards.slideshow(imgs, out, music, secs=secs, fx=["fade"] + rnd.sample([kinds[k % len(kinds)] for k in range(m)], m))
+    cards.slideshow(imgs, out, music, secs=secs, fx=["fade"] + rnd.sample([kinds[k % len(kinds)] for k in range(m)], m), **({"zoom": REEL_ZOOM} if REEL_V3 and pv else {}))
     return imgs, secs, cov, bool(pv)
 
 
@@ -10284,11 +10309,12 @@ def reel_am_make(seen, e, its, kst):
     cap = reel_cap(seen, rl, card, nums, random.Random(stem))
     cut = time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600 - IG_REPEAT * 86400))
     seen["igu"] = {"t": now, "m": {**{u: x for u, x in seen.get("igu", {}).get("m", {}).items() if x > cut}, **{x["p"]["url"]: today for x in its}}}  # 같은 상품 하루 1릴스(낮 클립·테마 고르기)
-    reel_fmt_put(seen, today, "08", "v2" if v2 else "v1")
+    fmt = "v1" if not v2 else "v2" if not REEL_V3 else "v3u" if reel_uv(its) else "v3"
+    reel_fmt_put(seen, today, "08", fmt)
     seen["igcov"] = {"t": now, "m": {**{k: v for k, v in seen.get("igcov", {}).get("m", {}).items() if k >= time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600 - 30 * 86400))}, today: cov}}  # 표지 A/B(metrics cov)
     at = kst_ts(f"{today} {REEL_AM_WIN[0]}") + random.uniform(30, (kst_ts(f"{today} {REEL_AM_WIN[1]}") - kst_ts(f"{today} {REEL_AM_WIN[0]}")) - 30)  # 08:30~08:55 무작위(정각 X)
-    tg_video(out, f"🎬 08시 릴스({lb} {n}개 · {len(imgs)}장 {sum(secs):.1f}초 · {'v2' if v2 else 'v1'})" + (f" · 🎵 {song['name']}" if music and song else " · 음악 X") + f" — {time.strftime('%H:%M', time.gmtime(at + 9 * 3600))}쯤 자동 게시")
-    print("ig reel 08시 만듦", stem, lb, n, "개 ·", "v2" if v2 else "v1", f"{sum(secs):.1f}초 · 표지", cov)
+    tg_video(out, f"🎬 08시 릴스({lb} {n}개 · {len(imgs)}장 {sum(secs):.1f}초 · {fmt})" + (f" · 🎵 {song['name']}" if music and song else " · 음악 X") + f" — {time.strftime('%H:%M', time.gmtime(at + 9 * 3600))}쯤 자동 게시")
+    print("ig reel 08시 만듦", stem, lb, n, "개 ·", fmt, f"{sum(secs):.1f}초 · 표지", cov)
     return {"t": now, "stem": stem, "cap": cap[:2200], "at": at, "n": n, "cov": cov}
 
 
@@ -12981,6 +13007,7 @@ IG_JIT2_S, REEL_LEN, REEL_SEC, REEL_END_SEC, REEL_FX = (600, 1500), (9, 12, 15, 
 REEL_PIN, REEL_TAGS, JW_DAYS = "docs/cards/reel.json", ("#핫딜픽", "#쇼핑정보", "#살림템", "#가성비템", "#장보기", "#쟁여템", "#생활꿀템", "#오늘의특가"), 14
 REEL_AM, REEL_AM_POST, REEL_AM_WIN, REEL_AM_LATE, REEL_AM_N, REEL_AM_FRESH = True, ("08:00", "08:30"), ("08:30", "08:55"), "09:30", 3, 48 * 3600  # 11/18 진우 '릴스도 개발해야 해' ①: 하루 릴스 3개(08시대 + 낮 클립 + 22시 테마 · 피드 2개 그대로) — 08시대 힘 준 글 상품 3개↑ · 그 글 나간 뒤 08:30~08:55 무작위 · 09:30 지나면 그날 X · 가격 확인 48시간 안 · 끄면 지금처럼 2개
 REEL_V2, REEL_SEC2, REEL_FEW2, REEL_HEAD2, REEL_END2 = True, (0.9, 1.4), 1.8, (1.2, 1.5), (1.5, 2.5)  # 11/18 ② 시청 시간: 상품 장 = 세로 꽉(cards.reel_slide) · 장당 0.9~1.4초 · 번호 큰 것부터(⑤→①) — 22시 테마·08시 릴스만(낮 클립 그대로) · 표지 그대로 · 미리보기 Cowork OK 뒤 켬(끄면 지금 장)
+REEL_V3, REEL_ZOOM, REEL_HOOKS = True, 0.025, ("{u} 값 {lo}원부터 {hi}원까지", "{u} 값이 약 {x}배 차이", "{u} 값으로 보면 {lo}원부터")  # 12/13 진우 '인스타 릴스도 업그레이드 해 봐'(평균 시청 1초 = 첫 화면에서 거의 다 나감 · 08시 릴스가 묶음 가격만 보여 줘 비교가 안 됨): ① 표지 띠 = 뜻 없는 '1번 · 가격' 대신 비교 한 줄(reel_hook — 날마다 틀 돌림) ② 08시 상품 장 = 단위 값 크게 + 실제 가격 바로 아래(reel_uv — 진열 💰 줄이 다 있을 때만) ③ 장마다 천천히 줌(멈춘 그림 X) — 08시·22시만(낮 클립 그대로) · metrics 틀 v3(단위 값 장 = v3u) · False = 예전 v2 그대로
 REEL_KINDS = ("reel", "reeld", "reelam")  # 22시 · 낮 · 08시 릴스 컨테이너(ig_publish — 피드 상한 밖 · REEL_AM이면 릴스끼리 2시간)
 JW_LINES = ("{lb} {n}가지 중에 {lo}원부터 있어요, 어떤 게 먼저 눈에 들어오세요?", "이번엔 {n}개 골라 봤어요ㅎㅎ 몇 번이 제일 궁금하세요?", "{lo}원부터 {hi}원까지 담았어요, 이 가격대면 어떠세요?",
             "{n}개 모두 {when} 가격이에요, 미리 쟁여 두는 편이세요?", "{lb} {n}가지 중 하나만 고른다면 몇 번이세요?", "제일 가벼운 건 {lo}원이에요, 집에 이미 있으신가요?",
@@ -13191,7 +13218,7 @@ def igf_make(seen, kind, stem, kst):
                 cards.theme_end(lb, k0 + 5, f"{d}/rc.jpg", top=f"{lb} 1개 값,\n{lo:,}원부터", mark=False)
             else:
                 cov = "photo"
-                cards.photo_cover(its[0]["photo"], f"1번 · {(its[0]['unit'] or '').lstrip('💰 ').split(' (')[0] or its[0]['price']}", top=f"{clip(lb, 14)} {len(its)}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴", top_big=True).save(f"{d}/rc.jpg", quality=88)
+                cards.photo_cover(its[0]["photo"], (REEL_V3 and reel_hook(its, kst.tm_yday)) or f"1번 · {(its[0]['unit'] or '').lstrip('💰 ').split(' (')[0] or its[0]['price']}", top=f"{clip(lb, 14)} {len(its)}가지 비교" if IG_COVER_TOP else "", ad="광고·제휴", top_big=True).save(f"{d}/rc.jpg", quality=88)
             extra = {"rc": f"{d}/rc.jpg", "cov": cov, "rl": {"n": len(its), "lo": lo, "hi": max([won(x["price"]) or 0 for x in its]), "when": its[0]["when"].replace(" 확인", ""), "same": len({x["when"] for x in its}) == 1, "lb": lb, "seo": cp["seo"], "say": cp["say"], "q": cp["q"],
                                                              "rows": rows, "notes": notes, "tags": cp["tags"]},
                      "v2": [{"n": n, **{k: x[k] for k in ("photo", "name", "price", "fact", "when")}} for n, x in enumerate(its, 1)]}  # 11/16 ④⑧ 릴스 캡션 재료 · 11/18 v2 장 재료(가격 = 넘기기 장과 같은 값)  # FF: 릴스 첫 장 = 1위 실사진 꽉 + 숫자 훅 띠(피드 넘기기엔 X)
@@ -13457,7 +13484,7 @@ def ig_theme_reel(seen, stem, st, kst):
     try:
         music, song = bgm(kst), song_of(kst)
         out = f"docs/reels/{today}.mp4" if REEL_PUBLIC else os.path.join(tempfile.gettempdir(), f"reel_{today}.mp4")
-        imgs, cap, secs, fx, rl = ([st["rc"]] if st.get("rc") and os.path.exists(st["rc"]) else []) + st["files"], st["cap"], None, None, st.get("rl")
+        imgs, cap, secs, fx, rl, zk = ([st["rc"]] if st.get("rc") and os.path.exists(st["rc"]) else []) + st["files"], st["cap"], None, None, st.get("rl"), {}
         if IG_V2 and rl and rl["n"] < 3:  # 11/16 ⑥ 품질 문 = 상품 3개↑
             return print("ig reel 테마 품질 문 X — 상품", rl["n"], "개 → 오늘 테마 릴스 X")
         if IG_V2 and rl and (IG_LINKIN or IG_TOUCH):
@@ -13471,7 +13498,8 @@ def ig_theme_reel(seen, stem, st, kst):
                     imgs = imgs[:len(imgs) - len(st["files"])] + v2 + imgs[-1:]
                 except Exception as e:
                     v2 = print("ig reel 테마 v2 장 못 그림 -> v1 장", err_brief(e))
-            reel_fmt_put(seen, today, "22", "v2" if v2 else "v1")
+            reel_fmt_put(seen, today, "22", ("v3" if REEL_V3 else "v2") if v2 else "v1")
+            zk = {"zoom": REEL_ZOOM} if REEL_V3 and v2 else {}
             if IG_LINKIN:  # ④ 끝 장(지금 저장 장 대신 — 피드 넘기기 끝 장은 그대로) · /link 맨 위 = 이 카드
                 imgs = imgs[:-1] + [cards.reel_end(card, nums, f"{rl['n']}가지 · {rl['when']} 확인", k0, f"{IGT_DIR}/{stem}/re.jpg")]
             if IG_ME and (me := reel_me(seen, today)):  # ⑧ 진우 '#릴스' 사진 = 첫 장
@@ -13488,7 +13516,7 @@ def ig_theme_reel(seen, stem, st, kst):
                 kinds = rnd.sample(REEL_FX, rnd.choice((2, 3)))
                 fx = ["fade"] + rnd.sample([kinds[k % len(kinds)] for k in range(n)], n)
             cap = reel_cap(seen, rl, card, nums, rnd)
-        path = cards.slideshow(imgs, out, music, **({"secs": secs, "fx": fx} if secs else {}))  # FF: 첫 장 = 1위 실사진 표지
+        path = cards.slideshow(imgs, out, music, **({"secs": secs, "fx": fx} if secs else {}), **zk)  # FF: 첫 장 = 1위 실사진 표지
         if REEL_PUBLIC:
             seen["reel_" + today] = {"t": time.time(), "cap": cap[:2200], "feed": False}
             if IG_V2 and rl and IG_LINKIN and REEL_AM:  # 11/18 /link 맨 위 = 올라갈 때(ig_publish — 그 전엔 08시 릴스 카드)

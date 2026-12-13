@@ -44,6 +44,7 @@ nfit0, H.TH_N_FIT = H.TH_N_FIT, False  # 11/15 Threads 묶음 v2(3~7개·앞 3�
 pal0, H.PROMO_ALERT = H.PROMO_ALERT, False  # 11/16 행사 알림 글 = 9-198에서만 · jit0 = 게시 ±10~25분(정해진 시각 셀프체크 흔들림 X) = 9-200에서만
 jit0, H.IG_JIT2 = H.IG_JIT2, False
 rv20, H.REEL_V2 = H.REEL_V2, False  # 11/18 릴스 v2 장(켬) = 9-207에서만 — 예전 셀프체크 = 지금 장
+rv30, H.REEL_V3 = H.REEL_V3, False  # 12/13 릴스 v3(표지 띠 비교 한 줄·단위 값 장·줌) = 9-242에서만 — 예전 셀프체크 = v2 그대로
 dcc0, H.DAYCARD_CHAR = H.DAYCARD_CHAR, False  # 11/18 하루 모음 캐릭터 카드 = 9-212에서만 — 예전 셀프체크 = 글자 카드 그대로
 dsl0, nl0, dtx0, H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT = H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT, {}, {}, False  # 12/3 Threads 하루 모음 새벽·점심·링크 없는 비교 글·#일상 글만 = 9-218·9-219·9-220에서만 — 예전 셀프체크 = 밤 모음만·글만은 돌려보냄
 tprod0, H.TOSS_PROD = H.TOSS_PROD, True; __import__("build_site").TOSS_PROD = True  # 12/4 진우: 토스 상품 조회 API 끔(배포 기본 False) — 아래 시험들은 켠 상태 로직 · 끈 상태는 9-221·9-222
@@ -16947,3 +16948,63 @@ assert 'if tcap_in(seen, m, text, tskip):' in inspect.getsource(H.publish_approv
 (time.time, H.tg, H.ai_json, U241.urlopen, H.EVENTS, S.EVENTS, H.TCAP_POST, H.TOSS_GAP, tok241, H.ADMIN) = sv241; os.chdir(cwd241)
 H.E.pop("TG_TOKEN", None) if tok241 is None else H.E.update(TG_TOKEN=tok241)
 print("9-241 OK")
+
+# 9-242 (12/13 진우 '인스타 릴스도 업그레이드 해 봐' — REEL_V3): 표지 띠 = 비교 한 줄(reel_hook) · 08시 상품 장 = 단위 값 크게 + 실제 가격 바로 아래(reel_uv — 진열 💰 줄이 다 있을 때만) · 장마다 천천히 줌 · 끔 = 예전 v2 그대로
+import subprocess as SP242
+import cards as C242
+from PIL import Image as I242, ImageChops as X242
+assert rv30 is True and H.REEL_ZOOM == 0.025
+ph242 = os.path.join(tempfile.mkdtemp(), "ph242.jpg"); I242.new("RGB", (600, 600), "white").save(ph242)
+P242 = lambda nm, pr, unit, post=None: {"name": nm, "price": pr, "unit": unit, "photo": ph242, "fact": "리뷰 1,000", "when": "12/12 13시 확인", "p": {"url": "u", "text": f"{H.DISCLOSURE}\n\n📦 쿠팡 🛒\n{nm}\n{post or pr.split()[0]}\n💰 {unit}"}}
+it242 = [P242("백설 찹쌀 호떡믹스 400g × 4개", "10,390원 와우가", "100g당 649원꼴 · 와우할인 34%"), P242("오뚜기 찹쌀호떡 믹스 400g × 2개", "7,100원", "100g당 888원꼴"), P242("큐원 홈메이드 찰호떡 믹스 400g × 3개", "11,340원", "100g당 945원꼴")]
+uv242 = H.reel_uv(it242)
+assert uv242 == [("100g", 649), ("100g", 888), ("100g", 945)] and H.reel_uv([P242("율무차 18g 110개입", "14,900원", "1봉 135원꼴"), P242("율무차 18g 50개입", "7,380원", "1봉 149원꼴")]) == [("1봉", 135), ("1봉", 149)]
+assert H.reel_uv(it242[:2] + [P242("큐원 3개", "11,340원", "")]) is None and H.reel_uv(it242[:2] + [P242("큐원 3개", "11,340원", "1개당 3,780원꼴")]) is None  # 💰 줄 없는 상품·단위가 다른 상품이 하나라도 = 가격 장 그대로
+assert H.reel_uv(it242[:2] + [P242("큐원 3개", "10,900원", "100g당 945원꼴", post="11,340원")]) is None  # 진열 글 가격 ≠ 릴스에 보이는 가격 = 단위 값 X(옛 값으로 셈 X)
+assert H.reel_uv([P242("우산 A", "7,890원", "1개당 7,890원꼴"), P242("우산 B", "11,900원", "1개당 11,900원꼴")]) is None  # 다 1개짜리(단위 값 = 가격) = 가격 장 그대로
+hk242 = [H.reel_hook(it242, y, uv242) for y in (0, 1, 2)]
+assert hk242 == ["100g 값 649원부터 945원까지", "100g 값이 약 1.5배 차이", "100g 값으로 보면 649원부터"], hk242  # 날마다 틀 돌림 · 숫자 = 영상 속 값만
+assert "배" not in "".join(H.reel_hook(it242, y, [("100g", 100), ("100g", 110)]) for y in range(6))  # 1.2배 밑 = 'N배 차이' 틀 X
+assert H.reel_hook(it242, 0) == "가격은 7,100원부터 11,340원까지" and H.reel_hook(it242[:1] * 2, 0) == "" and H.reel_hook(it242[:1] + [P242("값 모름", "가격 문의", "")], 0) == ""  # 단위 값 없음 = 가격대 · 값이 같거나 모름 = ''(예전 '1번 · 가격')
+d242 = C242.ImageDraw.Draw(I242.new("RGB", (1, 1)))
+for h242 in hk242 + [H.reel_hook(it242, 0), H.reel_hook(it242, 0, [("1켤레", 12670), ("1켤레", 111500)])]:
+    assert not re.search(H.IG_REEL_BAN, h242) and " ".join(C242.wrap(d242, h242, C242.pf("ExtraBold", 104), 824, 9)) == h242, h242  # 금지어 X · 가장 큰 글씨에서도 낱말 가운데(숫자)에서 줄이 안 갈림
+# 단위 값 장: 라벨 + 큰 단위 값 · 실제 가격 줄(조건 그대로) · 확인 시각·제휴 줄 — 글자 = REEL_SAFE 안 · 사실 줄(리뷰) X · uv 없음 = 예전 장(가격 줄 X)
+for big242, lab242, pr242 in (("649원", "100g당", "10,390원 와우가"), ("11,500원", "1개당", "11,500원 쿠폰가"), ("1,234,500원", "1세트당", "2,469,000원")):
+    C242.reel_slide({**it242[0], "price": pr242, "uv": (lab242, big242)}, 1, os.path.join(os.path.dirname(ph242), "s.jpg"))
+    bx242 = {t: (x0, y0, x1, y1) for t, x0, y0, x1, y1 in C242.REEL_BOXES}
+    assert {big242, lab242, f"가격 {pr242}", "12/12 13시 확인 가격 · 제휴 링크(수수료)"} <= set(bx242) and not any("리뷰" in t for t in bx242), bx242
+    assert all(x0 >= C242.REEL_SAFE[0] and x1 <= C242.REEL_SAFE[1] and y1 <= C242.REEL_SAFE[2] for x0, y0, x1, y1 in bx242.values()), bx242
+    assert bx242[lab242][2] <= bx242[big242][0] and bx242[big242][3] - bx242[big242][1] > 1.8 * (bx242[f"가격 {pr242}"][3] - bx242[f"가격 {pr242}"][1]) and bx242[f"가격 {pr242}"][1] > bx242[big242][1]  # 라벨 → 큰 숫자 · 가격 줄은 그 아래
+C242.reel_slide(it242[0], 1, os.path.join(os.path.dirname(ph242), "s.jpg"))
+assert not any(t.startswith("가격 ") or t == "100g당" for t, *_ in C242.REEL_BOXES) and any(t == "10,390원" for t, *_ in C242.REEL_BOXES)
+# 08시 영상: 켬 = 표지 띠·단위 값 장·줌 · 끔 = 예전 그대로(zoom 인자 X — 예전 slideshow 그대로 부름)
+sl242 = []; ss242, C242.slideshow = C242.slideshow, lambda imgs, out, music=None, **k: sl242.append(k) or out
+kst242, t242 = time.gmtime(TK("2026-12-13 08:25") + 9 * 3600), tempfile.mkdtemp()
+same242 = lambda a, b: X242.difference(I242.open(a).convert("RGB"), I242.open(b).convert("RGB")).getbbox() is None
+H.REEL_V3 = True; a242 = H.reel_am_video(it242, "호떡믹스", "12월 13일 호떡믹스", kst242, f"{t242}/a", f"{t242}/a.mp4", v2=True)
+H.REEL_V3 = False; b242 = H.reel_am_video(it242, "호떡믹스", "12월 13일 호떡믹스", kst242, f"{t242}/b", f"{t242}/b.mp4", v2=True)
+assert sl242[0].get("zoom") == H.REEL_ZOOM and "zoom" not in sl242[1] and a242[3] and b242[3] and a242[1] == b242[1] and [os.path.basename(x) for x in a242[0]] == ["rc.jpg", "v2_03.jpg", "v2_02.jpg", "v2_01.jpg", "re.jpg"]
+assert not same242(f"{t242}/a/rc.jpg", f"{t242}/b/rc.jpg") and not same242(f"{t242}/a/v2_01.jpg", f"{t242}/b/v2_01.jpg") and same242(f"{t242}/a/re.jpg", f"{t242}/b/re.jpg")  # 표지·상품 장만 바뀜(끝 장 그대로)
+C242.slideshow = ss242
+src242 = (inspect.getsource(H.reel_am_video), inspect.getsource(H.reel_am_make), inspect.getsource(H.igf_make), inspect.getsource(H.ig_theme_reel))
+assert "(REEL_V3 and reel_hook(its, kst.tm_yday, uv)) or f\"1번 · {its[0]['price']}\"" in src242[0] and "reel_uv(its) if REEL_V3 and v2 else None" in src242[0]
+assert 'fmt = "v1" if not v2 else "v2" if not REEL_V3 else "v3u" if reel_uv(its) else "v3"' in src242[1] and "(REEL_V3 and reel_hook(its, kst.tm_yday)) or f\"1번 · " in src242[2]
+assert '("v3" if REEL_V3 else "v2") if v2 else "v1"' in src242[3] and 'zk = {"zoom": REEL_ZOOM} if REEL_V3 and v2 else {}' in src242[3] and "**zk)" in src242[3]
+# 줌: 0 = 예전 그대로(장 그림 그대로) · 0.025 = 짝수 장 줌인(처음 = 원본 · 끝 = 확대) · 홀수 장 줌아웃(끝 = 원본) · 프레임 수 = 초 × 30
+fr242 = []
+class PO242:
+    def __init__(self, cmd, stdin=None): self.stdin = self
+    def write(self, b): fr242.append(b)
+    def close(self): pass
+    def wait(self): return 0
+sv242 = (SP242.Popen, C242.ffmpeg); SP242.Popen, C242.ffmpeg = PO242, lambda: "ffmpeg"
+im242 = []
+for k, col in enumerate(("white", "black")):
+    x242 = I242.new("RGB", (1080, 1920), col); C242.ImageDraw.Draw(x242).rectangle((300, 1200, 700, 1500), fill=(255, 90, 54)); x242.save(f"{t242}/z{k}.png"); im242.append(x242.tobytes())
+C242.slideshow([f"{t242}/z0.png", f"{t242}/z1.png"], f"{t242}/z.mp4", None, secs=[0.5, 0.5], fx=["fade", "fade"])
+assert len(fr242) == 30 and fr242[0] == fr242[14] == im242[0] and fr242[29] == im242[1]
+fr242.clear(); C242.slideshow([f"{t242}/z0.png", f"{t242}/z1.png"], f"{t242}/z.mp4", None, secs=[0.5, 0.5], fx=["fade", "fade"], zoom=H.REEL_ZOOM)
+assert len(fr242) == 30 and fr242[0] == im242[0] and fr242[14] != im242[0] and fr242[29] == im242[1] and fr242[20] != im242[1]
+SP242.Popen, C242.ffmpeg = sv242; H.REEL_V3 = False
+print("9-242 OK")
