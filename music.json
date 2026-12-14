@@ -1,12 +1,5 @@
 [
  {
-  "name": "Summer Splash Lofi — Epicsongs",
-  "page": "https://pixabay.com/music/folk-lofi-7-summer-splash-background-music-391679/",
-  "url": "https://cdn.pixabay.com/download/audio/2025/08/26/audio_8967e37f35.mp3?filename=epicsongs-lofi-7-summer-splash-background-music-391679.mp3",
-  "fid": "CQACAgQAAxkDAAIKH2sWECtOFQ71UEswnnuldIW9jBrGAAKvDAACovL1UmeZO6tMXX1tPQQ",
-  "sent": 1
- },
- {
   "name": "Travel I (Acoustic Lofi Folk) — JerzyGórecki",
   "page": "https://pixabay.com/music/acoustic-group-travel-i-background-film-music-acoustic-calm-music-guitar-lofi-folk-422787/",
   "url": "https://cdn.pixabay.com/download/audio/2025/10/19/audio_f186a1bbae.mp3?filename=jerzygorecki-travel-i-background-film-music-acoustic-calm-music-guitar-lofi-folk-422787.mp3",
@@ -61,5 +54,15 @@
   "url": "https://cdn.pixabay.com/download/audio/2026/09/05/audio_114f384f8b.mp3?filename=varsynemo-shorts-project-1-598155.mp3",
   "fid": "CQACAgQAAxkDAAIKJ2sWEDJfhmBIFsAkrxgIl-D6Zz1TAAInDQACXUW0UEw0Z1uyN4x9PQQ",
   "sent": 1
+ },
+ {
+  "name": "Project Night 12 — VarsYNemo",
+  "page": "https://pixabay.com/music/upbeat-project-night-12-401070/",
+  "url": "https://cdn.pixabay.com/download/audio/2025/09/07/audio_16c73716f2.mp3?filename=varsynemo-project-night-12-401070.mp3"
+ },
+ {
+  "name": "Dance / House Beat — beatwaves",
+  "page": "https://pixabay.com/music/upbeat-dance-house-beat-266446/",
+  "url": "https://cdn.pixabay.com/download/audio/2024/11/19/audio_5e82401205.mp3?filename=beatwaves-dance-house-beat-266446.mp3"
  }
 ]
