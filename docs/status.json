@@ -1,18 +1,20 @@
 {
-"at": "2026-12-15 08:38",
-"posts": 7893,
-"site": 2011,
+"at": "2026-12-15 08:53",
+"posts": 7922,
+"site": 2040,
 "mall": {
+"toss": 29,
 "coupang": 1955,
 "": 1,
 "naver": 55
 },
 "cat": {
-"season": 175,
-"life": 344,
+"food": 314,
+"snack": 115,
+"season": 176,
+"life": 346,
 "heat": 162,
 "kitchen": 189,
-"food": 291,
 "coffee": 109,
 "beauty": 222,
 "fashion": 84,
@@ -20,14 +22,13 @@
 "home": 104,
 "digital": 54,
 "pet": 31,
-"snack": 112,
 "car": 28,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 210,
-"sitemap": 1481,
+"sitemap": 1484,
 "days": {
 "2026-12-07": {
 "site": 1841,
@@ -108,9 +109,10 @@
 }
 },
 "2026-12-15": {
-"site": 2011,
-"sitemap": 1481,
+"site": 2040,
+"sitemap": 1484,
 "mall": {
+"toss": 29,
 "coupang": 1955,
 "": 1,
 "naver": 55
@@ -118,9 +120,23 @@
 }
 },
 "warn": [
-"toss 진열 0개(어제 24개)",
 "쿠팡 변환 실패 210개(cp_fail.json)"
 ],
-"nset": [],
-"nset_n": "새 구성 0 · 기존 상품 구성 0"
+"nset": [
+{
+"name": "식품",
+"mall": "toss",
+"n": 5,
+"slot": "",
+"k": "new"
+},
+{
+"name": "과자",
+"mall": "toss",
+"n": 3,
+"slot": "",
+"k": "mix"
+}
+],
+"nset_n": "새 구성 2 · 기존 상품 구성 0"
 }
