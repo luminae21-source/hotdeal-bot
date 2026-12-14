@@ -1,9 +1,9 @@
 {
-"at": "2026-12-14 10:55",
-"posts": 7856,
-"site": 2011,
+"at": "2026-12-14 11:09",
+"posts": 7857,
+"site": 2012,
 "mall": {
-"coupang": 1931,
+"coupang": 1932,
 "toss": 24,
 "": 1,
 "naver": 55
@@ -20,7 +20,7 @@
 "fashion": 84,
 "laundry": 101,
 "home": 100,
-"digital": 53,
+"digital": 54,
 "pet": 31,
 "car": 28,
 "etc": 5
@@ -108,10 +108,10 @@
 }
 },
 "2026-12-14": {
-"site": 2011,
+"site": 2012,
 "sitemap": 1463,
 "mall": {
-"coupang": 1931,
+"coupang": 1932,
 "toss": 24,
 "": 1,
 "naver": 55
