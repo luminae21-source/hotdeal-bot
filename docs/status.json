@@ -1,21 +1,21 @@
 {
-"at": "2026-12-14 13:02",
-"posts": 7866,
-"site": 2018,
+"at": "2026-12-14 13:17",
+"posts": 7871,
+"site": 2022,
 "mall": {
-"coupang": 1938,
+"coupang": 1942,
 "toss": 24,
 "": 1,
 "naver": 55
 },
 "cat": {
-"heat": 159,
+"heat": 162,
 "life": 342,
 "kitchen": 186,
 "food": 310,
 "coffee": 110,
 "beauty": 222,
-"snack": 108,
+"snack": 109,
 "season": 176,
 "fashion": 84,
 "laundry": 101,
@@ -27,8 +27,8 @@
 },
 "missing": 0,
 "missing_names": [],
-"cp_fail": 209,
-"sitemap": 1470,
+"cp_fail": 210,
+"sitemap": 1474,
 "days": {
 "2026-12-06": {
 "site": 1830,
@@ -108,10 +108,10 @@
 }
 },
 "2026-12-14": {
-"site": 2018,
-"sitemap": 1470,
+"site": 2022,
+"sitemap": 1474,
 "mall": {
-"coupang": 1938,
+"coupang": 1942,
 "toss": 24,
 "": 1,
 "naver": 55
@@ -119,7 +119,7 @@
 }
 },
 "warn": [
-"쿠팡 변환 실패 209개(cp_fail.json)"
+"쿠팡 변환 실패 210개(cp_fail.json)"
 ],
 "nset": [
 {
@@ -142,7 +142,14 @@
 "n": 5,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "과자",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 3 · 기존 상품 구성 0"
+"nset_n": "새 구성 4 · 기존 상품 구성 0"
 }
