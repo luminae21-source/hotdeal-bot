@@ -1,135 +1,38 @@
 {
-"date": "2026-12-14",
+"date": "2026-12-15",
 "urls": [
 {
-"url": "https://hotdealpick.kr/c/t/t44aad8.html",
+"url": "https://hotdealpick.kr/today/2026-12-14/",
+"kind": "today",
+"added": "2026-12-14"
+},
+{
+"url": "https://hotdealpick.kr/c/t/t94ede1.html",
 "kind": "topic",
-"added": "2026-12-13"
+"added": "2026-12-14"
 },
 {
-"url": "https://hotdealpick.kr/c/t/tf07882.html",
+"url": "https://hotdealpick.kr/c/t/t57ec30.html",
 "kind": "topic",
-"added": "2026-12-13"
+"added": "2026-12-15"
 },
 {
-"url": "https://hotdealpick.kr/e/e89815c.html",
-"kind": "event",
-"added": "2026-12-13"
+"url": "https://hotdealpick.kr/c/t/t88b979.html",
+"kind": "topic",
+"added": "2026-12-15"
 },
 {
-"url": "https://hotdealpick.kr/p/7331.html",
-"kind": "deal",
-"added": "2026-12-08"
+"url": "https://hotdealpick.kr/c/t/te8e484.html",
+"kind": "topic",
+"added": "2026-12-15"
 },
 {
-"url": "https://hotdealpick.kr/p/7332.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7333.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7334.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7335.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7339.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7340.html",
-"kind": "deal",
-"added": "2026-12-08"
-}
-],
-"q": [
-{
-"url": "https://hotdealpick.kr/p/7351.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7347.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7352.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7353.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7354.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7355.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7356.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7423.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7427.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7428.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7429.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7430.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7431.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/7468.html",
-"kind": "deal",
-"added": "2026-12-08"
-},
-{
-"url": "https://hotdealpick.kr/p/6967.html",
+"url": "https://hotdealpick.kr/p/6831.html",
 "kind": "deal",
 "added": "2026-12-09"
 },
 {
-"url": "https://hotdealpick.kr/p/6831.html",
+"url": "https://hotdealpick.kr/p/6967.html",
 "kind": "deal",
 "added": "2026-12-09"
 },
@@ -147,7 +50,9 @@
 "url": "https://hotdealpick.kr/p/7535.html",
 "kind": "deal",
 "added": "2026-12-09"
-},
+}
+],
+"q": [
 {
 "url": "https://hotdealpick.kr/p/7536.html",
 "kind": "deal",
@@ -287,26 +192,6 @@
 "url": "https://hotdealpick.kr/p/3228.html",
 "kind": "deal",
 "added": "2026-12-10"
-},
-{
-"url": "https://hotdealpick.kr/p/7554.html",
-"kind": "deal",
-"added": "2026-12-11"
-},
-{
-"url": "https://hotdealpick.kr/p/7556.html",
-"kind": "deal",
-"added": "2026-12-11"
-},
-{
-"url": "https://hotdealpick.kr/p/7558.html",
-"kind": "deal",
-"added": "2026-12-11"
-},
-{
-"url": "https://hotdealpick.kr/p/7568.html",
-"kind": "deal",
-"added": "2026-12-11"
 },
 {
 "url": "https://hotdealpick.kr/p/7453.html",
@@ -629,11 +514,6 @@
 "added": "2026-12-13"
 },
 {
-"url": "https://hotdealpick.kr/p/7818.html",
-"kind": "deal",
-"added": "2026-12-13"
-},
-{
 "url": "https://hotdealpick.kr/p/7851.html",
 "kind": "deal",
 "added": "2026-12-13"
@@ -656,11 +536,6 @@
 {
 "url": "https://hotdealpick.kr/p/7855.html",
 "kind": "deal",
-"added": "2026-12-14"
-},
-{
-"url": "https://hotdealpick.kr/today/2026-12-14/",
-"kind": "today",
 "added": "2026-12-14"
 },
 {
@@ -719,16 +594,6 @@
 "added": "2026-12-14"
 },
 {
-"url": "https://hotdealpick.kr/p/7786.html",
-"kind": "deal",
-"added": "2026-12-14"
-},
-{
-"url": "https://hotdealpick.kr/p/7789.html",
-"kind": "deal",
-"added": "2026-12-14"
-},
-{
 "url": "https://hotdealpick.kr/p/7868.html",
 "kind": "deal",
 "added": "2026-12-14"
@@ -741,11 +606,6 @@
 {
 "url": "https://hotdealpick.kr/p/7870.html",
 "kind": "deal",
-"added": "2026-12-14"
-},
-{
-"url": "https://hotdealpick.kr/c/t/t94ede1.html",
-"kind": "topic",
 "added": "2026-12-14"
 },
 {
@@ -857,19 +717,54 @@
 "url": "https://hotdealpick.kr/p/7890.html",
 "kind": "deal",
 "added": "2026-12-14"
+},
+{
+"url": "https://hotdealpick.kr/p/6829.html",
+"kind": "deal",
+"added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/p/6830.html",
+"kind": "deal",
+"added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/p/7828.html",
+"kind": "deal",
+"added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/p/7829.html",
+"kind": "deal",
+"added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/p/7839.html",
+"kind": "deal",
+"added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/p/7840.html",
+"kind": "deal",
+"added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/p/7841.html",
+"kind": "deal",
+"added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/p/7842.html",
+"kind": "deal",
+"added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/p/7843.html",
+"kind": "deal",
+"added": "2026-12-15"
 }
 ],
 "done": {
-"https://hotdealpick.kr/c/t/t4f4991.html": "2026-12-08",
-"https://hotdealpick.kr/c/t/t51aabd.html": "2026-12-08",
-"https://hotdealpick.kr/c/t/tf7d7a6.html": "2026-12-08",
-"https://hotdealpick.kr/c/t/t3cdfd1.html": "2026-12-08",
-"https://hotdealpick.kr/c/t/tbbcfcf.html": "2026-12-08",
-"https://hotdealpick.kr/p/2606.html": "2026-12-08",
-"https://hotdealpick.kr/p/2788.html": "2026-12-08",
-"https://hotdealpick.kr/p/4411.html": "2026-12-08",
-"https://hotdealpick.kr/p/6611.html": "2026-12-08",
-"https://hotdealpick.kr/p/6827.html": "2026-12-08",
 "https://hotdealpick.kr/today/2026-12-08/": "2026-12-09",
 "https://hotdealpick.kr/c/t/gwamegi.html": "2026-12-09",
 "https://hotdealpick.kr/c/t/ta579c1.html": "2026-12-09",
@@ -932,6 +827,16 @@
 "https://hotdealpick.kr/p/7334.html": "2026-12-14",
 "https://hotdealpick.kr/p/7335.html": "2026-12-14",
 "https://hotdealpick.kr/p/7339.html": "2026-12-14",
-"https://hotdealpick.kr/p/7340.html": "2026-12-14"
+"https://hotdealpick.kr/p/7340.html": "2026-12-14",
+"https://hotdealpick.kr/today/2026-12-14/": "2026-12-15",
+"https://hotdealpick.kr/c/t/t94ede1.html": "2026-12-15",
+"https://hotdealpick.kr/c/t/t57ec30.html": "2026-12-15",
+"https://hotdealpick.kr/c/t/t88b979.html": "2026-12-15",
+"https://hotdealpick.kr/c/t/te8e484.html": "2026-12-15",
+"https://hotdealpick.kr/p/6831.html": "2026-12-15",
+"https://hotdealpick.kr/p/6967.html": "2026-12-15",
+"https://hotdealpick.kr/p/7533.html": "2026-12-15",
+"https://hotdealpick.kr/p/7534.html": "2026-12-15",
+"https://hotdealpick.kr/p/7535.html": "2026-12-15"
 }
 }
