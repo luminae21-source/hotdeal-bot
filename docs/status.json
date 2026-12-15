@@ -1,6 +1,6 @@
 {
-"at": "2026-12-15 15:43",
-"posts": 7975,
+"at": "2026-12-15 15:59",
+"posts": 7976,
 "site": 2076,
 "mall": {
 "toss": 29,
@@ -9,10 +9,10 @@
 "naver": 55
 },
 "cat": {
+"season": 177,
 "food": 325,
 "snack": 115,
 "life": 346,
-"season": 177,
 "heat": 167,
 "kitchen": 189,
 "coffee": 117,
@@ -28,7 +28,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 212,
-"sitemap": 1508,
+"sitemap": 1509,
 "days": {
 "2026-12-07": {
 "site": 1841,
@@ -110,7 +110,7 @@
 },
 "2026-12-15": {
 "site": 2076,
-"sitemap": 1508,
+"sitemap": 1509,
 "mall": {
 "toss": 29,
 "coupang": 1991,
