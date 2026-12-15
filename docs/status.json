@@ -1,18 +1,17 @@
 {
-"at": "2026-12-15 23:59",
-"posts": 7999,
-"site": 2083,
+"at": "2026-12-16 00:13",
+"posts": 8000,
+"site": 2082,
 "mall": {
 "toss": 29,
 "coupang": 1998,
-"": 1,
 "naver": 55
 },
 "cat": {
 "food": 324,
 "snack": 116,
 "coffee": 117,
-"season": 177,
+"season": 176,
 "life": 350,
 "heat": 167,
 "kitchen": 192,
@@ -28,17 +27,8 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 212,
-"sitemap": 1512,
+"sitemap": 1511,
 "days": {
-"2026-12-07": {
-"site": 1841,
-"sitemap": 1345,
-"mall": {
-"toss": 44,
-"coupang": 1742,
-"naver": 55
-}
-},
 "2026-12-08": {
 "site": 1971,
 "sitemap": 1370,
@@ -117,89 +107,20 @@
 "": 1,
 "naver": 55
 }
+},
+"2026-12-16": {
+"site": 2082,
+"sitemap": 1511,
+"mall": {
+"toss": 29,
+"coupang": 1998,
+"naver": 55
+}
 }
 },
 "warn": [
 "쿠팡 변환 실패 212개(cp_fail.json)"
 ],
-"nset": [
-{
-"name": "식품",
-"mall": "toss",
-"n": 5,
-"slot": "",
-"k": "new"
-},
-{
-"name": "과자",
-"mall": "toss",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "toss",
-"n": 5,
-"slot": "",
-"k": "new"
-},
-{
-"name": "식품",
-"mall": "toss",
-"n": 5,
-"slot": "",
-"k": "new"
-},
-{
-"name": "제철 먹거리",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "세탁",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "생활",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "커피",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-}
-],
-"nset_n": "새 구성 11 · 기존 상품 구성 0"
+"nset": [],
+"nset_n": "새 구성 0 · 기존 상품 구성 0"
 }
