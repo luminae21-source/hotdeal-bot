@@ -1,9 +1,9 @@
 {
-"at": "2026-12-16 16:03",
-"posts": 8006,
-"site": 2085,
+"at": "2026-12-16 16:18",
+"posts": 8012,
+"site": 2091,
 "mall": {
-"coupang": 2000,
+"coupang": 2006,
 "toss": 29,
 "": 1,
 "naver": 55
@@ -15,7 +15,7 @@
 "coffee": 117,
 "season": 176,
 "life": 350,
-"kitchen": 192,
+"kitchen": 198,
 "beauty": 221,
 "fashion": 85,
 "laundry": 104,
@@ -110,10 +110,10 @@
 }
 },
 "2026-12-16": {
-"site": 2085,
+"site": 2091,
 "sitemap": 1505,
 "mall": {
-"coupang": 2000,
+"coupang": 2006,
 "toss": 29,
 "": 1,
 "naver": 55
@@ -144,7 +144,21 @@
 "n": 5,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "주방",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
+},
+{
+"name": "겨울 난방",
+"mall": "coupang",
+"n": 5,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 3 · 기존 상품 구성 0"
+"nset_n": "새 구성 5 · 기존 상품 구성 0"
 }
