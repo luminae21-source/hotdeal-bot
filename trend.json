@@ -1,6 +1,6 @@
 {
  "google": {
-  "at": "2026-12-17 04:05",
+  "at": "2026-12-17 05:02",
   "items": [
    {
     "t": "psg",
@@ -8,14 +8,9 @@
     "news": "PSG : l’ouverture du score de Ferran Torres face au Mamelodi"
    },
    {
-    "t": "fifa 인터컨티넨털컵",
-    "n": "200+",
-    "news": "Qatar Intercontinental Cup Soccer"
-   },
-   {
     "t": "psg vs mamelodi sundowns",
-    "n": "200+",
-    "news": "What Time Is PSG vs. Mamelodi Sundowns Today and What…"
+    "n": "500+",
+    "news": "Paris St-Germain 2-0 Mamelodi Sundowns: European champions…"
    },
    {
     "t": "알파이하 대 알나스르",
@@ -44,13 +39,18 @@
    },
    {
     "t": "진중권",
-    "n": "100+",
-    "news": "진중권 “李정권은 진보 아니고 양아치들”"
+    "n": "200+",
+    "news": "'쌍방울 대북송금' 박상용 검사, 조작기소특검법 헌법소원 낸다"
    },
    {
     "t": "대학",
     "n": "1000+",
     "news": "교육부, 내년 'AI 기본교육과정 개발' 참여대학 20곳 추가 선정"
+   },
+   {
+    "t": "비야디",
+    "n": "500+",
+    "news": "美의회 中자동차 빗장에 비야디 공장 기로…\"1천명 고용 어쩌나\""
    }
   ]
  },
