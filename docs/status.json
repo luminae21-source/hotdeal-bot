@@ -1,15 +1,15 @@
 {
-"at": "2026-12-16 10:23",
-"posts": 8003,
-"site": 2083,
+"at": "2026-12-16 10:37",
+"posts": 8004,
+"site": 2084,
 "mall": {
 "toss": 29,
-"coupang": 1998,
+"coupang": 1999,
 "": 1,
 "naver": 55
 },
 "cat": {
-"food": 325,
+"food": 326,
 "snack": 116,
 "coffee": 117,
 "season": 176,
@@ -110,11 +110,11 @@
 }
 },
 "2026-12-16": {
-"site": 2083,
+"site": 2084,
 "sitemap": 1512,
 "mall": {
 "toss": 29,
-"coupang": 1998,
+"coupang": 1999,
 "": 1,
 "naver": 55
 }
