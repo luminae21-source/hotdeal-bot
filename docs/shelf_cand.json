@@ -968,37 +968,17 @@
   ]
  },
  "전기히터": {
-  "at": "2026-12-16 06:10",
+  "at": "2026-12-17 05:44",
   "tag": "전기히터 2026",
   "unit": "1개",
   "items": [
    {
     "rank": 1,
-    "productId": 9861605829,
-    "productName": "신일 NEW 하이브리드 전기히터 온풍기 절전형 하이라이트 히터 2구 가정용 전기 난로, 화이트, at-h2000f",
-    "productPrice": 228000,
-    "productImage": "https://ads-partners.coupang.com/image1/mKh7wBsYzFQefDgEmC-IyZWbx5yWX1j3mma-BZinLh-NYwn30dz0QP8Ehj_tqS9QlrccekpUSWAXDHyc5j3PWTnPAxPl7W8PRJiPG4enetpaFZecgiADkQZQTpF48lNOBivUcQIwsE06L8t4oRxSIYbT9nGJSHnRwIt_c1m_z4CyT-GG5TWgQ9eI140ywikyQDNQ-4MwH23gfio5iB1nZYyuEC5pAjmw9FfSmeWyOxLEfi8wTdp_G6MbbK4kFvoRM4q3EMZ4oMl48e63-cttv41Aah_tTj-tkz4O6ucueuXD6ydTKtH54e1oFlGKFlgwyxkd7x8O0oxeCbFKBLEz7uAFLxirc9rMoLOaJvQc3zeUzaputCNO0XXwviOaD64i4Xqw2zr5Jd52vgEZVDyGo9YuVD2JnfXtrIrOKAv2At_AThmjvZ3g5D7IyT-U5s7KuStWtpLjAs9L1xlxdlg-KWg3Y5VWt9HhNlh6QBqd0Ju7P-YaZJl82UbWhCgUwOlW2jpDUiUYEiGCbg9W2FUn7sWsb-MrDQuWzVGFyZt2e6aCH0yP5dYXSO6YRuuj32rOo0HD-_OwL744nPDyu91hmtRlPg==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9861605829&itemId=29536047397&vendorItemId=96455927204&traceid=V0-153-dd91ff605bfbc57e&clickBeacon=ef8d4b20-f8cb-11f1-b7fb-65335be731b0%7E3&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=1&slot=1",
-    "categoryName": "가전디지털",
-    "keyword": "전기히터",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 2,
-     "u": "개"
-    },
-    "unit_price": 114000,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 2,
     "productId": 9185978442,
     "productName": "슈어홈 3초 강력난방 전기세 절약 컨벡션 히터, White, SUH-R25CVM",
     "productPrice": 209800,
-    "productImage": "https://ads-partners.coupang.com/image1/gGDv8pYVtGgFyMDjgDgfnJdqA1LBQ8pnPVqLmth9Ag2YM-0e1rdTsWpUPzNhkMWYbOjTUkxSr33fmXhmUb2XKuC4LdVQHKfaJabH3ndxE_n6Ry4Fts8doQwXAWqcavbSNEjCSoj7RmuX7nI29b-iaLxWWE1l8I-rXTiuGbpkHw3V_US3FEEXh2_bGm6Q-QdzvaIewGocGM0nhf7whXOzCvj23Qp9p5ShoiNuFHck_j5lofrG5SdlNUX9uSb6T646QmJWndfyVb59cmLggNgOoM611PVqrRlsKfmgN2XPaFoSh9phXNHBuOwdos6wgUBaw7NGquQIdR-NtHICW31XfDenWmD3T9VUlv10AGZJ5yD0JWjhMh_II-wZYKWw6kT_fM3qDVyH3cMK54I5taMoHGiLH8CqnvCWTx90tHqqwwQRVngAukHVrhDkvQi2QqfTnc-9TXg2LP7tqftw-MuebR2f_xZbwMpEtb_BhkIjT9hUwb85I5VJf558E0vOWT9X2Xx55hMx2GS2SDnS-REMcDrmCnI1BJg8BEWptIYUCE7BuhePJ2wAKRhhvV7hzvQpDBLEIvBaVXXTjyaz-IOhCB_uXgQ=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9185978442&itemId=27097840236&vendorItemId=94066045507&traceid=V0-153-a49ce81bf4b3f8d7&clickBeacon=ef8d4b20-f8cb-11f1-b72f-6570481f82e0%7E3&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=1&slot=2",
+    "productImage": "https://ads-partners.coupang.com/image1/A9cU1XvbxqLAf9ycAwj_zJ1soGz8sFAIly0KCAw5BpqhkGpDTVqxJUCq4mYKBA1FPdNDzbLbwl_uYHDQm3b2fgf4x_VSgtHbkyys-4m9Q-NW6yPq1EJ2Iv2qwiFnwR6k_JC9Ub_gmBEyozUp9anYWVnBxyBxqwzdP9imrIWBYTkZg4fjFQjuoH7vHWSdGFdtZ2_VxCIEc3fbXj-oyZvOu2eJI6PnF1BQ8D2_29F2G9VF5qiAfj0vgLWmr6M-Kk26K6NQk61gmNlQVflkGAlnNAZ-pHjTBBMYZqHxTy-PSmdum_5yk38LJdGNtmtR0P_EmDicy6gz_er70br5JIIilh_LjN6ym2dT_BLCklHa6uiH3ilOyygCLrviODRhj2EVmwCVm1FYhAfEIA6RBDHk8bEsJwmldjWg-F8M6ORx39UIjWC1wJhXX-BjMIY_lXWRJxoBw0Me33lzbpt7PP1IOp9EIRcSiQbCowIyAMW4KxSZfBjN3LD5ayYt0Olkxq0KXHjj_2xv8NY1A_p2zKFz6FkGrCRqNstZ",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9185978442&itemId=27097840236&vendorItemId=94066045507&traceid=V0-153-a49ce81bf4b3f8d7&clickBeacon=8e611fe0-f991-11f1-a7c1-664e4b5076eb%7E3&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=1&slot=1",
     "categoryName": "가전디지털",
     "keyword": "전기히터",
     "isRocket": true,
@@ -1013,12 +993,12 @@
     "effect": []
    },
    {
-    "rank": 3,
+    "rank": 2,
     "productId": 9744401847,
     "productName": "NEW 한경희 PTC 온풍기 3초 가정용 온풍기 난방기 절전형 전기 히터, 임페리얼 화이트, CML-2900NWH",
     "productPrice": 179000,
-    "productImage": "https://ads-partners.coupang.com/image1/Q2Q15ydMhoGC0gpYQ6nrGbwj6_xZRUB81kQrgv4Br8rOz4_YPldjLGZ35J0lz_viioAUJNeykUiFTekYeo3G00ihQVDsKZXDY1WHa0FF8Ps3HbwA8aj9138-XbhPZ2YvTTCwzCGbxldHKfIVqk5jEYVnQn0FgF7ZE8DDYYvaqHVpNNiT2jO5lOR0hQ9CiF0ej1ZrSc49_QeVrncG0WUizAWWXqDA8rI3uZXFRpY-kWN7IhbGKMFhaHCfp1V9IiI5H7QM27TU_Ir7ZaFWkkdkkQEBk6fJ_ih64r7yoXt4Uj7QQ5KLcE132V_gRkoJRwO-xB7QDSnnqU5hkcLip9IsK2Gx6bOhLmw73zsMrEbewPQiYDCzvzY8ImXn4wjvE60aEsvxbclBz7YuXLg5nXKDuLu3F5s3hveo3kAsqbGWvgtKLd7sX2kEsBncmd2zcIqqjP3VM7KuKw0_oItO-olFYqL4H1JLR1RsSsAkjhNkYZcU6KDvo4ku0_5AQhxJzSNriKkTmG1wlvXF3MXED0va57FzqnDKXRMzuDOsGHsr7T9KtRwrjB6x9AfHqWjA1hJ8aWYW6ni2GjjEbKT-dW9ZO3SX85l3",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9744401847&itemId=29169286263&vendorItemId=93831981773&traceid=V0-153-14abce083002461e&clickBeacon=ef8d4b20-f8cb-11f1-8977-54e4e8c2356a%7E3&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=1&slot=3",
+    "productImage": "https://ads-partners.coupang.com/image1/b-iqV1mnKQgf-8UVb5VZq-Ndd6zce2x3v6g3bKU65WrJ452YnJlEpT4Hs8c49GER3o8Sak6KNxlg6OZbaG52Bhc7yWCY5CLLejM8WwGgMVMP62ErehacI66y9kNzGWncBaoBL3QXUvXVSFHMD2GiLmPVdR6ml36PQOTV2mS9Da_EItPtMtjkq2K9195TVCe1sHYTd3U_3p1w0hd6UUpNXQsor2otn_NwuUU022fJpeY5u4pKpXRjUkq3KV5dB8cHQbFD127_vf-wa8Cbr-emUcbkHoe7FPTRPIUAPYFv9SAm0a4Eh2lsPdrMzh90hI7bbqgHpyrXm673tV8oJKx0FKFuBUD6b9ugoC8jcRzdytws3b8sTQm4cFFWP-nHujqiQfR8vA8HGYQa6I3jCnbywr3GVEWS2RUmWaRXUZ9NB3MXriAFaZeFHu5mW22T4g2Ec1frM_lApvBpeikCOTbVnkT2mrT7d5mLnvrk9Mus3WoeEilJv4vbEY5f56NUNAl2ghhdA76782tc_I-7eMX5QyJUybIW57w=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9744401847&itemId=29169286263&vendorItemId=93831981773&traceid=V0-153-14abce083002461e&clickBeacon=8e611fe0-f991-11f1-b652-9ac1aafbf3d3%7E3&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=1&slot=2",
     "categoryName": "가전디지털",
     "keyword": "전기히터",
     "isRocket": true,
@@ -1033,12 +1013,12 @@
     "effect": []
    },
    {
-    "rank": 4,
+    "rank": 3,
     "productId": 9195185532,
     "productName": "한경희 가정용 온풍기 절전형 PTC 업소용 사무실 전기 히터 365일 온풍 날개 없는 선풍기 겸용, 소프트 화이트, AFP-23700FH",
     "productPrice": 159000,
-    "productImage": "https://ads-partners.coupang.com/image1/cG7GX1jTXWSfiEQEcKroAVqep5emn1k8vcwpysvb2XHZKAubrAC_NWGfeHpmjUZwZpyT8tVAGZ3e_zQOPh3wDxNzkACfELQKfy_St3qbo5uwpUvlsC7gAOLzVyMK9vqBG0pm-BZW38m1Dbk5dmkn9A2_cT8qfO8CHRoL0ZS_-33ruvMTid-UmuRDVhhcmNqjM4fnBUK3RFZN86AHogIsCnJ23lzIP9FMId_VMe_crPdpL-3GWOFYbMn1MxnNJWpGxCJU8IZJo-4394XsCznn-nyUCBFVOw7qFBpN6piQEgxnVUrbRKtiCcea7Pb8_hkYj9N0zCYECIxFgx4AgTmhr0rIAHyvO6hcFsM6r0awvIt8RlAvZJVXaqpMw5ntt6njRGoNKgqBF6pEFliUEKyYct6vXhOfIlEU4uHtrN9NqmP0G1l0oWj8WBDEhlPHIKKXrHTAmUcJmT8cJ_AssQSP9kMYYqpQn1bGgHdIi5Qwpo3AfhUY_wqSKnzj49MwZ-gkx3UhWUWiQvs2dGlBpmCujmWjgjnZPUdqfVW7nEG3s5HWISQZuCugO-OpDD_GjVFhZEB8-nv4fkk6kloXBmxbwoyolA==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9195185532&itemId=27140920524&vendorItemId=94149076141&traceid=V0-153-e70115af3ff630bf&clickBeacon=ef8d4b20-f8cb-11f1-aefe-6687e7a1c00f%7E3&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=1&slot=4",
+    "productImage": "https://ads-partners.coupang.com/image1/zzgVetTmVwJQdg8tz0JTEaNWH4YVEBl4LPRafc4bzIkkXTadUkDt1hMeyt4oJooqqerUG0jKo2DNHQuTnEAOI_DWxRT7IEoKH0rDgXtuKn4fkpxgEMtR8M4PLOYKfub4-HnNywXB9AsEaVqK8MKUZijxdh6TqTeLuNKYFl9BMghstvcnQtjNsPSqGezOzn-dTv4_rFkCG8uRwZmBpiv04rSKRoaIpCdv44pS0tmR0-zTKYkKa0ioN6vk6I7B-yhvIl-E5Tak7twqBMiB7pREw3COaR1zHhMyH2qUcLzLLfiTN2TD9acHByp1m6buMHZr59TZlK5CnPS0ydEkFLyGxlhf94NtoGopfF6S_iAHDZygTwJ7Riz2n7Z5o7-UPcXSGsf5Bs0jYzbpevvtPnGlg22K1UaL_5UvdxAg_t8wVCSA8KylxyPkR4NJx4e59u34lBCsOlms3g-Cu9DXucmPWn-x5dUazW37WdTdDuOL2FeSV-mhZf43S5rT_HTjIdJ5KNdLUnqQOgP_NZZx_317qv5VNc0_3fc=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9195185532&itemId=27140920524&vendorItemId=94149076141&traceid=V0-153-e70115af3ff630bf&clickBeacon=8e611fe0-f991-11f1-ae0f-8a941754a1ab%7E3&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=1&slot=3",
     "categoryName": "가전디지털",
     "keyword": "전기히터",
     "isRocket": true,
@@ -1053,12 +1033,32 @@
     "effect": []
    },
    {
+    "rank": 4,
+    "productId": 9432857087,
+    "productName": "NEW 한경희 불멍 온풍기 절전형 전기히터 히터 가정용 업소용 전기 온풍기히터 리모콘 PTC히터, 화이트 불멍, HAN-P9900",
+    "productPrice": 129900,
+    "productImage": "https://ads-partners.coupang.com/image1/GY-gpaILfrbYGMPpGexnqgUrDDEWwxBMKuB3rxxfUdtdueFLHvEceVwjwZlrV2p1rZ-xrL5g6Xd4DIpuOR7H7Rs3ulpgluXx1aiM8itxkeul_0lGfVO_zMP2Gm1aDdcXaQrn5ciTDw-Ri5-JAhTAqzurZxq-WMMfP1tXouyJ8rd4n35PL9oKlUqAy9FtsdJQ69Xh1WXOQv_EBBxUPdVNCdJb80_GRQfKSDksDsX0jMPF4zRVR18sAOInr6tEqhhxuCydl0xNpivqt3qzXkCVfN2EhCo0Dp_QYmJVZEYw5gwAIRFYaHKWsGzY2YmRgKgunmhV6NdRcuX7TXFH5t1FdBixWpIxouEplN1DDvr1vXarrBWuMrnMAfx1Cc0qcSsWXCYLd3QGPxKW5OSqXQMJOwEVWtg1tBA5K0fdNPDkFRwsrFw6HJfDv4zYZN6_3BDKebAOvG4Gy4nXs9hcfC8BaO3M44A29oSagWh9NNDzPbrNG8jjjSW1V93k-o872e0tKspQU6usskQ133NWvenjYyQBpUqUv4Y=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9432857087&itemId=28047730479&vendorItemId=93803953852&traceid=V0-153-6a889a7b90ce257e&clickBeacon=8e611fe0-f991-11f1-aec4-ec3f4700ca0d%7E3&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=1&slot=4",
+    "categoryName": "가전디지털",
+    "keyword": "전기히터",
+    "isRocket": true,
+    "isFreeShipping": false,
+    "total": {
+     "n": 1,
+     "u": "개"
+    },
+    "unit_price": 129900,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
     "rank": 5,
     "productId": 9766721389,
     "productName": "NEW 한경희 PTC 3초 발열 가정용 온풍기 절전형 전기 히터 날개없는 온풍기 난방기, 스노우 화이트, GF-BFH10T9",
     "productPrice": 148000,
-    "productImage": "https://ads-partners.coupang.com/image1/SA-UAziXpXDE3wNASHA-QLXtBYUh_aEC-nti4Sv2BW1AsxP7oXRG711Ton1HWP0QYiZG9MDy1cPi05WjhEK9DT7Mk1Wq5CqD3CbeoaoDcdBTPS0pXs3KbuptlsIAf5sHFjyr3oayTXvqbZZ1odyA7iaw1CteJn1J9jwoT0P-rYQ28GN_-4hQTMhk1-pRLmwU4014OKdkVZbswlOgTBstAUzHoy9QDGyYHhX1CNTvFjZth950XPsLpe22jVlhRP7mgOA2l9EcZwX52yDxa0zSFHtMT8dB-6bpWH-yO1XeiFiEbWIufxmZ2aIiRRwnjkZjR5rhvQsQZycIKoym7HKsd2BHNaEDv-ENsR2aV6lqwa1h3leTBxAFNhJR0MnBzt5ODh6WoI2p1N0k95CbAOdBfyEU_5HKcxisPKdnf_Q3q2ANc943Vx1HjADe_SLPP1FpPl9sa_-kDVgO2pLjQqx3IRgJ6Qvf_MCIuoikMuV2d7L5uixSe8SrPZQLlIJYtrS0x9Cc9jtiVkB6MuoezH4I5DwgCnL5bQLBcuYwalBmQskeHWBsUHdFk9ZLtybVSiaOGaElyUoJk8iE8JaLMYQ4Tp6IaPw=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9766721389&itemId=29232527978&vendorItemId=96151496016&traceid=V0-153-b1295a7dbaf23147&clickBeacon=ef8d4b20-f8cb-11f1-a30d-e3c678b444f7%7E3&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=1&slot=5",
+    "productImage": "https://ads-partners.coupang.com/image1/t_pT54636qh0wZDot20aUMcPNAByemoboBCfCLcKxpeIqb-8iwxSq0zNF-0HDbK3O9uxg9Cwrt4ZJAI0AhwJiWXI53pY--71nr4Rw7iKbn2U7y6bL-2ZT5ZkJFxZIuDZC5U75TL5nLoB5PRfNFwq2HGcqVy95HVgqV36kVDR_dfxlWfDAeTBBKvTlCPr43GwTFIecES6wyhSbD0l0LxZBy0V57MswAhJ3gZBRxga4SmZUFIgAO9d3h_y-99x2IId6tCKSEGNIiw_6-VqJhD4e_chXySSOuaoAc7FQ9vzCGw92tHHGKYHucSE_W7F3lcbc2hhrvFsgzTxCtpGKYliLWDYNvCZy_in4nWisgJ3czQWWtvysySe7OJxkISE4lPKcatXOe9aac-0qtZZzw1BK5t7cfsQ_2lgXN47J79JGy9LIFc3JDphfeblvsiebAsnnjJImKlJl6lNAw8mZBKt9YMLQnzdNea0OvtjMeBD5EUldre7teN0aRRpsaHJMEg_nVDYlgOVH-SeHeph3kJvhuOS2KAEoz5R",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9766721389&itemId=29232527978&vendorItemId=96151496016&traceid=V0-153-b1295a7dbaf23147&clickBeacon=8e611fe0-f991-11f1-b88e-6368eef53008%7E3&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=1&slot=5",
     "categoryName": "가전디지털",
     "keyword": "전기히터",
     "isRocket": true,
@@ -1074,31 +1074,11 @@
    },
    {
     "rank": 6,
-    "productId": 6773488903,
-    "productName": "포첸 2단 쿼츠 히터",
-    "productPrice": 11900,
-    "productImage": "https://ads-partners.coupang.com/image1/gO1M0irYmnsUCwG0gMHwJAXuzy8qMoEmw10cwJ_vKH2QdaeQMZQ_S4XFIBIlvA7X69r5Pd2UkiQdPAmuoSIBdlzknCB1i8hWFKWOu2sjbTYoxuFLyerW42TAqpEexFw4iN-0qyzEdDmXfo0oNj_Y2HYqnp5tF2USn5AoKdVdnkQIoxC8mEcakg1GW3F6XtdvbZHq3wlqBfczlM-R9id-WHbFFT27mZ4XXX8_EmaxRyqCVdlBQlE5mRDZYklOHjHiXbcU3biyQEAyXF6u-2mCINmHQHIz5SDg27rf2gYjWulPSofJLL46Qjcz_Ayp6SZtA6YogLe9TXggGr1ABTvFJhDNOfDJL1iRWAiZOwbWQ9pte960Dbr-y5jdkfO6qyfmcwflChEzoDDJeR5RX8Ypr2BQCTKgN2Ws2woxbfbzF8paT_hUy-ynu72_lqt9j0AogchqXD8BHrn3488r5nblqMOkmrGrzWnFwVxCTnwhXEznhzja71rgrOyq2lrU_3CsHgmdd3YowBkFK5a_ALyWiJDswPLMZM7fQ3cfIaF0xDDmiytC1rNZqOHvTmvcJearYBXXxgrEeIZj808dVw==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=6773488903&itemId=15910179776&vendorItemId=83117757463&traceid=V0-153-109745b5a22c3085&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=0&slot=6",
-    "categoryName": "가전디지털",
-    "keyword": "전기히터",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 11900,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 7,
     "productId": 5885162592,
     "productName": "홈플래닛 전기히터",
     "productPrice": 29990,
-    "productImage": "https://ads-partners.coupang.com/image1/HWDkeSC5tC45o-kCHS8F-_ZBwXoIUUVQ-f5wjqOY-RnuSdzbjeA6Kmf07i3hZQIqLJOSV_KqSJljAXYKak2lrAb4-FwO-d7B17FVP_Ur4pIQStvVnZgHXs4KBw3RMMO4SVi5us5m1jVOk5JjiulULetCB21PGFXCKO4kO9605kkQaMlT_bnniITnuogw4auvBdfGk3HB41rryqV8Z9oZN0uUPxZ1qFFEJfGsoG7WVwHkvX040CALjLqujBuWR46ytWDyYY65Uvi4wkxASuhIJLM-cvmfJNA1RfsohLmNlBv-2Lt16-eHTqyM19ipyc2b_-hEr0HC1OmbD4XB99nmpU1Eb2vuMVWq7Aa0qdyVgXsE9CcVLOP1_eEmj2jeuyAHrkHZTfa4VdJMFZjNACdePDtLs7nrc_9krCKEO7uI2oE3xYNonXDMN9_asKOrU2LYjLDjJPpzhy21pZ7xU9Gyn_dFDcQbxSdqyzNLHfDU2Poubb6a_S5_oFFLA91pTdmWkSNWTm-Zl9_YEsuXmjXaw_bfkT8lds6FrM39XJF6_JtFKV4Chx4Wk1zF8uMSwiwq3X6EmwNUOYT6fqzYlVo=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=5885162592&itemId=10333011832&vendorItemId=77615227010&traceid=V0-153-6b70712596292759&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=0&slot=7",
+    "productImage": "https://ads-partners.coupang.com/image1/0HaXdHd_QJG9rrS-0IUfRmRNxq2qgKfHoN425lXy04hZr9AVOUxa1KkzPT5ce38B0MZx1lFv-E28Xqe3JM6Pjhapt9nqTK-twlGKYnWT3jD-qo_tCx8mgY9Eoh-ZPQCNjM1lRFPm2Wk-XTRyQk3QW6X-NRmkgJf7q1wTMZYZ-zKNsAfqER1Nvn9vjhnOUZQx6POYuSZ3GG0hxcL6s_VuBmJsiUNX3e5C1CKrMiottOOUfoEVjs9admY7_ZN05HayjPoPmBO5gK78_1whu35baykRZwxPKrpeRf8_8UIXjAbgdXQXNYR7s8Mld9Wd4150OZu1QiAO1Vekb1irKdjCma4Sar21a9T3QEqAa5LEALRiUDT-KKKdnWBNclU3zACPDJ3AskVNKtbki-j72Csx2r67-SPeVdEm2XtRtFghhwWy32WqAgAZl-n7sAMyi83g17W9ec_--YZ925beqcu61L08veU8KU4x2bM4oqelN2QPuv4hl5IdBfHQiOjbHgsOIuV3P5k7P-fNbNIrZkximjCglg==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=5885162592&itemId=10333011832&vendorItemId=77615227010&traceid=V0-153-6b70712596292759&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=0&slot=6",
     "categoryName": "가전디지털",
     "keyword": "전기히터",
     "isRocket": true,
@@ -1113,12 +1093,12 @@
     "effect": []
    },
    {
-    "rank": 8,
+    "rank": 7,
     "productId": 7790267623,
     "productName": "신일 전기 석영관 히터",
     "productPrice": 19900,
-    "productImage": "https://ads-partners.coupang.com/image1/mLL6B4YjtycXMD1cmKE8cyOK0te3EoDbY3FAk9rwDTpbs6O-QU5qo6Nx2q50QAmfJvyL09Yv8gk0MrSZ_28itZhgFQRWkbZ-xnHRxkVFFRDh81JEJKE1h8TFBRVCmjbylE1a2f85jlRA07loGMUYHXUVVa0GzeECX6JKR-NKfh2ZQh5oB89vs7gWWNggmozamSJ9XN7rpxJStm5RtvaxA2S7C6XvE6jl5guxqs_H4ojOfY7MCnYteuxi4WKohXPKyTxBaDhhAMiZEQe3gy2SJ7HH3CrruRkygdsRQo3hWvB1o5P2_Z3vWPFtgw05q8YiJYrH2CnvkB8Fj0wgz1qaPgLVuxb7SB7x_C23gnDtLIbReXvqqucdFs8Ms3qnaLlWgUhP2V0V9Pq_FKmLe79Qo2UInYEKFrYSLbOB73YNtQnWYM8IHyxquZGMXy5_iVbrqSJ1Ru4VnlHK4lnKPKjR-UvjgkJQ4qO0eSsU0CAyck84REFVQj6fWsp0y8Urs8tLRzGSb2wHyV7ezGduxICkKHSCwZkwSg3xFDQENjaCwyDzk40GRtug5Dn06dGD2_SM2oY0Yrkv3gTXpLebvgjh",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=7790267623&itemId=21074699914&vendorItemId=3003564160&traceid=V0-153-49e4c292447922fa&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=0&slot=8",
+    "productImage": "https://ads-partners.coupang.com/image1/-rlTVCAEi9IFooMB-qnBwmSgNmcmxP-45e3_8C5M0YivOuzhGViVplfXpvFID9BNvbs-EyH8ox8WaeDh1wMVtC0YF5whKI8o_0L0bfLkXG3BLgEm2O_ECuu8NrJ7t-p8jU2vcMMEdElLh1TNGI91wY-5qebJVvrVVY2PTE9ffazY8yTv3uGg0QqWU7Eg23HhHXKBpHKXWWAmTlcGZVr-35o2khEY8P9OzAdADWfyz2O-M_SgE9YBkIScDtS2HUkf6LpILtNcma5vpeGbwy-CpA8Z4e17gdp99Ugw-S33I2yqOXBEIifgNACoTNAX9H8X1UeStsTayfVxrjjnt1U29qH5MX4A_P0qI4QzklKkZxqA64UTmqA1i-fk8MDO5AaUMGLGbebILLETgL9eBLhK1PcURmcSXPvyy8rQ2NHFQAGkWR4yYLblPYKO6JG6DaWvASM-f5Xnfjxa9fs7H_dhMflPfgYluxqA2D4ofFdnsoXR41HdXCDU5PPcgmR0nxwyvwI1aj0unDEzRPkPL3z6E9wT",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=7790267623&itemId=21074699914&vendorItemId=3003564160&traceid=V0-153-49e4c292447922fa&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=0&slot=7",
     "categoryName": "가전디지털",
     "keyword": "전기히터",
     "isRocket": true,
@@ -1133,12 +1113,12 @@
     "effect": []
    },
    {
-    "rank": 9,
+    "rank": 8,
     "productId": 8384169432,
     "productName": "신일 카본 전기히터 전기난로 가정용 사무실 저소음 난방기",
     "productPrice": 128000,
-    "productImage": "https://ads-partners.coupang.com/image1/MNTNKA5ybQvwXdCtMMybSplXSgno-C2JirCkYlEFhoIspDCQ7BLPkOwIfgTTCRaiMYFcHUi7Tq0gtwBtyq2ROBc6uPyvKY2GLx39rxsQ73nM6NwWlkRykfr4PeF-Ydu2Zo26gTdwXARST-SQt4no7mxG5Few1Uj1O9J0TbKTgF3eBBXUJVtap0ta25r9K7YQr-lCdXMVJvCN3jnbEF2En0jTa2Ro0LY2wxOtICTWDqaQESS1Bcy-cr0-2Lur6eovLX9qqfD6GYBExMeSfnu_xabzgfcZIAkotynpQVcsvUTt8Amd8G_qKIQxKBT0Jx-qVQX2y-w4KwlcThvC6kK8wbtSloTXbeGJVb1YIWWh7gSAplkl415HRUPC4tJqab4qYpVF4Jh5lNZTNnDRB1_pgN3z0_U5bRgyEkR8UNtBSiYHmISkJ0ZPp6UtfoaJ1B-OvZvYouf8yN-2WV_-NzrZCFhnz-ftC_LRTsWcRcscfTzt1DJTvyHWqNG6d1EVgOSOHgyYrDSv4kD1JwXmfl6v8Cg30xyIgjCDl2VgBw6UQkiYk2yuecvMLUpM28eWtRYEw8I8H_aASZbL2-1CavoQ-Z6aRWkXc06irO6GlnvO",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=8384169432&itemId=24230993245&vendorItemId=96069375645&traceid=V0-153-3434857d3a404e6b&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=0&slot=9",
+    "productImage": "https://ads-partners.coupang.com/image1/IBUBR8BW4OvGn8tTIFhBn0ZYsai0KBWfd4kXpS-Wgmgtx5s5mmIsWzOL2sk6c-ulE9bYZW-dBF-L4TN8G4Xn6O7hO35aEpZp18PstosQMtnBEDzEw0DRbQzuig1FczEzMaze7jKZSyad76y-SYN9DkihG_CBnrjptutGHCXMg4mW7k_9SPDadxLTnpWgtIUyL_5vBm-hdp5vjpwt-Em2M6f6k8uXXH62rf8sRFFtSir-ALhP7v2meYDo3paMvzU2df0k0gRRce0MdsBHHXnXyjkyYJo0YWYAA45DmtAV7JzFxMmIk1xbT3ZQhAZj0UWzqbVbo7ndnQw5aml-86USJO2R21Q319YTabrBj4or9sCemAj3GZb-sRp1PemUWWw4dqla3ySgk82T9a25CEInlJiY3HmP4vDhh5q4bIysMqpknNztxddquDe_pJWsaGpeJldmsG8ORy7QGyFS3AXw8KNhj7B-THYmkLxLG-w2CcD0prnqMcb28Q9movXqXrrAZ9Kx3c1pTt6SlAVwliyPeHUUZ9C_oBCl5Fxfraog8ZyGlA==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=8384169432&itemId=24230993245&vendorItemId=96069375645&traceid=V0-153-3434857d3a404e6b&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=0&slot=8",
     "categoryName": "가전디지털",
     "keyword": "전기히터",
     "isRocket": true,
@@ -1153,12 +1133,12 @@
     "effect": []
    },
    {
-    "rank": 10,
-    "productId": 9058172523,
-    "productName": "니코 타워형 카본히터",
-    "productPrice": 27840,
-    "productImage": "https://ads-partners.coupang.com/image1/PrpWpY1cGk9S-8oSPgws8OsoIcthVhB2V_SlwGvwHwyrLGAzmBJ7SBGMuPhEb9PxorSNSRlmeKoj-zkc3Ru5OpQOYORpo-DZjtU226tC70wT8g7i8I8UAifq1HJqOL98hPAgYe1LYPuBFsmX2GjEBiH1vxHYF_0fOPriINH3SbNP3YYtHZ4EGm0V_V8MlzcCX-7p6R2BWyYbgMjzJP3QU21fN1JTGq6IkIKGYrgF-mOG9s9JNNxxzFIVOQgJDN7NqFspnpPryQy-bjER6GehnChai4KncLjpZnWmAZx9B3MgAGGYx6MXtGPzURiugdRF1NJGk_6ETHgMFRphPt0UgRXSeIDT0CQsYPqw3pGHwWRfryqDt6yXYIUHUbH2GLTRwv5AcvjiJG3eCIZC08m6mf3_L0JNmcU6rEnUGYojiCgoaliQzlLbl4L4Ibd-n51rSWwfWlYua9-epqVbOEgWmZgj3WS_i4pxvRwgG42pd1XRekJBJUgDlwkhQi6hh4p48UMHS3x-iAc-OR7FdCig0A0L8j8kKFILSVtzt-BHWMAeyN9CMCtzeIctckKov4s12P8UooMEUN7dmTeRKiwi_g==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9058172523&itemId=26591953172&vendorItemId=93565210605&traceid=V0-153-aa51a81eb77d0ae9&requestid=20261216061020565178665646&token=31850C%7CMIXED&pt=0&slot=10",
+    "rank": 9,
+    "productId": 6079713270,
+    "productName": "홈플래닛 리모컨 컨벡션 히터",
+    "productPrice": 49990,
+    "productImage": "https://ads-partners.coupang.com/image1/cpGiXJhBiivdLZ0HckzYFtAdRZOvsg4RcYcS45GZQqFbgYuPItZylssks3N74KE4cR7IJidYcGfmNBekdYwv9R-2RH8YwoHNwqCNqqW-_EyFBDNwCdhxo1cJvxzMILl4yocBxEkEVfGQznKZ7iR4D5mkKWyNrr3RrwpauwkY6lBqjF2Dnmaos-z1iIp2VQ4BkpdL3Q2S1f6AukXHMPkuTknqr5tJFjQXXf3PLCrbe1ebluROdic5Q8G_2Tm1pol9Vs7vYRjSfuI3yGFRpEVSPwRdkDGWuI8phCA3R7MeJu-LD15M5iWVgoVhtA0Q5O9VBZuvQsb1yE5FH7_Fv1exJ5vucssqv51cEH5vTyE98_SqHeakoMpEdMS6TAH5TxKIA-SnM1EV-ydiCQIcHOWIoEoz0EejWeZVayknpW6gwp0jC6uXX4xGt5etL37EsXibqcOsiFG8imLomx52l4TU5lGGSG-y6AjsN6gaiwKQpio6g06ElfuJllOm45zcpaHwDq0mnPFWiCQA7ijSdLWsjyETRrKs",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=6079713270&itemId=11263804258&vendorItemId=78540732876&traceid=V0-153-a6f66cdb486fc4cc&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=0&slot=9",
     "categoryName": "가전디지털",
     "keyword": "전기히터",
     "isRocket": true,
@@ -1167,7 +1147,27 @@
      "n": 1,
      "u": "개"
     },
-    "unit_price": 27840,
+    "unit_price": 49990,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
+    "rank": 10,
+    "productId": 9058172523,
+    "productName": "니코 타워형 카본히터",
+    "productPrice": 29320,
+    "productImage": "https://ads-partners.coupang.com/image1/N9d-wZlrHV2G6H1zNw0rd-UiZjWns3zHa2EdJEujznse_o5MS3nCZ-TFMW0bnQVCOlT1jiVz6EEcx1dyzyxOUi2PxjyPUfumBFI_N8TgZihLNW9fUjb23k1wr049eEOUsYr24KgpRSA7dZj1wjmThgAyUxBLXYxevf3phJC-2z3yBSgWbBIDoh-NuUzT0XKZdCOrlOPxI3PvTKNxqxibJLoBo0LLSWx7iY8jj0hlyH-9ydPcXJ0K0Aq7LeXrnj1MASnbBSgX6I0i2FuYnVl3pS3mCa_ZRLuOJz_tufReL54wJDTEoEBSYpSJkGzIPPfyV8pFWTrwI--SAyFMybJ62yDCUZgyLkDPwfinwNWHOWZtS8C7DD14SruSUs4h32ACP_wyloL5b4r7Tkh4hQsWuuoun0Z5H4ETipqcgVeBFRNqCRGpoHJNag5kc-K8EloghyM9W9r6-8gtOqkmKSqHAMpfCOyZwH9pNpY47QpgXHxpzKm7Ub5whiUm7uaCD3R5XQInBWKN3GpUIbMcX2tCIZz95Q==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9058172523&itemId=26591953172&vendorItemId=93565210605&traceid=V0-153-aa51a81eb77d0ae9&requestid=20261217054457925258996175&token=31850C%7CMIXED&pt=0&slot=10",
+    "categoryName": "가전디지털",
+    "keyword": "전기히터",
+    "isRocket": true,
+    "isFreeShipping": false,
+    "total": {
+     "n": 1,
+     "u": "개"
+    },
+    "unit_price": 29320,
     "parse_ok": true,
     "ban": [],
     "effect": []
