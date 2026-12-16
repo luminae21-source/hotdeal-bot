@@ -1,5 +1,5 @@
 {
-"at": "2026-12-16 23:50",
+"at": "2026-12-17 00:05",
 "posts": 8017,
 "site": 2091,
 "mall": {
@@ -28,17 +28,8 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1511,
+"sitemap": 1519,
 "days": {
-"2026-12-08": {
-"site": 1971,
-"sitemap": 1370,
-"mall": {
-"toss": 129,
-"coupang": 1787,
-"naver": 55
-}
-},
 "2026-12-09": {
 "site": 2040,
 "sitemap": 1399,
@@ -118,6 +109,16 @@
 "": 1,
 "naver": 55
 }
+},
+"2026-12-17": {
+"site": 2091,
+"sitemap": 1519,
+"mall": {
+"coupang": 2006,
+"toss": 29,
+"": 1,
+"naver": 55
+}
 }
 },
 "warn": [
@@ -125,47 +126,12 @@
 ],
 "nset": [
 {
-"name": "가전",
+"name": "패션",
 "mall": "coupang",
-"n": 5,
+"n": 4,
 "slot": "",
 "k": "mix"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "겨울 난방",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
 }
 ],
-"nset_n": "새 구성 6 · 기존 상품 구성 0"
+"nset_n": "새 구성 1 · 기존 상품 구성 0"
 }

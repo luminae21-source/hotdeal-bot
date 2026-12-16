@@ -1,47 +1,12 @@
 {
-"d": "2026-12-16",
+"d": "2026-12-17",
 "items": [
 {
-"name": "가전",
+"name": "패션",
 "mall": "coupang",
-"n": 5,
+"n": 4,
 "slot": "",
 "k": "mix"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "겨울 난방",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
 }
 ]
 }
