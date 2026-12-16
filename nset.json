@@ -7,6 +7,27 @@
 "n": 4,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "커피",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "mix"
+},
+{
+"name": "생활",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "mix"
+},
+{
+"name": "가전",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "mix"
 }
 ]
 }
