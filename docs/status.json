@@ -1,9 +1,9 @@
 {
-"at": "2026-12-16 12:01",
+"at": "2026-12-16 12:16",
 "posts": 8005,
-"site": 2084,
+"site": 2085,
 "mall": {
-"coupang": 1999,
+"coupang": 2000,
 "toss": 29,
 "": 1,
 "naver": 55
@@ -22,13 +22,13 @@
 "home": 108,
 "digital": 58,
 "pet": 31,
-"car": 28,
+"car": 29,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
-"cp_fail": 212,
-"sitemap": 1512,
+"cp_fail": 211,
+"sitemap": 1516,
 "days": {
 "2026-12-08": {
 "site": 1971,
@@ -110,10 +110,10 @@
 }
 },
 "2026-12-16": {
-"site": 2084,
-"sitemap": 1512,
+"site": 2085,
+"sitemap": 1516,
 "mall": {
-"coupang": 1999,
+"coupang": 2000,
 "toss": 29,
 "": 1,
 "naver": 55
@@ -121,7 +121,7 @@
 }
 },
 "warn": [
-"쿠팡 변환 실패 212개(cp_fail.json)"
+"쿠팡 변환 실패 211개(cp_fail.json)"
 ],
 "nset": [
 {
