@@ -1,22 +1,23 @@
 {
-"at": "2026-12-18 07:47",
-"posts": 8056,
-"site": 2071,
+"at": "2026-12-18 07:55",
+"posts": 8085,
+"site": 2100,
 "mall": {
+"toss": 29,
 "coupang": 2015,
 "": 1,
 "naver": 55
 },
 "cat": {
+"beauty": 223,
+"food": 331,
+"season": 177,
+"life": 355,
 "laundry": 105,
 "kitchen": 198,
-"food": 309,
 "coffee": 117,
-"life": 351,
 "digital": 57,
 "heat": 167,
-"beauty": 222,
-"season": 175,
 "fashion": 85,
 "home": 108,
 "pet": 31,
@@ -27,7 +28,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1508,
+"sitemap": 1510,
 "days": {
 "2026-12-10": {
 "site": 2074,
@@ -110,9 +111,10 @@
 }
 },
 "2026-12-18": {
-"site": 2071,
-"sitemap": 1508,
+"site": 2100,
+"sitemap": 1510,
 "mall": {
+"toss": 29,
 "coupang": 2015,
 "": 1,
 "naver": 55
@@ -120,7 +122,6 @@
 }
 },
 "warn": [
-"toss 진열 0개(어제 36개)",
 "쿠팡 변환 실패 211개(cp_fail.json)"
 ],
 "nset": [
@@ -130,7 +131,21 @@
 "n": 5,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "식품",
+"mall": "toss",
+"n": 5,
+"slot": "",
+"k": "new"
+},
+{
+"name": "생필품",
+"mall": "toss",
+"n": 3,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 1 · 기존 상품 구성 0"
+"nset_n": "새 구성 3 · 기존 상품 구성 0"
 }
