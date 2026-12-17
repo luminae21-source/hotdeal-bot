@@ -1,16 +1,16 @@
 {
-"at": "2026-12-18 00:54",
-"posts": 8054,
-"site": 2072,
+"at": "2026-12-18 01:09",
+"posts": 8055,
+"site": 2071,
 "mall": {
-"coupang": 2016,
+"coupang": 2015,
 "": 1,
 "naver": 55
 },
 "cat": {
 "laundry": 105,
 "kitchen": 198,
-"food": 310,
+"food": 309,
 "coffee": 117,
 "life": 351,
 "digital": 57,
@@ -27,7 +27,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1507,
+"sitemap": 1508,
 "days": {
 "2026-12-10": {
 "site": 2074,
@@ -110,10 +110,10 @@
 }
 },
 "2026-12-18": {
-"site": 2072,
-"sitemap": 1507,
+"site": 2071,
+"sitemap": 1508,
 "mall": {
-"coupang": 2016,
+"coupang": 2015,
 "": 1,
 "naver": 55
 }
