@@ -13957,9 +13957,8 @@ os.chdir(cwd171); shutil.rmtree(d171, ignore_errors=True)
 # 9-172 (11/7 15시대 진우 '쿠팡 진열 후보 찾기를 파트너스 API로 — 1단계 시험'): docs/shelf_queue.json(Cowork) -> 남는 검색 몫으로 docs/shelf_cand.json 후보만(진열·게시·events X)
 #   · 11/8 Cowork: 전용 몫 시간당 1(CP_SHELF_HOUR — 기존 몫 6이 꽉 차도 됨 · 합계 7) · 실행당 1번 · 키워드당 하루 1번 · 단위 읽기(총량·단위가) · ban = 표시만(안 뺌) · 로그에 키·서명·주소 쿼리 X
 import io as io172
-assert json.load(open(os.path.join(os.path.dirname(os.path.abspath(H.__file__)), "docs/shelf_queue.json"), encoding="utf-8")) == [
-    {"kw": "빼빼로", "tag": "빼빼로데이 선물 2026", "unit": "10g"}, {"kw": "립밤", "tag": "립밤·립마스크 2026", "unit": "10g"}, {"kw": "세럼", "tag": "세럼 2026", "unit": "10ml"},
-    {"kw": "두루마리 화장지 30롤", "tag": "두루마리 화장지 2026", "unit": "10m"}, {"kw": "탄소매트", "tag": "탄소매트 2026", "unit": "1개"}, {"kw": "전기히터", "tag": "전기히터 2026", "unit": "1개"}]  # 처음 6개
+q172 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(H.__file__)), "docs/shelf_queue.json"), encoding="utf-8"))
+assert isinstance(q172, list) and all(isinstance(x, dict) and {"kw", "tag", "unit"} <= set(x) and x["kw"].strip() for x in q172)  # 12/17: 계절 진열 예약(클라우드)이 큐 앞에 다음 칸 키워드를 넣고 뺌 — 꼴만 확인
 assert H.sq_total("45g × 20개", "10g") == {"n": 900, "u": "g"} and H.sq_total("30m 30롤", "10m") == {"n": 900, "u": "m"} and H.sq_total("크리넥스 화장지, 30m, 30롤, 1팩", "10m") == {"n": 900, "u": "m"}
 assert H.sq_total("롯데 빼빼로 오리지널, 54g, 10개", "10g") == {"n": 540, "u": "g"} and H.sq_total("세럼 1L", "10ml") == {"n": 1000, "u": "ml"} and H.sq_total("물티슈 100매 10팩", "100매") == {"n": 1000, "u": "매"}
 assert H.sq_total("탄소매트 싱글", "1개") == {"n": 1, "u": "개"} and H.sq_total("전기히터 2개입", "1개") == {"n": 2, "u": "개"} and H.sq_total("립밤 4.8g x 2개", "10g") == {"n": 9.6, "u": "g"}
