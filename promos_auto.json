@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-12-17 11:11",
+ "updated": "2026-12-18 08:44",
  "promos": [
   {
    "id": "au-b3dc3889ae14",
@@ -17,23 +17,6 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261124_0003881638",
    "chk": "2026-11-25 07:14",
-   "kw": null
-  },
-  {
-   "id": "au-7387d5208104",
-   "mall": "coupang",
-   "mall_name": "쿠팡",
-   "sub": null,
-   "name": "펫페어",
-   "start": null,
-   "end": "2026-12-14",
-   "pre": null,
-   "benefit": "와우회원 최대 2만원 할인 쿠폰",
-   "tag": null,
-   "url": null,
-   "cta": null,
-   "src": "https://www.newsis.com/view/NISX20261211_0003905661",
-   "chk": "2026-12-13 14:08",
    "kw": null
   },
   {
