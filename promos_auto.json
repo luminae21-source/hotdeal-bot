@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-12-13 14:08",
+ "updated": "2026-12-17 11:11",
  "promos": [
   {
    "id": "au-b3dc3889ae14",
@@ -20,23 +20,6 @@
    "kw": null
   },
   {
-   "id": "au-b54eb3e387db",
-   "mall": "gmarket",
-   "mall_name": "G마켓",
-   "sub": null,
-   "name": "G 막힌 윈터박스",
-   "start": null,
-   "end": "2026-12-13",
-   "pre": null,
-   "benefit": "해태제과 스타배송 최대 42% 할인",
-   "tag": null,
-   "url": "https://www.gmarket.co.kr",
-   "cta": null,
-   "src": "https://www.newsis.com/view/NISX20261208_0003899743",
-   "chk": "2026-12-08 10:07",
-   "kw": null
-  },
-  {
    "id": "au-7387d5208104",
    "mall": "coupang",
    "mall_name": "쿠팡",
@@ -51,6 +34,23 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261211_0003905661",
    "chk": "2026-12-13 14:08",
+   "kw": null
+  },
+  {
+   "id": "au-2dfa32a669f4",
+   "mall": "gmarket",
+   "mall_name": "G마켓",
+   "sub": null,
+   "name": "와우샵",
+   "start": null,
+   "end": "2026-12-31",
+   "pre": null,
+   "benefit": "2만원 이상 구매 시 3000원 장바구니 할인",
+   "tag": null,
+   "url": "https://www.gmarket.co.kr",
+   "cta": null,
+   "src": "https://www.newsis.com/view/NISX20261217_0003912907",
+   "chk": "2026-12-17 11:11",
    "kw": null
   }
  ]
