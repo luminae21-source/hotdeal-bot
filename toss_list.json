@@ -1,8 +1,8 @@
 {
- "at": "2026-12-17 07:10",
+ "at": "2026-12-18 07:04",
  "n": {
-  "hot": 1697,
-  "wait": 1479,
+  "hot": 1696,
+  "wait": 1480,
   "out": 220,
   "gone": 57
  },
@@ -67,13 +67,13 @@
   "어가찬 국내산 햇 다시멸치, 국물용, 육수용, 1.5kg, 1개"
  ],
  "new": {
-  "2026-12-10": 20,
   "2026-12-11": 58,
   "2026-12-12": 30,
   "2026-12-13": 1,
   "2026-12-14": 0,
   "2026-12-15": 57,
-  "2026-12-16": 1
+  "2026-12-16": 1,
+  "2026-12-17": 14
  },
  "check": [
   "토스 링크 거리 10개 (12:20 DM)"
@@ -1959,15 +1959,6 @@
    "stdy": true,
    "last": "2026-11-14",
    "url": "https://toss.shopping/_m/PXj8wPYa"
-  },
-  {
-   "n": "세제의기본 과탄산소다, 2kg, 1개",
-   "st": "hot",
-   "tgt": "9,990원",
-   "chk": "11/25 15시",
-   "stdy": true,
-   "last": "2026-11-15",
-   "url": "https://toss.shopping/_m/dSe5dmTq"
   },
   {
    "n": "과탄산소다, 5kg, 1개",
@@ -16474,7 +16465,7 @@
    "tgt": "8,320원",
    "chk": "11/20 8시",
    "stdy": true,
-   "last": "2026-10-24",
+   "last": "2026-12-17",
    "url": "https://toss.shopping/_m/bKIp4VTq"
   },
   {
@@ -18944,6 +18935,15 @@
    "url": "https://toss.shopping/_m/tKp3Ml3A"
   },
   {
+   "n": "세제의기본 과탄산소다 2kg 1개",
+   "st": "wait",
+   "tgt": "9,990원",
+   "chk": "11/25 15시",
+   "stdy": true,
+   "last": "2026-12-17",
+   "url": "https://toss.shopping/_m/dSe5dmTq"
+  },
+  {
    "n": "피죤 무균무때 뿌리는 락스세제 욕실청소용 500ml 4개",
    "st": "wait",
    "tgt": "10,900원",
@@ -20812,7 +20812,7 @@
    "tgt": "15,900원",
    "chk": "11/18 8시",
    "stdy": false,
-   "last": "2026-10-24",
+   "last": "2026-12-17",
    "url": "https://toss.shopping/_m/Hog2AkWo"
   },
   {
@@ -22301,12 +22301,12 @@
    "url": "https://toss.shopping/_m/fFB3B6Lt"
   },
   {
-   "n": "사리원 닭곰탕, 600g, 10팩",
+   "n": "사리원 닭곰탕 600g 10팩",
    "st": "wait",
    "tgt": "29,900원",
    "chk": "11/17 10시",
    "stdy": false,
-   "last": "2026-11-07",
+   "last": "2026-12-17",
    "url": "https://toss.shopping/_m/XNzJMdgi"
   },
   {
@@ -25631,12 +25631,12 @@
    "url": "https://toss.shopping/_m/jbkT6Amm"
   },
   {
-   "n": "담양농협 죽향쌀, 상등급, 10kg, 1개",
+   "n": "담양농협 죽향쌀 상등급 10kg 1개",
    "st": "wait",
    "tgt": "29,770원",
    "chk": "11/20 3시",
    "stdy": false,
-   "last": "2026-11-19",
+   "last": "2026-12-17",
    "url": "https://toss.shopping/_m/HxRNxqhj"
   },
   {
@@ -26279,12 +26279,12 @@
    "url": "https://toss.shopping/_m/hRgRZrGe"
   },
   {
-   "n": "버팔로윙 스틱, 1kg, 2개",
+   "n": "버팔로윙 스틱 1kg 2개",
    "st": "wait",
    "tgt": "22,480원",
    "chk": "11/23 20시",
    "stdy": false,
-   "last": "2026-11-23",
+   "last": "2026-12-17",
    "url": "https://toss.shopping/_m/XDbsmwB1"
   },
   {
@@ -26315,12 +26315,12 @@
    "url": "https://toss.shopping/_m/vkyQFstv"
   },
   {
-   "n": "허만두 김치잎새만두, 1.4kg, 2봉",
+   "n": "허만두 김치잎새만두 1.4kg 2봉",
    "st": "wait",
    "tgt": "12,760원",
    "chk": "",
    "stdy": false,
-   "last": "2026-11-23",
+   "last": "2026-12-17",
    "url": "https://toss.shopping/_m/zyMgKRgA"
   },
   {
