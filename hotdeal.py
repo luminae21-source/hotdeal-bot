@@ -2708,6 +2708,7 @@ def admin_deal(lines, link, mid, seen=None):
 
 
 TCAP, TCAP_POST, TCAP_MAX, TCAP_EFFORT, TCAP_LINKS = True, False, 30, "low", "toss_links.json"  # 12/13 진우 '봇 + Sonnet': 관리자 봇에 보낸 토스 앱 캡처(BEST·하루특가 목록) 읽기 -> 표로 답장 · TCAP_POST = 표의 OK 버튼으로 게시 줄 넣기(운영 시험 '가격 틀린 줄 0' 뒤 켬) · 한 실행 30장까지(나머지 다음 실행) · toss_links.json = 운영이 채우는 '앱 상품 이름: 쉐어링크' 표
+TCAP_OUT = "docs/tcap.json"  # 12/18 캡처 표 [{day, h, rows}] — 클라우드 00:20·09:35·13:30 토스 예약이 읽음(공개 저장소: 앱 화면 상품·가격만)
 TCAP_FROM, TCAP_TO, TCAP_GAP, TCAP_DAYS, TCAP_WD = "10:00", "23:55", 30 * 60, 7, "월화수목금토일"  # 게시 줄 빈 칸: 오늘 10:00~23:55 5분 칸 · 토스 채널 예약끼리 30분 · 다른 채널 예약과 TOSS_GAP(15분) · 7일 안 같은 상품 = 사이트만
 TCAP_PROMPT = """토스 앱(토스쇼핑) 화면 캡처 한 장이에요. 보이는 상품 줄을 위에서 아래로 화면 글자 그대로 옮겨 주세요.
 - name: 상품 이름 글자 그대로(추측·보충 X — 잘려서 '…'로 끝나면 '…'까지)
@@ -2818,8 +2819,11 @@ def tcap_link(name, links):
 
 
 def tcap_links():
-    v = load(TCAP_LINKS, {})
-    return v if isinstance(v, dict) else {}
+    """대응표 = 이미 만든 토스 링크(toss_list.json 판매 중·대기 상품) + 운영이 채운 toss_links.json(같은 이름이면 이쪽). 12/18 진우 '최대한 자동' — 새 링크만 PC 발급."""
+    tl = load("toss_list.json", {})
+    v = {x["n"]: x["url"] for x in (tl.get("items") or [] if isinstance(tl, dict) else []) if isinstance(x, dict) and x.get("st") in ("hot", "wait") and x.get("n") and x.get("url")}
+    o = load(TCAP_LINKS, {})
+    return {**v, **(o if isinstance(o, dict) else {})}
 
 
 def tcap_text(nm, r, h):
@@ -2950,6 +2954,10 @@ def tcap_run(seen):
     if test or not TCAP_POST:
         t += ["🧪 시험 — 게시 줄엔 안 넣어요" if test else "🧪 게시 줄 넣기는 아직 꺼짐(운영 시험 뒤 켬)"]
     tg("sendMessage", chat_id=ADMIN, text="\n".join(t))
+    if not test:  # 12/18 진우 OK: 클라우드 토스 예약(텔레그램 못 봄)이 읽는 표 — 받은 날 3일치만
+        keep = [b for b in load(TCAP_OUT, []) if isinstance(b, dict) and b.get("day", "") >= time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600 - 2 * 86400))]
+        os.makedirs(os.path.dirname(TCAP_OUT), exist_ok=True)
+        json.dump(keep + [{"day": today, "h": h, "rows": rows}], open(TCAP_OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if ok + nl and TCAP_POST and not test:
         bid = str(job[0]["mid"])
         k = tg("sendMessage", chat_id=ADMIN, text=f"게시 줄에 넣을까요? 링크 있는 {len(ok)}개 — 토스끼리 30분·다른 채널 글과 15분 띄운 빈 칸에(넘치거나 7일 안 같은 상품 = 사이트만)",

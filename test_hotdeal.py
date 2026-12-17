@@ -16960,6 +16960,8 @@ assert n241 == {"101.jpg": 2, "102.jpg": 2, "103.jpg": 4} and not s241["tcap"]["
 assert "SECRET241" not in log241 + json.dumps(tg241, ensure_ascii=False) + json.dumps(s241, ensure_ascii=False)
 assert "toss cap 읽기 캡처 3장 · 호출 8 · 토큰 in 9600 · out 2400 · 약 $0.04 · 오늘 호출 8 · in 9600 · out 2400 · 약 $0.04" in log241, log241
 t241 = txt241[0]
+tj241 = json.load(open(H.TCAP_OUT, encoding="utf-8"))  # 12/18 클라우드 토스 예약이 읽는 표
+assert [(b["day"], b["h"]) for b in tj241] == [("2026-12-13", "12/13 18시")] and {"사조대림 마일드참치, 85g, 10개", "링크 없는 상품"} <= {r["n"] for r in tj241[0]["rows"] if not r["why"]}
 assert t241.startswith("📸 토스 캡처 3장 읽음(12/13 18시 받음) — 상품 2개 · 뺀 줄 2개") and "[1·2] 사조대림 마일드참치, 85g, 10개 · 10,900원 · BEST" in t241 and "[1·2] 링크 없는 상품 · 5,000원 · BEST" in t241, t241
 assert "[2] 곳간 완도 곱창김, 360g, 1봉 · 21,900원 · BEST — 두 번 읽기 다름(가격 21,900/22,900)" in t241 or "[2] 곳간 완도 곱창김, 360g, 1봉 · 22,900원 · BEST — 두 번 읽기 다름(가격 22,900/21,900)" in t241, t241  # 두 읽기 중 먼저 끝난 쪽 = 스레드 순서
 assert "[1] 곳간 완도 곱창김, 360g, 1봉 · 21,900원 · BEST — 다른 캡처에서 두 번 읽기 다름" in t241 and "[3] 읽기 실패" in t241 and "🧮 이번 읽기 8번 · 토큰 in 9,600 · out 2,400(약 $0.04) · 오늘 누적 8번" in t241, t241
@@ -16980,6 +16982,8 @@ with contextlib.redirect_stdout(io.StringIO()):
     H.tcap_ok(s241, {"message_id": s241["tcap"]["b"]["101"]["kb"], "chat": {"id": 777}}, "tc:101:ok")
 assert tg241[0][1]["reply_markup"]["inline_keyboard"][0][0]["text"] == "🧪 게시 줄 넣기 꺼짐(운영 시험 중)" and len(json.load(open("auto_events.json"))) == 2
 assert 'if tcap_in(seen, m, text, tskip):' in inspect.getsource(H.publish_approved) and "tcap_run(seen)" in inspect.getsource(H.main)
+json.dump({"items": [{"n": "토스 목록 상품 1kg", "st": "hot", "url": "https://toss.shopping/_m/LST1"}, {"n": "끝난 상품", "st": "gone", "url": "https://toss.shopping/_m/LST2"}]}, open("toss_list.json", "w"), ensure_ascii=False)  # 12/18 이미 만든 토스 링크도 대응표로
+assert H.tcap_link("토스 목록 상품 1kg", H.tcap_links())[1] == "https://toss.shopping/_m/LST1" and H.tcap_link("끝난 상품", H.tcap_links()) is None and H.tcap_link("링크 없는 상품", H.tcap_links())[1].endswith("NEWzz1")
 (time.time, H.tg, H.ai_json, U241.urlopen, H.EVENTS, S.EVENTS, H.TCAP_POST, H.TOSS_GAP, tok241, H.ADMIN) = sv241; os.chdir(cwd241)
 H.E.pop("TG_TOKEN", None) if tok241 is None else H.E.update(TG_TOKEN=tok241)
 print("9-241 OK")
