@@ -1,21 +1,21 @@
 {
-"at": "2026-12-18 12:32",
-"posts": 8108,
-"site": 2114,
+"at": "2026-12-18 12:47",
+"posts": 8120,
+"site": 2126,
 "mall": {
 "coupang": 2028,
-"toss": 29,
+"toss": 41,
 "": 2,
 "naver": 55
 },
 "cat": {
 "season": 190,
-"food": 331,
-"life": 356,
+"food": 339,
+"life": 359,
+"coffee": 118,
 "beauty": 223,
 "laundry": 105,
 "kitchen": 198,
-"coffee": 117,
 "digital": 57,
 "heat": 167,
 "fashion": 85,
@@ -28,7 +28,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1526,
+"sitemap": 1527,
 "days": {
 "2026-12-10": {
 "site": 2074,
@@ -111,11 +111,11 @@
 }
 },
 "2026-12-18": {
-"site": 2114,
-"sitemap": 1526,
+"site": 2126,
+"sitemap": 1527,
 "mall": {
 "coupang": 2028,
-"toss": 29,
+"toss": 41,
 "": 2,
 "naver": 55
 }
@@ -166,7 +166,14 @@
 "n": 3,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "식품",
+"mall": "toss",
+"n": 3,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 6 · 기존 상품 구성 0"
+"nset_n": "새 구성 7 · 기존 상품 구성 0"
 }
