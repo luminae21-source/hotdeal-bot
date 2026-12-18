@@ -1,16 +1,16 @@
 {
-"at": "2026-12-18 13:00",
-"posts": 8120,
+"at": "2026-12-18 13:15",
+"posts": 8121,
 "site": 2126,
 "mall": {
-"coupang": 2028,
 "toss": 41,
+"coupang": 2028,
 "": 2,
 "naver": 55
 },
 "cat": {
-"season": 190,
 "food": 339,
+"season": 190,
 "life": 359,
 "coffee": 118,
 "beauty": 223,
@@ -114,8 +114,8 @@
 "site": 2126,
 "sitemap": 1527,
 "mall": {
-"coupang": 2028,
 "toss": 41,
+"coupang": 2028,
 "": 2,
 "naver": 55
 }
