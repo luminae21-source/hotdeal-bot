@@ -1,6 +1,6 @@
 {
  "note": "Cowork가 매일 17:30 갱신하는 쇼핑몰 기획전 목록(10/25 진우 '스스로 여러 기획전 찾아서 깔끔하고 이쁘게'). 기간·혜택 = 기사 근거(src). url = 제휴 링크가 있으면 그것, 없으면 몰 홈. tag = events shelf tag(사이트 상품 사진·개수). end 없음 = 종료일 미발표. kw = tag 없을 때 상품 이름 검색어. 10/25 19:5x 진우 '수수료 안 주는 곳은 빼자' → 제휴(수수료) 되는 몰만: 쿠팡(파트너스)·G마켓·옥션·롯데온·이마트몰(링크프라이스)·토스·네이버(쇼핑커넥트 상품)·올리브영(큐레이터). 11번가·SSG.COM 등 제휴 없는 몰은 넣지 않음.",
- "updated": "2026-12-13 17:28",
+ "updated": "2026-12-18 17:30",
  "promos": [
   {
    "id": "lo-ttaenggyeoyo-2611",
@@ -23,23 +23,6 @@
    "kw": null
   },
   {
-   "id": "cp-rlux-beautyfesta-2611",
-   "mall": "coupang",
-   "mall_name": "쿠팡",
-   "sub": "럭셔리 뷰티",
-   "name": "알럭스 뷰티 페스타",
-   "start": null,
-   "end": "2026-12-13",
-   "pre": null,
-   "benefit": "35개 뷰티 브랜드 참여 · 매일 오전 7시 와우회원 전용 할인 상품 골드박스 공개 · 와우회원 결제 금액 10% 쿠팡캐시 적립 · 브랜드별 증정품·전용 할인 쿠폰",
-   "tag": null,
-   "url": null,
-   "cta": null,
-   "src": "https://www.businesspost.co.kr/BP?command=article_view&num=453240",
-   "chk": "2026-11-30 17:32",
-   "kw": null
-  },
-  {
    "id": "cp-megabeautyshow-2612",
    "mall": "coupang",
    "mall_name": "쿠팡",
@@ -54,40 +37,6 @@
    "cta": null,
    "src": "https://www.globale.co.kr/news/articleViewAmp.html?idxno=41959",
    "chk": "2026-12-04 17:31",
-   "kw": null
-  },
-  {
-   "id": "cp-petfair-2612",
-   "mall": "coupang",
-   "mall_name": "쿠팡",
-   "sub": "반려동물",
-   "name": "펫페어",
-   "start": null,
-   "end": "2026-12-14",
-   "pre": null,
-   "benefit": "ANF·유한양행·풀무원·동원 등 95개 브랜드 참여 · 사료, 영양제, 간식, 모래와 배변패드 등 6만4천여개 상품 특가 · 강아지·고양이 용품은 물론 관상어, 햄스터, 파충류, 조류 등 다양한 반려동물 용품",
-   "tag": null,
-   "url": null,
-   "cta": null,
-   "src": "https://www.yna.co.kr/view/AKR20261204062500030",
-   "chk": "2026-12-06 17:31",
-   "kw": null
-  },
-  {
-   "id": "cp-fashionsale-2612",
-   "mall": "coupang",
-   "mall_name": "쿠팡",
-   "sub": "패션",
-   "name": "쿠팡 패션 세일",
-   "start": null,
-   "end": "2026-12-13",
-   "pre": null,
-   "benefit": "겨울 인기 패션 상품을 한데 모은 하반기 마지막 대규모 패션 기획전 · 겨울 인기 상품 5만여 개",
-   "tag": null,
-   "url": null,
-   "cta": null,
-   "src": "https://www.news1.kr/industry/distribution/6379718",
-   "chk": "2026-12-10 17:39",
    "kw": null
   },
   {
