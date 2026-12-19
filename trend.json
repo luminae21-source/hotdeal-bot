@@ -1,15 +1,20 @@
 {
  "google": {
-  "at": "2026-12-20 02:06",
+  "at": "2026-12-20 03:03",
   "items": [
+   {
+    "t": "리버풀 대 토트넘",
+    "n": "10000+",
+    "news": "리버풀·토트넘 20일 오전 2시 30분…판데이크는 마지막 점검, 토날리 출전 가능"
+   },
    {
     "t": "레버쿠젠 대 아인트라흐트",
     "n": "200+",
-    "news": "Victor Wembanyama scores 15 of Spurs' last 16 points to…"
+    "news": "European football: Afonso Moreira double sends Leverkusen…"
    },
    {
     "t": "남현희",
-    "n": "100+",
+    "n": "200+",
     "news": "'징역 13년' 전청조, 남현희 향해 \"몰랐을까요?\"…체포 순간 재조명"
    },
    {
@@ -18,9 +23,14 @@
     "news": "스완지시티 엄지성, 2경기 연속 득점포…시즌 6호골 신고"
    },
    {
+    "t": "리즈 유나이티드 대 풀럼",
+    "n": "1000+",
+    "news": "리즈 vs 풀럼 예측: 상위권 경쟁의 뜨거운 승부"
+   },
+   {
     "t": "노리치 시티 대 울브스",
     "n": "1000+",
-    "news": "Norwich City v Wolverhampton Wanderers: Championship stats…"
+    "news": "Norwich City 3-1 Wolves: Nine-man Canaries win in support…"
    },
    {
     "t": "이영애",
@@ -35,22 +45,12 @@
    {
     "t": "맨 시티 대 헐 시티",
     "n": "5000+",
-    "news": "Premier League LIVE: Match stats, score updates & live text…"
+    "news": "Manchester City vs Hull City: Premier League preview, team…"
    },
    {
     "t": "아우크스부르크 대 파더보른",
     "n": "200+",
     "news": "Augsburg vs Paderborn: German Bundesliga stats &…"
-   },
-   {
-    "t": "국가교육위원회",
-    "n": "200+",
-    "news": "국교위 '교원 정치기본권 제외'에 13개 단체 \"'입틀막' 교육은 허구\""
-   },
-   {
-    "t": "아옳이",
-    "n": "5000+",
-    "news": "아옳이, 백화점 브랜드 90% 할인 내걸었다가 ‘역풍’…“본인들도 안 입을 옷 팔지 마세요”"
    }
   ]
  },
