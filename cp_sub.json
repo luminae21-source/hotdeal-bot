@@ -10019,15 +10019,18 @@
  },
  "https://www.coupang.com/vp/products/9801480022?itemId=29349839724": {
   "b": "https://link.coupang.com/a/jBoiPGDZD2",
-  "site": "https://link.coupang.com/a/jBojBWJHJ6"
+  "site": "https://link.coupang.com/a/jBojBWJHJ6",
+  "threads": "https://link.coupang.com/a/jBxx4GmRI4"
  },
  "https://www.coupang.com/vp/products/8358900916?itemId=24155198437": {
   "b": "https://link.coupang.com/a/jBoiPxhelU",
-  "site": "https://link.coupang.com/a/jBojB2QeC5"
+  "site": "https://link.coupang.com/a/jBojB2QeC5",
+  "threads": "https://link.coupang.com/a/jBxx4seIH6"
  },
  "https://www.coupang.com/vp/products/9198921534?itemId=27157343202": {
   "b": "https://link.coupang.com/a/jBoiPCrObk",
-  "site": "https://link.coupang.com/a/jBojB7AgaO"
+  "site": "https://link.coupang.com/a/jBojB7AgaO",
+  "threads": "https://link.coupang.com/a/jBxx4nuHam"
  },
  "https://www.coupang.com/vp/products/4802816?itemId=20133062372": {
   "b": "https://link.coupang.com/a/jBqkNPuU0G",
@@ -10136,5 +10139,17 @@
  "https://www.coupang.com/vp/products/9171562099?itemId=27031173510": {
   "b": "https://link.coupang.com/a/jBwugb1fvU",
   "site": "https://link.coupang.com/a/jBwvXXcb9w"
+ },
+ "https://www.coupang.com/vp/products/9638361804?itemId=29264025506": {
+  "b": "https://link.coupang.com/a/jBxweM6F3I",
+  "site": "https://link.coupang.com/a/jBxzN3QOse"
+ },
+ "https://www.coupang.com/vp/products/8232473720?itemId=29198296462": {
+  "b": "https://link.coupang.com/a/jBxweGGve0",
+  "site": "https://link.coupang.com/a/jBxzN99MNU"
+ },
+ "https://www.coupang.com/vp/products/9616144397?itemId=28712698610": {
+  "b": "https://link.coupang.com/a/jBxweJP8to",
+  "site": "https://link.coupang.com/a/jBxzOelYgC"
  }
 }
