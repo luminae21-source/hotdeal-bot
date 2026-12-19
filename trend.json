@@ -1,11 +1,16 @@
 {
  "google": {
-  "at": "2026-12-20 04:00",
+  "at": "2026-12-20 05:11",
   "items": [
    {
+    "t": "ลิเวอร์พูล พบ สเปอร์ส",
+    "n": "200+",
+    "news": "การทำนายผลการแข่งขันระหว่างลิเวอร์พูลกับท็อตแนม: คำสาป 15…"
+   },
+   {
     "t": "liverpool vs spurs",
-    "n": "1000+",
-    "news": "Liverpool v Tottenham LIVE: Match stats, score updates &…"
+    "n": "200+",
+    "news": "Liverpool 2-1 Tottenham LIVE: Reaction as Cody Gakpo double…"
    },
    {
     "t": "티비",
@@ -14,13 +19,23 @@
    },
    {
     "t": "리버풀 대 토트넘",
-    "n": "10000+",
+    "n": "20000+",
     "news": "리버풀·토트넘 20일 오전 2시 30분…판데이크는 마지막 점검, 토날리 출전 가능"
+   },
+   {
+    "t": "밀란 대 코모",
+    "n": "500+",
+    "news": "AC밀란-코모&AS로마-유벤투스, 세리에A 16라운드 연속 생중계"
+   },
+   {
+    "t": "브렌트퍼드 fc 대 뉴캐슬",
+    "n": "500+",
+    "news": "[오피셜]국가대표 수비수 김지수, 시즌 첫 EPL 출격 정조준 뉴캐슬전 벤치 대기…박승수 완전 제외"
    },
    {
     "t": "레버쿠젠 대 아인트라흐트",
     "n": "200+",
-    "news": "Victor Wembanyama Is Gradually Developing A Bag"
+    "news": "European football: Afonso Moreira double sends Leverkusen…"
    },
    {
     "t": "남현희",
@@ -36,21 +51,6 @@
     "t": "리즈 유나이티드 대 풀럼",
     "n": "1000+",
     "news": "리즈 vs 풀럼 예측: 상위권 경쟁의 뜨거운 승부"
-   },
-   {
-    "t": "이영애",
-    "n": "2000+",
-    "news": "이영애, 55세 안 믿기는 초미니 '영애씨'…'산소 같은 여자'의 반전"
-   },
-   {
-    "t": "노리치 시티 대 울브스",
-    "n": "1000+",
-    "news": "Norwich City 3-1 Wolves: Nine-man Canaries win in support…"
-   },
-   {
-    "t": "듄: 파트 3",
-    "n": "100+",
-    "news": "중국서 ‘듄: 파트 3’ 시사회 취소 잇따라···정식 개봉도 ‘불투명’ 무슨 일?"
    }
   ]
  },
