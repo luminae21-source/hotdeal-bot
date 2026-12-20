@@ -11161,17 +11161,31 @@ TH_TOPICS = {"food": "장보기", "snack": "장보기", "season": "장보기", "
 TH_TOPIC_RUN = 3  # 같은 주제 연달아 3번까지 — 넘으면 '핫딜'(핫딜이면 '특가')
 
 MAG_AT, MAG_DAYS, MAG_LATE = "19:40", {2: "data", 5: "story"}, 3 * 3600  # 12/20 진우 '매거진 보듯이 재미있는 읽을 거리도 쓰자'(두 가지 번갈아 주 2편): 수 = 우리 가격 기록 이야기 · 토 = 물건 상식 이야기 · {} = 끔
-MAG_BAN = r"최저|역대|강추|필수\s*템|효능|효과|치료|연구|논문|박사|역사|유래|최초|세계\s*최|무조건|지금\s*바로|클릭|구매하세요|사세요|써\s*보니|먹어\s*보니|샀는데|제가|저는|나는|여러분|꿀팁"
-MAG_PROMPT = """Threads에 올릴 '핫딜픽 매거진' 한 편을 써 주세요. 잡지 한 꼭지 읽듯 가볍고 재미있게, 친근한 존댓말로.
-- title: 궁금해서 눌러 보게 되는 제목 한 줄(25자 안 · 이모지 0~1개).
-- paras: 짧은 문단 3~5개(문단마다 2~3문장 · 200자 안). 첫 문단이 바로 궁금증을 풀기 시작하고, 마지막 문단은 가벼운 질문 1개로 끝.
+MAG_BAN = r"다양해요|취향\s*따라|꼼꼼히|상황에\s*맞게|최저|역대|강추|필수\s*템|효능|효과|치료|연구|논문|박사|역사|유래|최초|세계\s*최|무조건|지금\s*바로|클릭|구매하세요|사세요|써\s*보니|먹어\s*보니|샀는데|제가|저는|나는|여러분|꿀팁"
+MAG_PROMPT = """Threads에 올릴 '핫딜픽 매거진' 한 편을 써 주세요. 잡지 한 꼭지처럼 읽히되, 다 읽고 나면 장 볼 때 바로 써먹을 수 있게. 친근한 존댓말로.
+- title: 무엇을 알게 되는지 보이는 제목 한 줄(25자 안 · 이모지 0~1개).
+- 날씨·기온·계절과 이어진 소소한 이야기로(12/20 진우 '핫딜픽은 날씨 기온 등과 연관지은 것, 계절 등 관련해서 소소한 이야기를'): 첫 문단은 오늘 날씨(재료의 기온 숫자)나 이 계절에 누구나 겪는 장면으로 시작해서 품목으로 자연스럽게 넘어가기. 날씨 재료가 없으면 계절 장면으로.
+- paras: 짧은 문단 3~5개(문단마다 2~3문장 · 200자 안). 마지막 문단은 가벼운 질문 1개로 끝.
 - {kind}
-- 재료: 
+- 실용이 먼저(12/20 진우 '좀 더 실용적이어야지, 대충 조사한 느낌 X'): 문단마다 구체적인 것 하나 — 상품 이름에 보이는 차이(용량·묶음 수·손질·구성·크기)로 값이 왜 갈리는지, 어떤 쓰임이면 어느 쪽이 맞는지, 주문 전에 확인할 것.
+  막연한 말('다양해요'·'취향 따라'·'꼼꼼히 비교해 보세요'·'상황에 맞게') X. 재료의 '1만 원이면' 숫자를 쓰면 체감이 커요.
+- 재료:
 {facts}
-- 재료에 없는 숫자·가격·연도·통계·연구·효능·역사·유래 주장 X(지어내지 않기). 써 본 척·내 경험·회상 X. 최저가·재촉·구매 권유·링크·광고 말 X.
+- 숫자·가격은 재료에 있는 것만 그대로. 재료에 없는 연도·통계·연구·효능·역사·유래 주장 X(지어내지 않기). 써 본 척·내 경험·회상 X. 최저가·재촉·구매 권유·링크·광고 말 X.
 - {human}"""
-MAG_KIND = {"data": "주제: 핫딜픽이 이번 주 진열한 상품의 단위 값(아래 재료)에서 찾은 재미있는 점. 숫자는 재료에 있는 것만 그대로 쓰기.",
-            "story": "주제: 아래 품목을 고르거나 쓰는 일상 장면 이야기(누구나 겪는 장면 · 고를 때 보는 점 — 상식 수준). 숫자는 쓰지 않기."}
+MAG_KIND = {"data": "주제: 핫딜픽이 이번 주 진열한 상품 중 단위 값이 가장 크게 갈린 품목들 — 품목마다 왜 갈리는지와 어느 쪽이 누구에게 맞는지.",
+            "story": "주제: 아래 품목 하나를 고르는 법 — 값이 갈리는 이유, 쓰임별로 맞는 쪽, 주문 전에 볼 것."}
+MAG_UNIT = r"^(\d+(?:\.\d+)?)?\s*(.+)$"  # '100g' -> (100, g) · '1개' -> (1, 개) · '켤레' -> (None, 켤레)
+
+
+def mag_facts(n, u, g):
+    """매거진 재료 1품목: 이름·단위 값 낮은 순(낮은·가운데·높은 3개) + 같은 1만 원이면 각각 얼마나(단위 앞 숫자로 셈 · 숫자 없는 단위 = 1)."""
+    m = re.match(MAG_UNIT, u)
+    q, w = float(m.group(1) or 1), m.group(2)
+    rows = [g[0], g[len(g) // 2], g[-1]] if len(g) > 3 else g
+    amt = lambda v: f"{10000 / v * q:,.0f}{w}" if 10000 / v * q >= 10 else f"{10000 / v * q:,.1f}{w}"
+    return f"- {n}: {u}당 {g[0][1]:,}원~{g[-1][1]:,}원({g[-1][1] / g[0][1]:.1f}배)\n" + "\n".join(
+        f"  · {clip(short_name(title_of(p['text'])), 40)} = {u}당 {v:,}원 · 1만 원이면 {amt(v)}" for p, v in rows)
 
 
 def mag_items(posts, now, days=7):
@@ -11193,8 +11207,6 @@ def mag_ok(title, paras, kind, facts):
     if m := re.search(MAG_BAN, allx):
         return f"금지 말 '{m.group(0)}'"
     nums = re.findall(r"\d[\d,.]*", allx)
-    if kind == "story" and nums:
-        return "숫자"
     if {n.rstrip(".,") for n in nums} - {n.rstrip(".,") for n in re.findall(r"\d[\d,.]*", facts)}:
         return "재료에 없는 숫자"
     return "" if paras[-1].rstrip().endswith("?") else "끝 질문 X"
@@ -11213,14 +11225,15 @@ def mag_post(seen):
     seen[key] = now
     st = seen.setdefault("mag", {"t": now, "h": [], "m": {}})
     used = {h[1] for h in st.get("h", []) if now - h[0] < 28 * 86400}
-    xs = mag_items(load(POSTS, []), now)
+    ws, kw = weather(seen), wx_words(seen) + wx_words(seen, True)
+    xs = sorted(mag_items(load(POSTS, []), now), key=lambda x: not wx_hit(x[0] + " " + " ".join(title_of(p["text"]) for p, _ in x[2]), kw))  # 오늘 날씨 아이템(wx_words) 먼저 · 같으면 값 차이 큰 순
     if kind == "data":
         pick = xs[:3]
     else:
         pick = [x for x in xs if x[0] not in used][:1]
     if not pick:
         return print("mag post:", kind, "재료 없음")
-    facts = "\n".join(f"- {n}: {u}당 {g[0][1]:,}원~{g[-1][1]:,}원({g[-1][1] / g[0][1]:.1f}배 · 상품 {len(g)}개)" for n, u, g in pick) if kind == "data" else f"- 품목: {pick[0][0]}"
+    facts = (f"- 날씨: {wx_line(ws[0], ws[1] if len(ws) > 1 else None)}\n" if ws else "") + "\n".join(mag_facts(*x) for x in pick)
     again, o = "", None
     for _ in (0, 1):
         try:
@@ -16128,7 +16141,7 @@ def main():
     except Exception as e:
         print("focus_post", repr(e))
         step_alert(seen, focus_post, e)
-    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, mag_post, daily_txt, th_reply_ok, th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
+    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, mag_post, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
         if RUN.get("tstop") and step in (toss_shelf, toss_site_preview, toss_ideas, toss_wait, toss_relink, toss_picks, toss_solo, toss_soldout, toss_takedown, toss_fix_channel, toss_reopen, toss_stock, toss_roster):
             continue  # CCC 토스 점검 = 토스 단계 쉼(점검 중엔 링크·API로 할 게 없음 — toss_deals는 lambda라 그 안에서)
         try:
