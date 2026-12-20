@@ -11101,7 +11101,7 @@ def nl_text(seen, name, u, xs, now):
     hi = rnd.choice([k for k in range(len(NL_HEADS)) if k not in {r[0] for r in recent}] or range(len(NL_HEADS)))
     qi = rnd.choice([k for k in range(len(NL_QS)) if k not in {r[1] for r in recent}] or range(len(NL_QS)))
     lo, top = xs[0][1], xs[-1][1]
-    f = dict(n=name, u=u, lo=f"{lo:,}", hi=f"{top:,}", r=f"{top / lo:.1f}", d=f"{top - lo:,}")
+    f = dict(n=name, u=u, lo=hr_num(lo), hi=hr_num(top), r=hr_x(top / lo), d=hr_num(top - lo))  # 말하는 줄 = 어림수(hr_num) · 상품 줄 = 정확한 값 그대로
     head = "\n".join(dict.fromkeys(aff_note(p["url"]) for p, _ in xs))
     chk = min((p for p, _ in xs), key=chk_ts).get("chk") or time.strftime("%-m/%-d %-H시", time.gmtime(min(chk_ts(p) for p, _ in xs) + 9 * 3600))
     rows = "\n".join(f"{k}. {clip(short_name(title_of(p['text'])), 26)} · {u} {v:,}원" for k, (p, v) in enumerate(xs, 1))
@@ -11166,26 +11166,40 @@ MAG_PROMPT = """Threads에 올릴 '핫딜픽 매거진' 한 편을 써 주세요
 - title: 무엇을 알게 되는지 보이는 제목 한 줄(25자 안 · 이모지 0~1개).
 - 날씨·기온·계절과 이어진 소소한 이야기로(12/20 진우 '핫딜픽은 날씨 기온 등과 연관지은 것, 계절 등 관련해서 소소한 이야기를'): 첫 문단은 오늘 날씨(재료의 기온 숫자)나 이 계절에 누구나 겪는 장면으로 시작해서 품목으로 자연스럽게 넘어가기. 날씨 재료가 없으면 계절 장면으로.
 - paras: 짧은 문단 3~5개(문단마다 2~3문장 · 200자 안). 마지막 문단은 가벼운 질문 1개로 끝.
+- 가독성(12/20 진우 '가독성이 좋아야 해'): 한 문장은 폰 한 줄(35자 안팎)로 짧게. 둘째 문단부터 마지막 질문 앞까지는 '▪ 소제목'(품목 이름이나 '첫째, 중성 표시'처럼 10자 안팎) 한 줄로 시작하고 줄 바꿈.
 - {kind}
 - 실용이 먼저(12/20 진우 '좀 더 실용적이어야지, 대충 조사한 느낌 X'): 문단마다 구체적인 것 하나 — 상품 이름에 보이는 차이(용량·묶음 수·손질·구성·크기)로 값이 왜 갈리는지, 어떤 쓰임이면 어느 쪽이 맞는지, 주문 전에 확인할 것.
   막연한 말('다양해요'·'취향 따라'·'꼼꼼히 비교해 보세요'·'상황에 맞게') X. 재료의 '1만 원이면' 숫자를 쓰면 체감이 커요.
 - 재료:
 {facts}
-- 숫자·가격은 재료에 있는 것만 그대로. 재료에 없는 연도·통계·연구·효능·역사·유래 주장 X(지어내지 않기). 써 본 척·내 경험·회상 X. 최저가·재촉·구매 권유·링크·광고 말 X.
+- 숫자·가격은 재료에 있는 어림수만 그대로('1,400원쯤'·'4.5배' — 사람이 말하듯 · 끝자리까지 정확한 숫자 X). 재료에 없는 연도·통계·연구·효능·역사·유래 주장 X(지어내지 않기). 써 본 척·내 경험·회상 X. 최저가·재촉·구매 권유·링크·광고 말 X.
 - {human}"""
 MAG_KIND = {"data": "주제: 핫딜픽이 이번 주 진열한 상품 중 단위 값이 가장 크게 갈린 품목들 — 품목마다 왜 갈리는지와 어느 쪽이 누구에게 맞는지.",
             "story": "주제: 아래 품목 하나를 고르는 법 — 값이 갈리는 이유, 쓰임별로 맞는 쪽, 주문 전에 볼 것."}
 MAG_UNIT = r"^(\d+(?:\.\d+)?)?\s*(.+)$"  # '100g' -> (100, g) · '1개' -> (1, 개) · '켤레' -> (None, 켤레)
 
 
+def hr_num(v):
+    """사람이 말하는 어림수(12/20 진우 '지나치게 디테일한 숫자는 봇 같아 — 사람처럼'): 10 밑 = 0.5 단위 · 100 밑 = 1 · 1,000 밑 = 10 · 1만 밑 = 100 · 그 위 = 1,000 -> '1,400'."""
+    v = float(v)
+    if v < 10:
+        return f"{round(v * 2) / 2:g}"
+    st = 1 if v < 100 else 10 if v < 1000 else 100 if v < 10000 else 1000
+    return f"{int(round(v / st) * st):,}"
+
+
+def hr_x(r):
+    """몇 배(어림): 2배 밑 = 소수 1자리(1.3) · 2배↑ = 0.5 단위(4.4 -> 4.5 · 4.1 -> 4)."""
+    return f"{r:.1f}" if r < 2 else f"{round(r * 2) / 2:g}"
+
+
 def mag_facts(n, u, g):
-    """매거진 재료 1품목: 이름·단위 값 낮은 순(낮은·가운데·높은 3개) + 같은 1만 원이면 각각 얼마나(단위 앞 숫자로 셈 · 숫자 없는 단위 = 1)."""
+    """매거진 재료 1품목(어림수 — hr_num): 이름·단위 값 낮은 순(낮은·가운데·높은 3개) + 같은 1만 원이면 각각 얼마나(단위 앞 숫자로 셈 · 숫자 없는 단위 = 1)."""
     m = re.match(MAG_UNIT, u)
     q, w = float(m.group(1) or 1), m.group(2)
     rows = [g[0], g[len(g) // 2], g[-1]] if len(g) > 3 else g
-    amt = lambda v: f"{10000 / v * q:,.0f}{w}" if 10000 / v * q >= 10 else f"{10000 / v * q:,.1f}{w}"
-    return f"- {n}: {u}당 {g[0][1]:,}원~{g[-1][1]:,}원({g[-1][1] / g[0][1]:.1f}배)\n" + "\n".join(
-        f"  · {clip(short_name(title_of(p['text'])), 40)} = {u}당 {v:,}원 · 1만 원이면 {amt(v)}" for p, v in rows)
+    return f"- {n}: {u}당 {hr_num(g[0][1])}원~{hr_num(g[-1][1])}원쯤({hr_x(g[-1][1] / g[0][1])}배)\n" + "\n".join(
+        f"  · {clip(short_name(title_of(p['text'])), 40)} = {u}당 {hr_num(v)}원쯤 · 1만 원이면 {hr_num(10000 / v * q)}{w}쯤" for p, v in rows)
 
 
 def mag_items(posts, now, days=7):
@@ -11240,7 +11254,7 @@ def mag_post(seen):
             o = ai_json(MAG_PROMPT.format(kind=MAG_KIND[kind], facts=facts, human=TH_HUMAN) + again, {"title": {"type": "string"}, "paras": {"type": "array", "items": {"type": "string"}}}, effort="medium")
         except Exception as e:
             return print("mag post: Claude 실패 -> 오늘 X", err_brief(e))
-        title, paras = o["title"].strip(), [x.strip() for x in o["paras"] if x.strip()]
+        title, paras = o["title"].strip(), [re.sub(r"(?<=[.!?])[ \t]+(?=\S)", "\n", x.strip()) for x in o["paras"] if x.strip()]  # 가독성: 문장마다 줄 바꿈
         if not (why := mag_ok(title, paras, kind, facts)):
             break
         again = f"\n\n다시: {why} 걸림 — 규칙대로."
@@ -11251,14 +11265,16 @@ def mag_post(seen):
     posts = load(POSTS, [])
     idx = lambda p: next((i for i, q in enumerate(posts) if q.get("url") == p["url"]), 0)
     head = "\n".join(dict.fromkeys(aff_note(p["url"]) for p, _ in links))
-    last = f"{head}\n\n📎 이야기 속 {n0}\n" + "\n".join(f"{k}. {clip(short_name(title_of(p['text'])), 26)} · {u0} {v:,}원\n👉 {th_url(p, idx(p), 'thm')}" for k, (p, v) in enumerate(links, 1))
+    # 12/20 진우 '궁금한 사람들을 위한 디테일한 숫자는 아래에': 본문 = 어림수 · 끝 댓글 = 정확한 값(쿠팡 확인 가격) — 기록편 둘째 품목부터는 링크 없이 숫자만 따로 댓글 1개
+    last = f"{head}\n\n🔢 {n0} 정확한 숫자 ({u0}당 · 쿠팡 확인 가격)\n" + "\n".join(f"{k}. {clip(short_name(title_of(p['text'])), 26)} · {v:,}원\n👉 {th_url(p, idx(p), 'thm')}" for k, (p, v) in enumerate(links, 1))
+    more = ["🔢 궁금한 분들을 위한 정확한 숫자\n" + "\n".join(f"▪ {n} ({u}당)\n" + "\n".join(f"· {clip(short_name(title_of(p['text'])), 22)} {v:,}원" for p, v in (g[0], g[len(g) // 2], g[-1])) for n, u, g in pick[1:])] if len(pick) > 1 else []
     pid = (th_post(tok, f"📰 핫딜픽 매거진\n{title}\n\n{paras[0]}", tag=th_topic(seen, base="일상")) or {}).get("id")
     if not pid:
         return print("mag post: 글 실패")
     st["h"] = [h for h in st.get("h", []) if now - h[0] < 60 * 86400] + [[now, n0, kind]]
     st.update(t=now, m={**dict(list(st.get("m", {}).items())[-19:]), pid: {"ts": now, "k": kind}})
     to = pid
-    for x in paras[1:] + [last]:
+    for x in paras[1:] + more + [last]:
         try:
             to = th_reply(tok, to, x)
         except Exception as e:  # 타래 중간 실패 = 거기서 멈추고 알림(본문은 올라감)

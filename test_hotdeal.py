@@ -11898,7 +11898,7 @@ tp245, rp245, ai245 = [], [], []
 H.E.update(THREADS_TOKEN="tk"); H.alert = lambda seen, key, text: None
 H.th_post = lambda tok, text, link=None, image=None, tag="핫딜", alt=None: tp245.append(text) or {"id": f"MG{len(tp245)}"}
 H.th_reply = lambda tok, to, text, link=None, image=None: rp245.append((to, text)) or f"R{len(rp245)}"
-AN245 = [{"title": "수건 값, 7배 차이 나요", "paras": ["a", "b", "c?"]}, {"title": "같은 수건인데 1.9배", "paras": ["수건 1개 1,980원부터 3,702원까지 있어요.", "브랜드보다 무게를 먼저 봐요.", "어느 쪽에 손이 가요?"]}]
+AN245 = [{"title": "수건 값, 7배 차이 나요", "paras": ["a", "b", "c?"]}, {"title": "같은 수건인데 1.9배", "paras": ["수건 1개 2,000원부터 3,700원까지 있어요.", "▪ 수건\n브랜드보다 무게를 먼저 봐요. 두꺼운 쪽이 값도 높아요.", "어느 쪽에 손이 가요?"]}]
 H.ai_json = lambda prompt, props, img=None, effort="low", use=None: ai245.append(prompt) or AN245[len(ai245) - 1]
 s245 = {}
 time.time = lambda: TK("2026-12-23 19:30"); H.mag_post(s245); assert not tp245  # 칸 앞
@@ -11906,9 +11906,9 @@ time.time = lambda: TK("2026-12-24 19:50"); H.mag_post(s245); assert not tp245  
 time.time = lambda: TK("2026-12-23 19:50")
 with contextlib.redirect_stdout(io.StringIO()) as o245:
     H.mag_post(s245)
-assert len(ai245) == 2 and "재료에 없는 숫자" in ai245[1] and "수건: 1개당 1,980원~3,702원(1.9배" in ai245[0] and "- 날씨: 오늘 서울 아침 -2도·낮 4도" in ai245[0] and "날씨·기온·계절" in ai245[0], ai245  # '7배' = 재료 밖 -> 1번 다시
-assert tp245 == ["📰 핫딜픽 매거진\n같은 수건인데 1.9배\n\n수건 1개 1,980원부터 3,702원까지 있어요."] and H.DISCLOSURE not in tp245[0] and "http" not in tp245[0], tp245
-assert [r[0] for r in rp245] == ["MG1", "R1", "R2"] and rp245[-1][1].startswith(H.DISCLOSURE) and rp245[-1][1].count("👉 https://link.coupang.com/a/mg수") == 3, rp245
+assert len(ai245) == 2 and "재료에 없는 숫자" in ai245[1] and "수건: 1개당 2,000원~3,700원쯤(1.9배)" in ai245[0] and "1만 원이면 5개쯤" in ai245[0] and "- 날씨: 오늘 서울 아침 -2도·낮 4도" in ai245[0] and "날씨·기온·계절" in ai245[0], ai245  # '7배' = 재료 밖 -> 1번 다시
+assert tp245 == ["📰 핫딜픽 매거진\n같은 수건인데 1.9배\n\n수건 1개 2,000원부터 3,700원까지 있어요."] and H.DISCLOSURE not in tp245[0] and "http" not in tp245[0], tp245
+assert rp245[0][1] == "▪ 수건\n브랜드보다 무게를 먼저 봐요.\n두꺼운 쪽이 값도 높아요." and [r[0] for r in rp245] == ["MG1", "R1", "R2", "R3"] and rp245[2][1] == "🔢 궁금한 분들을 위한 정확한 숫자\n▪ 핫팩 (1개당)\n· 핫팩 상품 0 300원\n· 핫팩 상품 1 350원\n· 핫팩 상품 2 400원" and "🔢 수건 정확한 숫자 (1개당 · 쿠팡 확인 가격)\n1. 수건 상품 0 · 1,980원\n👉" in rp245[-1][1] and rp245[-1][1].startswith(H.DISCLOSURE) and rp245[-1][1].count("👉 https://link.coupang.com/a/mg수") == 3, rp245
 assert s245["mag"]["m"]["MG1"]["k"] == "data" and s245["mag"]["h"][-1][1] == "수건"
 H.mag_post(s245); assert len(tp245) == 1  # 그날 1번
 # 고르는 법편 = 재료 숫자만 · 지난 28일 쓴 품목 X(수건 -> 핫팩)
@@ -11917,7 +11917,7 @@ ai245.clear(); AN245[:] = [{"title": "핫팩 고르는 법", "paras": ["흔들�
 time.time = lambda: TK("2026-12-26 20:10")
 with contextlib.redirect_stdout(io.StringIO()):
     H.mag_post(s245)
-assert len(tp245) == 2 and "핫팩" in ai245[0] and "고르는 법" in ai245[0] and "1만 원이면 33개" in ai245[0] and s245["mag"]["h"][-1][1:] == ["핫팩", "story"]
+assert len(tp245) == 2 and "핫팩" in ai245[0] and "고르는 법" in ai245[0] and "1만 원이면 33개쯤" in ai245[0] and H.hr_num(1393) == "1,400" and H.hr_num(274) == "270" and H.hr_num(4.4) == "4.5" and H.hr_x(4.4) == "4.5" and H.hr_x(4.1) == "4" and H.hr_num(12345) == "12,000" and s245["mag"]["h"][-1][1:] == ["핫팩", "story"]
 assert H.mag_ok("제목", ["가 3개", "나", "다?"], "story", "- 2개") == "재료에 없는 숫자" and H.mag_ok("제목", ["취향 따라 골라요", "나", "다?"], "story", "").startswith("금지") and H.mag_ok("제목", ["최저가예요", "나", "다?"], "data", "").startswith("금지") and H.mag_ok("제목", ["가", "나", "다"], "data", "") == "끝 질문 X"
 os.chdir(cwd245)
 (H.MAG_DAYS, H.th_post, H.th_reply, H.ai_json, H.alert, time.time, E245, H.EVENTS, H.weather, H.wx_words) = sv245; H.E.clear(); H.E.update(E245)
@@ -16157,7 +16157,7 @@ assert len(tp219) == 1 and tp219[-1][1:] == (None, None, "살림템") and "http"
 assert "\n1. Cottmi 호텔 수건 150g × 10 · 1개 1,980원\n2. 송월타월 호텔수건 150g × 5 · 1개 3,400원\n3. 코튼클라우드 호텔수건 200g × 10 · 1개 3,702원\n(쿠팡 12/3 11시 가격 · 결제 전 최종가 확인)\n" + H.TH_AB_MARK + "\n\n" in b219 \
     and "2,500" not in b219 and "1kg" not in b219 and b219.rstrip().endswith("?") and "최저가" not in b219, b219  # 낮은·가운데·높은 3줄 · 다른 단위 X · 끝 = 질문
 h219 = b219.split("\n\n")[1]
-assert h219 in [x.format(n="수건", u="1개", lo="1,980", hi="3,702", r="1.9", d="1,722") for x in H.NL_HEADS], h219
+assert h219 in [x.format(n="수건", u="1개", lo="2,000", hi="3,700", r="1.9", d="1,700") for x in H.NL_HEADS], h219
 assert rp219[-1][0] == "NL1" and r219.startswith(H.DISCLOSURE + "\n\n1. Cottmi") and r219.count("👉 https://link.coupang.com/a/nl") == 3 and "t.me/hotdeal_pick" in r219 and "\n👉 https://link.coupang.com/a/nl1\n" in r219, r219
 assert s219["thnl"]["m"]["NL1"]["r"] == "RP1" and s219["thnl"]["m"]["NL1"]["n"] == "수건" and s219["thnl"]["h"][-1][1] == "수건 2026" and "th nolink pm 수건 1개 1,980~3,702원" in o219.getvalue(), o219.getvalue()
 H.nolink_post(s219); assert len(tp219) == 1  # 칸 1번
