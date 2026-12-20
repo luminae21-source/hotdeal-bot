@@ -46,6 +46,7 @@ jit0, H.IG_JIT2 = H.IG_JIT2, False
 rv20, H.REEL_V2 = H.REEL_V2, False  # 11/18 릴스 v2 장(켬) = 9-207에서만 — 예전 셀프체크 = 지금 장
 rv30, H.REEL_V3 = H.REEL_V3, False  # 12/13 릴스 v3(표지 띠 비교 한 줄·단위 값 장·줌) = 9-242에서만 — 예전 셀프체크 = v2 그대로
 dcc0, H.DAYCARD_CHAR = H.DAYCARD_CHAR, False  # 11/18 하루 모음 캐릭터 카드 = 9-212에서만 — 예전 셀프체크 = 글자 카드 그대로
+mag0, H.MAG_DAYS = H.MAG_DAYS, {}  # 12/20 핫딜픽 매거진(수·토 19:40) = 9-243에서만 — 예전 셀프체크 = 끔
 dsl0, nl0, dtx0, H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT = H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT, {}, {}, False  # 12/3 Threads 하루 모음 새벽·점심·링크 없는 비교 글·#일상 글만 = 9-218·9-219·9-220에서만 — 예전 셀프체크 = 밤 모음만·글만은 돌려보냄
 tprod0, H.TOSS_PROD = H.TOSS_PROD, True; __import__("build_site").TOSS_PROD = True  # 12/4 진우: 토스 상품 조회 API 끔(배포 기본 False) — 아래 시험들은 켠 상태 로직 · 끈 상태는 9-221·9-222
 ram0, H.REEL_AM = H.REEL_AM, False  # 11/18 08시 릴스(하루 릴스 3개 · 핀 = 올라갈 때 · 릴스끼리 2시간) = 9-207에서만 — 예전 셀프체크 = 2개 그대로
@@ -11881,6 +11882,43 @@ H.RUN.pop("aiu", None); os.chdir(cwd244)
 src244 = open(H.__file__, encoding="utf-8").read(); assert "            ai_meter(out)\n        return out" in src244 and "        ai_use_save()\n" in src244
 assert "[ ! -f ai_use.json ] || git add ai_use.json" in open(os.path.join(os.path.dirname(os.path.abspath(H.__file__)), ".github/workflows/hotdeal.yml"), encoding="utf-8").read()
 print("9-244 OK")
+# 9-245 (12/20 진우 '매거진 보듯이 재미있는 읽을 거리도 쓰자' — 두 가지 번갈아 주 2편): 수 = 가격 기록편(값 차이 큰 3품목 · 재료 밖 숫자 X) · 토 = 상식편(숫자 X) · 글 = 제목 + 첫 문단(링크 X) → 댓글 타래 → 끝 댓글 = 대가성 + 링크 3개
+assert mag0 == {2: "data", 5: "story"} and H.MAG_AT == "19:40"
+cwd245, sv245 = os.getcwd(), (H.MAG_DAYS, H.th_post, H.th_reply, H.ai_json, H.alert, time.time, dict(H.E), H.EVENTS)
+os.chdir(tempfile.mkdtemp())
+H.MAG_DAYS, H.EVENTS = mag0, "events.json"; json.dump([], open("events.json", "w"))
+SH245 = lambda tag, k, unit, v: {"t": "2026-12-22 11:48", "text": f"{H.DISCLOSURE}\n\n📦 쿠팡 🛒\n{tag} 상품 {k}\n9,900원\n💰 {unit}당 {v}원꼴", "url": f"https://link.coupang.com/a/mg{tag[:1]}{k}",
+                                  "own": 1, "shelf": 1, "tag": tag + " 2026", "pid": f"{tag}{k}", "cat": "home"}
+json.dump([SH245("수건", k, "1개", v) for k, v in enumerate(("1,980", "3,400", "3,702"))] + [SH245("핫팩", k, "1개", v) for k, v in enumerate(("300", "350", "400"))]
+          + [SH245("랩", k, "1m", v) for k, v in enumerate(("40", "41"))], open("posts.json", "w"), ensure_ascii=False)  # 랩 = 2개라 X
+assert [x[0] for x in H.mag_items(H.load("posts.json", []), TK("2026-12-23 19:41"))] == ["수건", "핫팩"]
+tp245, rp245, ai245 = [], [], []
+H.E.update(THREADS_TOKEN="tk"); H.alert = lambda seen, key, text: None
+H.th_post = lambda tok, text, link=None, image=None, tag="핫딜", alt=None: tp245.append(text) or {"id": f"MG{len(tp245)}"}
+H.th_reply = lambda tok, to, text, link=None, image=None: rp245.append((to, text)) or f"R{len(rp245)}"
+AN245 = [{"title": "수건 값, 2배 차이 나요", "paras": ["a", "b", "c?"]}, {"title": "같은 수건인데 1.9배", "paras": ["수건 1개 1,980원부터 3,702원까지 있어요.", "브랜드보다 무게를 먼저 봐요.", "어느 쪽에 손이 가요?"]}]
+H.ai_json = lambda prompt, props, img=None, effort="low", use=None: ai245.append(prompt) or AN245[len(ai245) - 1]
+s245 = {}
+time.time = lambda: TK("2026-12-23 19:30"); H.mag_post(s245); assert not tp245  # 칸 앞
+time.time = lambda: TK("2026-12-24 19:50"); H.mag_post(s245); assert not tp245  # 목 = 쉼
+time.time = lambda: TK("2026-12-23 19:50")
+with contextlib.redirect_stdout(io.StringIO()) as o245:
+    H.mag_post(s245)
+assert len(ai245) == 2 and "재료에 없는 숫자" in ai245[1] and "수건: 1개당 1,980원~3,702원(1.9배" in ai245[0], ai245  # '2배' = 재료 밖 -> 1번 다시
+assert tp245 == ["📰 핫딜픽 매거진\n같은 수건인데 1.9배\n\n수건 1개 1,980원부터 3,702원까지 있어요."] and H.DISCLOSURE not in tp245[0] and "http" not in tp245[0], tp245
+assert [r[0] for r in rp245] == ["MG1", "R1", "R2"] and rp245[-1][1].startswith(H.DISCLOSURE) and rp245[-1][1].count("👉 https://link.coupang.com/a/mg수") == 3, rp245
+assert s245["mag"]["m"]["MG1"]["k"] == "data" and s245["mag"]["h"][-1][1] == "수건"
+H.mag_post(s245); assert len(tp245) == 1  # 그날 1번
+# 상식편 = 숫자 X · 지난 28일 쓴 품목 X(수건 -> 핫팩)
+ai245.clear(); AN245[:] = [{"title": "핫팩 고르는 법", "paras": ["흔들기 전에 봉지부터 봐요.", "주머니에 넣는 크기가 편해요.", "어디에 붙이는 편이에요?"]}]
+time.time = lambda: TK("2026-12-26 20:10")
+with contextlib.redirect_stdout(io.StringIO()):
+    H.mag_post(s245)
+assert len(tp245) == 2 and "핫팩" in ai245[0] and "숫자는 쓰지 않기" in ai245[0] and s245["mag"]["h"][-1][1:] == ["핫팩", "story"]
+assert H.mag_ok("제목", ["가 3개", "나", "다?"], "story", "") == "숫자" and H.mag_ok("제목", ["최저가예요", "나", "다?"], "data", "").startswith("금지") and H.mag_ok("제목", ["가", "나", "다"], "data", "") == "끝 질문 X"
+os.chdir(cwd245)
+(H.MAG_DAYS, H.th_post, H.th_reply, H.ai_json, H.alert, time.time, E245, H.EVENTS) = sv245; H.E.clear(); H.E.update(E245)
+print("9-245 OK")
 print("OK: 모든 셀프체크 통과")
 # 9-126) 10/31 진우 '토스도 신경쓰자'(⑥ · 11/5~): 10시 '[💙 토스 하루특가 #N]' 시리즈 묶음(하루특가 → 모자라면 생활용품 베스트 · 5~7개 · 텔레그램 같은 머리 줄 · 다른 몰 X · 게시 시점 줄)
 #        · 예전 Threads 토스 리스트 끔(텔레그램 그대로) · 개별 글 토스 5개↑(채움 칸 토스 먼저 · tz 셈 · 하루 로그 quota 토스 N/5) · 섞인 묶음 = 맨 아래 '💙 토스' 칸 + 게시 시점 줄
@@ -16116,14 +16154,15 @@ assert len(tp219) == 1 and tp219[-1][1:] == (None, None, "살림템") and "http"
 assert "\n1. Cottmi 호텔 수건 150g × 10 · 1개 1,980원\n2. 송월타월 호텔수건 150g × 5 · 1개 3,400원\n3. 코튼클라우드 호텔수건 200g × 10 · 1개 3,702원\n(쿠팡 12/3 11시 가격 · 결제 전 최종가 확인)\n" + H.TH_AB_MARK + "\n\n" in b219 \
     and "2,500" not in b219 and "1kg" not in b219 and b219.rstrip().endswith("?") and "최저가" not in b219, b219  # 낮은·가운데·높은 3줄 · 다른 단위 X · 끝 = 질문
 h219 = b219.split("\n\n")[1]
-assert h219 in [x.format(n="수건", u="1개", lo="1,980", hi="3,702", r="1.9") for x in H.NL_HEADS], h219
+assert h219 in [x.format(n="수건", u="1개", lo="1,980", hi="3,702", r="1.9", d="1,722") for x in H.NL_HEADS], h219
 assert rp219[-1][0] == "NL1" and r219.startswith(H.DISCLOSURE + "\n\n1. Cottmi") and r219.count("👉 https://link.coupang.com/a/nl") == 3 and "t.me/hotdeal_pick" in r219 and "\n👉 https://link.coupang.com/a/nl1\n" in r219, r219
 assert s219["thnl"]["m"]["NL1"]["r"] == "RP1" and s219["thnl"]["m"]["NL1"]["n"] == "수건" and s219["thnl"]["h"][-1][1] == "수건 2026" and "th nolink pm 수건 1개 1,980~3,702원" in o219.getvalue(), o219.getvalue()
 H.nolink_post(s219); assert len(tp219) == 1  # 칸 1번
 time.time = lambda: TK("2026-12-04 10:58")
 with contextlib.redirect_stdout(io.StringIO()) as o219:
     H.nolink_post(s219)
-assert len(tp219) == 1 and "재료 없음" in o219.getvalue() and s219["thnl_2026-12-04_am"]  # 수건 = 7일 안 씀 · 양말 = 수수료 링크 X · 랩 = 1.1배 밑
+assert len(tp219) == 1 and "재료 없음" in o219.getvalue() and s219["thnl_2026-12-04_am"]  # 수건 = 3일 안 씀 · 양말 = 수수료 링크 X · 랩 = 1.1배 밑
+assert list(nl0) == ["night", "am", "pm", "eve"] and nl0["night"] == ("01:00", "01:59") and H.NL_REUSE_D == 3  # 12/20 진우 관심 끌기: 01시·20시 칸 더함 · 다시 쓰기 3일
 # 큐레이션·힘 준 글 앞뒤 30분 = 다음 실행 · 링크 댓글 실패 = 다음 실행 1번 더(thabq — thnl에 r) + 알림
 P219 += [SH219("핫팩 2026", 30 + k, f"핫팩 {k}", "9,000원", "1개", f"{300 + k * 100}", chk="2026-12-04 11:00") for k in range(3)]
 json.dump(P219, open("posts.json", "w"), ensure_ascii=False); json.dump([{"at": "2026-12-04 16:40", "power": True, "urls": ["x"], "text": "x"}], open("events.json", "w"))

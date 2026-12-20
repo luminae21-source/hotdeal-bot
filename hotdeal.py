@@ -11066,18 +11066,19 @@ def day_slots(seen):
         print("th dayslot", slot, mall, f"{len(ps)}개", ck)
 
 
-TH_NOLINK = {"am": ("10:00", "10:59"), "pm": ("15:20", "16:59")}  # 12/3 Cowork ②(진우 '모두 진행'): 링크 없는 비교 글 칸 — 칸마다 하루 1번(무작위 시각 · 15시 묶음 뒤) · 본문 주소 X · 첫 댓글 = 링크 · {} = 끔
-NL_HEADS = ("{n} {u} 값, {lo}~{hi}원 — {r}배 차이", "같은 {n} 안에서도 {u} 값은 {lo}원부터 {hi}원까지", "{n} 3개, {u} 값으로 줄 세우면 {lo}~{hi}원",
-            "{n} 고를 때 {u} 값만 봐도 {r}배가 갈려요", "{n} {u} 값 비교 — 낮은 쪽 {lo}원, 높은 쪽 {hi}원", "{n}, {u} 값으로 보면 {r}배 차이")  # 분석 결론 1줄(hotdeal-copy — 숫자 근거 · 최저가·재촉 X) · 7일 안 같은 머리 X
-NL_QS = ("{n} 살 때 {u} 값부터 보는 편이에요?", "{n}, 큰 묶음파예요 작은 묶음파예요?", "{n} 고를 때 제일 먼저 보는 건 뭐예요?", "이 셋 중이면 어느 쪽에 손이 가요?",
-         "{n}, 쟁여 두는 편이에요 그때그때 사는 편이에요?", "{u} 값 차이, 이 정도면 바꿀 만해요?")  # 끝 질문 1줄(정답 없는 질문 — 클릭·댓글 유도 X)
+TH_NOLINK = {"night": ("01:00", "01:59"), "am": ("10:00", "10:59"), "pm": ("15:20", "16:59"), "eve": ("20:00", "20:59")}  # 12/20 진우(관심 끌기 — 비교 글 글당 조회 중간 17.5 · 01시 24 = 가장 높음): 01시·20시 칸 더해 하루 최대 4개 · 12/3 Cowork ②(진우 '모두 진행'): 링크 없는 비교 글 칸 — 칸마다 하루 1번(무작위 시각 · 15시 묶음 뒤) · 본문 주소 X · 첫 댓글 = 링크 · {} = 끔
+NL_REUSE_D = 3  # 12/20 칸 4개로 늘어 재료 모자람 — 같은 품목(tag) 다시 쓰기 7일 -> 3일(가격은 매번 새 확인 값)
+NL_HEADS = ("{n}, 겉보기엔 다 비슷한데 {u} 값은 {r}배 차이예요", "같은 {u}인데 {lo}원이랑 {hi}원. {n} 얘기예요", "{n} 비싼 쪽 살 돈이면 싼 쪽은 {r}배 양이네요",
+            "{n} 장바구니 넣기 전에 잠깐, {u}당 {d}원이 갈려요", "{n}, 브랜드 말고 {u} 값으로만 줄 세우면 이래요", "{n} {u} 값 {lo}원부터 {hi}원까지. 생각보다 벌어지죠")  # 분석 결론 1줄(hotdeal-copy — 숫자 근거 · 최저가·재촉 X) · 7일 안 같은 머리 X · 12/20 진우 '읽는 사람이 재미있게' — 딱딱한 보고서 말투 -> 수다 말투
+NL_QS = ("셋 중 몇 번에 손이 가요?", "솔직히 {n} {u} 값까지 따져 본 적 있나요?", "{r}배 차이면 갈아탈 만한가요?", "{n}도 아는 브랜드가 마음 편하죠?",
+         "이 중에 원래 쓰던 거 있어요?", "{u}당 {d}원, 생각보다 크죠?")  # 끝 질문 1줄(정답 없는 질문 — 클릭·댓글 유도 X · TH_HUMAN: 'A세요, B세요?' 양자택일 X)
 NL_UNIT = r"💰 ([^\s당]{1,8})당 (?:약 )?([\d,]+)원꼴"  # 진열 글 '💰 1개당 1,980원꼴' · '100ml당 약 300원꼴'
 
 
 def nl_pick(posts, now, seen):
     """링크 없는 비교 글 재료(Cowork 힘 준 글 진열 상품): 최근 48시간 진열 글(own·shelf · 쿠팡 수수료 링크 · 사진 X 상관없음 · '💰 N당 X원꼴' · 확인 48시간 안) 같은 tag·같은 단위 3개↑
-    · 7일 안 쓴 tag X · 가장 낮은 값 ÷ 높은 값 1.1배↑ · 확인이 최근인 품목 먼저 -> (품목 이름, 단위, [(글, 값)…] 낮은 순 3개 — 낮은·가운데·높은) / None."""
-    since, used = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - 2 * 86400)), {x[1] for x in seen.get("thnl", {}).get("h", []) if now - x[0] < 7 * 86400}
+    · NL_REUSE_D일 안 쓴 tag X · 가장 낮은 값 ÷ 높은 값 1.1배↑ · 확인이 최근인 품목 먼저 -> (품목 이름, 단위, [(글, 값)…] 낮은 순 3개 — 낮은·가운데·높은) / None."""
+    since, used = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - 2 * 86400)), {x[1] for x in seen.get("thnl", {}).get("h", []) if now - x[0] < NL_REUSE_D * 86400}
     by = {}
     for p in posts:
         m = re.search(NL_UNIT, p.get("text", ""))
@@ -11100,7 +11101,7 @@ def nl_text(seen, name, u, xs, now):
     hi = rnd.choice([k for k in range(len(NL_HEADS)) if k not in {r[0] for r in recent}] or range(len(NL_HEADS)))
     qi = rnd.choice([k for k in range(len(NL_QS)) if k not in {r[1] for r in recent}] or range(len(NL_QS)))
     lo, top = xs[0][1], xs[-1][1]
-    f = dict(n=name, u=u, lo=f"{lo:,}", hi=f"{top:,}", r=f"{top / lo:.1f}")
+    f = dict(n=name, u=u, lo=f"{lo:,}", hi=f"{top:,}", r=f"{top / lo:.1f}", d=f"{top - lo:,}")
     head = "\n".join(dict.fromkeys(aff_note(p["url"]) for p, _ in xs))
     chk = min((p for p, _ in xs), key=chk_ts).get("chk") or time.strftime("%-m/%-d %-H시", time.gmtime(min(chk_ts(p) for p, _ in xs) + 9 * 3600))
     rows = "\n".join(f"{k}. {clip(short_name(title_of(p['text'])), 26)} · {u} {v:,}원" for k, (p, v) in enumerate(xs, 1))
@@ -11158,6 +11159,99 @@ def nolink_post(seen):
 
 TH_TOPICS = {"food": "장보기", "snack": "장보기", "season": "장보기", "life": "생필품", "laundry": "생필품", "coffee": "커피", "beauty": "화장품", "home": "살림템", "kitchen": "살림템", "digital": "가전", "fashion": "패션", "heat": "겨울준비", "car": "자동차", "pet": "반려동물", "sport": "운동"}  # 10/23 진우 'Threads 주제 태그(그 주제 보는 사람에게도)': 딜 글 = 품목 칸(cat_of) 주제
 TH_TOPIC_RUN = 3  # 같은 주제 연달아 3번까지 — 넘으면 '핫딜'(핫딜이면 '특가')
+
+MAG_AT, MAG_DAYS, MAG_LATE = "19:40", {2: "data", 5: "story"}, 3 * 3600  # 12/20 진우 '매거진 보듯이 재미있는 읽을 거리도 쓰자'(두 가지 번갈아 주 2편): 수 = 우리 가격 기록 이야기 · 토 = 물건 상식 이야기 · {} = 끔
+MAG_BAN = r"최저|역대|강추|필수\s*템|효능|효과|치료|연구|논문|박사|역사|유래|최초|세계\s*최|무조건|지금\s*바로|클릭|구매하세요|사세요|써\s*보니|먹어\s*보니|샀는데|제가|저는|나는|여러분|꿀팁"
+MAG_PROMPT = """Threads에 올릴 '핫딜픽 매거진' 한 편을 써 주세요. 잡지 한 꼭지 읽듯 가볍고 재미있게, 친근한 존댓말로.
+- title: 궁금해서 눌러 보게 되는 제목 한 줄(25자 안 · 이모지 0~1개).
+- paras: 짧은 문단 3~5개(문단마다 2~3문장 · 200자 안). 첫 문단이 바로 궁금증을 풀기 시작하고, 마지막 문단은 가벼운 질문 1개로 끝.
+- {kind}
+- 재료: 
+{facts}
+- 재료에 없는 숫자·가격·연도·통계·연구·효능·역사·유래 주장 X(지어내지 않기). 써 본 척·내 경험·회상 X. 최저가·재촉·구매 권유·링크·광고 말 X.
+- {human}"""
+MAG_KIND = {"data": "주제: 핫딜픽이 이번 주 진열한 상품의 단위 값(아래 재료)에서 찾은 재미있는 점. 숫자는 재료에 있는 것만 그대로 쓰기.",
+            "story": "주제: 아래 품목을 고르거나 쓰는 일상 장면 이야기(누구나 겪는 장면 · 고를 때 보는 점 — 상식 수준). 숫자는 쓰지 않기."}
+
+
+def mag_items(posts, now, days=7):
+    """매거진 재료: 최근 days일 쿠팡 진열 글(수수료 링크 · '💰 N당 X원꼴') 같은 tag·같은 단위 3개↑ -> [(품목, 단위, [(글, 값)…] 낮은 순)] 값 차이(높은 ÷ 낮은) 큰 순."""
+    since, by = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - days * 86400)), {}
+    for p in posts:
+        m = re.search(NL_UNIT, p.get("text", ""))
+        if m and p.get("shelf") and p.get("tag") and p.get("t", "") >= since and shop_of(p) == "coupang" and aff(p.get("url")) and aff_note(p.get("url") or ""):
+            by.setdefault((p["tag"], m.group(1)), {}).setdefault(p.get("pid") or p["url"], (p, int(m.group(2).replace(",", ""))))
+    out = [(re.sub(r"\s*20\d\d$", "", t).strip(), u, sorted(g.values(), key=lambda x: x[1])) for (t, u), g in by.items() if len(g) >= 3]
+    return sorted([x for x in out if x[2][0][1]], key=lambda x: -x[2][-1][1] / x[2][0][1])
+
+
+def mag_ok(title, paras, kind, facts):
+    """매거진 글 검사 -> 걸린 이유(빈 문자열 = 통과): 제목 1~40자 · 문단 3~5개·250자 안 · 금지 말(MAG_BAN) · 상식편 숫자 X · 기록편 숫자 = 재료에 있는 것만 · 끝 = 질문."""
+    if not (title and len(title) <= 40 and 3 <= len(paras) <= 5 and all(0 < len(x) <= 250 for x in paras)):
+        return "길이"
+    allx = title + "\n" + "\n".join(paras)
+    if m := re.search(MAG_BAN, allx):
+        return f"금지 말 '{m.group(0)}'"
+    nums = re.findall(r"\d[\d,.]*", allx)
+    if kind == "story" and nums:
+        return "숫자"
+    if {n.rstrip(".,") for n in nums} - {n.rstrip(".,") for n in re.findall(r"\d[\d,.]*", facts)}:
+        return "재료에 없는 숫자"
+    return "" if paras[-1].rstrip().endswith("?") else "끝 질문 X"
+
+
+def mag_post(seen):
+    """'📰 핫딜픽 매거진'(MAG_DAYS 요일 MAG_AT ~ MAG_LATE): Threads 글 = 제목 + 첫 문단(링크 X · 대가성 X) → 댓글 타래 = 나머지 문단 → 끝 댓글 = 대가성 문구 + 이야기 품목 링크 3개(낮은 값 순).
+    재료 = mag_items(기록편 = 값 차이 큰 3품목 · 상식편 = 최근 28일 매거진에 안 쓴 품목 1개) · Claude 1번(규칙 걸림 = 이유 알려 주고 1번 더) → mag_ok 걸리면 그날 X(로그).
+    힘 준 글 20분 = 다음 실행 · 그날 1번(실패도) · metrics kind mag(seen mag m)."""
+    tok, now = E.get("THREADS_TOKEN"), time.time()
+    kst = time.gmtime(now + 9 * 3600)
+    kind, day = MAG_DAYS.get(kst.tm_wday), time.strftime("%Y-%m-%d", kst)
+    key = f"mag_{day}"
+    if not (kind and tok and TH_REPLY) or key in seen or not kst_ts(f"{day} {MAG_AT}") <= now < kst_ts(f"{day} {MAG_AT}") + MAG_LATE or th_hold(seen) or busy(seen, cap=False):
+        return
+    seen[key] = now
+    st = seen.setdefault("mag", {"t": now, "h": [], "m": {}})
+    used = {h[1] for h in st.get("h", []) if now - h[0] < 28 * 86400}
+    xs = mag_items(load(POSTS, []), now)
+    if kind == "data":
+        pick = xs[:3]
+    else:
+        pick = [x for x in xs if x[0] not in used][:1]
+    if not pick:
+        return print("mag post:", kind, "재료 없음")
+    facts = "\n".join(f"- {n}: {u}당 {g[0][1]:,}원~{g[-1][1]:,}원({g[-1][1] / g[0][1]:.1f}배 · 상품 {len(g)}개)" for n, u, g in pick) if kind == "data" else f"- 품목: {pick[0][0]}"
+    again, o = "", None
+    for _ in (0, 1):
+        try:
+            o = ai_json(MAG_PROMPT.format(kind=MAG_KIND[kind], facts=facts, human=TH_HUMAN) + again, {"title": {"type": "string"}, "paras": {"type": "array", "items": {"type": "string"}}}, effort="medium")
+        except Exception as e:
+            return print("mag post: Claude 실패 -> 오늘 X", err_brief(e))
+        title, paras = o["title"].strip(), [x.strip() for x in o["paras"] if x.strip()]
+        if not (why := mag_ok(title, paras, kind, facts)):
+            break
+        again = f"\n\n다시: {why} 걸림 — 규칙대로."
+    if why:
+        return print("mag post: 규칙 걸림 -> 안 올림", kind, why)
+    n0, u0, g0 = pick[0]
+    links = g0[:3]
+    posts = load(POSTS, [])
+    idx = lambda p: next((i for i, q in enumerate(posts) if q.get("url") == p["url"]), 0)
+    head = "\n".join(dict.fromkeys(aff_note(p["url"]) for p, _ in links))
+    last = f"{head}\n\n📎 이야기 속 {n0}\n" + "\n".join(f"{k}. {clip(short_name(title_of(p['text'])), 26)} · {u0} {v:,}원\n👉 {th_url(p, idx(p), 'thm')}" for k, (p, v) in enumerate(links, 1))
+    pid = (th_post(tok, f"📰 핫딜픽 매거진\n{title}\n\n{paras[0]}", tag=th_topic(seen, base="일상")) or {}).get("id")
+    if not pid:
+        return print("mag post: 글 실패")
+    st["h"] = [h for h in st.get("h", []) if now - h[0] < 60 * 86400] + [[now, n0, kind]]
+    st.update(t=now, m={**dict(list(st.get("m", {}).items())[-19:]), pid: {"ts": now, "k": kind}})
+    to = pid
+    for x in paras[1:] + [last]:
+        try:
+            to = th_reply(tok, to, x)
+        except Exception as e:  # 타래 중간 실패 = 거기서 멈추고 알림(본문은 올라감)
+            alert(seen, f"alert_mag_{pid}", f"⚠️ 핫딜픽 매거진 댓글 타래 실패: {err_brief(e)}")
+            break
+    print("mag post:", kind, n0, pid, "|", title)
 
 
 def th_topic(seen, text=None, base=None, cat=None):
@@ -14115,7 +14209,7 @@ ALERT_STEPS = {"events": "텔레그램 예약 글", "preview": "22시 미리보�
                "digest": "21시 모아보기", "threads": "21시 Threads 카드", "threads_deals": "Threads 개별 글", "toss_reopen": "재오픈 글", "th_retry": "Threads 묶음 글 재시도",
                "ig_cards": "인스타 카드", "ig_reel": "인스타 릴스", "ig_publish": "인스타 게시",
                "weather_post": "아침 날씨 글", "snack_post": "간식 글", "daily_post": "#일상 Threads 글", "daily_log": "운영 일지", "poll_post": "Threads 가격 투표",
-               "day_slots": "Threads 새벽·점심 하루 모음", "nolink_post": "Threads 링크 없는 비교 글", "daily_txt": "#일상 글만 Threads 글"}  # 업로드하는 단계(이 단계가 예외로 멈추면 알림)
+               "day_slots": "Threads 새벽·점심 하루 모음", "nolink_post": "Threads 링크 없는 비교 글", "mag_post": "Threads 핫딜픽 매거진", "daily_txt": "#일상 글만 Threads 글"}  # 업로드하는 단계(이 단계가 예외로 멈추면 알림)
 
 
 def err_brief(e):
@@ -14760,7 +14854,7 @@ def metrics_rows(seen):
     if not rows:
         miss.setdefault("tg", "채널 웹에서 그날 글 0개(페이지 모양 바뀜?)")
 
-    tok, ths, fx, cx, px, nl, dl = E.get("THREADS_TOKEN"), [], seen.get("xpost", {}).get("m", {}), seen.get("chat", {}).get("m", {}), seen.get("power", {}).get("m", {}), seen.get("thnl", {}).get("m", {}), seen.get("thdly", {}).get("m", {})  # nl = 12/3 링크 없는 비교 글 id -> {r: 첫 댓글(링크) id, u}(kind nolink · rv)  # cx = 수다 글 id(kind chat) · fx = X '알림 받기' 글 id -> 댓글 id(kind funnel · rv = 댓글 조회)
+    tok, ths, fx, cx, px, nl, dl, mg = E.get("THREADS_TOKEN"), [], seen.get("xpost", {}).get("m", {}), seen.get("chat", {}).get("m", {}), seen.get("power", {}).get("m", {}), seen.get("thnl", {}).get("m", {}), seen.get("thdly", {}).get("m", {}), seen.get("mag", {}).get("m", {})  # nl = 12/3 링크 없는 비교 글 id -> {r: 첫 댓글(링크) id, u}(kind nolink · rv)  # cx = 수다 글 id(kind chat) · fx = X '알림 받기' 글 id -> 댓글 id(kind funnel · rv = 댓글 조회)
     if not tok:
         miss["th"] = "THREADS_TOKEN 없음"
     try:
@@ -14795,7 +14889,7 @@ def metrics_rows(seen):
             except Exception as e:
                 miss.setdefault("th_part", "일부 글 insights 못 읽음: " + blame(e))
         row("th", x["id"], x.get("text") or "", lk[0] if lk else ab.get("u", ""), stamp(x["timestamp"]), ins.get("views"), sum(ins.get(k, 0) for k in ("likes", "replies", "reposts", "quotes")) if ins else None,
-            title=ab.get("n"), links=None if fun or x["id"] in cx else [(ab or nl.get(x["id"]) or {}).get("u")] + re.findall(r"https?://[^\s<>\"]+", x.get("text") or ""), deal=bool(ab) or (False if day >= TH_AB_START else None), likes=ins.get("likes"), replies=ins.get("replies"), **({"chg": "th_card"} if x["id"] in seen.get("pvcard", {}).get("m", {}) else {"chg": "th_bundle"} if x["id"] in seen.get("thbcard", {}).get("m", {}) else {"chg": "th_focus"} if x["id"] in seen.get("thfocus", {}).get("m", {}) else {}), **({"card": seen["thcardk"]["m"][x["id"]][0]} if x["id"] in seen.get("thcardk", {}).get("m", {}) else {}), **({"n": seen["thbn"]["m"][x["id"]][0], "stdy": seen["thbn"]["m"][x["id"]][1]} if x["id"] in seen.get("thbn", {}).get("m", {}) else {}), **({"ab": ab["ab"], "lk": link_kind(ab.get("u"))} if ab else {}), **({"rv": rv} if rid else {}), **({"kind": "funnel"} if fun else {"kind": "chat"} if x["id"] in cx else {"kind": "power"} if x["id"] in px else {"kind": "nolink"} if x["id"] in nl else {"kind": "daily", **({"dtxt": 1} if dl[x["id"]][1] else {})} if x["id"] in dl else {}), **({"day_slot": seen["thslot"]["m"][x["id"]][0]} if x["id"] in seen.get("thslot", {}).get("m", {}) else {}), **({"v": ab["v"]} if ab.get("v") else {}), **({"tone": ab["tone"]} if ab.get("tone") else {}), **({"ph": 1} if ab.get("ph") else {}), **({"hook": TH_HOOKS.get(ab["hook"], ab["hook"])} if ab.get("hook") else {}), **({"topic": x["topic_tag"]} if x.get("topic_tag") else {}))  # topic = Threads 주제 태그(10/23~, 주제별 조회 비교) · lk = 링크 종류(10/19~ 직접 링크 — 10/25 비교는 바뀐 뒤 글끼리)
+            title=ab.get("n"), links=None if fun or x["id"] in cx else [(ab or nl.get(x["id"]) or {}).get("u")] + re.findall(r"https?://[^\s<>\"]+", x.get("text") or ""), deal=bool(ab) or (False if day >= TH_AB_START else None), likes=ins.get("likes"), replies=ins.get("replies"), **({"chg": "th_card"} if x["id"] in seen.get("pvcard", {}).get("m", {}) else {"chg": "th_bundle"} if x["id"] in seen.get("thbcard", {}).get("m", {}) else {"chg": "th_focus"} if x["id"] in seen.get("thfocus", {}).get("m", {}) else {}), **({"card": seen["thcardk"]["m"][x["id"]][0]} if x["id"] in seen.get("thcardk", {}).get("m", {}) else {}), **({"n": seen["thbn"]["m"][x["id"]][0], "stdy": seen["thbn"]["m"][x["id"]][1]} if x["id"] in seen.get("thbn", {}).get("m", {}) else {}), **({"ab": ab["ab"], "lk": link_kind(ab.get("u"))} if ab else {}), **({"rv": rv} if rid else {}), **({"kind": "funnel"} if fun else {"kind": "chat"} if x["id"] in cx else {"kind": "power"} if x["id"] in px else {"kind": "nolink"} if x["id"] in nl else {"kind": "mag"} if x["id"] in mg else {"kind": "daily", **({"dtxt": 1} if dl[x["id"]][1] else {})} if x["id"] in dl else {}), **({"day_slot": seen["thslot"]["m"][x["id"]][0]} if x["id"] in seen.get("thslot", {}).get("m", {}) else {}), **({"v": ab["v"]} if ab.get("v") else {}), **({"tone": ab["tone"]} if ab.get("tone") else {}), **({"ph": 1} if ab.get("ph") else {}), **({"hook": TH_HOOKS.get(ab["hook"], ab["hook"])} if ab.get("hook") else {}), **({"topic": x["topic_tag"]} if x.get("topic_tag") else {}))  # topic = Threads 주제 태그(10/23~, 주제별 조회 비교) · lk = 링크 종류(10/19~ 직접 링크 — 10/25 비교는 바뀐 뒤 글끼리)
 
     itok, uid, ms = E.get("IG_TOKEN"), E.get("IG_USER_ID"), []
     h = {"Authorization": f"Bearer {itok}"}
@@ -16034,7 +16128,7 @@ def main():
     except Exception as e:
         print("focus_post", repr(e))
         step_alert(seen, focus_post, e)
-    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
+    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, promo_alert, day_slots, nolink_post, mag_post, daily_txt, th_reply_ok, th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
         if RUN.get("tstop") and step in (toss_shelf, toss_site_preview, toss_ideas, toss_wait, toss_relink, toss_picks, toss_solo, toss_soldout, toss_takedown, toss_fix_channel, toss_reopen, toss_stock, toss_roster):
             continue  # CCC 토스 점검 = 토스 단계 쉼(점검 중엔 링크·API로 할 게 없음 — toss_deals는 lambda라 그 안에서)
         try:
