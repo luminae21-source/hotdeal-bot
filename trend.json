@@ -1,7 +1,17 @@
 {
  "google": {
-  "at": "2026-12-20 19:13",
+  "at": "2026-12-20 20:10",
   "items": [
+   {
+    "t": "치지직",
+    "n": "2000+",
+    "news": "LG팬 희소식 들려오나, ‘박동원은 남는다?’…LG와 협상 진척 “선수가 만나자고 연락 왔다”"
+   },
+   {
+    "t": "프로골퍼",
+    "n": "200+",
+    "news": "KLPGA 챔피언이 모였다...선수들의 ‘제2의 전성기’ 만드는 '엘스피릿' 창단"
+   },
    {
     "t": "갬빗",
     "n": "100+",
@@ -20,7 +30,7 @@
    {
     "t": "england vs south africa",
     "n": "100+",
-    "news": "Licensable picture: FIS Alpine Ski World Cup - Men's Giant…"
+    "news": "South Africa vs England LIVE: First Test, day four…"
    },
    {
     "t": "함서희",
@@ -30,27 +40,17 @@
    {
     "t": "arema fc vs persib bandung",
     "n": "500+",
-    "news": "Line Up Arema vs Persib Hari Ini: Maung Full Attack! Main…"
+    "news": "Hasil Babak Pertama Arema FC vs Persib 2-2: Maung Tak…"
    },
    {
     "t": "pga 투어",
     "n": "100+",
-    "news": "‘이글 1·버디 12’ 듀발 부자, 58타…PNC 챔피언십 단독 선두"
+    "news": "190억원 번 PGA투어 선수가 우승 상금 1900만원 미니투어 우승해 논란"
    },
    {
     "t": "배두나",
     "n": "100+",
     "news": "[금주 OTT 신작] '가족계획2', '미스터트롯4', '레이 건 '등 공개"
-   },
-   {
-    "t": "공공기관",
-    "n": "500+",
-    "news": "이 대통령 “한은, 공공기관 이전 주장해와…이제와서 ‘나만 빼고’?”"
-   },
-   {
-    "t": "고양 소노 대 서울 sk",
-    "n": "500+",
-    "news": "[포토] '올루조비 돌파하는' 힉스"
    }
   ]
  },
