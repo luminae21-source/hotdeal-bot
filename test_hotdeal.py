@@ -11908,7 +11908,7 @@ with contextlib.redirect_stdout(io.StringIO()) as o245:
     H.mag_post(s245)
 assert len(ai245) == 2 and "재료에 없는 숫자" in ai245[1] and "수건: 1개당 2,000원~3,700원쯤(1.9배)" in ai245[0] and "1만 원이면 5개쯤" in ai245[0] and "- 날씨: 오늘 서울 아침 -2도·낮 4도" in ai245[0] and "날씨·기온·계절" in ai245[0], ai245  # '7배' = 재료 밖 -> 1번 다시
 assert tp245 == ["📰 핫딜픽 매거진\n같은 수건인데 1.9배\n\n수건 1개 2,000원부터 3,700원까지 있어요."] and H.DISCLOSURE not in tp245[0] and "http" not in tp245[0], tp245
-assert rp245[0][1] == "▪ 수건\n브랜드보다 무게를 먼저 봐요.\n두꺼운 쪽이 값도 높아요." and [r[0] for r in rp245] == ["MG1", "R1", "R2", "R3"] and rp245[2][1] == "🔢 궁금한 분들을 위한 정확한 숫자\n▪ 핫팩 (1개당)\n· 핫팩 상품 0 300원\n· 핫팩 상품 1 350원\n· 핫팩 상품 2 400원" and "🔢 수건 정확한 숫자 (1개당 · 쿠팡 확인 가격)\n1. 수건 상품 0 · 1,980원\n👉" in rp245[-1][1] and rp245[-1][1].startswith(H.DISCLOSURE) and rp245[-1][1].count("👉 https://link.coupang.com/a/mg수") == 3, rp245
+assert rp245[0][1] == "▪ 수건\n브랜드보다 무게를 먼저 봐요.\n두꺼운 쪽이 값도 높아요." and [r[0] for r in rp245] == ["MG1", "R1", "R2", "R3"] and rp245[2][1] == "🔢 궁금한 분들을 위한 정확한 숫자\n▪ 핫팩 (1개당)\n· 핫팩 상품 0 300원\n· 핫팩 상품 1 350원\n· 핫팩 상품 2 400원" and "🔢 수건 정확한 숫자 (1개당 · 쿠팡 진열 때 확인 가격)\n1. 수건 상품 0 · 1,980원\n👉" in rp245[-1][1] and rp245[-1][1].startswith(H.DISCLOSURE) and rp245[-1][1].count("👉 https://link.coupang.com/a/mg수") == 3, rp245
 assert s245["mag"]["m"]["MG1"]["k"] == "data" and s245["mag"]["h"][-1][1] == "수건"
 H.mag_post(s245); assert len(tp245) == 1  # 그날 1번
 # 고르는 법편 = 재료 숫자만 · 지난 28일 쓴 품목 X(수건 -> 핫팩)
@@ -16165,7 +16165,7 @@ time.time = lambda: TK("2026-12-04 10:58")
 with contextlib.redirect_stdout(io.StringIO()) as o219:
     H.nolink_post(s219)
 assert len(tp219) == 1 and "재료 없음" in o219.getvalue() and s219["thnl_2026-12-04_am"]  # 수건 = 3일 안 씀 · 양말 = 수수료 링크 X · 랩 = 1.1배 밑
-assert list(nl0) == ["night", "am", "pm", "eve"] and nl0["night"] == ("01:00", "01:59") and H.NL_REUSE_D == 3  # 12/20 진우 관심 끌기: 01시·20시 칸 더함 · 다시 쓰기 3일
+assert list(nl0) == ["night", "am", "pm", "eve"] and nl0["night"] == ("01:00", "01:59") and H.NL_REUSE_D == 3 and H.NL_FRESH_D == 3  # 12/20 진우 관심 끌기: 01시·20시 칸 더함 · 다시 쓰기 3일
 # 큐레이션·힘 준 글 앞뒤 30분 = 다음 실행 · 링크 댓글 실패 = 다음 실행 1번 더(thabq — thnl에 r) + 알림
 P219 += [SH219("핫팩 2026", 30 + k, f"핫팩 {k}", "9,000원", "1개", f"{300 + k * 100}", chk="2026-12-04 11:00") for k in range(3)]
 json.dump(P219, open("posts.json", "w"), ensure_ascii=False); json.dump([{"at": "2026-12-04 16:40", "power": True, "urls": ["x"], "text": "x"}], open("events.json", "w"))

@@ -11067,6 +11067,7 @@ def day_slots(seen):
 
 
 TH_NOLINK = {"night": ("01:00", "01:59"), "am": ("10:00", "10:59"), "pm": ("15:20", "16:59"), "eve": ("20:00", "20:59")}  # 12/20 진우(관심 끌기 — 비교 글 글당 조회 중간 17.5 · 01시 24 = 가장 높음): 01시·20시 칸 더해 하루 최대 4개 · 12/3 Cowork ②(진우 '모두 진행'): 링크 없는 비교 글 칸 — 칸마다 하루 1번(무작위 시각 · 15시 묶음 뒤) · 본문 주소 X · 첫 댓글 = 링크 · {} = 끔
+NL_FRESH_D = 3  # 12/21 새벽·오전 칸 '재료 없음'(진열 가격 확인이 48시간을 조금 넘김) — 진열·가격 확인 3일 안까지(글에 확인 시각이 그대로 찍힘)
 NL_REUSE_D = 3  # 12/20 칸 4개로 늘어 재료 모자람 — 같은 품목(tag) 다시 쓰기 7일 -> 3일(가격은 매번 새 확인 값)
 NL_HEADS = ("{n}, 겉보기엔 다 비슷한데 {u} 값은 {r}배 차이예요", "같은 {u}인데 {lo}원이랑 {hi}원. {n} 얘기예요", "{n} 비싼 쪽 살 돈이면 싼 쪽은 {r}배 양이네요",
             "{n} 장바구니 넣기 전에 잠깐, {u}당 {d}원이 갈려요", "{n}, 브랜드 말고 {u} 값으로만 줄 세우면 이래요", "{n} {u} 값 {lo}원부터 {hi}원까지. 생각보다 벌어지죠")  # 분석 결론 1줄(hotdeal-copy — 숫자 근거 · 최저가·재촉 X) · 7일 안 같은 머리 X · 12/20 진우 '읽는 사람이 재미있게' — 딱딱한 보고서 말투 -> 수다 말투
@@ -11078,11 +11079,11 @@ NL_UNIT = r"💰 ([^\s당]{1,8})당 (?:약 )?([\d,]+)원꼴"  # 진열 글 '💰
 def nl_pick(posts, now, seen):
     """링크 없는 비교 글 재료(Cowork 힘 준 글 진열 상품): 최근 48시간 진열 글(own·shelf · 쿠팡 수수료 링크 · 사진 X 상관없음 · '💰 N당 X원꼴' · 확인 48시간 안) 같은 tag·같은 단위 3개↑
     · NL_REUSE_D일 안 쓴 tag X · 가장 낮은 값 ÷ 높은 값 1.1배↑ · 확인이 최근인 품목 먼저 -> (품목 이름, 단위, [(글, 값)…] 낮은 순 3개 — 낮은·가운데·높은) / None."""
-    since, used = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - 2 * 86400)), {x[1] for x in seen.get("thnl", {}).get("h", []) if now - x[0] < NL_REUSE_D * 86400}
+    since, used = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - NL_FRESH_D * 86400)), {x[1] for x in seen.get("thnl", {}).get("h", []) if now - x[0] < NL_REUSE_D * 86400}
     by = {}
     for p in posts:
         m = re.search(NL_UNIT, p.get("text", ""))
-        if not (m and p.get("shelf") and p.get("tag") and p.get("t", "") >= since and shop_of(p) == "coupang" and aff(p.get("url")) and aff_note(p.get("url") or "") and 0 <= now - chk_ts(p) <= 2 * 86400) or p["tag"] in used:
+        if not (m and p.get("shelf") and p.get("tag") and p.get("t", "") >= since and shop_of(p) == "coupang" and aff(p.get("url")) and aff_note(p.get("url") or "") and 0 <= now - chk_ts(p) <= NL_FRESH_D * 86400) or p["tag"] in used:
             continue
         g = by.setdefault((p["tag"], m.group(1)), {})
         g.setdefault(p.get("pid") or p["url"], (p, int(m.group(2).replace(",", ""))))  # 같은 상품 1번
@@ -11266,7 +11267,7 @@ def mag_post(seen):
     idx = lambda p: next((i for i, q in enumerate(posts) if q.get("url") == p["url"]), 0)
     head = "\n".join(dict.fromkeys(aff_note(p["url"]) for p, _ in links))
     # 12/20 진우 '궁금한 사람들을 위한 디테일한 숫자는 아래에': 본문 = 어림수 · 끝 댓글 = 정확한 값(쿠팡 확인 가격) — 기록편 둘째 품목부터는 링크 없이 숫자만 따로 댓글 1개
-    last = f"{head}\n\n🔢 {n0} 정확한 숫자 ({u0}당 · 쿠팡 확인 가격)\n" + "\n".join(f"{k}. {clip(short_name(title_of(p['text'])), 26)} · {v:,}원\n👉 {th_url(p, idx(p), 'thm')}" for k, (p, v) in enumerate(links, 1))
+    last = f"{head}\n\n🔢 {n0} 정확한 숫자 ({u0}당 · 쿠팡 {min((p for p, _ in links), key=chk_ts).get('chk') or '진열 때'} 확인 가격)\n" + "\n".join(f"{k}. {clip(short_name(title_of(p['text'])), 26)} · {v:,}원\n👉 {th_url(p, idx(p), 'thm')}" for k, (p, v) in enumerate(links, 1))
     more = ["🔢 궁금한 분들을 위한 정확한 숫자\n" + "\n".join(f"▪ {n} ({u}당)\n" + "\n".join(f"· {clip(short_name(title_of(p['text'])), 22)} {v:,}원" for p, v in (g[0], g[len(g) // 2], g[-1])) for n, u, g in pick[1:])] if len(pick) > 1 else []
     pid = (th_post(tok, f"📰 핫딜픽 매거진\n{title}\n\n{paras[0]}", tag=th_topic(seen, base="일상")) or {}).get("id")
     if not pid:
