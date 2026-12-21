@@ -46,6 +46,7 @@ jit0, H.IG_JIT2 = H.IG_JIT2, False
 rv20, H.REEL_V2 = H.REEL_V2, False  # 11/18 릴스 v2 장(켬) = 9-207에서만 — 예전 셀프체크 = 지금 장
 rv30, H.REEL_V3 = H.REEL_V3, False  # 12/13 릴스 v3(표지 띠 비교 한 줄·단위 값 장·줌) = 9-242에서만 — 예전 셀프체크 = v2 그대로
 dcc0, H.DAYCARD_CHAR = H.DAYCARD_CHAR, False  # 11/18 하루 모음 캐릭터 카드 = 9-212에서만 — 예전 셀프체크 = 글자 카드 그대로
+lc0, H.TH_LINK_CAP = H.TH_LINK_CAP, 0  # 12/21 Threads 링크 글 하루 상한 = 9-246에서만 — 예전 셀프체크 = 끔
 mag0, H.MAG_DAYS = H.MAG_DAYS, {}  # 12/20 핫딜픽 매거진(수·토 19:40) = 9-243에서만 — 예전 셀프체크 = 끔
 dsl0, nl0, dtx0, H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT = H.TH_DAYSLOT, H.TH_NOLINK, H.DTXT, {}, {}, False  # 12/3 Threads 하루 모음 새벽·점심·링크 없는 비교 글·#일상 글만 = 9-218·9-219·9-220에서만 — 예전 셀프체크 = 밤 모음만·글만은 돌려보냄
 tprod0, H.TOSS_PROD = H.TOSS_PROD, True; __import__("build_site").TOSS_PROD = True  # 12/4 진우: 토스 상품 조회 API 끔(배포 기본 False) — 아래 시험들은 켠 상태 로직 · 끈 상태는 9-221·9-222
@@ -11925,6 +11926,36 @@ assert H.mag_ok("제목", ["가 3개", "나", "다?"], "story", "- 2개") == "�
 os.chdir(cwd245)
 (H.MAG_DAYS, H.th_post, H.th_reply, H.ai_json, H.alert, time.time, E245, H.EVENTS, H.weather, H.wx_words) = sv245; H.E.clear(); H.E.update(E245)
 print("9-245 OK")
+# 9-246 (12/21 진우 '글로 도배하지 말고 소통하는 느낌'(하루 25개쯤)): 상품 링크 든 새 Threads 글 = 하루 TH_LINK_CAP개(시간 따라 + 여유) · 링크 없는 글·대화 단계(TH_FREE_STEPS)·댓글 = 안 셈 · 막힘 = CapHold(알림 X)
+assert lc0 == 15 and H.TH_LINK_SLACK == 3 and {"curation", "events", "chat_post", "nolink_post", "mag_post"} <= set(H.TH_FREE_STEPS) and issubclass(H.CapHold, H.TossHold)
+sv246 = (H.th_recent, time.time, H.RUN.get("seen"), H.RUN.get("step"), H.TH_LINK_CAP)
+H.th_recent, H.TH_LINK_CAP = (lambda tok: []), lc0
+H.RUN["seen"] = sd246 = {}; H.RUN["step"] = "threads"
+th246 = lambda t, **kw: H.THREADS + "/me/threads?" + urllib.parse.urlencode({"media_type": "TEXT", "text": t, "access_token": "tk", **kw})
+time.time = lambda: TK("2026-12-22 01:10")  # 1시 = 몫 ceil(15×2/24)=2 + 여유 3 = 5개
+ok246 = []
+for k in range(7):
+    try:
+        H.dup_req(th246(f"딜 {k}\n👉 https://link.coupang.com/a/cap{k}"), None, "POST"); ok246.append(k)
+    except H.CapHold:
+        pass
+assert ok246 == [0, 1, 2, 3, 4] and sd246["thlk"] == {"2026-12-22": 5}, (ok246, sd246)
+assert H.dup_req(th246("링크 없는 수다 글이에요"), None, "POST")[0] == "th"  # 링크 없음 = 안 셈
+H.RUN["step"] = "nolink_post"; assert H.dup_req(th246("비교 글\n👉 https://link.coupang.com/a/capfree"), None, "POST")[0] == "th"  # 대화 단계 = 안 셈
+H.RUN["step"] = "threads"; assert H.dup_req(th246("댓글 링크 https://link.coupang.com/a/caprep", reply_to_id="1"), None, "POST") is None  # 댓글 = X
+time.time = lambda: TK("2026-12-22 23:30")
+for k in range(7, 30):
+    try:
+        H.dup_req(th246(f"딜 {k}\n👉 https://link.coupang.com/a/cap{k}"), None, "POST"); ok246.append(k)
+    except H.CapHold:
+        pass
+assert len(ok246) == 15 and sd246["thlk"]["2026-12-22"] == 15  # 하루 15개까지
+time.time = lambda: TK("2026-12-23 00:10"); H.dup_req(th246("딜 새날\n👉 https://link.coupang.com/a/capnew"), None, "POST"); assert sd246["thlk"] == {"2026-12-22": 15, "2026-12-23": 1}
+assert 'RUN["step"] = getattr(step, "__name__", "")' in inspect.getsource(H.main)
+H.th_recent, time.time, H.RUN["seen"], H.RUN["step"], H.TH_LINK_CAP = sv246
+if H.RUN["seen"] is None: H.RUN.pop("seen")
+if H.RUN["step"] is None: H.RUN.pop("step")
+print("9-246 OK")
 print("OK: 모든 셀프체크 통과")
 # 9-126) 10/31 진우 '토스도 신경쓰자'(⑥ · 11/5~): 10시 '[💙 토스 하루특가 #N]' 시리즈 묶음(하루특가 → 모자라면 생활용품 베스트 · 5~7개 · 텔레그램 같은 머리 줄 · 다른 몰 X · 게시 시점 줄)
 #        · 예전 Threads 토스 리스트 끔(텔레그램 그대로) · 개별 글 토스 5개↑(채움 칸 토스 먼저 · tz 셈 · 하루 로그 quota 토스 N/5) · 섞인 묶음 = 맨 아래 '💙 토스' 칸 + 게시 시점 줄

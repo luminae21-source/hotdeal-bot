@@ -1483,6 +1483,14 @@ class DupHold(TossHold):
     """10/31 묶음 중복 게시(#2719~2724 — 실패 실행이 seen을 못 남겨 같은 글 4번): 최근에 올린 글과 같은 글 = 안 올림(TossHold처럼 알림·다시 시도 X)."""
 
 
+class CapHold(TossHold):
+    """12/21 Threads 링크 글 하루 상한(TH_LINK_CAP) = 안 올림(TossHold처럼 알림·다시 시도 X)."""
+
+
+TH_LINK_CAP, TH_LINK_SLACK = 15, 3  # 12/21 진우 '하루 25개쯤': 링크 든 글(딜·묶음·토스) 15개 + 대화 글(링크 없는 글·TH_FREE_STEPS) ≈ 25 · 시간 따라(h시까지 몫 + 여유 3) · 0 = 끔
+TH_FREE_STEPS = ("curation", "events", "chat_post", "nolink_post", "mag_post", "poll_post", "review_post", "x_post")  # 상한 안 셈: 진우 예약·힘 준 글·대화 글
+
+
 def dup_key(text, n=120):
     """같은 글 판단 재료: HTML·대가성 문구 줄·시리즈 머리('[… #N]')·빈칸 뺀 본문 앞 n자(None = 전부)."""
     ls = [l for l in html.unescape(re.sub(r"<[^>]+>", "", text or "")).split("\n") if l.strip() and not l.strip().startswith(NOTE_STARTS) and not re.fullmatch(r"\s*\[[^\]]*#\d+\]\s*", l)]
@@ -1528,6 +1536,14 @@ def dup_req(url, body, method):
         if k and dup_h(k) in hs or us and dup_h(sorted(us)) in hs or any(k and k == dup_key(t) or us and us == th_urls(t) for t in th_recent(q.get("access_token"))):
             print("dup_guard th 같은 글 막음 ·", clip(k, 40))
             raise DupHold("th")
+        if TH_LINK_CAP and us and RUN.get("step") not in TH_FREE_STEPS:  # 12/21 진우 '글로 도배하지 말고 소통하는 느낌'(하루 25개쯤): 상품 링크 든 새 글 = 하루 TH_LINK_CAP개(시간 따라 나눔)
+            kst = time.gmtime(now + 9 * 3600)
+            day, st = time.strftime("%Y-%m-%d", kst), seen.get("thlk", {})
+            n = st.get(day, 0)
+            if n >= min(TH_LINK_CAP, -(-TH_LINK_CAP * (kst.tm_hour + 1) // 24) + TH_LINK_SLACK):
+                print(f"th_cap 링크 글 오늘 {n}/{TH_LINK_CAP} -> 안 올림 ·", clip(k, 40))
+                raise CapHold("th")
+            seen["thlk"] = {**{d: v for d, v in st.items() if d >= time.strftime("%Y-%m-%d", time.gmtime(now + 9 * 3600 - 86400))}, day: n + 1}
         return ("th", [dup_h(k)] * bool(k) + [dup_h(sorted(us))] * bool(us), q["text"])
     return None
 
@@ -16185,6 +16201,7 @@ def main():
         if RUN.get("tstop") and step in (toss_shelf, toss_site_preview, toss_ideas, toss_wait, toss_relink, toss_picks, toss_solo, toss_soldout, toss_takedown, toss_fix_channel, toss_reopen, toss_stock, toss_roster):
             continue  # CCC 토스 점검 = 토스 단계 쉼(점검 중엔 링크·API로 할 게 없음 — toss_deals는 lambda라 그 안에서)
         try:
+            RUN["step"] = getattr(step, "__name__", "")  # TH_FREE_STEPS(링크 글 상한 안 셈)
             step(seen)
         except Exception as e:
             print(step.__name__, repr(e))
