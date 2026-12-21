@@ -1,19 +1,5 @@
 [
  {
-  "name": "Travel I (Acoustic Lofi Folk) — JerzyGórecki",
-  "page": "https://pixabay.com/music/acoustic-group-travel-i-background-film-music-acoustic-calm-music-guitar-lofi-folk-422787/",
-  "url": "https://cdn.pixabay.com/download/audio/2025/10/19/audio_f186a1bbae.mp3?filename=jerzygorecki-travel-i-background-film-music-acoustic-calm-music-guitar-lofi-folk-422787.mp3",
-  "fid": "CQACAgQAAxkDAAILkGsfTH8SuqtVRInRIBbXXs0oklCEAALHDAACa5T9UnonkEuwemM8PQQ",
-  "sent": 1
- },
- {
-  "name": "Sunny — Chill_Background_Music",
-  "page": "https://pixabay.com/music/lofi-sunny-495047/",
-  "url": "https://cdn.pixabay.com/download/audio/2026/03/04/audio_eeab967690.mp3?filename=chill_background_music-sunny-495047.mp3",
-  "fid": "CQACAgQAAxkDAAILkWsfTICLia_GGWw3I8yRsyEnHFn8AAJgDAACxG9EUz876xWr9QV_PQQ",
-  "sent": 1
- },
- {
   "name": "Cozy Cafe Moments (Soft Chillhop) — DesiFreeMusic",
   "page": "https://pixabay.com/music/pop-cozy-cafe-moments-soft-chillhop-1-449125/",
   "url": "https://cdn.pixabay.com/download/audio/2025/12/15/audio_6bd5da81d1.mp3?filename=desifreemusic-cozy-cafe-moments-soft-chillhop-1-449125.mp3",
@@ -68,5 +54,15 @@
   "url": "https://cdn.pixabay.com/download/audio/2024/11/19/audio_5e82401205.mp3?filename=beatwaves-dance-house-beat-266446.mp3",
   "fid": "CQACAgQAAxkDAAILmWsfTIvcHOrEGRSKcGiEPgSFmFLxAAKaDAACB_4FUaPIbkV-0DjVPQQ",
   "sent": 1
+ },
+ {
+  "name": "Pop Instrumental — beatwaves",
+  "page": "https://pixabay.com/music/beats-pop-instrumental-262959/",
+  "url": "https://cdn.pixabay.com/download/audio/2024/11/11/audio_6c1cb923b5.mp3?filename=beatwaves-pop-instrumental-262959.mp3"
+ },
+ {
+  "name": "Project Night 5 — VarsYNemo",
+  "page": "https://pixabay.com/music/beats-project-night-5-380239/",
+  "url": "https://cdn.pixabay.com/download/audio/2025/07/25/audio_fd97daecfb.mp3?filename=varsynemo-project-night-5-380239.mp3"
  }
 ]

@@ -121,16 +121,17 @@ GitHub Actions (15분마다 24시간 · 밤 0~8시 채널 글·사본은 알림 
 
   | # | 곡 | 아티스트 | Pixabay 장르 | 추가 |
   |---|---|---|---|---|
-  | 1 | Travel I (Acoustic Lofi Folk) | JerzyGórecki | Acoustic Group · Folk | 10/26 |
-  | 2 | Sunny | Chill_Background_Music | Lofi · Beats · Cafe | 11/2 |
-  | 3 | Cozy Cafe Moments (Soft Chillhop) | DesiFreeMusic | Pop · Lofi · Beats | 11/2 |
-  | 4 | Happy Upbeat | DELOSound | Lofi | 11/9 |
-  | 5 | Joyful Happy Upbeat Background Music | alex-morgan | Pop · Beats (Upbeat) | 11/9 |
-  | 6 | Coffee's Cold (Upbeat) | vibemode | Rock (Upbeat) | 11/23 |
-  | 7 | Party Over | beatwaves | Upbeat (Pop 비트) | 12/7 |
-  | 8 | Shorts Project 1 | VarsYNemo | House (0:48) | 12/7 |
-  | 9 | Project Night 12 | VarsYNemo | Upbeat · House (0:48) | 12/14 |
-  | 10 | Dance / House Beat | beatwaves | Upbeat · House (4:04) | 12/14 |
+  | 1 | Cozy Cafe Moments (Soft Chillhop) | DesiFreeMusic | Pop · Lofi · Beats | 11/2 |
+  | 2 | Happy Upbeat | DELOSound | Lofi | 11/9 |
+  | 3 | Joyful Happy Upbeat Background Music | alex-morgan | Pop · Beats (Upbeat) | 11/9 |
+  | 4 | Coffee's Cold (Upbeat) | vibemode | Rock (Upbeat) | 11/23 |
+  | 5 | Party Over | beatwaves | Upbeat (Pop 비트) | 12/7 |
+  | 6 | Shorts Project 1 | VarsYNemo | House (0:48) | 12/7 |
+  | 7 | Project Night 12 | VarsYNemo | Upbeat · House (0:48) | 12/14 |
+  | 8 | Dance / House Beat | beatwaves | Upbeat · House (4:04) | 12/14 |
+  | 9 | Pop Instrumental | beatwaves | Beats · Pop 기타 (2:23) | 12/21 |
+  | 10 | Project Night 5 | VarsYNemo | Beats · House · 피아노 (0:48) | 12/21 |
+  (12/21: 10곡 넘쳐 10/26 Travel I · 11/2 Sunny 뺌)
   (12/5 Cowork: Turning_Pages 3곡 — Sunny Snow · Simple Birthday Beat · Northern Wind — 뺌 · 이 작가 곡과 'AI generated' 표시 곡은 다음 갱신부터 안 고름)
 - **자동 게시 방식**: Instagram 로그인 방식(10/8~, 페이스북 페이지 없이 인스타 계정 토큰으로 바로) → **카드 사진**: 사이트에 올라간 JPEG 주소로 이미지 컨테이너 → 인스타 처리가 끝나면 다음 실행(15분 안)에 발행 → 봇이 '📸 인스타 자동 게시 완료'. 실패하면 '⚠️' 알림 + 사진은 봇 채팅에 그대로 와서 직접 올리면 됨. **릴스**: 영상 파일 직접 업로드(resumable)는 공식 문서상 **페이스북 로그인(페이지 토큰) 앱만** 가능 → Instagram 토큰이면 릴스는 자동 업로드를 시도하지 않고 지금처럼 봇 채팅 영상으로 직접(페이스북 페이지 토큰 EAA…를 넣으면 릴스도 자동). 하루 1~2개라 인스타 한도(24시간 100개)와 무관
 - **세팅(진우, 1번만)** — 10/8 바꿈: 페이스북 방식(그래프 API 탐색기)은 앱이 '비즈니스용 Facebook 로그인'이고 사용 사례에 권한이 하나도 추가돼 있지 않아서 토큰 버튼이 꺼져 있었음 → **Instagram 로그인 방식**으로. 인스타 @hotdealpick.kr은 프로페셔널(비즈니스) 계정이어야 함
@@ -945,6 +946,7 @@ GitHub 예약 실행(schedule)은 몇 시간씩 건너뛰어서, `tick.yml`이 �
 | 2026-12-13 | 정기 점검 09:00 | 12/12 22:30 뒤 hotdeal 45번 다 성공 · pages 46 성공 · 토큰 오류 0 · '토스 터널 연결 실패' 1(02:49 — 그 실행만 사본으로) · 진우 토스 예약 21:25·21:55·22:25·22:55 = 23:03 한 실행에 4개 같이 나감(쿠팡 채널 글 15분에 계속 밀림 — 22:30 점검 보고 건 · 운영 결정 대기) · 23:25 ok · 23:55 → 00:14 · 토스 지면 06:30 ok · 07:30·08:20 힘 준 글 ok · 골드박스 07:04 ok · th ok 12 · 가격 관측 324(호출 64 · 검색 45/144) · 메일 0 · 토스 캡처 읽기 배포(66b29bcb259 · 게시 줄 넣기 꺼짐) 뒤 첫 실행 #7170 ok |
 | 2026-12-13 | 정기 점검 22:30 | 09:00 뒤 hotdeal 58번 다 성공 · pages 59 성공 · tick 1 취소(11:49 — 다음 tick이 받음) · 토큰 오류 0 · push 충돌 0 · '토스 터널 연결 실패' 2(11:18·19:33 — 그 실행만 사본으로) · 채널 글 43(posts 12/13) · th ok 27 · 인스타 릴스 3(09:13·12:30·22:11) · 큐레이션 2 · 테마 넘기기 19:48 · 15:30 토스 넘기기 = 후보 0(진우 낮 토스 예약 없음 — 오늘 토스 예약은 06:30 지면뿐) · dup_guard tg 6(15:34~16:58 '🍪 출출할 때 간식 2' 같은 글 매 실행 막음 — 중복 글 X) · th 2 · guide 줄 X 14(오래됨 11 · 기록 없음 2 · 링크 전 1) · 토스 캡처 읽기 아직 입력 0 · 메일 0 |
 | 2026-12-14 | **주간 플레이리스트 갱신** | Pixabay Content ID 미등록 · 'AI generated' 표시 없음 2곡 더함 — Project Night 12(VarsYNemo · 0:48 · Upbeat·House, Bright·Energetic) · Dance / House Beat(beatwaves · 4:04 · Upbeat·House, Uplifting·Bright) · 후보 16곡 중 12곡 = Content ID 등록(AtlasAudio·The_Mountain·White_Records·MondaMusic·Alex_Kizenkov·danyvin·fugu_vibes · The_Mountain 3곡은 AI 표시도) · 미등록 4곡 중 Project Night 6(Restless 위주)·senhorita(beatwaves · 유명 곡 이름)는 안 고름 · Turning_Pages·키즈 곡 X · 10곡 넘쳐 10/26 Summer Splash Lofi 뺌(MUSIC.md엔 '뺌 — 지난 릴스 기록') · 기존 곡 sent·fid 그대로 · 새 곡 = sent 없음 → 다음 실행 플레이리스트 전송 · cache 경로 그대로 · 다음 = 12/21 10:30 | 곡 페이지 JSON-LD(Firecrawl rawHtml → 로컬 파이썬 ld+json): 'Content ID Registered' 줄 없음 · 'AI generated' 0 · `contentUrl` cdn.pixabay.com · 이름·주소 중복 X · 9-62 + 셀프체크 통과 | ✅ 곡 목록 · ⏳ 다음 실행 봇 채팅 전송 확인 |
+| 2026-12-21 | **주간 플레이리스트 갱신** | Pixabay Content ID 미등록 · 'AI generated' 표시 없음 2곡 더함 — Pop Instrumental(beatwaves · 2:23 · Beats·Pop 기타, Bright·Uplifting·Laid Back) · Project Night 5(VarsYNemo · 0:48 · Beats·House·피아노, Energetic·Laid Back) · 후보 5곡 모두 미등록·AI 표시 없음, Project Night 6·8·11(Restless·Chasing 위주)은 안 고름 · 지난주 2곡(Project Night 12·Dance / House Beat) sent·fid 있음 = 봇 전송됨 · 10곡 넘쳐 10/26 Travel I · 11/2 Sunny 뺌(MUSIC.md엔 '뺌 — 지난 릴스 기록') · 기존 곡 sent·fid 그대로 · 새 곡 = sent 없음 → 다음 실행 플레이리스트 전송 · cache 경로 그대로 · 다음 = 12/28 10:17 | 곡 페이지 JSON-LD(Firecrawl rawHtml → 로컬 파이썬 ld+json): 'Content ID Registered' 줄 없음 · 'AI generated' 0 · `contentUrl` cdn.pixabay.com · 이름·주소 중복 X · 9-62 + 셀프체크 통과 | ✅ 곡 목록 · ⏳ 다음 실행 봇 채팅 전송 확인 |
 | 2026-11-30 | 정기 점검 22:30 | ⚠️ 토스 상품 API 아직 거절(22:20 실행 toss shelf·toss_deals·toss_solo·own end) · 오늘 토스 글 0 · 사이트 API 토스 상품 0 · 토스 메일 0 · 10:24 배포(토스 거절 알림 하루 1번) 뒤 실행 전부 성공 · 그 밖: 09:00 뒤 hotdeal 59번 다 성공(중간 121초 · 최장 247초) · pages 58 다 성공 · 채널·사이트 글 32(사이트 칸 22) · 대가성 문구 빠진 글 3 = 11:43 진열 생 쿠팡 주소(cp_fail 193 → 196) · 토스+쿠팡 한 글 0 · 최저가·분유 0 · 커뮤니티 딜 같은 링크 0 · 인스타 08:38·19:31·22:20 · 사진 쿠팡 1688/1853(91%) · 가격 관측 557(호출 141 · 호출당 4.0개 · 검색 110/144) · guide 줄 X 합계 18 · 가격 확인 오래됨 15 · 가격 기록 없음 2 · 파트너스 링크 전 1 · sitemap 1059 · promos_auto 4 · 로그 = gh api(깃허브 MCP 끝남 — jobs/ID/logs를 grep) | ⏳ 토스 = 진우 결정 |
 | 2026-11-30 | **토스 API 거절 알림 줄임**(진우 '에러 떴다요' — 관리봇에 '⚠️ 토스 회차 글 게시 실패: …SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED…'·'⚠️ 토스 자동 개별 글 게시 실패' 등 토스 단계마다 3시간에 1번씩 옴) | ① 알림: `SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED`(TOSS_DENY)는 토스 단계 모두 합쳐 **하루 1번** '⚠️ 토스 상품 정보 API 거절 계속 … 풀리면 바로 원래대로'(seen tdeny_alert) ② 호출: 실행마다 첫 토스 호출 1번만 보내고, 거절이면 같은 실행 남은 토스 호출은 안 보냄(RUN tdeny — 실행마다 새로 → 풀리면 다음 실행부터 바로 원래대로) · 끄기는 그대로 진우 결정(TOSS_SITE·TOSS_API_SITE) | 셀프체크 9-7c(세 단계 거절 = 알림 1통 · 같은 날 X · 날 바뀌면 1통 · toss() 3번 불러도 HTTP 1번) | ✅ |
 | 2026-11-30 | **주간 플레이리스트 갱신** | Pixabay Content ID 미등록 2곡 더함 — Simple Birthday Beat(Turning_Pages · 1:44 · Bright·Chill·Happy · 밝은 기타 비트) · Northern Wind(Turning_Pages · 3:12 · Happy·Bright·Relaxing · 겨울 로파이 — 12월 철) · 후보 4곡 중 2곡 뺌(Content ID 등록 = Christmas Jazz Hop(CozyVibes)·LoFi Christmas In A Cozy Cafe(Eduard_Perelyhin)) · 키즈·만화 태그 X · 10곡 넘쳐 10/19 Happy Lofi·Motivation Upbeat (Fun Day) 뺌(MUSIC.md엔 '뺌 — 지난 릴스 기록') · 기존 곡 sent·fid 그대로 · 새 곡 = sent 없음 → 다음 실행 플레이리스트 전송 · cache 경로 그대로 · 다음 = 12/7 10:30 | 곡 페이지 JSON-LD(Firecrawl rawHtml → 로컬 파이썬 ld+json): additionalProperty에 'Content ID Registered' 없음 = 미등록 · `contentUrl` cdn.pixabay.com 그대로 · 이름·주소 중복 X · 9-62(MUSIC.md 표 = music.json page 전부) + 셀프체크 통과 | ✅ 곡 목록 · ⏳ 다음 실행 봇 채팅 전송 확인 |
