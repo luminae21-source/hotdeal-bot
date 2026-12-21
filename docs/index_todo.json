@@ -2,11 +2,6 @@
 "date": "2026-12-21",
 "urls": [
 {
-"url": "https://hotdealpick.kr/today/2026-12-20/",
-"kind": "today",
-"added": "2026-12-20"
-},
-{
 "url": "https://hotdealpick.kr/c/t/t7dea8a.html",
 "kind": "topic",
 "added": "2026-12-21"
@@ -50,6 +45,11 @@
 "url": "https://hotdealpick.kr/p/7931.html",
 "kind": "deal",
 "added": "2026-12-15"
+},
+{
+"url": "https://hotdealpick.kr/today/2026-12-21/",
+"kind": "today",
+"added": "2026-12-21"
 }
 ],
 "q": [
@@ -857,6 +857,7 @@
 "https://hotdealpick.kr/p/7925.html": "2026-12-21",
 "https://hotdealpick.kr/p/7926.html": "2026-12-21",
 "https://hotdealpick.kr/p/7930.html": "2026-12-21",
-"https://hotdealpick.kr/p/7931.html": "2026-12-21"
+"https://hotdealpick.kr/p/7931.html": "2026-12-21",
+"https://hotdealpick.kr/today/2026-12-21/": "2026-12-21"
 }
 }
