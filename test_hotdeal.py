@@ -12230,6 +12230,7 @@ time.time = lambda: TK("2026-11-07 13:20")
 H.tg("sendMessage", chat_id=H.CHANNEL, text=f"<i>{H.DISCLOSURE}</i>\n\n쿠팡 상품", reply_markup={"inline_keyboard": [[{"text": "🚀 쿠팡", "url": "https://link.coupang.com/a/Z"}]]})
 H.tg("sendMessage", chat_id=H.ADMIN, text=f"{H.DISCLOSURE} 관리자")
 assert H.RUN["tgmall"] == {"cp": TK("2026-11-07 13:20")} and H.tg_gap({}, TK("2026-11-07 13:30")) == 300 and H.tg_gap({}, TK("2026-11-07 13:35")) == 0, H.RUN.get("tgmall")
+assert H.tg_gap({}, TK("2026-11-07 13:30"), False) == 0 and H.tg_gap({"tgmall": {"toss": TK("2026-11-07 13:25")}}, TK("2026-11-07 13:30"), False) == 600  # 12/21 쿠팡 글 = 토스 채널 글 바로 뒤 15분
 H.tg = lambda m, **p: tg129.append(p.get("text") or "") or {"message_id": len(tg129)}
 H.http = lambda url, *a, **k: json.dumps({"permalink": "x"})
 s129t, o129 = {}, io.StringIO(); time.time = lambda: TK("2026-11-07 13:30")

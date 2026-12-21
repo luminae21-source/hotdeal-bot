@@ -1815,9 +1815,10 @@ def toss_gap(seen, now, toss=True):
     return max(0, int(wait))
 
 
-def tg_gap(seen, now):
-    """⑨ 텔레그램 채널: 토스 글이 쿠팡 채널 글 바로 뒤 TOSS_GAP 안이면 남은 초(0 = 됨 — 개수는 그대로, 다음 실행에)."""
-    return max(0, int(max(seen.get("tgmall", {}).get("cp", 0), RUN.get("tgmall", {}).get("cp", 0)) + TOSS_GAP - now))
+def tg_gap(seen, now, toss=True):
+    """⑨ 텔레그램 채널: 토스 글이 쿠팡 채널 글 바로 뒤(toss=False = 쿠팡 글이 토스 채널 글 바로 뒤 — 12/21 진우 '겹치면 15분 정도 비껴') TOSS_GAP 안이면 남은 초(0 = 됨 — 개수는 그대로, 다음 실행에)."""
+    k = "cp" if toss else "toss"
+    return max(0, int(max((seen.get("tgmall") or {}).get(k, 0), (RUN.get("tgmall") or {}).get(k, 0)) + TOSS_GAP - now))
 
 
 def cp_unsub():
@@ -4165,6 +4166,9 @@ def events(seen):
         if (tev := ev.get("name") and toss_share(ev.get("url") or "")) and (w := tg_gap(seen, time.time())):  # 12/4 운영: 진우 토스 예약도 쿠팡 채널 글 바로 뒤 15분(⑨) = 다음 실행에 — 그동안 ev_near가 쿠팡 자동 글을 쉬게 함(토스 먼저)
             print("events 토스 예약 미룸 · 쿠팡 채널 글과 15분", ev["at"], f"약 {w // 60 + 1}분 뒤")
             seen.setdefault("tevw", {}).setdefault(key, time.time())  # -> ev_near: 나갈 때까지 쿠팡 자동 글 쉼
+            continue
+        if not tev and th_mall(ev.get("text") or "", [ev.get("url")]) == {"cp"} and (w := tg_gap(seen, time.time(), False)):  # 12/21 진우: 쿠팡 예약(auto 포함)도 토스 채널 글 바로 뒤 15분 = 다음 실행에(12/21 19:51 토스·쿠팡 같은 실행)
+            print("events 쿠팡 예약 미룸 · 토스 채널 글과 15분", ev["at"], f"약 {w // 60 + 1}분 뒤")
             continue
         ev = rv_ev(ev)  # Z-5 예약 글도 게시 직전 재검토
         body, btn = ev_view(ev)
@@ -7637,7 +7641,7 @@ def cp_fill(seen):
             or (now - max(ch_last(seen), tg_t, last)) // 60 <= (TOSS_GAP_NIGHT if kst.tm_hour < 8 else TOSS_GAP_MIN):
         return
     evs = load(EVENTS, [])
-    if ev_near(seen, now, evs) or busy(seen):
+    if ev_near(seen, now, evs) or busy(seen) or tg_gap(seen, now, False):  # 12/21 진우: 토스 채널 글 바로 뒤 15분 = 다음 실행에
         return
     seen["cpfill"] = {"t": now}  # 시도 = 쿠팡 차례 끝(못 찾아도 — 다음 빈틈은 토스)
     posts, ev = load(POSTS, []), ev_info()
@@ -13043,6 +13047,9 @@ def curation(seen):
         if "tg" not in st and TOSS_NOTE in body.split("\n", 1)[0] and (w := tg_gap(seen, now)):  # 11/6 Cowork: 토스 큐레이션 채널 = 쿠팡 채널 글 바로 뒤 15분(⑨) — 다음 실행에(Threads도 같이)
             print("curation 토스 글 채널 쿠팡과 시차", int(w // 60), "분 -> 다음 실행", e["at"])
             continue
+        if "tg" not in st and TOSS_NOTE not in body.split("\n", 1)[0] and (w := tg_gap(seen, now, False)):  # 12/21 진우: 쿠팡 큐레이션 채널 = 토스 채널 글 바로 뒤 15분 — 다음 실행에
+            print("curation 쿠팡 글 채널 토스와 시차", int(w // 60), "분 -> 다음 실행", e["at"])
+            continue
         if "tg" not in st:
             m = tg("sendMessage", chat_id=CHANNEL, text=esc(clip(body, 2000)), parse_mode="HTML", link_preview_options={"is_disabled": True},  # 4096자 한도(이모지 = 2자로 셈)
                    reply_markup={"inline_keyboard": [[{"text": "🛍 더 보기", "url": re.sub(r"([?&]ref=)thc\b", r"\g<1>tgc", e["link"])}]]})
@@ -15532,7 +15539,7 @@ def cp_repost(seen):
     if slot is None or key in seen:
         return
     evs = load(EVENTS, [])
-    if ev_near(seen, now, evs) or busy(seen):
+    if ev_near(seen, now, evs) or busy(seen) or tg_gap(seen, now, False):  # 12/21 진우: 토스 채널 글 바로 뒤 15분 = 다음 실행에
         print(f"cp repost {slot:02d}: 미룸(진우 예약 앞뒤·묶음 간격·시간당 상한)")
         return
     posts, ev, rk = load(POSTS, []), ev_info(), seen.get("cpq", {}).get("r", {})
@@ -15599,7 +15606,7 @@ def auto_repost(seen):
     if not AUTO_ON["repost"] or not slot or key in seen:
         return
     evs, now = load(EVENTS, []), time.time()
-    if ev_near(seen, now, evs) or busy(seen):
+    if ev_near(seen, now, evs) or busy(seen) or tg_gap(seen, now, False):  # 12/21 진우: 토스 채널 글 바로 뒤 15분 = 다음 실행에
         print(f"auto repost {slot}: 미룸(진우 예약 앞뒤·묶음 간격·시간당 상한)")
         return
     posts, ev, h, rk = load(POSTS, []), ev_info(), ph_load(), seen.get("cpq", {}).get("r", {})
