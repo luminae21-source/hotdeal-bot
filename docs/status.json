@@ -1,10 +1,10 @@
 {
-"at": "2026-12-21 16:16",
-"posts": 8402,
-"site": 2242,
+"at": "2026-12-21 16:30",
+"posts": 8412,
+"site": 2252,
 "mall": {
 "toss": 65,
-"coupang": 2122,
+"coupang": 2132,
 "naver": 55
 },
 "cat": {
@@ -16,18 +16,18 @@
 "life": 382,
 "kitchen": 228,
 "snack": 117,
-"beauty": 240,
+"beauty": 244,
 "digital": 57,
 "fashion": 88,
 "home": 122,
-"pet": 38,
+"pet": 44,
 "car": 34,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 210,
-"sitemap": 1565,
+"sitemap": 1569,
 "days": {
 "2026-12-13": {
 "site": 2045,
@@ -110,11 +110,11 @@
 }
 },
 "2026-12-21": {
-"site": 2242,
-"sitemap": 1565,
+"site": 2252,
+"sitemap": 1569,
 "mall": {
 "toss": 65,
-"coupang": 2122,
+"coupang": 2132,
 "naver": 55
 }
 }
@@ -178,7 +178,14 @@
 "n": 3,
 "slot": "",
 "k": "new"
+},
+{
+"name": "화장품",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "new"
 }
 ],
-"nset_n": "새 구성 8 · 기존 상품 구성 0"
+"nset_n": "새 구성 9 · 기존 상품 구성 0"
 }
