@@ -920,7 +920,7 @@ def auto_shelf(seen):
             nf += fire
             why_ = f"쿠팡 '{c[3:]}' 검색 {rank}위" if c.startswith("검색") else f"쿠팡 {CP_BEST_NAME.get(int(c), '카테고리')} 베스트 {rank}위"
             es.append({"at": at, "button": "🛒 구매하러 가기", "url": u, "deal": True, "shelf": True, "tag": pl["kw"], "pid": pid, **({"item": item} if item else {}), "now": f"{price:,}원", "chk": chk, "img": img,
-                       "text": f"{'🔥' if fire else '👍'} <b>[쿠팡] {esc(name)} ({price:,}원)</b>\n\n✔ {esc(why_, False)}" + (" · 로켓배송" if rocket else "")
+                       "text": f"{'🔥' if fire else '👍'} <b>[쿠팡] {esc(name)} ({price:,}원)</b>\n\n" + (f"💰 {uv}\n" if (uv := shelf_unit(name, price)) else "") + f"✔ {esc(why_, False)}" + (" · 로켓배송" if rocket else "")
                                + ("\n✔ 핫딜픽 30일 기록 중 가장 낮은 가격" if fire else "") + (f"\n{esc(extra)}" if extra else "") + (f"\n💡 {esc(tip)}" if tip else "")
                                + "\n" + warn_line(seen, name, pl["kw"], kst)})
         print(f"auto shelf '{pl['kw']}': 진열 {auto_add(es, 'shelf')}개(🔥 {nf}) · {diag}")
@@ -1016,6 +1016,16 @@ def sq_total(name, unit):
             return None
         n = math.prod(c for c, w in cnts if w not in ("매", "롤") or w == base) if cnts else 1
     return {"n": round(n, 2) if n % 1 else int(n), "u": base} if n > 0 else None
+
+
+def shelf_unit(name, price):
+    """진열 💰 줄 단위 값(12/21 — 자동 진열엔 💰 줄이 없어 비교 글 재료 X): 이름 용량이 하나 = '100g당'·'100ml당'(sq_total) · 용량 없음 = 개수(toss_unit) · 용량 헷갈림·'4-6입' 범위·가격 X = ''."""
+    if not isinstance(price, int) or price <= 0 or re.search(r"\d\s*-\s*\d", name):
+        return ""
+    for u in ("100g", "100ml"):
+        if t := sq_total(name, u):
+            return f"{u}당 {round(price * 100 / t['n']):,}원꼴"
+    return "" if re.search(SQ_SIZE, name, re.I) else toss_unit(name, price)  # 용량은 있는데 못 읽음 = 개수로 셈 X(틀린 값보다 없는 게 나음)
 
 
 def shelf_cand(seen, now=None):
@@ -11076,17 +11086,23 @@ NL_QS = ("셋 중 몇 번에 손이 가요?", "솔직히 {n} {u} 값까지 따�
 NL_UNIT = r"💰 ([^\s당]{1,8})당 (?:약 )?([\d,]+)원꼴"  # 진열 글 '💰 1개당 1,980원꼴' · '100ml당 약 300원꼴'
 
 
+def shelf_uv(p):
+    """진열 글 단위 값 (단위, 원): 💰 줄 그대로 · 없으면(12/21 전 자동 진열) 이름 × 확인 가격(now)으로 셈(shelf_unit) / None."""
+    m = re.search(NL_UNIT, p.get("text", "")) or re.match(NL_UNIT, "💰 " + shelf_unit(parse(title_of(p.get("text", "")))[1], int(re.sub(r"\D", "", str(p.get("now") or "")) or 0)))
+    return m and (m.group(1), int(m.group(2).replace(",", "")))
+
+
 def nl_pick(posts, now, seen):
     """링크 없는 비교 글 재료(Cowork 힘 준 글 진열 상품): 최근 48시간 진열 글(own·shelf · 쿠팡 수수료 링크 · 사진 X 상관없음 · '💰 N당 X원꼴' · 확인 48시간 안) 같은 tag·같은 단위 3개↑
     · NL_REUSE_D일 안 쓴 tag X · 가장 낮은 값 ÷ 높은 값 1.1배↑ · 확인이 최근인 품목 먼저 -> (품목 이름, 단위, [(글, 값)…] 낮은 순 3개 — 낮은·가운데·높은) / None."""
     since, used = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - NL_FRESH_D * 86400)), {x[1] for x in seen.get("thnl", {}).get("h", []) if now - x[0] < NL_REUSE_D * 86400}
     by = {}
     for p in posts:
-        m = re.search(NL_UNIT, p.get("text", ""))
+        m = p.get("shelf") and shelf_uv(p)
         if not (m and p.get("shelf") and p.get("tag") and p.get("t", "") >= since and shop_of(p) == "coupang" and aff(p.get("url")) and aff_note(p.get("url") or "") and 0 <= now - chk_ts(p) <= NL_FRESH_D * 86400) or p["tag"] in used:
             continue
-        g = by.setdefault((p["tag"], m.group(1)), {})
-        g.setdefault(p.get("pid") or p["url"], (p, int(m.group(2).replace(",", ""))))  # 같은 상품 1번
+        g = by.setdefault((p["tag"], m[0]), {})
+        g.setdefault(p.get("pid") or p["url"], (p, m[1]))  # 같은 상품 1번
     for (tag, u), g in sorted(by.items(), key=lambda kv: -max(chk_ts(p) for p, _ in kv[1].values())):
         xs = sorted(g.values(), key=lambda x: x[1])
         if len(xs) >= 3 and xs[0][1] and xs[-1][1] >= xs[0][1] * 1.1:
@@ -11207,9 +11223,9 @@ def mag_items(posts, now, days=7):
     """매거진 재료: 최근 days일 쿠팡 진열 글(수수료 링크 · '💰 N당 X원꼴') 같은 tag·같은 단위 3개↑ -> [(품목, 단위, [(글, 값)…] 낮은 순)] 값 차이(높은 ÷ 낮은) 큰 순."""
     since, by = time.strftime("%Y-%m-%d %H:%M", time.gmtime(now + 9 * 3600 - days * 86400)), {}
     for p in posts:
-        m = re.search(NL_UNIT, p.get("text", ""))
-        if m and p.get("shelf") and p.get("tag") and p.get("t", "") >= since and shop_of(p) == "coupang" and aff(p.get("url")) and aff_note(p.get("url") or ""):
-            by.setdefault((p["tag"], m.group(1)), {}).setdefault(p.get("pid") or p["url"], (p, int(m.group(2).replace(",", ""))))
+        m = p.get("shelf") and shelf_uv(p)
+        if m and p.get("tag") and p.get("t", "") >= since and shop_of(p) == "coupang" and aff(p.get("url")) and aff_note(p.get("url") or ""):
+            by.setdefault((p["tag"], m[0]), {}).setdefault(p.get("pid") or p["url"], (p, m[1]))
     out = [(re.sub(r"\s*20\d\d$", "", t).strip(), u, sorted(g.values(), key=lambda x: x[1])) for (t, u), g in by.items() if len(g) >= 3]
     return sorted([x for x in out if x[2][0][1]], key=lambda x: -x[2][-1][1] / x[2][0][1])
 

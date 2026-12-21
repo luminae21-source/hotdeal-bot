@@ -8794,6 +8794,9 @@ H.E.pop("THREADS_TOKEN", None) if tk76 is None else H.E.update(THREADS_TOKEN=tk7
 sv77 = (H.http, H.tg, H.ai_pick, H.EVENTS, time.time, H.HAS_TOSS, H.TOSS_SOLO_HOURS, H.TOSS_GAP_MIN, H.TOSS_NO_CMP, H.E.get("THREADS_TOKEN"), H.TH_TOSS_KINDS, H.TH_LIST_HOURS, H.TH_TOSS_FILL, H.th_bundle, H.busy, H.toss_photo)
 assert H.toss_unit("코멧 손난로 100g 30개", 8860) == "1개당 295원꼴" and H.toss_unit("한예지 화장지 30m 30롤 2팩", 20900) == "1롤당 348원꼴" and H.toss_unit("세럼 30ml 1+1", 33900) == "1개당 16,950원꼴"
 assert H.toss_unit("물티슈 100매 10팩", 9900) == "10매당 99원꼴" and H.toss_unit("3박스 10개입", 9000) == "1개당 300원꼴" and H.toss_unit("양말 10켤레", 9900) == "1켤레당 990원꼴"
+assert H.shelf_unit("바이아우어 헤어팩, 2개, 1L", 30800) == "100ml당 1,540원꼴" and H.shelf_unit("극세사 행주, 20개", 19900) == "1개당 995원꼴" and H.shelf_unit("고양이두부모래 1.5mm", 24900) == ""  # 12/21 자동 진열 💰 줄
+assert all(H.shelf_unit(n, 26800) == "" for n in ("모래 2박스 36kg, 18kg, 2개", "한라봉 2kg (4-6입)", "행주")) and H.shelf_unit("행주 10개", 0) == ""  # 용량 헷갈림·범위·가격 X = 빈칸
+assert H.shelf_uv({"text": f"{H.DISCLOSURE}\n\n📦 쿠팡 · 꾸준히 팔리는 상품 👍\n극세사 행주, 20개\n19,900원\n✔ x", "now": "19,900원"}) == ("1개", 995) and H.shelf_uv({"text": "x\n💰 1켤레당 1,483원꼴", "now": "9원"}) == ("1켤레", 1483)  # 💰 줄 먼저 · 없으면 이름 × 확인 가격
 assert H.toss_unit("신라면 3박스", 30000) == "1박스당 10,000원꼴" and H.toss_unit("기저귀 2팩 x 3", 59900) == "1팩당 9,983원꼴"  # 겉 묶음만 = 그 단위
 assert all(H.toss_unit(n, 9900) == "" for n in ("레깅스 2종 택1", "레깅스 3개 택1", "과자 20개 골라담기", "5개월분 영양제", "들기름 1병", "티셔츠 3색 옵션", "비타민")) and H.toss_unit("양말 10켤레", 0) == ""  # 1개·못 읽음·고르는 상품 = 단가 X
 assert [H.toss_freq({"displayName": n, "displayPrice": 9900}) for n in ("여성 골지 민소매 나시", "무지 기본티 3장", "국산 참기름 300ml", "재래김 20봉", "김치 1kg", "블루투스 이어폰", "양념 소불고기", "보온 내의 상하", "건전지 AA 20개")] == [1, 1, 1, 1, 0, 0, 1, 1, 1]  # 묶음(단가 줄 나옴) = 낱말 없어도 +1
@@ -11325,7 +11328,7 @@ H.ai_json = ai114; assert "shelf line Claude 실패 -> plan tips" in o114.getval
 a114 = json.load(open("auto_events.json"))
 assert [e["pid"] for e in a114] == ["15", "16", "17", "19", "20"], (a114, o114.getvalue())  # 11 = events · 12 = cp_fail · 13 = 이름 막기(분유 — 11/7 효능 낱말 이름 거르기 X·9-164) · 14 = 사진 X · 18 = 낱말 X · 19 = rank 없음 → 응답 순서(9번째 — 10/30 첫날 0개 원인) · 순위 순
 e114 = {e["pid"]: e for e in a114}
-assert e114["15"]["text"] == "👍 <b>[쿠팡] 곰곰 생수 2L 12개 (6,900원)</b>\n\n✔ 쿠팡 식품 베스트 5위 · 로켓배송\n물은 무거우니 문 앞까지\n💡 5개 중 100ml당 29원, 제일 덜 들어요\n⚠️ 확인할 점: 유통기한 · 결제 전 최종가 확인 (10/31 14시 가격)", e114["15"]["text"]  # 11/5 F: 💡 1개 = 근거 줄 · 카피 = ✔ 아래 한 줄 · ⚠️ = 확인할 것 1개 + 짧게
+assert e114["15"]["text"] == "👍 <b>[쿠팡] 곰곰 생수 2L 12개 (6,900원)</b>\n\n💰 100ml당 29원꼴\n✔ 쿠팡 식품 베스트 5위 · 로켓배송\n물은 무거우니 문 앞까지\n💡 5개 중 100ml당 29원, 제일 덜 들어요\n⚠️ 확인할 점: 유통기한 · 결제 전 최종가 확인 (10/31 14시 가격)", e114["15"]["text"]  # 11/5 F: 💡 1개 = 근거 줄 · 카피 = ✔ 아래 한 줄 · ⚠️ = 확인할 것 1개 + 짧게
 assert e114["20"]["text"].startswith("🔥 <b>[쿠팡] 제주 생수 2L 12개 (8,500원)</b>") and "✔ 핫딜픽 30일 기록 중 가장 낮은 가격" in e114["20"]["text"] and "최저" not in e114["20"]["text"] and e114["16"]["url"] == "https://www.coupang.com/vp/products/16?itemId=I16"  # 🔥 = 30일 기록보다 내려감만('최저' 낱말 X)
 assert "💡 6일 전보다 500원 내려왔어요" in e114["20"]["text"] and "💡 100ml당 30원, 5개 중 두 번째로 덜 들어요" in e114["19"]["text"] and "💡" not in e114["16"]["text"] + e114["17"]["text"], [e114[k]["text"] for k in ("16", "17", "19", "20")]  # 나머지 = 근거 줄(가격 기록·같이 고른 것끼리 단위 값) · 근거 없으면 줄 X
 assert [e114[k]["text"].count("⚠️ 확인할 점: 유통기한 ·") for k in ("15", "16", "17", "19", "20")] == [1, 1, 1, 0, 0] and "⚠️ 확인할 점: 구성(개수) ·" in e114["19"]["text"]  # 같은 ⚠️ 문구 하루 3번까지
