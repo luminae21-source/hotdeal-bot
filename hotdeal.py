@@ -2853,11 +2853,49 @@ def tcap_links():
     return {**v, **(o if isinstance(o, dict) else {})}
 
 
-def tcap_text(nm, r, h):
-    """예약 글(운영 토스 예약 꼴 — 평점·단위가 줄 없이)."""
+TCAP_PICK = ("토스 {src}에 올라와 있길래 가져왔어요.", "토스 {src}에서 눈에 띄어서 가져왔어요.", "토스 {src} 보다가 하나 골라 왔어요.", "토스 {src}에 있던 거예요. 같이 봐요.")  # 12/22 진우 '사람이 따뜻하게 대화하듯이'
+
+
+def tcap_hello(seen):
+    """토스 캡처 글 첫 인사 한 줄(오늘 서울 아침 기온 — weather · 날씨 없음 = 없음): 써 본 척 X, 날씨 이야기만."""
+    ws = weather(seen) if isinstance(seen, dict) else None
+    if not ws:
+        return ""
+    a = ws[0].get("am", ws[0]["tmin"])
+    return (f"오늘 아침 {a}도래요, 많이 춥죠 🥶" if a <= -5 else "영하 아침이에요. 따뜻하게 챙겨 입으셨죠?" if a <= 0
+            else f"오늘 낮 {ws[0]['tmax']}도래요. 그래도 바람은 차요." if a <= 10 else "오늘도 수고 많으셨어요 🙂")
+
+
+TCAP_MEMO_PROMPT = """토스 상품 글에 가끔 붙일 '얽힌 추억' 한 줄을 써 주세요(12/22 진우 '가끔 얽힌 사연 추억도'). 아래 상품 중 많은 사람이 함께 떠올릴 장면이 있는 것만 골라 최대 {k}개.
+- 누구나 겪었을 법한 장면을 묻듯이: '어릴 때 ~하셨죠?'·'~하던 거 기억나세요?' 꼴, 친근한 존댓말, 35자 안 한 문장.
+- 내 경험·회상(나는·저는·우리 집·~더라고요) X, 숫자·연도·역사·유래·효능 주장 X, 상품을 칭찬하거나 사라는 말 X.
+- 떠오르는 장면이 없으면 그 상품은 빼기(억지로 X).
+상품:
+{items}"""
+TCAP_MEMO_K = 3  # 캡처 한 번에 추억 줄 붙일 상품 수(가끔)
+TCAP_MEMO_BAN = r"[0-9]|나는|저는|제가|우리\s*집|더라|던데|최초|역사|유래|효능|효과|사세요|구매|강추|필수"
+
+
+def tcap_memo(names):
+    """캡처 상품 이름들 -> {이름: 추억 한 줄}(Claude 1번 · 규칙 걸린 줄·모르는 이름 = 뺌 · 실패 = {})."""
+    if not names or not E.get("ANTHROPIC_API_KEY") or not isinstance(RUN.get("seen"), dict):  # main 실행 안만(셀프체크·도구 = X)
+        return {}
+    try:
+        o = ai_json(TCAP_MEMO_PROMPT.format(k=TCAP_MEMO_K, items="\n".join(f"- {n}" for n in names)),
+                    {"picks": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "line": {"type": "string"}}, "required": ["name", "line"]}}})
+    except Exception as e:
+        print("tcap memo X", err_brief(e))
+        return {}
+    out = {x["name"]: x["line"].strip() for x in o.get("picks", []) if x.get("name") in names and 0 < len(x.get("line", "").strip()) <= 45 and not re.search(TCAP_MEMO_BAN, x["line"]) and x["line"].strip().endswith("?")}
+    return dict(list(out.items())[:TCAP_MEMO_K])
+
+
+def tcap_text(nm, r, h, hello="", memo=""):
+    """예약 글(12/22 진우 '따뜻하게 대화하듯' — 시안 v2): 제목 줄 → (날씨 인사) → 토스 어디서 골랐는지 → 게시 시점 확인 가격 줄(TOSS_CHK_RX·toss_why b 그대로) · 평점·단위가·다른 몰 비교 X."""
     src = {"BEST": "베스트", "하루특가": "하루특가"}.get(r.get("k"), "앱")
-    return (f"🛒 <b>[토스] {esc(re.sub(r'\s*,\s*', ' ', nm).strip())} ({r['p']:,}원)</b>\n\n✔ 토스 {src}({h} 앱 화면)\n"
-            f"⚠️ 확인할 점: {h} 확인 가격 · 사람마다 가격이 다를 수 있음 · 결제 전 최종가 확인")
+    pick = TCAP_PICK[int(hashlib.md5(nm.encode()).hexdigest(), 16) % len(TCAP_PICK)].format(src=src)
+    return (f"🛒 <b>[토스] {esc(re.sub(r'\s*,\s*', ' ', nm).strip())} ({r['p']:,}원)</b>\n\n" + (f"{hello}\n" if hello else "") + (f"{esc(memo)}\n" if memo else "") + f"{pick}\n\n"
+            f"{h} 확인 가격(게시 시점)이라 사람마다 다를 수 있어요. 결제 전에 한 번만 확인해 주세요 🙏")
 
 
 def tcap_plan(todo, h, now):
@@ -2875,6 +2913,7 @@ def tcap_plan(todo, h, now):
     t0, end = max(now + TOSS_GAP, kst_ts(f"{today} {TCAP_FROM}")), kst_ts(f"{today} {TCAP_TO}")
     t0 = -(-t0 // 300) * 300
     es, dup = [], []
+    memo = tcap_memo([nm for _, (nm, _, _) in todo]) if todo else {}
     for r, (nm, url, img) in todo:
         if url in have:
             dup.append(nm)
@@ -2886,7 +2925,7 @@ def tcap_plan(todo, h, now):
                 t += 300
             at = t if t <= end else None
         es.append({"at": kst(at or now), "button": f"🛒 {r['p']:,}원 구매하기", "url": url, "deal": True, "shelf": True, "name": nm,
-                   "text": tcap_text(nm, r, h), **({"img": img} if img else {}), **({} if at else {"site_only": True})})
+                   "text": tcap_text(nm, r, h, tcap_hello(RUN.get("seen")), memo.get(nm, "")), **({"img": img} if img else {}), **({} if at else {"site_only": True})})
         have.add(url)
         past.append((url, k, at or now))
         toss += [at] if at else []

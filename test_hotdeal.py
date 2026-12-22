@@ -11956,6 +11956,28 @@ H.th_recent, time.time, H.RUN["seen"], H.RUN["step"], H.TH_LINK_CAP = sv246
 if H.RUN["seen"] is None: H.RUN.pop("seen")
 if H.RUN["step"] is None: H.RUN.pop("step")
 print("9-246 OK")
+# 12/22 토스 캡처 글 인사 줄(날씨): 아침 -6도 / 영하 / 10도 밑 / 그 위 · 날씨 없음 = ""
+sv247 = H.weather
+for am, want in ((-6, "오늘 아침 -6도래요, 많이 춥죠 🥶"), (-1, "영하 아침이에요. 따뜻하게 챙겨 입으셨죠?"), (5, "오늘 낮 9도래요. 그래도 바람은 차요."), (12, "오늘도 수고 많으셨어요 🙂")):
+    H.weather = lambda seen, am=am: [{"tmin": am, "tmax": 9, "am": am}]
+    assert H.tcap_hello({}) == want, H.tcap_hello({})
+H.weather = lambda seen: None; assert H.tcap_hello({}) == "" and H.tcap_hello(None) == ""
+H.weather = sv247
+assert "빈 줄" not in H.tcap_text("가", {"p": 1000, "k": "BEST"}, "12/22 12시", "영하 아침이에요. 따뜻하게 챙겨 입으셨죠?").split("\n")[2] and "\n영하 아침이에요. 따뜻하게 챙겨 입으셨죠?\n토스 " in H.tcap_text("가", {"p": 1000, "k": "BEST"}, "12/22 12시", "영하 아침이에요. 따뜻하게 챙겨 입으셨죠?")
+# 추억 줄(가끔): Claude 1번 -> 규칙 걸린 줄(숫자·내 경험·질문 아님)·모르는 이름 = 뺌 · 키 없음·실패 = {}
+sv247 = (H.ai_json, dict(H.E), H.RUN.get("seen"))
+H.E["ANTHROPIC_API_KEY"] = "k"; H.RUN["seen"] = {}
+H.ai_json = lambda prompt, props, img=None, effort="low", use=None: {"picks": [{"name": "핫팩", "line": "어릴 때 주머니에 하나씩 넣고 등교하던 거 기억나세요?"}, {"name": "김", "line": "저는 김을 좋아했더라고요?"},
+                                                                     {"name": "떡", "line": "1990년대 설날 떡국 기억나세요?"}, {"name": "없는 상품", "line": "기억나세요?"}, {"name": "쌀", "line": "쌀 씻던 기억"}]}
+assert H.tcap_memo(["핫팩", "김", "떡", "쌀"]) == {"핫팩": "어릴 때 주머니에 하나씩 넣고 등교하던 거 기억나세요?"}
+H.ai_json = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+with contextlib.redirect_stdout(io.StringIO()):
+    assert H.tcap_memo(["핫팩"]) == {}
+H.E.pop("ANTHROPIC_API_KEY"); assert H.tcap_memo(["핫팩"]) == {}
+assert "\n어릴 때 주머니에 하나씩 넣고 등교하던 거 기억나세요?\n토스 " in H.tcap_text("핫팩", {"p": 1000, "k": "BEST"}, "12/22 12시", "", "어릴 때 주머니에 하나씩 넣고 등교하던 거 기억나세요?")
+H.ai_json = sv247[0]; H.E.clear(); H.E.update(sv247[1])
+H.RUN.pop("seen") if sv247[2] is None else H.RUN.update(seen=sv247[2])
+print("9-247 OK")
 print("OK: 모든 셀프체크 통과")
 # 9-126) 10/31 진우 '토스도 신경쓰자'(⑥ · 11/5~): 10시 '[💙 토스 하루특가 #N]' 시리즈 묶음(하루특가 → 모자라면 생활용품 베스트 · 5~7개 · 텔레그램 같은 머리 줄 · 다른 몰 X · 게시 시점 줄)
 #        · 예전 Threads 토스 리스트 끔(텔레그램 그대로) · 개별 글 토스 5개↑(채움 칸 토스 먼저 · tz 셈 · 하루 로그 quota 토스 N/5) · 섞인 묶음 = 맨 아래 '💙 토스' 칸 + 게시 시점 줄
@@ -17004,7 +17026,8 @@ es, dup = H.tcap_plan(todo, "12/13 18시", TK("2026-12-13 19:00"))
 assert dup == ["마 상품"] and [(e["name"], e["at"][11:], bool(e.get("site_only"))) for e in es] == [
     ("가 상품, 1kg, 2개", "19:25", False), ("나 상품", "19:00", True), ("다 상품", "19:55", False), ("라 상품", "21:55", False), ("바", "22:25", False), ("사", "22:55", False),
     ("아", "23:25", False), ("자", "23:55", False), ("차", "19:00", True)], es
-assert es[0]["text"] == "🛒 <b>[토스] 가 상품 1kg 2개 (12,900원)</b>\n\n✔ 토스 베스트(12/13 18시 앱 화면)\n⚠️ 확인할 점: 12/13 18시 확인 가격 · 사람마다 가격이 다를 수 있음 · 결제 전 최종가 확인" \
+pk241 = H.TCAP_PICK[int(hashlib.md5("가 상품, 1kg, 2개".encode()).hexdigest(), 16) % len(H.TCAP_PICK)].format(src="베스트")  # 12/22 따뜻한 말투(시안 v2) · 셀프체크 = 날씨 없음 = 인사 줄 X
+assert es[0]["text"] == f"🛒 <b>[토스] 가 상품 1kg 2개 (12,900원)</b>\n\n{pk241}\n\n12/13 18시 확인 가격(게시 시점)이라 사람마다 다를 수 있어요. 결제 전에 한 번만 확인해 주세요 🙏" and not [w for w in H.toss_why(H.TOSS_NOTE + "\n\n" + es[0]["text"] + "\nhttps://toss.shopping/_m/AAAzz1") if w[0] in "abc"] \
     and es[0]["button"] == "🛒 12,900원 구매하기" and es[0]["deal"] and es[0]["shelf"] and H.toss_ev_ch(es[0]) and not H.toss_ev_ch(es[1]) and re.search(H.TOSS_CHK_RX, es[0]["text"])
 # 끝에서 끝: 사진 받기(봇 토큰 주소 = 로그·메시지 X) -> 장마다 두 번 읽기 -> 표 + 토큰 줄 -> (켜면) 버튼 -> ✅ = auto_events
 buf241 = io.BytesIO(); I241.new("RGB", (400, 860), "white").save(buf241, "PNG")
