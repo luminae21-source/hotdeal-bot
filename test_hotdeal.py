@@ -54,6 +54,7 @@ ram0, H.REEL_AM = H.REEL_AM, False  # 11/18 08시 릴스(하루 릴스 3개 · �
 svol0, H.STEADY_VOL0 = H.STEADY_VOL0, 0  # 11/17 꾸준템 회차 기록 없음 = 1(실제) — 예전 셀프체크는 01부터 · 9-204에서 1
 sc0, H.SEEN_COLD = H.SEEN_COLD, True  # 예전 셀프체크는 seen.json 없이도 실행 — 캐시 못 받으면 건너뛰기(10/23)는 맨 아래 9-42에서
 import build_site as S0
+bv0, H.BUNDLE_V = H.BUNDLE_V, False  # 12/22 새 묶음 글·그림 = 9-248에서만 — 예전 셀프체크 = 예전 글·카드
 old0, H.CHK_OLD_D, S0.PICK_OLD_D = (H.CHK_OLD_D, S0.PICK_OLD_D), 99999, 99999  # 12/22 오래된 가격 거르기 = 9-247에서만 — 예전 셀프체크 가짜 글은 옛 날짜 그대로
 seo0, S0.SEO_V2 = S0.SEO_V2, False  # 11/16 구글 검색 개선(주제 쪽 검색어형 제목·h2·가이드 링크·상품 설명) = 9-201에서만
 TS0 = (H.TOSS_SITE, S0.TOSS_API_SITE); H.TOSS_SITE = S0.TOSS_API_SITE = False  # 11/6 진우 Q 켬(실제 = True) — 켠 동작 = 9-47·9-153·9-158에서만(옛 셀프체크 = 끈 채 그대로)
@@ -3189,7 +3190,7 @@ json.dump([{"t": f"{D7} 10:{k % 60:02d}", "text": f"🔥 [G마켓] 딜{k} (1,000
 sent7.clear(); dg7 = {}; H.digest(dg7, json.load(open("posts.json"))); d7 = [p["text"] for m, p in sent7 if m == "sendMessage" and p["chat_id"] == H.CHANNEL][0]
 hr7 = re.findall(r'href="([^"]*)"', d7); assert sum(map(len, hr7)) <= 5000 and len(hr7) == 60 and all(h.startswith(H.SITE + "p/") for h in hr7)  # 긴 주소(400자) 60개 -> 사이트 딜 페이지로(다 들어감, 10/11 21:39 ENTITIES_TOO_LONG)  # 딜 130개: 텔레그램 서식 100개 한도 안으로 줄임(10/11 21시 ENTITIES_TOO_LONG)
 sys.modules.pop("cards"); cm7 and sys.modules.__setitem__("cards", cm7)
-assert "for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist," in inspect.getsource(H.main) and "preview" in H.ALERT_STEPS  # 토스 22시 회차보다 먼저 · 실패 알림(바로)
+assert "for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, unit_heal, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist," in inspect.getsource(H.main) and "preview" in H.ALERT_STEPS  # 토스 22시 회차보다 먼저 · 실패 알림(바로)
 time.time = tt7; del H.E["THREADS_TOKEN"]
 if ev7 is not None: open("events.json", "w").write(ev7)
 else: os.remove("events.json")
@@ -15074,7 +15075,7 @@ else:
     print("9-192 새 서식 렌더 건너뜀(node 없음)")
 assert H.series_card("top12", "오늘의 장바구니", pr192[:2]) is None  # 3개 밑(mall_card_json) = None
 src192 = inspect.getsource(H.top_deals)
-assert 'img = (series_ab(kst, hrs[-1]) or n > 5) and series_card(f"top{hrs[-1]}", "오늘의 장바구니", [(p, pr) for p, pr, *_ in pick], pose=' in src192 and 'ck = "series" if img else "v3"' in src192
+assert 'img = bimg or (series_ab(kst, hrs[-1]) or n > 5) and series_card(f"top{hrs[-1]}", "오늘의 장바구니", [(p, pr) for p, pr, *_ in pick], pose=' in src192 and 'ck = "bundle" if bimg else "series" if img else "v3"' in src192
 assert 'if img := img or mall_card(f"top{hrs[-1]}", *card_title(tp, labs, n), [(p, pr) for p, pr, *_ in pick]):' in src192 and '"img": img, "ck": ck, "n": n' in src192  # 새 서식 실패 = v3 → 그것도 실패 = 글만
 # ① 꾸준템: 글 상품(앞 n개)과 같은 수·순서 카드 · 회차 증가·주제 돌림 · 카드 못 만듦·토스 API 상품(i 없음) = 글만(회차 그대로)
 json.dump(P192, open("posts192.json", "w"), ensure_ascii=False); H.POSTS = "posts192.json"
@@ -17154,6 +17155,11 @@ assert H.nn_unit(MLK, 24900, "100ml")[1] == "100ml당 208원" and H.sq_total(MLK
 assert H.one_cnt("영양바, 125g, 5개입, 5박스") == "영양바, 125g, 5개입, 5박스" and H.one_cnt("물티슈 3개입, 3개") == "물티슈 3개입, 3개" and H.one_cnt("커피 1팩, 1개") == "커피 1팩, 1개" and H.one_cnt("두유, 190ml, 16개 + 무가당, 190ml, 16개") == "두유, 190ml, 16개 + 무가당, 190ml, 16개"
 assert H.unit_near([207, 319, 7225], lambda x: x) == [207, 319] and H.unit_near([17, 319, 392], lambda x: x) == [319, 392] and H.unit_near([1393, 1650, 6208], lambda x: x) == [1393, 1650, 6208] and H.unit_near([], lambda x: x) == []
 assert H.shelf_unit("인라이프 포켓용 핫팩 35g", 9360) == "" and H.shelf_unit("와더스킨 폼클렌징, 500g, 1개", 17850) == "100g당 3,570원꼴" and H.shelf_unit("냉동 대구 2kg", 33000) == "100g당 1,650원꼴"  # 개수 없는 작은 용량 = 묶음 수 모름
+assert H.shelf_unit("닥터파파 배변패드 29g, 100매, 1개", 14800) == "" and H.shelf_unit("하기스 물티슈 60g, 70매, 10팩", 14800) == ""  # 한 장·한 팩 무게
+po247, H.POSTS = H.POSTS, os.path.join(tempfile.mkdtemp(), "p.json")
+h247 = lambda nm, pr, u, tag: {"t": "2026-12-22 16:18", "own": 1, "shelf": 1, "tag": tag, "text": f"{H.DISCLOSURE}\n\n🚀 쿠팡 로켓 · 꾸준히 팔리는 상품 👍\n{nm}\n{pr}\n💰 {u}\n✔ 끝"}
+json.dump([h247("닥터파파 배변패드 29g", "14,800원", "100g당 51,034원꼴", "배변패드"), h247("냉동 대구 2kg", "33,000원", "100g당 1,650원꼴", "대구"), h247("닥터파파 배변패드 29g", "14,800원", "100g당 51,034원꼴", "강아지 2026")], open(H.POSTS, "w"), ensure_ascii=False)
+H.unit_heal({}); assert ["💰" in p["text"] for p in json.load(open(H.POSTS))] == [False, True, True] and json.load(open(H.POSTS))[0]["text"].endswith("14,800원\n✔ 끝"); H.POSTS = po247
 H.CHK_OLD_D, S0.PICK_OLD_D = old0; t247 = time.time
 time.time = lambda: TK("2026-12-22 10:30")
 P247 = [{"t": t, "text": f"🔥 [쿠팡] 상품{k} (9,900원)\n✔ 리뷰 5,000", "url": f"https://link.coupang.com/a/z{k}", "own": 1, "shelf": 1, "st": "hot", "now": "9,900원", "chk": c, "chkt": ct} for k, (t, c, ct) in enumerate((
@@ -17162,3 +17168,32 @@ assert [x[0] for x in H.cp_shelf(P247, time.gmtime(time.time() + 9 * 3600), Fals
 assert [S0.pick_off((k, p, (0, p["now"], "", [], False))) for k, p in enumerate(P247)] == [True, False, False]
 time.time = t247
 print("9-247 OK")
+# 9-248) 12/22 진우 '사람이 쓰는 느낌'·'장바구니 등 개편해서 눈에 잘 보이게'(시안 승인): 새 묶음 글·그림
+H.BUNDLE_V = bv0; assert H.BUNDLE_V is True and set(H.BUNDLE_STYLE) == set(H.BUNDLE_TITLES) >= {"dawn", "vanity", "stock", "commute", "pick", "nn", "mix", "steady"}
+assert (H.bundle_unit("개당 233원꼴"), H.bundle_unit("100ml당 1,554원"), H.bundle_unit("1개당 270원"), H.bundle_unit("리뷰")) == ("1개 233원", "100ml 1,554원", "1개 270원", "")
+t248, ai248, tn248 = time.time, H.ai_json, H.today_fit
+time.time = lambda: TK("2026-12-22 10:36")
+P248 = [{"t": "2026-12-21 18:00", "text": f"🔥 [쿠팡] {nm} ({pr}원)", "url": f"https://link.coupang.com/a/y{k}", "own": 1, "shelf": 1, "now": f"{pr}원", "chkt": "2026-12-21 18:00", "img": "https://x/y.jpg"}
+        for k, (nm, pr) in enumerate((("신선한 대란 30구", "6,990"), ("무항생제 특란 30구", "7,990"), ("농협 무항생제 대란 30구", "10,700"), ("구운란 20구", "9,000")))]
+i248 = H.bundle_items([(p, p["now"]) for p in P248], P248)
+assert [x["pr"] for x in i248] == ["6,990원", "7,990원", "10,700원", "9,000원"] and i248[0]["k"] == "12/21 18시 확인" and i248[0]["link"].endswith("/y0")
+assert H.bundle_items([(P248[0], "6,990원"), ({**P248[1], "url": "https://toss.shopping/_m/a", "text": "🔥 [토스] 달걀 (1원)"}, "1원")], P248) == []  # 다른 몰이 섞임 = 예전 글
+i248 = [{**x, "u": u} for x, u in zip(i248, ("1개 233원", "1개 266원", "1개 357원", "1개 450원"))]
+g248 = {"t1": "달걀 한 알", "t2": "233원부터", "q": "대란파예요, 특란파예요?", "short": ["신선한 대란 30구", "무항생제 특란 30구", "맛있는 왕란", "구운란 20구"],
+        "lines": [{"n": 1, "s": "제일 덜 드는 건 한 알 233원이에요"}, {"n": 2, "s": "특란은 한 알 266원, 1,000원 차이죠"}, {"n": 2, "s": "제일 큰 건 특란이에요"}, {"n": 1, "s": "이건 한 알 266원이에요"}, {"n": 0, "s": "한 판에 천 원쯤 아껴요"}]}
+H.ai_json = lambda *a, **k: g248; H.today_fit = lambda *a: []
+s248 = {}; c248 = H.bundle_copy(s248, "nn", i248[:3], ranked=True)
+assert c248["t"] == ("달걀 한 알", "233원부터") and c248["lines"] == ["제일 덜 드는 건 한 알 233원이에요", "특란은 한 알 266원, 1,000원 차이죠"] and c248["short"][0] == "신선한 대란 30구" and "왕란" not in c248["short"][2], c248  # 다른 상품 숫자·'제일'(가운데 상품)·어림 값·없는 낱말 = 뺌
+assert "233원부터" in s248["bcopy"]["h"]
+b248 = H.bundle_text(i248, c248, "4개 전체 👉 https://hotdealpick.kr/p/1?ref=th")
+assert b248.startswith(H.DISCLOSURE + "\n\n제일 덜") and b248.count("link.coupang.com") == 3 and "(12/21 18시 확인)" in b248 and len(b248) <= 480 and b248.endswith("?"), b248
+assert len(H.bundle_text([{**x, "link": "https://link.coupang.com/" + "a" * 200} for x in i248], c248, "더")) <= 480
+H.ai_json = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x")); c248 = H.bundle_copy({}, "nn", i248[:3], ranked=True)
+assert len(c248["lines"]) == 2 and "233원" in c248["lines"][0] and c248["t"] in H.BUNDLE_TITLES["nn"]  # Claude 실패 = 틀
+assert not any(H.bundle_bad(x, 0, 12, []) for v in H.BUNDLE_TITLES.values() for t in v for x in t)
+sb248 = []; tb248, H.th_bundle = H.th_bundle, lambda *a, **k: sb248.append(a)
+H.bundle_send(s248, "pick", "글", "l", None); H.bundle_send(s248, "pick", "글", "l", "https://x/a.jpg")
+assert len(sb248) == 1 and s248["mcard"]["q"][0]["ck"] == "bundle"; H.th_bundle = tb248
+assert H.bundle_card("x", "nn", i248[:2], ("a", "b")) is None
+time.time, H.ai_json, H.today_fit = t248, ai248, tn248; H.BUNDLE_V = False
+print("9-248 OK")

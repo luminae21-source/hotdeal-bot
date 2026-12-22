@@ -1038,8 +1038,23 @@ def shelf_unit(name, price):
         if t := sq_total(name, u):
             if t["n"] < 1000 and not re.search(SQ_CNT + r"|[x×X*]\s*\d", re.sub(SQ_SIZE, " ", name, flags=re.I)):
                 return ""  # '포켓용 핫팩 35g 9,360원' = 몇 개 묶음인지 이름에 없음(12/22 100g당 26,743원)
+            if u == "100g" and re.search(r"패드|시트|기저귀|티슈|마스크\s*팩|\d\s*매", name):
+                return ""  # '배변패드 29g, 100매' = 29g은 한 장 무게(12/22 100g당 51,034원)
             return f"{u}당 {round(price * 100 / t['n']):,}원꼴"
     return "" if re.search(SQ_SIZE, name, re.I) else toss_unit(name, price)  # 용량은 있는데 못 읽음 = 개수로 셈 X(틀린 값보다 없는 게 나음)
+
+
+def unit_heal(seen):
+    """12/22 자동 진열 글의 틀린 💰 줄 지우기: 이름만으로 단위 값을 못 셈(shelf_unit '')인데 옛 계산 줄이 남은 것(봇이 💰 줄을 붙인 12/21부터만 · 손으로 쓴 Cowork 진열 = tag '… 2026' 그대로)."""
+    posts, n = load(POSTS, []), 0
+    for p in posts:
+        if p["t"] >= "2026-12-21" and p.get("own") and p.get("shelf") and p.get("tag") and not re.search(r"20\d\d$", p["tag"]) and (m := re.search(r"\n💰 100(?:g|ml)당 [\d,]+원꼴(?=\n|$)", p["text"])):
+            _, name, price = parse(title_of(p["text"]))
+            if won(price) and not shelf_unit(name, won(price)):
+                p["text"], n = p["text"].replace(m[0], "", 1), n + 1
+    if n:
+        json.dump(posts, open(POSTS, "w"), ensure_ascii=False)
+        print("unit heal", n)
 
 
 def shelf_cand(seen, now=None):
@@ -5319,6 +5334,9 @@ def cp_mix(seen):
     n = min(len(pick), 4)
     while n > 1 and len(render(n)) > 480:
         n -= 1
+    if BUNDLE_V and (its := bundle_items([(p, pr) for p, _, pr, *_ in pick], posts)):  # 12/22 진우 새 묶음 글·그림
+        c = bundle_copy(seen, "mix", its)
+        return bundle_send(seen, "cpmix", bundle_text(its, c, f"더 보기 👉 {SITE}c/coupang/?ref=thm"), its[0]["link"], bundle_card("cpmix", "mix", its, c["t"], c["short"]))
     th_bundle(seen, "cpmix", render(n), th_url(pick[0][0], posts.index(pick[0][0])))
 
 
@@ -5433,6 +5451,7 @@ def nn_bundle(seen):
                 r = coupang("GET", f"/products/search?keyword={urllib.parse.quote(kw)}&limit=10")  # 검색 limit 최대 10(20 = 400 limit is out of range — 10/27~29 NN 검색 다 실패)
                 q["r"][kw] = [[str(x.get("productId")), str(x["productName"]), int(x["productPrice"]), str(x["productUrl"]), x.get("isRocket") is True]
                               for x in (r if isinstance(r, dict) else {}).get("productData") or [] if isinstance(x, dict) and x.get("productName") and x.get("productPrice") and x.get("productUrl")]
+                q.setdefault("im", {}).update({str(x["productUrl"]): x["productImage"] for x in (r if isinstance(r, dict) else {}).get("productData") or [] if isinstance(x, dict) and x.get("productUrl") and x.get("productImage")})  # 새 그림 사진
             except CpLimit:
                 return  # 다음 실행에
             except Exception as e:
@@ -5531,6 +5550,13 @@ def nn_bundle(seen):
     m = min(len(flat), 4)
     while m > 1 and len(render(m)) > 480:
         m -= 1
+    if BUNDLE_V and not toss:  # 12/22 진우 새 묶음 글·그림(단위 값 낮은 순 · 상품 3개↑ 든 칸 하나만 — 계란처럼 칸이 둘이면 많은 쪽)
+        im, pm = {link.get(u, u): v for u, v in q.get("im", {}).items()}, {p["url"]: p for p in posts if p.get("url")}
+        md = lambda ts: (k := time.gmtime(ts + 9 * 3600)) and f"{k.tm_mon}/{k.tm_mday} {k.tm_hour}시 확인"
+        its = [{**(x[6] in pm and (bundle_items([(pm[x[6]], x[5])], posts) or [0])[0] or {"pr": x[5], "k": md(x[10]), "img": im.get(x[6]) or ""}), "n": x[4], "u": bundle_unit(x[3]), "link": x[6], "was": ""} for x in max(rows.values(), key=len)]  # 진열 상품 = 가격 조건(와우가)·확인 시각까지 그 글에서 · 검색 상품 = 검색 값
+        if len(its) >= 3:
+            c = bundle_copy(seen, "nn", its, ranked=True)
+            return bundle_send(seen, "nn", bundle_text(its, c, f"{more[0].lstrip('🍱 ')} 👉 {more[1]}?ref=thb"), its[0]["link"], bundle_card("nn", "nn", its, c["t"], c["short"], tag=tp[1]))
     th_bundle(seen, "nn", render(m), flat[0][1][6] if not isinstance(flat[0][1], dict) else flat[0][1]["link"])
 
 
@@ -5695,10 +5721,16 @@ def top_deals(seen):
     text, lk, tp = render(pick, beauty, hook, q), th_url(inl[0], posts.index(inl[0])), th_tag(SERIES_BY[skey][0], inl) if skey else None  # 주제 태그 = 상품 품목 칸(12/4 — 시리즈 이름은 본문 머리만)
     stdy = sum(mk.startswith("👍") for _, _, mk, _ in pick)  # 11/15 v2 꾸준템 수(metrics stdy)
     smeta = {}
-    img = (series_ab(kst, hrs[-1]) or n > 5) and series_card(f"top{hrs[-1]}", "오늘의 장바구니", [(p, pr) for p, pr, *_ in pick], pose=series_pick(seen, time.strftime("%Y-%m-%d", kst) + f"_top{hrs[-1]}", "market"), meta=smeta)  # 11/13 ② A/B: 새 서식(제목 고정) · 실패 = 지금 v3 틀 · 11/15 6·7칸 = 새 서식만(v3 = 3~5 — 실패 = 글만)
-    ck = "series" if img else "v3"
+    its, bimg = BUNDLE_V and bundle_items([(p, pr) for p, pr, *_ in pick], posts), None
+    if its:  # 12/22 진우 새 묶음 글·그림(못 만들면 글은 새 글 그대로 · 그림만 예전 서식)
+        sk = skey if skey in BUNDLE_STYLE else {1: "dawn", 18: "commute"}.get(hrs[-1], "mix")
+        c = bundle_copy(seen, sk, its)
+        text = bundle_text(its, c, f"{n}개 전체 👉 {setu[0]}" if TH_N_FIT and n >= 4 else "")
+        bimg = bundle_card(f"top{hrs[-1]}", sk, its, c["t"], c["short"], f"{sno}번째" if skey else "")
+    img = bimg or (series_ab(kst, hrs[-1]) or n > 5) and series_card(f"top{hrs[-1]}", "오늘의 장바구니", [(p, pr) for p, pr, *_ in pick], pose=series_pick(seen, time.strftime("%Y-%m-%d", kst) + f"_top{hrs[-1]}", "market"), meta=smeta)  # 11/13 ② A/B: 새 서식(제목 고정) · 실패 = 지금 v3 틀 · 11/15 6·7칸 = 새 서식만(v3 = 3~5 — 실패 = 글만)
+    ck = "bundle" if bimg else "series" if img else "v3"
     if img := img or mall_card(f"top{hrs[-1]}", *card_title(tp, labs, n), [(p, pr) for p, pr, *_ in pick]):  # 11/1 몰별 카드 = 사이트에 뜨면 사진 글(mall_card_post — 다음 실행)
-        seen["mcard"] = {"t": now, "q": seen.get("mcard", {}).get("q", []) + [{"t": now, "kind": f"top{hrs[-1]}", "text": text, "link": lk, "topic": tp, "img": img, "ck": ck, "n": n, "stdy": stdy, "nfit": TH_N_FIT and n >= 4, **(smeta if ck == "series" else {})}]}
+        seen["mcard"] = {"t": now, "q": seen.get("mcard", {}).get("q", []) + [{"t": now, "kind": f"top{hrs[-1]}", "text": text, "link": lk, "topic": tp, "img": img, "ck": ck, "n": n, "stdy": stdy, "nfit": bool(its) or TH_N_FIT and n >= 4, **(smeta if ck == "series" else {})}]}
     else:
         thbn_mark(seen, (th_bundle(seen, f"top{hrs[-1]}", text, lk, topic=tp) or {}).get("id"), n, stdy, f"top{hrs[-1]}")
     if skey:
@@ -6624,6 +6656,10 @@ def series_card(kind, title, pairs, episode="", theme="", topic="", pose=None, m
     """새 서식 카드 1장(11/13): mall_card_json(지금 꼴 그대로 — 글 품목 수 = 칸 수 · 이름 속 N% 뺌 · 몰 1개) -> title '오늘의 장바구니'·'꾸준템 시리즈' -> 사진 미리 받아 assets/images/
     -> `node src/render.mjs --data … --out output [--theme --episode --topic]`(서식 검증 — 이름 2줄·가격 칸·단위 20자) -> docs/cards/mall/<stem>.png 사이트 주소
     / None(저장소·node 22·sharp·글꼴 없음 · 검증·렌더 실패 = 부른 쪽이 지금처럼: 묶음 = v3 카드 · 꾸준템 = 글만)."""
+    if BUNDLE_V and not kind.startswith("top") and (its := bundle_items(pairs)):  # 12/22 새 그림(쿠팡만 — 토스·네이버 = 아래 그대로) · 못 만듦 = 아래 예전 서식
+        sk = "steady" if title == "꾸준템 시리즈" else "dawn" if "dawn" in kind else "mix"
+        if u := bundle_card(kind, sk, its, BUNDLE_TITLES[sk][time.gmtime(time.time() + 9 * 3600).tm_yday % len(BUNDLE_TITLES[sk])], sub=f"{int(episode)}번째" if episode else ""):
+            return u
     if not os.path.isfile(f"{SERIES_DIR}/src/render.mjs") or not (d := mall_card_json(title, pairs, 7 if title == "오늘의 장바구니" else 5, {**CARD_HOSTS, "toss": TOSS_HOSTS})):  # 11/15 장바구니 3~7칸 · 꾸준템 3~5
         return None
     stem, cwd = time.strftime("%Y%m%d_%H%M_", time.gmtime(time.time() + 9 * 3600)) + kind, SERIES_DIR
@@ -6664,6 +6700,175 @@ def series_card(kind, title, pairs, episode="", theme="", topic="", pose=None, m
             shutil.rmtree(cwd, ignore_errors=True)
     print("series card 만듦", d["mall"], f"{len(d['items'])}개", stem, " ".join(opt) + f" · {th} {(pose or 'a').upper()}·foot")
     return f"{SITE}cards/mall/{stem}.png"
+
+
+BUNDLE_V, BUNDLE_DIR = True, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools/bundle")  # 12/22 진우 '사람이 쓰는 느낌'·'장바구니 등 개편해서 눈에 잘 보이게'(시안 승인): 쿠팡 묶음 글 새 말투 + 새 그림(큰 상품 1 + 작은 상품 2 · 제목 = 그날 할 말) · False = 예전 글·카드
+BUNDLE_STYLE = {"dawn": ("🌙 새벽 장바구니", "#1F2A5A", "#FFFFFF", "#C9D2FF", "#FFD65A", "home_foot"), "stock": ("🧻 생필품 쟁여두기", "#FFE27A", "#2A2320", "#6A5520", "#E8402F", "pantry_b"),
+                "vanity": ("💄 화장대·욕실", "#FFD9DF", "#3A2028", "#7A4A58", "#D8325A", "gift_b"), "commute": ("🚇 퇴근길 장바구니", "#CDEBD8", "#1D3327", "#456B55", "#E8402F", "market_b"),
+                "pick": ("🎯 오늘의 픽", "#CFE6F5", "#1C2B3A", "#44617A", "#E8402F", "season_b"), "nn": ("🔍 나란히 비교", "#FFF1D6", "#33261A", "#75604A", "#E8402F", "pantry_foot"),
+                "steady": ("👍 꾸준템", "#E6DEFA", "#2A2242", "#5E5480", "#E8402F", "home_b"), "mix": ("🛒 오늘의 장바구니", "#FFE0C7", "#3A2415", "#7A563C", "#E8402F", "market_foot")}  # (이름표, 바탕, 글자, 흐린 글자, 강조, 캐릭터)
+BUNDLE_TITLES = {"dawn": (("잠 안 오는 김에", "장바구니 한 칸"), ("내일의 나를 위해", "미리 담아 둘 것")), "stock": (("꼭 급할 때만", "똑 떨어지는 것들"), ("무거운 건", "문 앞까지")),
+                 "vanity": (("세면대 위에", "빈 통이 보이면"), ("거의 다 쓴 통", "한 번 흔들어 봐요")), "commute": (("집 가는 길에", "생각난 것들"), ("내리기 전에", "하나만 볼까요")),
+                 "pick": (("많이 말고", "딱 이것만"), ("고민은 짧게", "오늘은 여기까지")), "nn": (("다 비슷해 보여도", "나눠 보면 달라요"), ("겉은 다 똑같고", "한 개 값은 달라요")),
+                 "steady": (("늘 쓰는 건", "늘 떨어지죠"), ("새로울 건 없지만", "없으면 곤란한 것")), "mix": (("이것저것", "하나씩만"), ("오늘 눈에 띈", "세 가지"))}  # Claude 실패 = 날짜로 돌림
+BUNDLE_PROMPT = """Threads 묶음 글을 써 주세요. 사람이 폰으로 바로 쓴 글처럼. 글 종류: {tag}. 오늘 사실: {today}
+상품(번호. 이름 | 가격 | 1개 값 | 예전 값):
+{rows}
+- t1, t2: 그림 제목 두 줄(각 10자 안, 이어서 읽히는 한 마디 — 1번 상품이 필요한 순간. 예: '자다 깼을 때 / 불 켜긴 눈부시면' · '밥 한 공기 1,000원 / 달걀 한 알 233원'). '오늘의 장바구니'·'모음' 같은 뻔한 제목 X
+- lines: 본문 3줄. 줄마다 {{"n": 그 줄에서 말하는 상품 번호(상품 얘기가 아니면 0), "s": 한 줄(38자 안)}} — 첫 줄은 장면이나 그날 얘기로 시작, 숫자는 위에 적힌 그대로만(계산·어림 X, 다른 상품 숫자 X). 줄끼리 이어지는 이야기로{more}
+- short: 상품마다 짧은 이름(16자 안, 상품 이름에 있는 낱말을 순서대로 골라서만 · 브랜드 + 품목 + 개수)
+- q: 마지막 질문 1개(24자 안, 정답 없는 것 · 상품과 이어지게)
+- 이모지 X. 몰 이름·몰끼리 비교 X. 효능·'최저가'·'추천'·사라는 말 X. 써 본 척·우리가 겪은 일('~했더니'·'~샀어요') X. 화장품은 피부 상태 얘기 X.
+- 최근에 쓴 말(비슷한 말 X): {last}
+- {fun}"""
+
+
+def bundle_unit(u):
+    """'개당 233원꼴' -> '1개 233원' · '100ml당 554원' -> '100ml 554원' · 못 읽음 = ''."""
+    m = re.match(r"\s*(\d[\d.]*)?\s*([가-힣A-Za-z]+)당\s*([\d,]+)\s*원", u or "")
+    return f"{m[1] or 1}{m[2]} {m[3]}원" if m else ""
+
+
+def bundle_items(pairs, posts=None):
+    """[(posts 글, 가격 글자)] -> 새 묶음 글·그림 상품 칸 [{n 이름, pr 가격(조건), u 1개 값, k 확인 시각, img, link, was 예전 값}] · 쿠팡 아닌 상품·가격 못 읽음이 하나라도 있으면 [](= 예전 글·카드)."""
+    posts, now, out = posts if posts is not None else load(POSTS, []), time.time(), []
+    was = {p["url"]: f"{rec}엔 {base:,}원" for i, p, sh, base, nw, pct, rec, chk in drops(posts, [(i, p, (0,)) for i, p in enumerate(posts) if p.get("url") in {q["url"] for q, _ in pairs}], now)}
+    for p, pr in pairs:
+        n, money, name = won(p.get("now") or pr), (m[1] if (m := re.search(r"💰\s*([^\n]*)", p["text"])) else ""), parse(title_of(p["text"]))[1]
+        if shop_of(p) != "coupang" or not n:
+            return []
+        cond = next((c for w, c in CARD_COND if w in (p.get("now") or pr or "") or w in money or w in (pr or "")), "")
+        unit = card_unit(name, n, p.get("unit") or (u[1] if (u := re.search(r"([^\s·]*당\s*[\d,]+원)", money)) else ""), won(parse(title_of(p["text"]))[2]))
+        k = time.gmtime(chk_ts(p) + 9 * 3600)
+        out.append({"n": re.sub(CARD_PCT, "", short_name(title_of(p["text"]))).strip(), "pr": f"{n:,}원" + (f" {cond}" if cond else ""), "u": u if (u := bundle_unit(unit)).split(" ")[-1] != f"{n:,}원" else "", "k": f"{k.tm_mon}/{k.tm_mday} {k.tm_hour}시 확인",
+                    "img": img_of(p) or "", "link": th_url(p, next((i for i, q in enumerate(posts) if q.get("url") == p["url"]), 0)), "was": was.get(p["url"], "")})
+    return out
+
+
+BUNDLE_NUM = r"\d[\d,]*(?:\.\d+)?"
+
+
+def bundle_bad(s, n, limit, facts, names=(), today=()):
+    """새 묶음 글 한 줄 검사 -> True = 버림: 길이·무례·재촉·써 본 척·효능·몰 이름·지어낸 일 · 숫자 = facts(그 상품에 적힌 값)에 그대로 있는 것만 · 말로 쓴 어림 값('천 원') X."""
+    ok = set(re.findall(BUNDLE_NUM, " ".join(facts)))
+    return not s or len(s) > limit or bool(rude(s)) or not set(re.findall(BUNDLE_NUM, s)) <= ok or bool(re.search(rf"{TH_PUSH}|{TH_C_FAKE}|{TH_C_BAN}|최저|효과|효능|쿠팡|토스|네이버|올리브영|보다\s*(?:싸|저렴)|(?<!\d)[만천백십]\s*원|https?:", s)) \
+        or bool(re.search(CARD_BAN, s.replace(" ", "").lower())) or bool(made_up(s, today)) and not any(x in s for f in today for x in re.findall(r"(?:영하\s*)?\d+도", f)) or any(skin_bad(s, x) for x in names)
+
+
+def bundle_copy(seen, sk, its, ranked=False):
+    """새 묶음 글 말(12/22 진우 '사람이 쓰는 느낌'): Claude -> {t (제목 두 줄), lines, q, short} · 줄마다 bundle_bad(그 상품 숫자만) · 두 번 해도 안 되면 틀(BUNDLE_TITLES + 상품 이름·값 줄). ranked = 1개 값 순으로 선 묶음(제일 = 첫·끝 상품만)."""
+    day, names, last = time.gmtime(time.time() + 9 * 3600).tm_yday, [x["n"] for x in its], seen.get("bcopy", {}).get("h", [])
+    tf = today_fit(" ".join(names))
+    fact = lambda k: [its[k]["n"], its[k]["pr"], its[k]["u"], its[k]["was"]]
+    diff = [f"{abs(won(a['pr']) - won(b['pr'])):,}원" for a, b in zip(its, its[1:])] if ranked else []
+    fold = lambda x: re.sub(r"[\s,·()\[\]]+", "", x).lower()
+    sq = lambda x: re.sub(r"\s+", " ", str(x or "")).strip()
+    t, lines, q, short = BUNDLE_TITLES[sk][day % len(BUNDLE_TITLES[sk])], [], TH_LIST_Q[day % len(TH_LIST_Q)], [clip(series_name(n, 3), 24) for n in names]
+    top = r"제일|가장"
+    for _ in range(2):
+        try:
+            r = ai_json(BUNDLE_PROMPT.format(tag=BUNDLE_STYLE[sk][0], today=" · ".join(tf) or "없음(날씨 얘기 X)", rows="\n".join(f"{k}. {x['n']} | {x['pr']} | {x['u'] or '-'} | {x['was'] or '-'}" for k, x in enumerate(its, 1)),
+                                             more=f" · 상품은 1개 값이 낮은 순 — 1번과 다음 상품을 나란히 견줘 주세요(가격 차이: {' · '.join(diff)}). '제일'은 1번(낮음)과 {len(its)}번(높음)에만" if ranked else " · '제일'·'가장' X",
+                                             last=" / ".join(last[-12:]) or "없음", fun=TH_FUN.replace("\n", "\n- ")),
+                        {"t1": {"type": "string"}, "t2": {"type": "string"}, "lines": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}, "s": {"type": "string"}}}},
+                         "short": {"type": "array", "items": {"type": "string"}}, "q": {"type": "string"}})
+        except Exception as e:
+            print("bundle copy X", err_brief(e))
+            break
+        for k, s in enumerate((r.get("short") or [])[:len(its)]):
+            s = sq(s)
+            if 4 <= len(s) <= 20 and all(fold(w) in fold(names[k]) for w in s.split()) and not re.search(CARD_BAN, fold(s)):
+                short[k] = s
+        a, b = sq(r.get("t1")).strip(" ,."), sq(r.get("t2")).strip(" .")
+        ta = not any(bundle_bad(x, 0, 12, fact(0) + tf + (fact(1) if len(its) > 1 else []), names, tf) or x in last or re.search(top, x) for x in (a, b))
+        got = []
+        for x in r.get("lines") or []:
+            n, s = int(x.get("n") or 0), sq(x.get("s"))
+            if 0 <= n <= len(its) and s not in last and not bundle_bad(s, n, 45, (fact(n - 1) + diff if n else []) + tf, names, tf) and (not re.search(top, s) or ranked and n in (1, len(its))):
+                got.append(s)
+        q2 = sq(r.get("q"))
+        if not bundle_bad(q2, 0, 26, [], names, tf) and q2.endswith("?") and q2 not in last:
+            q = q2
+        if ta:
+            t = (a, b)
+        if len(got) > len(lines):
+            lines = got[:4]
+        if ta and len(lines) >= 2:
+            break
+    if len(lines) < 2:
+        lines = [f"{short[k]}, {x['u'] + '꼴' if x['u'] else x['pr']}이에요" for k, x in enumerate(its[:2])]
+        print("bundle copy 틀로", sk)
+    seen["bcopy"] = {"t": time.time(), "h": (last + [*t, *lines, q])[-40:]}
+    return {"t": t, "lines": lines, "q": q, "short": short}
+
+
+def bundle_text(its, c, more="", most=3):
+    """새 묶음 글: 대가성 문구 → 사람 말 2~4줄 → 상품 이름·가격(확인 시각)·링크 most개 → 더 보기 1줄 → 질문. 480자 넘음 = 말 줄(2줄까지) → 질문 → 상품 순으로 줄임."""
+    ls, q, n = list(c["lines"]), c["q"], min(len(its), most)
+    f = lambda: f"{DISCLOSURE}\n\n" + "\n".join(ls) + "\n\n" + "\n".join(f"· {s} {x['pr']} ({x['k']})\n{x['link']}" for s, x in list(zip(c["short"], its))[:n]) + (f"\n\n{more}" if more else "") + (f"\n\n{q}" if q else "")
+    while len(f()) > 480 and (len(ls) > 2 or q or n > 1):
+        if len(ls) > 2:
+            ls.pop()
+        elif q:
+            q = ""
+        else:
+            n -= 1
+    return f()
+
+
+def bundle_card(kind, sk, its, t, short=None, sub="", tag=""):
+    """새 묶음 그림(12/22 시안 — 1080×1350 JPG): 사진 있는 앞 3개(첫 상품 크게) · 큰 빨간 글 = 예전 값 → 1개 값 → 가격 -> 사이트 주소 / None(사진 3개 밑·금지 말·브라우저·렌더 실패 = 부른 쪽이 예전 카드·글만)."""
+    if not BUNDLE_V or len(its) < 3 or any(re.search(CARD_BAN, unicodedata.normalize("NFKC", x["n"]).replace(" ", "").lower()) for x in its):
+        return None
+    name0, bg, fg, dim, hot, mas = BUNDLE_STYLE[sk]
+    stem, d, box = time.strftime("%Y%m%d_%H%M_", time.gmtime(time.time() + 9 * 3600)) + re.sub(r"[^A-Za-z0-9_-]", "-", kind) + "_b", tempfile.mkdtemp(prefix="bundle_"), []
+    try:
+        for k, x in enumerate(its):
+            if len(box) == 3:
+                break
+            try:
+                b = x["img"] and th_get(x["img"])
+            except Exception as e:
+                b = print("bundle 사진 X", err_brief(e))
+            if not b or not b.startswith((b"\xff\xd8", b"\x89PNG", b"RIFF")):
+                continue
+            open(f"{d}/{k}.img", "wb").write(b)
+            big = x["was"] or x["u"]
+            nm, w = esc((short[k] if short else clip(series_name(x["n"], 3), 30)).replace(" · ", " ")), f'<div class="w">{esc(x["pr"])}</div>' if big else ""
+            body = f'<div class="n">{nm}</div><div class="u">{esc(big or x["pr"])}</div>{w or chr(60) + "div class=w></div>"}<div class="k">{esc(x["k"])}</div>'
+            box.append(f'<div class="p {"abc"[len(box)]}"><img src="{k}.img">' + (f'<div class="x">{body}</div>' if not box else body) + "</div>")
+        if len(box) < 3:
+            print("bundle card X 사진", len(box))
+            return None
+        if "Noto Sans CJK KR" not in subprocess.run(["fc-list", ":", "family"], capture_output=True, text=True, timeout=30).stdout:
+            subprocess.run("sudo apt-get install -y -qq fonts-noto-cjk || { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; }", shell=True, timeout=300, check=True, capture_output=True)
+        pw_ready({**os.environ, "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"})
+        shutil.copy(f"{BUNDLE_DIR}/Jua-Regular.ttf", d)
+        rest = f"글에 {len(its) - 3}개 더 있어요 · " if len(its) > 3 else ""
+        v = {"bg": bg, "fg": fg, "dim": dim, "hot": hot, "note": DISCLOSURE, "tag": esc(tag or name0), "sub": esc(sub), "t1": esc(t[0]), "t2": esc(t[1]), "mascot": f"file://{SERIES_POSES}/{mas}.png", "items": "".join(box),
+             "foot": f"핫딜픽 · {rest}가격은 바뀔 수 있어요. 결제 전에 한 번만 확인해 주세요"}
+        open(f"{d}/i.html", "w", encoding="utf-8").write(re.sub(r"{{(\w+)}}", lambda m: v[m[1]], open(f"{BUNDLE_DIR}/card.html", encoding="utf-8").read()))
+        os.makedirs(MALL_CARD_DIR, exist_ok=True)
+        out = os.path.abspath(f"{MALL_CARD_DIR}/{stem}.jpg")
+        subprocess.run(["node", f"{BUNDLE_DIR}/render.js", f"{d}/i.html", out], cwd=CARD_DIR, timeout=90, check=True, capture_output=True)
+    except Exception as e:
+        print("bundle card 렌더 X", kind, err_brief(e), (getattr(e, "stderr", b"") or b"").decode("utf-8", "replace").strip()[:200])
+        return None
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    cut = time.strftime("%Y%m%d", time.gmtime(time.time() + 9 * 3600 - MALL_CARD_KEEP * 86400))
+    for f in glob.glob(f"{MALL_CARD_DIR}/*_b.jpg"):  # 이 그림만(옛 손 카드 jpg = 그대로)
+        if os.path.basename(f)[:8] < cut:
+            os.remove(f)
+    print("bundle card 만듦", kind, sk, f"{len(its)}개", " / ".join(t))
+    return f"{SITE}cards/mall/{stem}.jpg"
+
+
+def bundle_send(seen, kind, text, link, img):
+    """새 묶음 글 보내기: 그림이 있으면 줄에(사이트에 뜨면 사진 글 — mall_card_post) · 없으면 글만 바로."""
+    if not img:
+        return th_bundle(seen, kind, text, link)
+    seen["mcard"] = {"t": time.time(), "q": seen.get("mcard", {}).get("q", []) + [{"t": time.time(), "kind": kind, "text": text, "link": link, "img": img, "ck": "bundle"}]}
 
 
 TH_FRESH_H = 2  # 묶음 가격 '이 회차 확인' = 2시간 안 확인(진열 chkt·chk·글 시각) — 넘으면 '(M/D H시 확인)'
@@ -6965,7 +7170,12 @@ def pick_post(seen):
     rows = [f"{NUM[k]} {clip(parse(title_of(p['text']))[1], 30)}" + (f" {pick_price(p, seen)}" if pick_price(p, seen) else "") for k, p in enumerate(ps)]
     text = aff_notes(p.get("url") for p in ps) \
         + f"\n\n🎯 오늘의 픽 {len(ps)} ({kst.tm_mon}/{kst.tm_mday})\n고민은 줄이고, 오늘은 이 {len(ps)}개만\n\n" + "\n".join(rows) + f"\n\n👉 {url}?ref=th"
-    th_bundle(seen, "pick", text.strip()[:480], f"{url}?ref=th")
+    its = BUNDLE_V and bundle_items([(p, pick_price(p, seen)) for p in ps], posts)
+    if its:  # 12/22 진우 새 묶음 글·그림
+        c = bundle_copy(seen, "pick", its)
+        bundle_send(seen, "pick", bundle_text(its, c, f"오늘 고른 것 더 보기 👉 {url}?ref=th"), f"{url}?ref=th", bundle_card("pick", "pick", its, c["t"], c["short"], f"{kst.tm_mon}/{kst.tm_mday}"))
+    else:
+        th_bundle(seen, "pick", text.strip()[:480], f"{url}?ref=th")
     bundled(seen)
     print("th pick", len(ps), "|", " / ".join(clip(parse(title_of(p["text"]))[1], 15) for p in ps))
 
@@ -16258,7 +16468,7 @@ def main():
     except Exception as e:
         print("focus_post", repr(e))
         step_alert(seen, focus_post, e)
-    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, mag_post, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
+    for step in (today_auto, daily_cands, site_relink, cp_links, link_swap, shelf_posts, unit_heal, og_imgs, toss_shelf, toss_site_preview, toss_ideas, events, toss_page_th, preview, playlist, cp_eve, goldbox, lambda s: cp_events(s, deals), new_sets, day_posts, mall_card_post, top_deals, pick_post, steady_list, cp_mix, nn_bundle, pair_post, weather_post, cal_post, x_post, chat_post, animals, curation, drop_post, snack_post, poll_post, toss_deals, lambda s: toss_deals(s, "series"), lambda s: toss_deals(s, True), lambda s: toss_deals(s, "cat"), lambda s: toss_deals(s, "beauty"), lambda s: toss_deals(s, "special"), toss_own_list, toss_th_later, toss_wait, toss_relink, toss_picks, cp_fill, toss_solo, cp_repost, auto_repost, toss_soldout, toss_takedown, toss_fix_channel, lambda s: digest(s, load(POSTS, [])), cat_fill, threads, threads_deals, daily_post, daily_log, wx_dm, toss_reopen, ig_cards, ig_feed, ig_guess, ig_comments, ig_reel, reel_samples, clip_post, ig_repost, ig_publish, ig_stage, ig_test, toss_stock, coupang_remind, oy_claim, report, week_report, rv_report, th_repost, ss_report, blog_data, th_retry, day_th, blog_img, theme_prep, theme_post, cmp_report, mag_post, promo_alert, day_slots, nolink_post, daily_txt, th_reply_ok, th_verify, th_watch, th_auto_reply, metrics, ig_peek, gc_top, link_ab, promo_links, mall_icons, api_check, cp_best, auto_shelf, auto_pick5, status_dm, ev_check, cp_price, own_end, drop_check, toss_roster, th_end_report, indexnow, trend, cat_gender, review_post, cp_sub_site, price_track, dday_deals, th_pics, toss_guard_day, shelf_cand):
         if RUN.get("tstop") and step in (toss_shelf, toss_site_preview, toss_ideas, toss_wait, toss_relink, toss_picks, toss_solo, toss_soldout, toss_takedown, toss_fix_channel, toss_reopen, toss_stock, toss_roster):
             continue  # CCC 토스 점검 = 토스 단계 쉼(점검 중엔 링크·API로 할 게 없음 — toss_deals는 lambda라 그 안에서)
         try:
