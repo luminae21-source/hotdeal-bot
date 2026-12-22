@@ -1403,9 +1403,14 @@ def pick_score(x, recs):
     return (not sh[4], not fresh, not good, not insea, not p.get("own"), not img_of(p), -i)  # 같은 점수 = 제철 -> 사진 있는 것 먼저(10/24 Cowork A④)
 
 
+PICK_OLD_D = 3  # 오늘의 픽 = 가격 확인(chkt)이나 글이 3일 안
+
+
 def pick_off(x):
     """픽에서 뺄 상품(Z 10/26): 철 지난 계절 상품(달 기준 — 사이트 진열은 그대로) · 오늘 확인 안 된 토스(게시 시점 가격·1일 원칙 — 10/26 픽의 10/24 토스 가격: 오늘 글도 오늘 API 확인(own_end chk)도 아님)."""
     k = time.gmtime(time.time() + 9 * 3600)
+    if max(x[1].get("chkt") or "", x[1].get("t") or "")[:10] < time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600 - PICK_OLD_D * 86400)):  # 12/22 진우 '오래된 가격 거르기': 확인도 글도 3일 넘음(10/25 가격이 12/22 픽에)
+        return True
     return season_off(season_item(title_of(x[1]["text"])), k.tm_mon) or shop_of(x[1]) == "toss" and x[1]["t"][:10] != time.strftime("%Y-%m-%d", k) \
         and not (x[1].get("chk") or "").startswith(f"{k.tm_mon}/{k.tm_mday} ") \
         or ev_old(x[1], k)

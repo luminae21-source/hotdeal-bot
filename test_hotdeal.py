@@ -54,6 +54,7 @@ ram0, H.REEL_AM = H.REEL_AM, False  # 11/18 08시 릴스(하루 릴스 3개 · �
 svol0, H.STEADY_VOL0 = H.STEADY_VOL0, 0  # 11/17 꾸준템 회차 기록 없음 = 1(실제) — 예전 셀프체크는 01부터 · 9-204에서 1
 sc0, H.SEEN_COLD = H.SEEN_COLD, True  # 예전 셀프체크는 seen.json 없이도 실행 — 캐시 못 받으면 건너뛰기(10/23)는 맨 아래 9-42에서
 import build_site as S0
+old0, H.CHK_OLD_D, S0.PICK_OLD_D = (H.CHK_OLD_D, S0.PICK_OLD_D), 99999, 99999  # 12/22 오래된 가격 거르기 = 9-247에서만 — 예전 셀프체크 가짜 글은 옛 날짜 그대로
 seo0, S0.SEO_V2 = S0.SEO_V2, False  # 11/16 구글 검색 개선(주제 쪽 검색어형 제목·h2·가이드 링크·상품 설명) = 9-201에서만
 TS0 = (H.TOSS_SITE, S0.TOSS_API_SITE); H.TOSS_SITE = S0.TOSS_API_SITE = False  # 11/6 진우 Q 켬(실제 = True) — 켠 동작 = 9-47·9-153·9-158에서만(옛 셀프체크 = 끈 채 그대로)
 saff0, S0.SITE_AFF_ONLY = S0.SITE_AFF_ONLY, False  # 예전 사이트 셀프체크는 가짜 주소(https://buy 등) 그대로 — 사이트 링크 규칙 ①②③(10/25 20:3x Cowork 최종)은 맨 아래 9-65에서
@@ -11329,9 +11330,9 @@ H.ai_json = ai114; assert "shelf line Claude 실패 -> plan tips" in o114.getval
 a114 = json.load(open("auto_events.json"))
 assert [e["pid"] for e in a114] == ["15", "16", "17", "19", "20"], (a114, o114.getvalue())  # 11 = events · 12 = cp_fail · 13 = 이름 막기(분유 — 11/7 효능 낱말 이름 거르기 X·9-164) · 14 = 사진 X · 18 = 낱말 X · 19 = rank 없음 → 응답 순서(9번째 — 10/30 첫날 0개 원인) · 순위 순
 e114 = {e["pid"]: e for e in a114}
-assert e114["15"]["text"] == "👍 <b>[쿠팡] 곰곰 생수 2L 12개 (6,900원)</b>\n\n💰 100ml당 29원꼴\n✔ 쿠팡 식품 베스트 5위 · 로켓배송\n물은 무거우니 문 앞까지\n💡 5개 중 100ml당 29원, 제일 덜 들어요\n⚠️ 확인할 점: 유통기한 · 결제 전 최종가 확인 (10/31 14시 가격)", e114["15"]["text"]  # 11/5 F: 💡 1개 = 근거 줄 · 카피 = ✔ 아래 한 줄 · ⚠️ = 확인할 것 1개 + 짧게
+assert e114["15"]["text"] == "👍 <b>[쿠팡] 곰곰 생수 2L 12개 (6,900원)</b>\n\n💰 100ml당 29원꼴\n✔ 쿠팡 식품 베스트 5위 · 로켓배송\n물은 무거우니 문 앞까지\n💡 4개 중 100ml당 29원, 제일 덜 들어요\n⚠️ 확인할 점: 유통기한 · 결제 전 최종가 확인 (10/31 14시 가격)", e114["15"]["text"]  # 11/5 F: 💡 1개 = 근거 줄 · 카피 = ✔ 아래 한 줄 · ⚠️ = 확인할 것 1개 + 짧게
 assert e114["20"]["text"].startswith("🔥 <b>[쿠팡] 제주 생수 2L 12개 (8,500원)</b>") and "✔ 핫딜픽 30일 기록 중 가장 낮은 가격" in e114["20"]["text"] and "최저" not in e114["20"]["text"] and e114["16"]["url"] == "https://www.coupang.com/vp/products/16?itemId=I16"  # 🔥 = 30일 기록보다 내려감만('최저' 낱말 X)
-assert "💡 6일 전보다 500원 내려왔어요" in e114["20"]["text"] and "💡 100ml당 30원, 5개 중 두 번째로 덜 들어요" in e114["19"]["text"] and "💡" not in e114["16"]["text"] + e114["17"]["text"], [e114[k]["text"] for k in ("16", "17", "19", "20")]  # 나머지 = 근거 줄(가격 기록·같이 고른 것끼리 단위 값) · 근거 없으면 줄 X
+assert "💡 6일 전보다 500원 내려왔어요" in e114["20"]["text"] and "💡 100ml당 30원, 4개 중 두 번째로 덜 들어요" in e114["19"]["text"] and "💡" not in e114["16"]["text"] + e114["17"]["text"], [e114[k]["text"] for k in ("16", "17", "19", "20")]  # 나머지 = 근거 줄(가격 기록·같이 고른 것끼리 단위 값) · 근거 없으면 줄 X
 assert [e114[k]["text"].count("⚠️ 확인할 점: 유통기한 ·") for k in ("15", "16", "17", "19", "20")] == [1, 1, 1, 0, 0] and "⚠️ 확인할 점: 구성(개수) ·" in e114["19"]["text"]  # 같은 ⚠️ 문구 하루 3번까지
 assert all(e["shelf"] and e["deal"] and e["tag"] == "생수 2L" and e["auto"] == "shelf" and e["img"] == IMG and e["chk"] == "2026-10-31 14:40" for e in a114) and "auto shelf '생수 2L': 진열 5개(🔥 1) · 후보 9(1012 9) · 빠짐 이미 진열 1 · cp_fail 1 · 가격 0 · 사진 1 · 이름 막기 1 · rank 없음 1(응답 순서로)\n" in o114.getvalue(), o114.getvalue()
 assert "✔ 쿠팡 식품 베스트 9위 · 로켓배송" in e114["19"]["text"]  # 품목마다 로그 1줄(후보 칸별 · 빠진 이유별 수)
@@ -17147,3 +17148,17 @@ fr242.clear(); C242.slideshow([f"{t242}/z0.png", f"{t242}/z1.png"], f"{t242}/z.m
 assert len(fr242) == 30 and fr242[0] == im242[0] and fr242[14] != im242[0] and fr242[29] == im242[1] and fr242[20] != im242[1]
 SP242.Popen, C242.ffmpeg = sv242; H.REEL_V3 = False
 print("9-242 OK")
+# 9-247) 12/22 진우 '고쳐줘'(11:32 우유 글 100ml당 17원·7,225원 · 10:36 픽 10/25 가격)
+MLK = "믈레코비타 멸균우유(3.2%) 12팩, 12개, 1L"
+assert H.nn_unit(MLK, 24900, "100ml")[1] == "100ml당 208원" and H.sq_total(MLK, "100ml") == {"n": 12000, "u": "ml"} and H.sq_total("[건국우유] 멸균우유 200ml 24입, 200ml, 24개", "100ml") == {"n": 4800, "u": "ml"}
+assert H.one_cnt("영양바, 125g, 5개입, 5박스") == "영양바, 125g, 5개입, 5박스" and H.one_cnt("물티슈 3개입, 3개") == "물티슈 3개입, 3개" and H.one_cnt("커피 1팩, 1개") == "커피 1팩, 1개" and H.one_cnt("두유, 190ml, 16개 + 무가당, 190ml, 16개") == "두유, 190ml, 16개 + 무가당, 190ml, 16개"
+assert H.unit_near([207, 319, 7225], lambda x: x) == [207, 319] and H.unit_near([17, 319, 392], lambda x: x) == [319, 392] and H.unit_near([1393, 1650, 6208], lambda x: x) == [1393, 1650, 6208] and H.unit_near([], lambda x: x) == []
+assert H.shelf_unit("인라이프 포켓용 핫팩 35g", 9360) == "" and H.shelf_unit("와더스킨 폼클렌징, 500g, 1개", 17850) == "100g당 3,570원꼴" and H.shelf_unit("냉동 대구 2kg", 33000) == "100g당 1,650원꼴"  # 개수 없는 작은 용량 = 묶음 수 모름
+H.CHK_OLD_D, S0.PICK_OLD_D = old0; t247 = time.time
+time.time = lambda: TK("2026-12-22 10:30")
+P247 = [{"t": t, "text": f"🔥 [쿠팡] 상품{k} (9,900원)\n✔ 리뷰 5,000", "url": f"https://link.coupang.com/a/z{k}", "own": 1, "shelf": 1, "st": "hot", "now": "9,900원", "chk": c, "chkt": ct} for k, (t, c, ct) in enumerate((
+    ("2026-10-25 01:38", "10/25 1시", "2026-10-25 01:00"), ("2026-10-25 01:38", "12/21 18시", "2026-12-21 18:00"), ("2026-12-22 09:00", "", "")))]
+assert [x[0] for x in H.cp_shelf(P247, time.gmtime(time.time() + 9 * 3600), False)] == [2, 1]  # 10/25 확인 = X · 옛 글이어도 어제 확인 = O
+assert [S0.pick_off((k, p, (0, p["now"], "", [], False))) for k, p in enumerate(P247)] == [True, False, False]
+time.time = t247
+print("9-247 OK")
