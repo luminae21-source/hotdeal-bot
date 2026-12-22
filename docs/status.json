@@ -1,10 +1,10 @@
 {
-"at": "2026-12-22 12:02",
+"at": "2026-12-22 12:16",
 "posts": 8467,
-"site": 2240,
+"site": 2239,
 "mall": {
 "toss": 38,
-"coupang": 2147,
+"coupang": 2146,
 "naver": 55
 },
 "cat": {
@@ -17,7 +17,7 @@
 "digital": 57,
 "kitchen": 225,
 "snack": 115,
-"beauty": 244,
+"beauty": 243,
 "fashion": 89,
 "home": 122,
 "pet": 44,
@@ -109,11 +109,11 @@
 }
 },
 "2026-12-22": {
-"site": 2240,
+"site": 2239,
 "sitemap": 1564,
 "mall": {
 "toss": 38,
-"coupang": 2147,
+"coupang": 2146,
 "naver": 55
 }
 }
