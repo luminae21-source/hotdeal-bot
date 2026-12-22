@@ -5616,6 +5616,9 @@ def top_deals(seen):
     hist = [h for h in seen.get("thlist", {}).get("h", []) if now - h[0] < (TH_HIST_DAYS if TH_DIVERSE else 1) * 86400]  # [시각, 주소들, 칸, 소품목들] — 7일(같은 세트 X)
     many = {u for h in hist if now - h[0] < TH_ROT_H * 3600 for u in h[1]} if TH_DIVERSE else {u for u, c in collections.Counter(u for h in hist for u in h[1]).items() if c >= TH_LIST_REPEAT}  # 72시간 안 묶음에 나간 상품 = X(예전 = 24시간 2번)
     used = {u for h in hist if h[0] >= kst_ts(time.strftime("%Y-%m-%d", kst) + " 00:00") for u in h[1]}  # 오늘 묶음에 나간 상품(꾸준템 하루 1번)
+    if BUNDLE_V and TH_DIVERSE:  # 12/22 17시 쿠팡 모음 온풍기가 18시 묶음에 또 나옴 = 24시간 안 쿠팡 모음 상품 X
+        mix = {u for h in seen.get("cpmix", {}).get("h", []) if now - h[0] < 86400 for u in h[1]}
+        many, used = many | mix, used | mix
     tops = {x.get("url") for x in load(TOP, {}).get("items", []) if x.get("url")} if TH_DIVERSE else set()
     good = lambda p, mk: TH_DIVERSE and (mk.startswith("👍") or p["url"] in tops)  # 10/31 진우 '반응 좋았던 상품은 꾸준하게': 👍 꾸준템·잘 된 상품 = 72시간 회전에서 빠짐(묶음에 1개·하루 1번)
     yk = next((set(h[3]) for h in reversed(hist) if len(h) > 3 and h[2] == hrs[-1] and h[0] < kst_ts(time.strftime("%Y-%m-%d", kst) + " 00:00")), set())  # 어제(전) 같은 칸 소품목 조합
@@ -6764,12 +6767,12 @@ def bundle_copy(seen, sk, its, ranked=False):
     fold = lambda x: re.sub(r"[\s,·()\[\]]+", "", x).lower()
     sq = lambda x: re.sub(r"\s+", " ", str(x or "")).strip()
     t, lines, q, short = BUNDLE_TITLES[sk][day % len(BUNDLE_TITLES[sk])], [], TH_LIST_Q[day % len(TH_LIST_Q)], [clip(series_name(n, 3), 24) for n in names]
-    top = r"제일|가장"
+    top, no, scene = r"제일|가장", [], False
     for _ in range(2):
         try:
             r = ai_json(BUNDLE_PROMPT.format(tag=BUNDLE_STYLE[sk][0], today=" · ".join(tf) or "없음(날씨 얘기 X)", rows="\n".join(f"{k}. {x['n']} | {x['pr']} | {x['u'] or '-'} | {x['was'] or '-'}" for k, x in enumerate(its, 1)),
                                              more=f" · 상품은 1개 값이 낮은 순 — 1번과 다음 상품을 나란히 견줘 주세요(가격 차이: {' · '.join(diff)}). '제일'은 1번(낮음)과 {len(its)}번(높음)에만" if ranked else " · '제일'·'가장' X",
-                                             last=" / ".join(last[-12:]) or "없음", fun=TH_FUN.replace("\n", "\n- ")),
+                                             last=" / ".join(last[-12:]) or "없음", fun=TH_FUN.replace("\n", "\n- ")) + (f"\n- 방금 쓴 이 줄은 규칙에 걸려 못 써요(지난 일처럼 말함·없는 숫자·금지 말). 다르게 써 주세요: {' / '.join(no)}" if no else ""),
                         {"t1": {"type": "string"}, "t2": {"type": "string"}, "lines": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}, "s": {"type": "string"}}}},
                          "short": {"type": "array", "items": {"type": "string"}}, "q": {"type": "string"}})
         except Exception as e:
@@ -6785,16 +6788,21 @@ def bundle_copy(seen, sk, its, ranked=False):
         for x in r.get("lines") or []:
             n, s = int(x.get("n") or 0), sq(x.get("s"))
             if 0 <= n <= len(its) and s not in last and not bundle_bad(s, n, 45, (fact(n - 1) + diff if n else []) + tf, names, tf) and (not re.search(top, s) or ranked and n in (1, len(its))):
-                got.append(s)
+                got.append((n, s))
+            elif s:
+                no.append(s)
         q2 = sq(r.get("q"))
         if not bundle_bad(q2, 0, 26, [], names, tf) and q2.endswith("?") and q2 not in last:
             q = q2
         if ta:
             t = (a, b)
-        if len(got) > len(lines):
-            lines = got[:4]
-        if ta and len(lines) >= 2:
+        sc = any(not n for n, _ in got)  # 장면 줄이 빠지면 가격만 남음(12/22 18시 글) = 한 번 더
+        if (sc, len(got)) > (scene, len(lines)):
+            scene, lines = sc, [s for _, s in got[:4]]
+        if ta and scene and len(lines) >= 2:
             break
+    if no:
+        print("bundle copy 뺀 줄", " / ".join(no)[:300])
     if len(lines) < 2:
         lines = [f"{short[k]}, {x['u'] + '꼴' if x['u'] else x['pr']}이에요" for k, x in enumerate(its[:2])]
         print("bundle copy 틀로", sk)

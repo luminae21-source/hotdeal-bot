@@ -17185,6 +17185,9 @@ H.ai_json = lambda *a, **k: g248; H.today_fit = lambda *a: []
 s248 = {}; c248 = H.bundle_copy(s248, "nn", i248[:3], ranked=True)
 assert c248["t"] == ("달걀 한 알", "233원부터") and c248["lines"] == ["제일 덜 드는 건 한 알 233원이에요", "특란은 한 알 266원, 1,000원 차이죠"] and c248["short"][0] == "신선한 대란 30구" and "왕란" not in c248["short"][2], c248  # 다른 상품 숫자·'제일'(가운데 상품)·어림 값·없는 낱말 = 뺌
 assert "233원부터" in s248["bcopy"]["h"]
+r248 = [{**g248, "lines": [{"n": 0, "s": "집에 왔는데 방이 냉골이에요"}, {"n": 1, "s": "한 알 233원이네요"}, {"n": 2, "s": "특란은 한 알 266원이고요"}]}, {**g248, "lines": [{"n": 0, "s": "달걀은 꼭 하나 남았을 때 생각나죠"}, {"n": 1, "s": "한 알 233원이에요"}]}]; pr248 = []
+H.ai_json = lambda p, *a, **k: pr248.append(p) or r248[len(pr248) - 1]
+assert H.bundle_copy({}, "mix", i248[:3])["lines"] == ["달걀은 꼭 하나 남았을 때 생각나죠", "한 알 233원이에요"] and "냉골" in pr248[1] and "냉골" not in pr248[0]  # 장면 줄이 빠지면 1번 더(걸린 줄 알려 줌)
 b248 = H.bundle_text(i248, c248, "4개 전체 👉 https://hotdealpick.kr/p/1?ref=th")
 assert b248.startswith(H.DISCLOSURE + "\n\n제일 덜") and b248.count("link.coupang.com") == 3 and "(12/21 18시 확인)" in b248 and len(b248) <= 480 and b248.endswith("?"), b248
 assert len(H.bundle_text([{**x, "link": "https://link.coupang.com/" + "a" * 200} for x in i248], c248, "더")) <= 480
