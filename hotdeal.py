@@ -3,7 +3,7 @@
 상품 주소가 있으면(루리웹·클리앙 글) 링크프라이스 승인 몰은 상품 페이지 제휴 링크 자동, 없으면(뽐뿌: GitHub IP 차단) 검색 제휴 링크.
 쿠팡·네이버 등 수동 몰은 관리자에게 사본(+쿠팡은 파트너스 검색 버튼, 네이버는 상품명 복사·쇼핑커넥트 버튼, 그 외 상품 열기 버튼) -> 제휴 링크를 답장(또는 그냥 전송)하면 채널 글 교체. 쿠팡 골드박스는 매일 7시 이후 1번 채널에 바로(키 없으면 골드박스 링크, 있으면 TOP5).
 GitHub Actions에서 15분마다 실행(tick.yml 타이머가 workflow_dispatch로 실행 + 예약 보조). 외부 패키지 없음(파이썬 표준 라이브러리만)."""
-import base64, calendar, collections, glob, hashlib, hmac, html, itertools, json, math, os, random, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request, unicodedata
+import base64, calendar, collections, glob, hashlib, hmac, html, itertools, json, math, os, random, re, shutil, statistics, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request, unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -617,6 +617,7 @@ def shelf_whys(picks, h, group, now):
     out = [[] for _ in picks]
     for base in ("100g", "100ml", "롤", "개"):
         us = {j: u for j, x in enumerate(picks) if (u := nn_unit(x[5], x[6], base))}
+        us = dict(unit_near(list(us.items()), lambda x: x[1][0]))
         if len(us) >= 3:
             o = sorted(us, key=lambda j: us[j][0])
             out[o[0]].append(f"{len(us)}개 중 {us[o[0]][1]}, 제일 덜 들어요")
@@ -993,10 +994,21 @@ SQ_SIZE = r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l|m)(?![a-zA-Z])"  # 용량·길이(kg ->
 SQ_CNT = r"(\d+)\s*(개입|입|개|롤|매|팩|봉|갑|박스|세트|병|캔|통|포|구)(?![가-힣])"  # 개수·묶음
 
 
+def one_cnt(name):
+    """쿠팡 이름 '… 12팩, 12개, 1L' = 제목 개수를 옵션 칸에 한 번 더 적은 것 -> 뒤 ', 12개' 뺌(12/22 우유 100ml당 17원 = 12 × 12로 셈). '3개입, 3개'처럼 10 밑 '입'은 3 × 3일 수 있어 그대로."""
+    return re.sub(r"(?<![\d.])((?!1(?!\d))\d+)(\s*(?:팩|봉|병|캔|포|개|구)(?![가-힣])[^+]*?|(?<=\d\d)\s*(?:개입|입)(?![가-힣])[^+]*?),\s*\1\s*개(?=\s*(?:,|$))", r"\1\2", str(name or ""))
+
+
+def unit_near(xs, key):
+    """단위 값이 가운데 값의 5배 넘거나 1/5 밑 = 이름에 묶음 수가 빠졌거나 잘못 읽은 것 -> 뺌(12/22 바나나맛우유 240ml 17,340원 = 100ml당 7,225원)."""
+    m = statistics.median_low([key(x) for x in xs]) if xs else 0
+    return [x for x in xs if m / 5 <= key(x) <= m * 5]
+
+
 def sq_total(name, unit):
     """이름 -> 총량 {'n', 'u'}(큐 unit 단위: g·ml·m = 용량 × 개수·묶음 · 롤·매·개 = 그 개수 × 묶음) · 못 읽음(옵션·택1·'/'·'~'·용량 2가지·용량 단위인데 용량 없음) = None.
     '45g × 20개' = 900g · '30m 30롤' = 900m · '54g, 10개' = 540g · '총 N개' = 그 수(곱 X) · 개 단위에 개수 없음 = 1개."""
-    nm, um = str(name or ""), re.fullmatch(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l|m|롤|매|개)", str(unit or "").strip(), re.I)
+    nm, um = one_cnt(name), re.fullmatch(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l|m|롤|매|개)", str(unit or "").strip(), re.I)
     if not um or re.search(r"택\s*1|택일|옵션|골라|\d\s*[/~]\s*\d|\+", nm):  # '+'(1+1·다른 상품 더하기) = 헷갈림 = 못 읽음
         return None
     base = {"kg": "g", "l": "ml"}.get(um[2].lower(), um[2].lower())
@@ -1024,6 +1036,8 @@ def shelf_unit(name, price):
         return ""
     for u in ("100g", "100ml"):
         if t := sq_total(name, u):
+            if t["n"] < 1000 and not re.search(SQ_CNT + r"|[x×X*]\s*\d", re.sub(SQ_SIZE, " ", name, flags=re.I)):
+                return ""  # '포켓용 핫팩 35g 9,360원' = 몇 개 묶음인지 이름에 없음(12/22 100g당 26,743원)
             return f"{u}당 {round(price * 100 / t['n']):,}원꼴"
     return "" if re.search(SQ_SIZE, name, re.I) else toss_unit(name, price)  # 용량은 있는데 못 읽음 = 개수로 셈 X(틀린 값보다 없는 게 나음)
 
@@ -3344,6 +3358,14 @@ GOLD_ST_N, GOLD_ST_REV, GOLD_ST_RATE, GOLD_ST_DAYS = (3, 5), 1000, 4.5, 3  # JJ(
 GOLD_ST_FIRST = ("food", "coffee", "snack", "season", "life", "laundry", "kitchen")  # 식품·생필품 먼저
 
 
+CHK_OLD_D = 3  # 12/22 진우 '오래된 가격 거르기'(10:36 픽·13:41 모음에 10/25~11/8 가격): 확인 3일 넘은 진열 = 묶음·모음·꾸준템 글 후보 X
+
+
+def chk_old(p):
+    """가격 확인이 CHK_OLD_D일 넘음."""
+    return time.time() - chk_ts(p) > CHK_OLD_D * 86400
+
+
 def cp_shelf(posts, kst, steady):
     """사이트 쿠팡 진열 후보(파트너스 딥링크·품절·뺌 X·계절 맞음 season_adj ≥ 0) -> [(posts 번호, 이름, 가격 글자, 단가, 리뷰 글자)] 최근 진열 먼저(같은 주소 여러 번 = 그대로 — 부르는 곳이 거름).
     steady = 👍 꾸준템(리뷰 GOLD_ST_REV↑·⭐ 있으면 GOLD_ST_RATE↑·이름에 🔥/특가/할인/최저 X — JJ) / 아니면 🔥 진열(st hot·리뷰 TH_FILL_REV↑ — KK).
@@ -3352,7 +3374,7 @@ def cp_shelf(posts, kst, steady):
     for i in range(len(posts) - 1, -1, -1):
         p = posts[i]
         if not (p.get("own") and p.get("shelf") and urllib.parse.urlsplit(p.get("url") or "").netloc in CP_SHORT and p.get("st") not in ("gone", "out")
-                and (th_steady(p["text"]) if steady else p.get("st") == "hot")):
+                and (th_steady(p["text"]) if steady else p.get("st") == "hot")) or chk_old(p):
             continue
         rv, rate = re.search(STEADY_REV, p["text"]), re.search(r"⭐\s*(\d\.\d)", p["text"])
         _, name, price = parse(title_of(p["text"]))
@@ -5164,7 +5186,7 @@ def steady_cands(seen, now, n=None):
         b, r, pr = re.search(STEADY_BUY, p["text"]), re.search(STEADY_REV, p["text"]), price.split("/")[0].strip()
         return {"n": name, "p": p.get("shelf") and p.get("now") and p["now"] + (f" ({p['chk']} 확인)" if p.get("chk") else "") or pr and pr + ("" if p["t"][:10] == today else f" ({int(p['t'][5:7])}/{int(p['t'][8:10])} 글 가격)"),  # 진열 글 = 지금 확인 가격
                 "st": f"한 달 {sp(b[1])}명+ 구매" if b else f"리뷰 {sp(r[1])}" if r else "", "u": p["url"], "tu": th_url(p, i), "i": i}
-    own = [i for i in range(len(posts) - 1, -1, -1) if posts[i].get("own") and (posts[i]["t"] >= since and not posts[i].get("shelf") or posts[i].get("shelf") and posts[i].get("st") not in ("gone", "out") and th_steady(posts[i]["text"]))
+    own = [i for i in range(len(posts) - 1, -1, -1) if posts[i].get("own") and (posts[i]["t"] >= since and not posts[i].get("shelf") or posts[i].get("shelf") and posts[i].get("st") not in ("gone", "out") and th_steady(posts[i]["text"]) and not chk_old(posts[i]))
            and aff_note(posts[i].get("url") or "") and not tossy(posts[i].get("url"))]  # 사이트 진열(shelf)은 👍만, 날짜 상관없이(진열에서 빠진 것·일시 품절 X — 10/24 진우)
     out = [item(i) for i in own if th_steady(posts[i]["text"])]
     tops = [x for x in load(TOP, {}).get("items", []) if aff_note(x.get("url") or "")]
@@ -5330,7 +5352,7 @@ def nn_unit(name, price, base):
     'x N(단위)'는 1번만 셈(낱개 단위면 곱 · 겉 묶음 단위(판·박스)면 겉 묶음 · 모르는 낱말('x 12PET'·'x 4개월') = None) · '총 N개'·'(N구)' = 그 수 그대로(곱 X — '(5개입)'은 1묶음 몫이라 총 X · 1 = 포장)
     · 총 + 'x N'/'1+1'·맨 'x N' + 겉 묶음·낱개 수 없이 겉 묶음만('특란 2판') = 몇 개인지 모름 = None.
     -> (단가 숫자, '개당 397원') — 옵션(택1·옵션·골라·'/'·'~')·다른 상품 더하기('A + B' — '1+1'은 합)·용량 2개↑·낱개 이름 2개↑(포장 '1개' 빼고)·못 읽음·2개 밑 = None."""
-    nm = re.sub(r"\+\s*[^+\d]*증정", "", name)
+    nm = re.sub(r"\+\s*[^+\d]*증정", "", one_cnt(name))
     if not price or re.search(r"택\s*1|택일|옵션|골라|중\s*\d|[/~]", nm):
         return None
     pl = r"(?<![\w.])\d+(?:\s*\+\s*\d+)+(?![\w.+])"
@@ -5438,7 +5460,7 @@ def nn_bundle(seen):
             kd, won = nn_kind(tp, name), (m := re.search(r"(\d[\d,]*)\s*원", pr)) and int(m[1].replace(",", ""))  # 진열 가격 글자('8,700원 와우가 (M/D H시 확인)')
             u = kd and won and nn_unit(name, won, base)
             if u and (not cold(name) or re.search(r"로켓\s*프레시|새벽|🚀", posts[i]["text"])):
-                cands.append((*kd, *u, nnm(name), pr, posts[i]["url"], "👍 " if steady else "🔥 ", f" · {rv}" + (f" · {steady_word(rv)}" if steady else ""), False, now))
+                cands.append((*kd, *u, nnm(name), pr, posts[i]["url"], "👍 " if steady else "🔥 ", f" · {rv}" + (f" · {steady_word(rv)} 상품" if steady else ""), False, now if "확인)" in pr else chk_ts(posts[i])))
     for kw in kws:
         for pid, name, won, url, rocket in q["r"].get(kw, []):
             kd = nn_kind(tp, name)
@@ -5448,7 +5470,7 @@ def nn_bundle(seen):
     picks, got = {}, set()
     for c in tp[4]:
         kinds, kcap = {}, 2 if len({k for c2, k, _, _ in tp[5] if c2 == c}) > 1 else NN_CAP[1]  # 종류마다 2개(라면·생수처럼 종류 하나뿐인 칸 = 칸 한도까지)
-        for x in sorted((x for x in cands if x[0] == c), key=lambda x: x[2]):
+        for x in sorted(unit_near([x for x in cands if x[0] == c], lambda x: x[2]), key=lambda x: x[2]):
             if x[6] not in got and x[4] not in got and len(kinds.setdefault(x[1], [])) < kcap:  # 같은 링크·같은 이름 1번
                 kinds[x[1]].append(x)
                 got |= {x[6], x[4]}
@@ -11146,8 +11168,8 @@ NL_UNIT = r"💰 ([^\s당]{1,8})당 (?:약 )?([\d,]+)원꼴"  # 진열 글 '💰
 
 
 def shelf_uv(p):
-    """진열 글 단위 값 (단위, 원): 💰 줄 그대로 · 없으면(12/21 전 자동 진열) 이름 × 확인 가격(now)으로 셈(shelf_unit) / None."""
-    m = re.search(NL_UNIT, p.get("text", "")) or re.match(NL_UNIT, "💰 " + shelf_unit(parse(title_of(p.get("text", "")))[1], int(re.sub(r"\D", "", str(p.get("now") or "")) or 0)))
+    """진열 글 단위 값 (단위, 원): Cowork 진열(tag '… 2026') = 💰 줄 그대로 · 자동 진열·💰 줄 없음 = 이름 × 확인 가격(now)으로 셈(shelf_unit) / None."""
+    m = (not p.get("tag") or re.search(r"20\d\d$", p["tag"])) and re.search(NL_UNIT, p.get("text", "")) or re.match(NL_UNIT, "💰 " + shelf_unit(parse(title_of(p.get("text", "")))[1], int(re.sub(r"\D", "", str(p.get("now") or "")) or 0)))
     return m and (m.group(1), int(m.group(2).replace(",", "")))
 
 
@@ -11163,7 +11185,7 @@ def nl_pick(posts, now, seen):
         g = by.setdefault((p["tag"], m[0]), {})
         g.setdefault(p.get("pid") or p["url"], (p, m[1]))  # 같은 상품 1번
     for (tag, u), g in sorted(by.items(), key=lambda kv: -max(chk_ts(p) for p, _ in kv[1].values())):
-        xs = sorted(g.values(), key=lambda x: x[1])
+        xs = sorted(unit_near(list(g.values()), lambda x: x[1]), key=lambda x: x[1])
         if len(xs) >= 3 and xs[0][1] and xs[-1][1] >= xs[0][1] * 1.1:
             return re.sub(r"\s*20\d\d$", "", tag).strip(), u, [xs[0], xs[len(xs) // 2], xs[-1]]
     return None
@@ -11285,7 +11307,7 @@ def mag_items(posts, now, days=7):
         m = p.get("shelf") and shelf_uv(p)
         if m and p.get("tag") and p.get("t", "") >= since and shop_of(p) == "coupang" and aff(p.get("url")) and aff_note(p.get("url") or ""):
             by.setdefault((p["tag"], m[0]), {}).setdefault(p.get("pid") or p["url"], (p, m[1]))
-    out = [(re.sub(r"\s*20\d\d$", "", t).strip(), u, sorted(g.values(), key=lambda x: x[1])) for (t, u), g in by.items() if len(g) >= 3]
+    out = [(re.sub(r"\s*20\d\d$", "", t).strip(), u, sorted(xs, key=lambda x: x[1])) for (t, u), g in by.items() if len(xs := unit_near(list(g.values()), lambda x: x[1])) >= 3]
     return sorted([x for x in out if x[2][0][1]], key=lambda x: -x[2][-1][1] / x[2][0][1])
 
 
