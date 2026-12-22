@@ -4370,7 +4370,7 @@ def list_post(seen, ev, key):
     tail = lambda i: " · ".join(clip(t, 30) for t in (str(i.get("price") or "").strip(), str(i.get("unit") or "").strip()) if t)  # 한 줄이 글 1개를 넘지 않게
     name = lambda i, n: clip(str(i["name"]).strip(), n)
     num = lambda k: LIST_NUM[k] if k < len(LIST_NUM) else f"{k + 1}."
-    end = lambda xs: f"\n\n{LIST_CHECK}" + (f"\n{toss_when()}" if TOSS_NO_CMP and any(toss_share(i["url"]) for i in xs) else "")  # 토스 = 게시 시점 가격
+    end = lambda xs: f"\n\n{ev['check']}" if ev.get("check") else f"\n\n{LIST_CHECK}" + (f"\n{toss_when()}" if TOSS_NO_CMP and any(toss_share(i["url"]) for i in xs) else "")  # 토스 = 게시 시점 가격 · 12/22 진우 토스 캡처 묶음 = check(캡처 시각 확인 줄)
     notes = "\n".join(f"<i>{n}</i>" for n in aff_notes(i["url"] for i in ok).split("\n") if n)
     rows = [f'{num(k)} <a href="{esc(i["url"])}"><b>{esc(name(i, 40))}</b></a>' + (f" {esc(tail(i))}" if tail(i) else "") for k, i in enumerate(ok)]
     text = lambda rs, part: (notes + "\n\n" if notes else "") + f"🎉 <b>{esc(title)} · 핫딜픽이 고른 {len(ok)}개</b>{esc(till)}{part}\n\n" + "\n".join(rs) + end(ok)
@@ -4408,7 +4408,7 @@ def list_post(seen, ev, key):
     def th(n):
         return aff_notes(i["url"] for i in ts[:n]) + f"\n\n🎉 {title} · 핫딜픽이 고른 {len(ok)}개{till}\n\n" \
             + "\n".join(f"{num(j)} {name(i, 28)}" + (f"\n💰 {tail(i)}" if tail(i) else "") + f"\n👉 {i['url']}" for j, i in enumerate(ts[:n])) \
-            + (f"\n\n전체 {len(ok)}개 → {post_url(mids[0])}" if len(ok) > n else "") + end(ts[:n])
+            + (f"\n\n전체 {len(ok)}개 → {post_url(mids[0])}" if len(ok) > n else "") + (f"\n\n{ev['th_check']}" if ev.get("th_check") else end(ts[:n])) + (f"\n{ev['ask']}" if ev.get("ask") else "")  # 12/22 Threads = 짧은 확인 줄 + 질문 1줄
     n = min(len(ts), 4)  # 상품 링크 4개 + 채널 글 1개 = Threads 5개 한도
     while n > 2 and len(th(n)) > 480:
         n -= 1
