@@ -1,23 +1,23 @@
 {
-"at": "2026-12-22 23:54",
+"at": "2026-12-23 00:08",
 "posts": 8550,
-"site": 2298,
+"site": 2290,
 "mall": {
 "coupang": 2179,
-"toss": 64,
+"toss": 56,
 "naver": 55
 },
 "cat": {
-"food": 350,
+"food": 348,
 "heat": 183,
 "season": 198,
 "laundry": 107,
-"snack": 118,
-"life": 379,
-"coffee": 121,
+"snack": 117,
+"life": 378,
+"coffee": 120,
 "digital": 65,
-"kitchen": 229,
-"beauty": 248,
+"kitchen": 227,
+"beauty": 247,
 "fashion": 89,
 "home": 121,
 "pet": 51,
@@ -29,16 +29,6 @@
 "cp_fail": 211,
 "sitemap": 1589,
 "days": {
-"2026-12-14": {
-"site": 2037,
-"sitemap": 1480,
-"mall": {
-"coupang": 1957,
-"toss": 24,
-"": 1,
-"naver": 55
-}
-},
 "2026-12-15": {
 "site": 2083,
 "sitemap": 1512,
@@ -116,82 +106,20 @@
 "toss": 64,
 "naver": 55
 }
+},
+"2026-12-23": {
+"site": 2290,
+"sitemap": 1589,
+"mall": {
+"coupang": 2179,
+"toss": 56,
+"naver": 55
+}
 }
 },
 "warn": [
 "쿠팡 변환 실패 211개(cp_fail.json)"
 ],
-"nset": [
-{
-"name": "겨울 난방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "패션",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "제철 먹거리",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "겨울 난방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 4,
-"slot": "",
-"k": "new"
-},
-{
-"name": "화장품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "가전",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "주방",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "자동차",
-"mall": "coupang",
-"n": 4,
-"slot": "",
-"k": "mix"
-}
-],
-"nset_n": "새 구성 10 · 기존 상품 구성 0"
+"nset": [],
+"nset_n": "새 구성 0 · 기존 상품 구성 0"
 }
