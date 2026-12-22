@@ -1,8 +1,8 @@
 {
- "at": "2026-12-22 07:02",
+ "at": "2026-12-23 07:03",
  "n": {
-  "hot": 1695,
-  "wait": 1525,
+  "hot": 1697,
+  "wait": 1523,
   "out": 220,
   "gone": 57
  },
@@ -67,13 +67,13 @@
   "어가찬 국내산 햇 다시멸치, 국물용, 육수용, 1.5kg, 1개"
  ],
  "new": {
-  "2026-12-15": 57,
   "2026-12-16": 1,
   "2026-12-17": 14,
   "2026-12-18": 70,
   "2026-12-19": 68,
   "2026-12-20": 33,
-  "2026-12-21": 44
+  "2026-12-21": 44,
+  "2026-12-22": 59
  },
  "check": [
   "토스 링크 거리 10개 (12:20 DM)"
@@ -827,12 +827,12 @@
    "url": "https://toss.shopping/_m/TN85OBv9"
   },
   {
-   "n": "스파클 생수, 무라벨, 2L, 24개",
+   "n": "스파클 생수 무라벨 2L 24개",
    "st": "hot",
    "tgt": "13,480원",
    "chk": "11/25 7시",
    "stdy": true,
-   "last": "2026-11-06",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/ZnjV9vqw"
   },
   {
@@ -845,12 +845,12 @@
    "url": "https://toss.shopping/_m/PhpzzVnB"
   },
   {
-   "n": "스파클 생수 무라벨, 500ml, 100개",
+   "n": "스파클 생수 무라벨 500ml 100개",
    "st": "hot",
    "tgt": "19,900원",
    "chk": "11/25 16시",
    "stdy": true,
-   "last": "2026-11-06",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/DSXMsOSl"
   },
   {
@@ -1426,7 +1426,7 @@
    "tgt": "23,900원",
    "chk": "11/25 9시",
    "stdy": true,
-   "last": "2026-12-19",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/tUkjLtim"
   },
   {
@@ -2024,12 +2024,12 @@
    "url": "https://toss.shopping/_m/lQGS2UL5"
   },
   {
-   "n": "요거트빌리지 무가당 수제 그릭요거트, 플레인, 1kg, 1개",
+   "n": "요거트빌리지 무가당 수제 그릭요거트 플레인 1kg 1개",
    "st": "hot",
    "tgt": "19,340원",
    "chk": "11/25 11시",
    "stdy": true,
-   "last": "2026-11-15",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/bd3iDarx"
   },
   {
@@ -2308,8 +2308,17 @@
    "tgt": "16,100원",
    "chk": "11/25 14시",
    "stdy": true,
-   "last": "2026-12-18",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/vMbCfVgc"
+  },
+  {
+   "n": "한입 삼겹살 500g 4개",
+   "st": "hot",
+   "tgt": "16,800원",
+   "chk": "11/21 20시",
+   "stdy": true,
+   "last": "2026-12-22",
+   "url": "https://toss.shopping/_m/7XhWOqLc"
   },
   {
    "n": "AC+ 트러블 패치, 56매, 4개",
@@ -2447,6 +2456,15 @@
    "url": "https://toss.shopping/_m/Xy1Mo2by"
   },
   {
+   "n": "유별난 이북식 왕만두 1kg 2봉",
+   "st": "hot",
+   "tgt": "14,920원",
+   "chk": "11/24 14시",
+   "stdy": true,
+   "last": "2026-12-22",
+   "url": "https://toss.shopping/_m/PjspJ59j"
+  },
+  {
    "n": "일양약품 눈건강 루테인 골드, 500mg, 30캡슐, 3박스",
    "st": "hot",
    "tgt": "10,900원",
@@ -2488,7 +2506,7 @@
    "tgt": "16,700원",
    "chk": "11/25 14시",
    "stdy": true,
-   "last": "2026-12-18",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/9S2hdaRC"
   },
   {
@@ -13085,6 +13103,15 @@
    "url": "https://toss.shopping/_m/pj4mXkRb"
   },
   {
+   "n": "햇 과메기 10쪽 야채세트 590g 1개",
+   "st": "hot",
+   "tgt": "12,810원",
+   "chk": "11/21 22시",
+   "stdy": false,
+   "last": "2026-12-22",
+   "url": "https://toss.shopping/_m/f1ASpgA"
+  },
+  {
    "n": "초필살 가로세로 낱말퍼즐 세트, 전2권, 초급+중급 / 초등교과 어휘+배경지식+낱말퀴즈, 북스투데이, 전학년",
    "st": "hot",
    "tgt": "13,500원",
@@ -14721,15 +14748,6 @@
    "stdy": false,
    "last": "2026-11-24",
    "url": "https://toss.shopping/_m/JiCKXRdp"
-  },
-  {
-   "n": "스파클 생수, 무라벨, 2L, 30개",
-   "st": "hot",
-   "tgt": "15,980원",
-   "chk": "",
-   "stdy": false,
-   "last": "2026-11-24",
-   "url": "https://toss.shopping/_m/vcGuQUXm"
   },
   {
    "n": "포켓몬 카드 TCG 메가 확장팩 스톰 에메랄다, 3팩",
@@ -16411,7 +16429,7 @@
    "tgt": "11,900원",
    "chk": "11/20 8시",
    "stdy": true,
-   "last": "2026-10-24",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/ZWozoNQA"
   },
   {
@@ -16555,7 +16573,7 @@
    "tgt": "6,910원",
    "chk": "11/17 17시",
    "stdy": true,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/LwZyickc"
   },
   {
@@ -17014,7 +17032,7 @@
    "tgt": "8,030원",
    "chk": "11/20 9시",
    "stdy": true,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/fTSv1E77"
   },
   {
@@ -17482,7 +17500,7 @@
    "tgt": "33,220원",
    "chk": "11/17 10시",
    "stdy": true,
-   "last": "2026-12-05",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/J7TmYPVv"
   },
   {
@@ -17806,7 +17824,7 @@
    "tgt": "12,884원",
    "chk": "11/25 10시",
    "stdy": true,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/7xE08eE4"
   },
   {
@@ -18967,7 +18985,7 @@
    "tgt": "29,290원",
    "chk": "11/17 7시",
    "stdy": true,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/nZfy5QTt"
   },
   {
@@ -19295,12 +19313,12 @@
    "url": "https://toss.shopping/_m/RK6rHREp"
   },
   {
-   "n": "고래밥 미쯔 다이제씬 초코송이 화이트하임 ABC초코쿠키 다이제미니 초코하임 칸쵸 쿠크다스 씨리얼 미니과자 세트, 11종, 637g, 1세트",
+   "n": "고래밥 미쯔 다이제씬 초코송이 화이트하임 ABC초코쿠키 다이제미니 초코하임 칸쵸 쿠크다스 씨리얼 미니과자 세트 11종 637g 1세트",
    "st": "wait",
    "tgt": "12,900원",
    "chk": "11/23 8시",
    "stdy": true,
-   "last": "2026-11-17",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/1qGRDwc8"
   },
   {
@@ -19637,15 +19655,6 @@
    "url": "https://toss.shopping/_m/zYXFx47e"
   },
   {
-   "n": "한입 삼겹살, 500g, 4개",
-   "st": "wait",
-   "tgt": "16,800원",
-   "chk": "11/21 20시",
-   "stdy": true,
-   "last": "2026-11-21",
-   "url": "https://toss.shopping/_m/7XhWOqLc"
-  },
-  {
    "n": "르까프 남성용 집업 플리스 자켓, 그레이, 110, 1개",
    "st": "wait",
    "tgt": "9,900원",
@@ -19826,12 +19835,12 @@
    "url": "https://toss.shopping/_m/TTN0EOSC"
   },
   {
-   "n": "한라 참치액, 900ml, 3개",
+   "n": "한라 참치액 900ml 3개",
    "st": "wait",
    "tgt": "17,900원",
    "chk": "11/23 19시",
    "stdy": true,
-   "last": "2026-11-22",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/Rw82Rak1"
   },
   {
@@ -19914,15 +19923,6 @@
    "stdy": true,
    "last": "2026-11-24",
    "url": "https://toss.shopping/_m/JiJliMMg"
-  },
-  {
-   "n": "유별난 이북식 왕만두, 1kg, 2봉",
-   "st": "wait",
-   "tgt": "14,920원",
-   "chk": "11/24 14시",
-   "stdy": true,
-   "last": "2026-11-24",
-   "url": "https://toss.shopping/_m/PjspJ59j"
   },
   {
    "n": "포항 구룡포 반건조 오징어, 500g 내외, 10마리",
@@ -22180,7 +22180,7 @@
    "tgt": "13,900원",
    "chk": "11/17 13시",
    "stdy": false,
-   "last": "2026-12-06",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/v9mEtCk3"
   },
   {
@@ -24515,12 +24515,12 @@
    "url": "https://toss.shopping/_m/RUjGB3T9"
   },
   {
-   "n": "초록들 솥뚜껑 닭볶음탕, 1kg, 2개",
+   "n": "초록들 솥뚜껑 닭볶음탕 1kg 2개",
    "st": "wait",
    "tgt": "12,270원",
    "chk": "11/25 11시",
    "stdy": false,
-   "last": "2026-11-15",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/DRA541Sf"
   },
   {
@@ -25901,15 +25901,6 @@
    "url": "https://toss.shopping/_m/PEksu73C"
   },
   {
-   "n": "햇 과메기 10쪽 야채세트, 590g, 1개",
-   "st": "wait",
-   "tgt": "12,810원",
-   "chk": "11/21 22시",
-   "stdy": false,
-   "last": "2026-11-21",
-   "url": "https://toss.shopping/_m/f1ASpgA"
-  },
-  {
    "n": "소소락 순살 닭강정, 양념 500g 1개 + 마늘간장 500g 1개, 1세트",
    "st": "wait",
    "tgt": "10,590원",
@@ -26392,7 +26383,7 @@
    "tgt": "6,290원",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/tdQMLJri"
   },
   {
@@ -26581,8 +26572,17 @@
    "tgt": "8,600원",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/vl2gMoO1"
+  },
+  {
+   "n": "스파클 생수 무라벨 2L 30개",
+   "st": "wait",
+   "tgt": "15,980원",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-22",
+   "url": "https://toss.shopping/_m/vcGuQUXm"
   },
   {
    "n": "바잘 강원도 고랭지 절임배추, 일반, 20kg, 1개",
@@ -26612,12 +26612,12 @@
    "url": "https://toss.shopping/_m/9jiTr1IC"
   },
   {
-   "n": "풀무원 매일아침 순생나또, 49.5g, 46개, 1개",
+   "n": "풀무원 매일아침 순생나또 49.5g 46개 1개",
    "st": "wait",
    "tgt": "27,250원",
    "chk": "11/25 7시",
    "stdy": false,
-   "last": "2026-11-24",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/3LJYNOel"
   },
   {
@@ -26752,7 +26752,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-04",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/5U2CWkPd"
   },
   {
@@ -26986,7 +26986,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-06",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/Fq5tvyyf"
   },
   {
@@ -27553,7 +27553,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-18",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/1mLg4udj"
   },
   {
@@ -27607,7 +27607,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-20",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/d9zNnbIg"
   },
   {
@@ -27706,7 +27706,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-08",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/Vw2hgntu"
   },
   {
@@ -27769,7 +27769,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/zxNf6bpp"
   },
   {
@@ -27985,7 +27985,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/1IKhSBT"
   },
   {
@@ -28093,7 +28093,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-11",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/9kbY5Mna"
   },
   {
@@ -28264,7 +28264,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-11",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/jrR4f5Cq"
   },
   {
@@ -28381,7 +28381,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-12",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/togfgTKn"
   },
   {
@@ -28669,7 +28669,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-18",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/pB8nVJjb"
   },
   {
@@ -28678,7 +28678,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-18",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/byJILaUo"
   },
   {
@@ -28705,7 +28705,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/vmjhCkPC"
   },
   {
@@ -28777,7 +28777,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-18",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/pPh1LuzB"
   },
   {
@@ -28885,7 +28885,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/xBSPElO4"
   },
   {
@@ -28921,7 +28921,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/b6boTN2k"
   },
   {
@@ -28957,7 +28957,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/fRUksP35"
   },
   {
@@ -28993,7 +28993,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/vXsHv8Ee"
   },
   {
@@ -29002,7 +29002,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/ldyeMywn"
   },
   {
@@ -29011,7 +29011,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/NgDWhPxw"
   },
   {
@@ -29020,7 +29020,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "url": "https://toss.shopping/_m/bjFWcnTv"
   },
   {
