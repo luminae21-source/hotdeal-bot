@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-12-18 08:44",
+ "updated": "2026-12-23 10:37",
  "promos": [
   {
    "id": "au-b3dc3889ae14",
@@ -34,6 +34,23 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261217_0003912907",
    "chk": "2026-12-17 11:11",
+   "kw": null
+  },
+  {
+   "id": "au-a733bc4b9ebb",
+   "mall": "coupang",
+   "mall_name": "쿠팡",
+   "sub": null,
+   "name": "해리포터 기획전",
+   "start": null,
+   "end": "2026-12-25",
+   "pre": null,
+   "benefit": "구매 고객 50명 5만원 기프트카드 추첨",
+   "tag": null,
+   "url": null,
+   "cta": null,
+   "src": "https://www.newsis.com/view/NISX20261223_0003920547",
+   "chk": "2026-12-23 10:37",
    "kw": null
   }
  ]
