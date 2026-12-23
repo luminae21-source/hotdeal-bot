@@ -16224,7 +16224,7 @@ time.time = lambda: TK("2026-12-04 10:58")
 with contextlib.redirect_stdout(io.StringIO()) as o219:
     H.nolink_post(s219)
 assert len(tp219) == 1 and "재료 없음" in o219.getvalue() and s219["thnl_2026-12-04_am"]  # 수건 = 3일 안 씀 · 양말 = 수수료 링크 X · 랩 = 1.1배 밑
-assert list(nl0) == ["night", "am", "pm", "eve"] and nl0["night"] == ("01:00", "01:59") and H.NL_REUSE_D == 3 and H.NL_FRESH_D == 3  # 12/20 진우 관심 끌기: 01시·20시 칸 더함 · 다시 쓰기 3일
+assert list(nl0) == ["night", "am", "pm", "eve"] and nl0["night"] == ("01:00", "01:59") and H.NL_REUSE_D == 3 and H.NL_FRESH_D == 7  # 12/20 진우 관심 끌기: 01시·20시 칸 더함 · 다시 쓰기 3일
 # 큐레이션·힘 준 글 앞뒤 30분 = 다음 실행 · 링크 댓글 실패 = 다음 실행 1번 더(thabq — thnl에 r) + 알림
 P219 += [SH219("핫팩 2026", 30 + k, f"핫팩 {k}", "9,000원", "1개", f"{300 + k * 100}", chk="2026-12-04 11:00") for k in range(3)]
 json.dump(P219, open("posts.json", "w"), ensure_ascii=False); json.dump([{"at": "2026-12-04 16:40", "power": True, "urls": ["x"], "text": "x"}], open("events.json", "w"))
