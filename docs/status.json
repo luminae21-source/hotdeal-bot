@@ -1,24 +1,24 @@
 {
-"at": "2026-12-23 23:55",
+"at": "2026-12-24 00:09",
 "posts": 8587,
-"site": 2313,
+"site": 2300,
 "mall": {
 "coupang": 2202,
-"toss": 56,
+"toss": 43,
 "naver": 55
 },
 "cat": {
 "fashion": 88,
-"coffee": 120,
-"season": 199,
+"coffee": 119,
+"season": 196,
 "heat": 183,
-"food": 351,
+"food": 345,
 "laundry": 110,
-"snack": 117,
-"life": 383,
+"snack": 116,
+"life": 382,
 "digital": 67,
-"kitchen": 233,
 "beauty": 251,
+"kitchen": 232,
 "home": 121,
 "pet": 51,
 "car": 34,
@@ -27,18 +27,8 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1603,
+"sitemap": 1607,
 "days": {
-"2026-12-15": {
-"site": 2083,
-"sitemap": 1512,
-"mall": {
-"toss": 29,
-"coupang": 1998,
-"": 1,
-"naver": 55
-}
-},
 "2026-12-16": {
 "site": 2091,
 "sitemap": 1511,
@@ -115,6 +105,15 @@
 "toss": 56,
 "naver": 55
 }
+},
+"2026-12-24": {
+"site": 2300,
+"sitemap": 1607,
+"mall": {
+"coupang": 2202,
+"toss": 43,
+"naver": 55
+}
 }
 },
 "warn": [
@@ -122,47 +121,12 @@
 ],
 "nset": [
 {
-"name": "커피",
+"name": "세탁",
 "mall": "coupang",
 "n": 3,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "가전",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "제철 먹거리",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "반려동물",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 5,
 "slot": "",
 "k": "mix"
 }
 ],
-"nset_n": "새 구성 6 · 기존 상품 구성 0"
+"nset_n": "새 구성 1 · 기존 상품 구성 0"
 }
