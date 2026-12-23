@@ -1,9 +1,9 @@
 {
-"at": "2026-12-23 15:22",
-"posts": 8566,
-"site": 2301,
+"at": "2026-12-23 15:35",
+"posts": 8569,
+"site": 2304,
 "mall": {
-"coupang": 2190,
+"coupang": 2193,
 "toss": 56,
 "naver": 55
 },
@@ -11,7 +11,7 @@
 "food": 351,
 "heat": 183,
 "season": 199,
-"laundry": 107,
+"laundry": 110,
 "snack": 117,
 "life": 383,
 "coffee": 120,
@@ -108,10 +108,10 @@
 }
 },
 "2026-12-23": {
-"site": 2301,
+"site": 2304,
 "sitemap": 1596,
 "mall": {
-"coupang": 2190,
+"coupang": 2193,
 "toss": 56,
 "naver": 55
 }
@@ -155,7 +155,14 @@
 "n": 5,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "생필품",
+"mall": "coupang",
+"n": 5,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 5 · 기존 상품 구성 0"
+"nset_n": "새 구성 6 · 기존 상품 구성 0"
 }
