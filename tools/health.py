@@ -6,7 +6,7 @@ import json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
-TOSS_NOTICE, TOSS_NOTICE_SEEN = "https://sharelink-docs.toss.im/notice.md", "2026-12-20"  # 마지막으로 본 공지 날짜(새 공지면 진우에게)
+TOSS_NOTICE, TOSS_NOTICE_SEEN = "https://sharelink-docs.toss.im/notice.md", "2026-12-23"  # 마지막으로 본 공지 날짜(새 공지면 진우에게)
 EVENTS_MAX = 1_600_000  # 넘으면 봇이 events_old로 옮김 — 알림만
 
 
