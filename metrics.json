@@ -153,7 +153,7 @@
 {"date": "2026-12-22", "ch": "th", "id": "18404026120166485", "shop": "기타", "cat": "기타", "price": "", "at": "22:01", "views": 10, "react": 0, "kind": "etc", "likes": 0, "replies": 0, "topic": "핫딜"},
 {"date": "2026-12-22", "ch": "th", "id": "18120558407035553", "shop": "기타", "cat": "묶음", "price": "", "at": "22:01", "views": 8, "react": 0, "kind": "etc", "likes": 0, "replies": 0, "card": "series", "day_slot": "night", "topic": "핫딜"},
 {"date": "2026-12-22", "ch": "th", "id": "18006519714102204", "shop": "기타", "cat": "기타", "price": "", "at": "22:57", "views": 4, "react": 0, "likes": 0, "replies": 0, "kind": "chat", "topic": "일상", "v48": 6, "r48": 0},
-{"date": "2026-12-22", "ch": "th", "id": "18479834161137861", "shop": "기타", "cat": "기타", "price": "", "at": "23:41", "views": 5, "react": 1, "kind": "power", "likes": 0, "replies": 1, "topic": "겨울준비"},
+{"date": "2026-12-22", "ch": "th", "id": "18479834161137861", "shop": "기타", "cat": "기타", "price": "", "at": "23:41", "views": 5, "react": 1, "kind": "power", "likes": 0, "replies": 1, "topic": "겨울준비", "v48": 9, "r48": 1},
 {"date": "2026-12-22", "ch": "ig", "id": "18658293454058755", "shop": "기타", "cat": "생필품", "price": "", "at": "07:58", "views": 0, "react": 0, "likes": 0, "replies": 0, "reach": 0, "saved": 0, "shares": 0},
 {"date": "2026-12-22", "ch": "ig", "id": "18095080292269505", "shop": "기타", "cat": "기타", "price": "", "at": "10:07", "views": 0, "react": 0, "likes": 0, "replies": 0, "reach": 0, "saved": 0, "shares": 0},
 {"date": "2026-12-22", "ch": "ig", "id": "17959754616036229", "shop": "기타", "cat": "묶음", "price": "", "at": "12:29", "views": 3, "react": 0, "likes": 0, "replies": 0, "reach": 2, "saved": 0, "shares": 0, "awt": 788, "kind": "reel", "cov": "photo", "slot": "낮", "fmt": "clip"},
