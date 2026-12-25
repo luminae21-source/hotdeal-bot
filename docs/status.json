@@ -1,18 +1,20 @@
 {
-"at": "2026-12-25 10:09",
-"posts": 8627,
-"site": 2285,
+"at": "2026-12-25 10:40",
+"posts": 8660,
+"site": 2317,
 "mall": {
-"coupang": 2229,
+"coupang": 2243,
+"toss": 18,
 "": 1,
 "naver": 55
 },
 "cat": {
 "heat": 184,
-"food": 310,
-"life": 393,
-"beauty": 252,
-"season": 194,
+"food": 323,
+"snack": 114,
+"beauty": 253,
+"season": 209,
+"life": 395,
 "fashion": 89,
 "coffee": 119,
 "digital": 68,
@@ -20,14 +22,13 @@
 "kitchen": 239,
 "home": 125,
 "pet": 51,
-"snack": 113,
 "car": 34,
 "etc": 5
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1638,
+"sitemap": 1655,
 "days": {
 "2026-12-17": {
 "site": 2108,
@@ -107,17 +108,17 @@
 }
 },
 "2026-12-25": {
-"site": 2285,
-"sitemap": 1638,
+"site": 2317,
+"sitemap": 1655,
 "mall": {
-"coupang": 2229,
+"coupang": 2243,
+"toss": 18,
 "": 1,
 "naver": 55
 }
 }
 },
 "warn": [
-"toss 진열 0개(어제 43개)",
 "쿠팡 변환 실패 211개(cp_fail.json)"
 ],
 "nset": [
