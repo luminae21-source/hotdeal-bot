@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25 07:04",
+ "at": "2026-12-26 07:03",
  "n": {
   "hot": 1697,
   "wait": 1523,
@@ -67,13 +67,13 @@
   "어가찬 국내산 햇 다시멸치, 국물용, 육수용, 1.5kg, 1개"
  ],
  "new": {
-  "2026-12-18": 70,
   "2026-12-19": 68,
   "2026-12-20": 33,
   "2026-12-21": 44,
   "2026-12-22": 59,
   "2026-12-23": 0,
-  "2026-12-24": 0
+  "2026-12-24": 0,
+  "2026-12-25": 27
  },
  "check": [
   "토스 링크 거리 10개 (12:20 DM)"
@@ -1426,7 +1426,7 @@
    "tgt": "23,900원",
    "chk": "11/25 9시",
    "stdy": true,
-   "last": "2026-12-22",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/tUkjLtim"
   },
   {
@@ -1952,12 +1952,12 @@
    "url": "https://toss.shopping/_m/DPaVmhj3"
   },
   {
-   "n": "한라산의 아침우유, 900ml, 1개",
+   "n": "한라산의 아침우유 900ml 1개",
    "st": "hot",
    "tgt": "2,000원",
    "chk": "11/25 7시",
    "stdy": true,
-   "last": "2026-11-14",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/PXj8wPYa"
   },
   {
@@ -2272,7 +2272,7 @@
    "tgt": "11,400원",
    "chk": "11/19 19시",
    "stdy": true,
-   "last": "2026-12-08",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/v1PSEIYe"
   },
   {
@@ -2308,7 +2308,7 @@
    "tgt": "16,100원",
    "chk": "11/25 14시",
    "stdy": true,
-   "last": "2026-12-22",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/vMbCfVgc"
   },
   {
@@ -2488,7 +2488,7 @@
    "tgt": "13,470원",
    "chk": "11/25 14시",
    "stdy": true,
-   "last": "2026-12-18",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/9zz2wdJ1"
   },
   {
@@ -17302,7 +17302,7 @@
    "tgt": "12,260원",
    "chk": "11/17 19시",
    "stdy": true,
-   "last": "2026-12-11",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/l0ri3ZuC"
   },
   {
@@ -17680,7 +17680,7 @@
    "tgt": "14,200원",
    "chk": "11/19 4시",
    "stdy": true,
-   "last": "2026-12-10",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/hcANsJd3"
   },
   {
@@ -17824,7 +17824,7 @@
    "tgt": "12,884원",
    "chk": "11/25 10시",
    "stdy": true,
-   "last": "2026-12-22",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/7xE08eE4"
   },
   {
@@ -17941,7 +17941,7 @@
    "tgt": "13,150원",
    "chk": "11/18 12시",
    "stdy": true,
-   "last": "2026-12-13",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/zQOJHbdq"
   },
   {
@@ -25766,12 +25766,12 @@
    "url": "https://toss.shopping/_m/j4AvkV4j"
   },
   {
-   "n": "찬란 영양가득 안심 반숙란, 60구, 1세트",
+   "n": "찬란 영양가득 안심 반숙란 60구 1세트",
    "st": "wait",
    "tgt": "20,205원",
    "chk": "11/21 1시",
    "stdy": false,
-   "last": "2026-11-20",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/ZKNglyWw"
   },
   {
@@ -28093,7 +28093,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-22",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/9kbY5Mna"
   },
   {
@@ -28300,7 +28300,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-11",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/XS2cZ70e"
   },
   {
@@ -28381,7 +28381,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-22",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/togfgTKn"
   },
   {
@@ -28498,7 +28498,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-15",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/xj2arDi1"
   },
   {
@@ -28660,7 +28660,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-16",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/zNbDyGQg"
   },
   {
@@ -28678,7 +28678,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-22",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/byJILaUo"
   },
   {
@@ -28723,7 +28723,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-18",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/NpTrUcm6"
   },
   {
@@ -28948,7 +28948,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-20",
+   "last": "2026-12-25",
    "url": "https://toss.shopping/_m/LRa0KXT1"
   },
   {
