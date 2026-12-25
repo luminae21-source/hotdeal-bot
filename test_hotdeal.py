@@ -16889,6 +16889,22 @@ s236["tpth_d"] = dict(q236, t=TK("2026-12-10 07:40")); H.th_post = thx236(OSErro
 with contextlib.redirect_stdout(io.StringIO()): H.toss_page_th(s236)
 assert "tpth_d" in s236 and "tpage" not in H.RUN
 assert "events, toss_page_th, preview" in inspect.getsource(H.main)
+# 12/25 진우 '뷰티 지면 글': "landing" = 봇이 지면 링크를 한 번만 받아 씀 · 실패 = 안 올리고 다음 실행 · 상품 ID 안 보냄
+svl236, pid236, calls236, sl236 = H.toss, H.E.get("TOSS_PUBLISHER_ID"), [], {}
+H.E["TOSS_PUBLISHER_ID"] = "PUB"; sent236.clear(); H.RUN["tgmall"] = {}
+el236 = {"at": "2026-12-10 07:40", "toss_page": True, "landing": "BEAUTY", "text": "💄 뷰티 칸", "button": "뷰티 보기"}
+def tl236(path, body=None):
+    calls236.append((path, body))
+    if len(calls236) == 1:
+        raise RuntimeError("x")
+    return {"shortUrl": U236}
+H.toss = tl236
+with contextlib.redirect_stdout(io.StringIO()):
+    H.toss_page(sl236, el236, "k1"); assert not sent236 and "k1" not in sl236
+    H.toss_page(sl236, el236, "k1"); H.RUN["tgmall"] = {}; H.toss_page(sl236, el236, "k2")
+assert calls236 == [("/links", {"landingType": "BEAUTY", "publisherId": "PUB"})] * 2 and len(sent236) == 2 and "k1" in sl236 and sl236["tpth_k1"]["url"] == U236
+assert sent236[0][1]["reply_markup"]["inline_keyboard"] == [[{"text": "뷰티 보기", "url": U236}]]
+H.toss = svl236; H.E.pop("TOSS_PUBLISHER_ID", None) if pid236 is None else H.E.update(TOSS_PUBLISHER_ID=pid236)
 (time.time, H.tg, H.th_post, H.th_recent, H.POSTS, H.EVENTS, S.EVENTS, ru236, tk236, H.TOSS_GAP) = sv236; H.RUN.clear(); H.RUN.update(ru236); os.chdir(cwd236)
 H.E.pop("THREADS_TOKEN", None) if tk236 is None else H.E.update(THREADS_TOKEN=tk236)
 print("9-236 OK")

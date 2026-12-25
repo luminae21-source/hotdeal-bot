@@ -4285,11 +4285,28 @@ def events(seen):
 TPAGE_BTN, TPAGE_TH_H = "💙 토스 선착순특가 보기", 6  # 12/9 진우: 토스 PC 가격 표시 끝 → 가격 없는 '선착순특가' 지면 링크 글 하루 1개(events "toss_page": true)
 
 
+def toss_land(seen, kind):
+    """12/25 진우 '뷰티 지면 글' — events "landing": "BEAUTY" 등 -> 지면 쉐어링크(토스 문서: 상품 조회와 달리 계속 됨 · 상품 ID 넣으면 거절). 한 번 받은 링크는 seen['tland']에 두고 다시 씀. 지면 이름 X = "" · 실패 = None."""
+    if not kind:
+        return ""
+    st = seen.setdefault("tland", {})
+    if kind not in st:
+        try:
+            st[kind] = toss("/links", {"landingType": kind, "publisherId": E["TOSS_PUBLISHER_ID"]})["shortUrl"]
+        except Exception as e:
+            print("토스 지면 링크 실패(다음 실행)", kind, err_brief(e))
+            return None
+        print("토스 지면 링크 받음", kind, st[kind])
+    return st[kind]
+
+
 def toss_page(seen, ev, key):
-    """12/9 진우 — 토스 지면 링크 글(events {"at", "toss_page": true, "url": 토스 쉐어링크, "text": Cowork 글(HTML · 가격·효능 X), "button"?}):
+    """12/9 진우 — 토스 지면 링크 글(events {"at", "toss_page": true, "url": 토스 쉐어링크(또는 "landing": "BEAUTY" = 봇이 지면 링크 받음), "text": Cowork 글(HTML · 가격·효능 X), "button"?}):
     채널 = 토스 대가성 문구 첫 줄 + 본문 + 버튼(사진·게시 시점 줄 X — toss_guard b 예외) · 쿠팡 채널 글 15분 뒤(tg_gap — 그동안 쿠팡 자동 글 쉼)
     → Threads 글자 글은 줄(tpth_)에 두고 toss_page_th가 올림 · posts.json 기록 X = 사이트 카드·/c/toss/·홈 💙·인스타·밤 모음·토스 리스트 후보 X."""
-    now, url = time.time(), str(ev.get("url") or "")
+    now, url = time.time(), str(ev.get("url") or "") or toss_land(seen, ev.get("landing"))
+    if url is None:  # 지면 링크 발급 실패 = 다음 실행(예약 6시간 안)
+        return
     if not toss_share(url) or not str(ev.get("text") or "").strip():
         seen[key] = now
         return print("events 토스 지면 안 올림(토스 쉐어링크·본문 X)", ev["at"])
