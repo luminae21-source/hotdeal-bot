@@ -1,5 +1,5 @@
 {
-"at": "2026-12-25 23:55",
+"at": "2026-12-26 00:10",
 "posts": 8694,
 "site": 2336,
 "mall": {
@@ -28,18 +28,8 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1674,
+"sitemap": 1673,
 "days": {
-"2026-12-17": {
-"site": 2108,
-"sitemap": 1516,
-"mall": {
-"coupang": 2016,
-"toss": 36,
-"": 1,
-"naver": 55
-}
-},
 "2026-12-18": {
 "site": 2130,
 "sitemap": 1550,
@@ -116,68 +106,21 @@
 "": 1,
 "naver": 55
 }
+},
+"2026-12-26": {
+"site": 2336,
+"sitemap": 1673,
+"mall": {
+"coupang": 2262,
+"toss": 18,
+"": 1,
+"naver": 55
+}
 }
 },
 "warn": [
 "쿠팡 변환 실패 211개(cp_fail.json)"
 ],
-"nset": [
-{
-"name": "화장품",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "제철 먹거리",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "제철 먹거리",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "가전",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "식품",
-"mall": "coupang",
-"n": 5,
-"slot": "",
-"k": "mix"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "생필품",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-},
-{
-"name": "생활",
-"mall": "coupang",
-"n": 3,
-"slot": "",
-"k": "new"
-}
-],
-"nset_n": "새 구성 8 · 기존 상품 구성 0"
+"nset": [],
+"nset_n": "새 구성 0 · 기존 상품 구성 0"
 }
