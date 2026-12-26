@@ -1,7 +1,32 @@
 {
  "google": {
-  "at": "2026-12-27 07:03",
+  "at": "2026-12-27 08:00",
   "items": [
+   {
+    "t": "김영철",
+    "n": "1000+",
+    "news": "주식·코인 “잘 안 한다”던 김영철, 6억1000만원이 24억8000만원 된 셈법"
+   },
+   {
+    "t": "นิวคาสเซิล พบ แมนซิตี",
+    "n": "100+",
+    "news": "พรีเมียร์ลีก: หมุดหมาย: เฌเรมี โดกู ยิงประตูที่ 50 ในอาชีพ"
+   },
+   {
+    "t": "newcastle đấu với man city",
+    "n": "100+",
+    "news": "Kết quả bóng đá Newcastle - Man City: Chữa ngượng kịp thời…"
+   },
+   {
+    "t": "인도",
+    "n": "200+",
+    "news": "Ousted PM Sheikh Hasina vows to return to Bangladesh amid…"
+   },
+   {
+    "t": "대구신문",
+    "n": "1000+",
+    "news": ""
+   },
    {
     "t": "맨체스터 유나이티드 fc",
     "n": "100+",
@@ -9,48 +34,23 @@
    },
    {
     "t": "김종국",
-    "n": "500+",
+    "n": "1000+",
     "news": "김종국, 결혼 1년만에 아내 언급 “사랑하는 아내에게 감사” [2026 KBS 연예대상]"
    },
    {
     "t": "newcastle vs man city",
-    "n": "200+",
-    "news": "Newcastle United vs Manchester City: Premier League…"
+    "n": "500+",
+    "news": "Newcastle 1-2 Man City: City win despite another Gianluigi…"
    },
    {
     "t": "풀럼 대 브라이턴 & 호브 앨비언 fc",
     "n": "100+",
-    "news": "Fulham 0-4 Brighton: Hinshelwood double helps Brighton move…"
+    "news": "BYU vs. Georgia (Jan 1, 2027) Live Score"
    },
    {
     "t": "미오탱",
     "n": "200+",
     "news": "최영우 SOOP 대표 \"내년 스트리머 콘텐츠 지원금 50억원으로\""
-   },
-   {
-    "t": "hull vs liverpool",
-    "n": "200+",
-    "news": "Liverpool boss Andoni Iraola blasts referee 'mistake'…"
-   },
-   {
-    "t": "에버튼 대 선덜랜드 순위",
-    "n": "500+",
-    "news": "'모예스 600번째 경기 악몽' 에버턴, 선덜랜드에 0-2 패배…EPL 7경기 무승·홈팬 야유"
-   },
-   {
-    "t": "엄지성",
-    "n": "200+",
-    "news": "'백승호 후반 교체' 버밍엄시티, 블랙번 원정 2-0 승리…챔피언십 승점 39·캔트웰 퇴장"
-   },
-   {
-    "t": "헐 시티 대 리버풀",
-    "n": "5000+",
-    "news": "'출전 장담하기 어려운 상황' 리버풀 날벼락 떨어졌다! '연이은 악재' 버질 반 다이크→빅토르 무뇨스, 헐…"
-   },
-   {
-    "t": "레스터 시티 대 afc 윔블던",
-    "n": "100+",
-    "news": "Leicester City 4-1 AFC Wimbledon: Foxes fight back to thump…"
    }
   ]
  },
