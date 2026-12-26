@@ -1,7 +1,22 @@
 {
  "google": {
-  "at": "2026-12-27 06:07",
+  "at": "2026-12-27 07:03",
   "items": [
+   {
+    "t": "맨체스터 유나이티드 fc",
+    "n": "100+",
+    "news": "[오피셜]최악의 '공식발표' 나왔다! 맨체스터 유나이티드 리산드로 마르티네스→마타이스 더 리흐트, 결국…"
+   },
+   {
+    "t": "김종국",
+    "n": "500+",
+    "news": "김종국, 결혼 1년만에 아내 언급 “사랑하는 아내에게 감사” [2026 KBS 연예대상]"
+   },
+   {
+    "t": "newcastle vs man city",
+    "n": "200+",
+    "news": "Newcastle United vs Manchester City: Premier League…"
+   },
    {
     "t": "풀럼 대 브라이턴 & 호브 앨비언 fc",
     "n": "100+",
@@ -14,13 +29,13 @@
    },
    {
     "t": "hull vs liverpool",
-    "n": "100+",
-    "news": "Premier League LIVE: Fulham vs Brighton, Tottenham vs…"
+    "n": "200+",
+    "news": "Liverpool boss Andoni Iraola blasts referee 'mistake'…"
    },
    {
     "t": "에버튼 대 선덜랜드 순위",
     "n": "500+",
-    "news": "'꼴찌' 맨유, 선덜랜드 핵심 없다고 안심할 수 없다...브로비-자카 빠졌는데, 에버턴 상대로 완승!…"
+    "news": "'모예스 600번째 경기 악몽' 에버턴, 선덜랜드에 0-2 패배…EPL 7경기 무승·홈팬 야유"
    },
    {
     "t": "엄지성",
@@ -36,21 +51,6 @@
     "t": "레스터 시티 대 afc 윔블던",
     "n": "100+",
     "news": "Leicester City 4-1 AFC Wimbledon: Foxes fight back to thump…"
-   },
-   {
-    "t": "기사",
-    "n": "500+",
-    "news": "비트코인(BTC) 중형 고래 미실현 손실 2%까지…'사이클 저점' 신호일까"
-   },
-   {
-    "t": "웨스트 햄 대 노리치 시티",
-    "n": "200+",
-    "news": "웨스트햄 대 노리치 시티 중계 – 챔피언십 실시간 무료 생중계 | All Football"
-   },
-   {
-    "t": "군함",
-    "n": "500+",
-    "news": "주유엔 미 대사 \"쿠바 정권 고립돼‥존립 기반 붕괴\""
    }
   ]
  },
