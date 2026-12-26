@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//hotdealpick.kr//shopping calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:롯데온 12월 빅세이브 크리스마스 마켓
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:lo-bigsave-xmas-2612@hotdealpick.kr
+DTSTAMP:20261226T083600Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:롯데온 12월 빅세이브 크리스마스 마켓
+DESCRIPTION:식료품·집밥상점 최대 5% · 디지털 가전 최대 10
+ % · 가구·생활용품 최대 20% 할인 쿠폰 · 주말 특가 상품
+  · 기간·혜택은 기사 기준이라 바뀔 수 있어요 · https://
+ hotdealpick.kr/events/#lo-bigsave-xmas-2612
+URL:https://hotdealpick.kr/events/#lo-bigsave-xmas-2612
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:롯데온 12월 빅세이브 크리스마스 마켓 내일 마
+ 감
+TRIGGER:-PT6H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
