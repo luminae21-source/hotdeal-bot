@@ -1,9 +1,9 @@
 {
-"at": "2026-12-26 16:19",
-"posts": 8711,
-"site": 2347,
+"at": "2026-12-26 16:33",
+"posts": 8724,
+"site": 2360,
 "mall": {
-"coupang": 2273,
+"coupang": 2286,
 "toss": 18,
 "": 1,
 "naver": 55
@@ -13,22 +13,22 @@
 "food": 327,
 "season": 209,
 "coffee": 119,
-"life": 401,
-"digital": 69,
+"life": 403,
+"digital": 73,
 "snack": 114,
 "beauty": 260,
 "fashion": 89,
 "laundry": 109,
 "kitchen": 244,
-"home": 132,
+"home": 138,
 "pet": 51,
-"car": 34,
+"car": 35,
 "etc": 4
 },
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1690,
+"sitemap": 1692,
 "days": {
 "2026-12-18": {
 "site": 2130,
@@ -108,10 +108,10 @@
 }
 },
 "2026-12-26": {
-"site": 2347,
-"sitemap": 1690,
+"site": 2360,
+"sitemap": 1692,
 "mall": {
-"coupang": 2273,
+"coupang": 2286,
 "toss": 18,
 "": 1,
 "naver": 55
@@ -142,7 +142,14 @@
 "n": 4,
 "slot": "",
 "k": "new"
+},
+{
+"name": "자동차",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 3 · 기존 상품 구성 0"
+"nset_n": "새 구성 4 · 기존 상품 구성 0"
 }
