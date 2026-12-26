@@ -1,6 +1,6 @@
 {
  "note": "Cowork가 매일 17:30 갱신하는 쇼핑몰 기획전 목록(10/25 진우 '스스로 여러 기획전 찾아서 깔끔하고 이쁘게'). 기간·혜택 = 기사 근거(src). url = 제휴 링크가 있으면 그것, 없으면 몰 홈. tag = events shelf tag(사이트 상품 사진·개수). end 없음 = 종료일 미발표. kw = tag 없을 때 상품 이름 검색어. 10/25 19:5x 진우 '수수료 안 주는 곳은 빼자' → 제휴(수수료) 되는 몰만: 쿠팡(파트너스)·G마켓·옥션·롯데온·이마트몰(링크프라이스)·토스·네이버(쇼핑커넥트 상품)·올리브영(큐레이터). 11번가·SSG.COM 등 제휴 없는 몰은 넣지 않음.",
- "updated": "2026-12-24 17:35",
+ "updated": "2026-12-26 17:36",
  "promos": [
   {
    "id": "lo-ttaenggyeoyo-2611",
@@ -54,6 +54,26 @@
    "cta": null,
    "src": "https://www.insight.co.kr/news/586901",
    "chk": "2026-12-23 17:32",
+   "kw": null
+  },
+  {
+   "id": "lo-bigsave-xmas-2612",
+   "mall": "lotteon",
+   "mall_name": "롯데온",
+   "sub": "종합",
+   "name": "12월 빅세이브 크리스마스 마켓",
+   "start": null,
+   "end": "2026-12-27",
+   "pre": null,
+   "benefit": "식료품·집밥상점 최대 5% · 디지털 가전 최대 10% · 가구·생활용품 최대 20% 할인 쿠폰 · 주말 특가 상품",
+   "tag": null,
+   "url": "https://www.lotteon.com/",
+   "cta": {
+    "text": "행사 보러 가기",
+    "href": "https://www.lotteon.com/"
+   },
+   "src": "https://www.segye.com/newsView/20261226501437",
+   "chk": "2026-12-26 17:36",
    "kw": null
   }
  ]
