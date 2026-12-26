@@ -1,7 +1,17 @@
 {
  "google": {
-  "at": "2026-12-27 03:01",
+  "at": "2026-12-27 04:12",
   "items": [
+   {
+    "t": "에버튼 대 선덜랜드 순위",
+    "n": "500+",
+    "news": "데이비드 모예스, 에버턴 최다 경기 감독에게 아직 없는 트로피"
+   },
+   {
+    "t": "엄지성",
+    "n": "100+",
+    "news": "'엄지성 시즌 5호 도움' 스완지시티, 울버햄프턴 원정 2-2 무승부…오포쿠 후반 추가시간 동점골"
+   },
    {
     "t": "헐 시티 대 리버풀",
     "n": "2000+",
@@ -15,7 +25,7 @@
    {
     "t": "기사",
     "n": "500+",
-    "news": "가평군, 대한민국 지방재정대상 ‘대통령상’ 수상"
+    "news": "‘먼’ 그 무엇"
    },
    {
     "t": "웨스트 햄 대 노리치 시티",
@@ -35,22 +45,12 @@
    {
     "t": "셀틱 대 머더웰",
     "n": "500+",
-    "news": "Celtic의 Boxing Day Motherwell전, TV 생중계 없이 치러진다"
+    "news": "셀틱, 머더웰과 1-1 무승부…막판 동점골 허용"
    },
    {
     "t": "spurs vs bournemouth",
     "n": "500+",
-    "news": "Maddison seals Spurs win to extend Bournemouth's barren…"
-   },
-   {
-    "t": "입스위치 대 브렌트퍼드",
-    "n": "500+",
-    "news": "Hull City vs Liverpool: Premier League preview, team news…"
-   },
-   {
-    "t": "울브스 대 스완지 시티",
-    "n": "2000+",
-    "news": "Wolverhampton Wanderers 2-2 Swansea City: Wolves denied as…"
+    "news": "Tottenham v Bournemouth, Everton v Sunderland and more:…"
    }
   ]
  },
