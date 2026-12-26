@@ -17216,3 +17216,13 @@ assert len(sb248) == 1 and s248["mcard"]["q"][0]["ck"] == "bundle"; H.th_bundle 
 assert H.bundle_card("x", "nn", i248[:2], ("a", "b")) is None
 time.time, H.ai_json, H.today_fit = t248, ai248, tn248; H.BUNDLE_V = False
 print("9-248 OK")
+# 9-249) 12/26 전기요 비교 글: 재검토(Claude)가 '3천 원 더 내면 폭이 35cm 넓어요'를 '덜 내고'로 뒤집음 → 예약 글(cur_body)의 숫자·비교 줄 = 고침·뺌 버림 · 다른 줄 = 예전대로 · 코드 검사에 걸린 줄 = 잠그지 않음
+sv249 = H.ai_review, H.E.get("ANTHROPIC_API_KEY"), H.REVIEW, H.rv_bad
+H.E["ANTHROPIC_API_KEY"], H.REVIEW = "k", True; H.RUN["rvw"] = {}
+L249 = ["3천 원 더 내면 폭이 35cm 넓어요", "저희가 본 싱글 중엔 낮은 쪽이에요", "이불 속이 포근해져요", "봄나들이 1개"]
+H.rv_bad = lambda l, *a, **k: "계절" if l.startswith("봄나들이") else ""
+H.ai_review = lambda p: {"ok": False, "fix": [{"line": L249[0], "new": "3천 원 가까이 덜 내고 폭이 35cm 넓어요"}, {"line": L249[1], "new": ""}, {"line": L249[2], "new": "이불 속이 따뜻해요"}, {"line": L249[3], "new": "장바구니 1개"}]}
+with contextlib.redirect_stdout(io.StringIO()): b249 = H.cur_body({"at": "2026-12-26 15:00", "topic": "전기요", "text": "\n".join(L249)})
+assert b249.split("\n") == [L249[0], L249[1], "이불 속이 따뜻해요", "장바구니 1개"], b249
+H.ai_review, H.E["ANTHROPIC_API_KEY"], H.REVIEW, H.rv_bad = sv249; H.RUN.pop("rvw", None)
+print("9-249 OK")
