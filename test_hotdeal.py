@@ -17224,5 +17224,18 @@ H.rv_bad = lambda l, *a, **k: "계절" if l.startswith("봄나들이") else ""
 H.ai_review = lambda p: {"ok": False, "fix": [{"line": L249[0], "new": "3천 원 가까이 덜 내고 폭이 35cm 넓어요"}, {"line": L249[1], "new": ""}, {"line": L249[2], "new": "이불 속이 따뜻해요"}, {"line": L249[3], "new": "장바구니 1개"}]}
 with contextlib.redirect_stdout(io.StringIO()): b249 = H.cur_body({"at": "2026-12-26 15:00", "topic": "전기요", "text": "\n".join(L249)})
 assert b249.split("\n") == [L249[0], L249[1], "이불 속이 따뜻해요", "장바구니 1개"], b249
+L249b = ["혼자 자도 더블 까는 분 계세요?", "이불 속이 포근해져요", "겨울밤이 길어요"]; H.RUN["rvw"] = {}
+H.ai_review = lambda p: {"ok": False, "fix": [{"line": L249b[0], "new": "비교해 보세요"}, {"line": L249b[1], "new": "- 이불 속이 따뜻해요"}, {"line": L249b[2], "new": "겨울밤이 유난히 길게 느껴지는 날이에요"}]}
+with contextlib.redirect_stdout(io.StringIO()): b249 = H.cur_body({"at": "2026-12-28 07:30", "topic": "전기요", "text": "\n".join(L249b)})
+assert b249.split("\n") == [L249b[0], "이불 속이 따뜻해요", L249b[2]], b249  # 끝 질문 그대로 · 줄 앞 '- ' 뺌 · 길어진 고침 버림
 H.ai_review, H.E["ANTHROPIC_API_KEY"], H.REVIEW, H.rv_bad = sv249; H.RUN.pop("rvw", None)
 print("9-249 OK")
+# 9-250) 12/28 Threads 정정 댓글(th_fix.json): 글마다 1번 · 실패 = 알림만(다시 X) · until 지나면 X
+sv250, cwd250 = (H.th_reply, H.alert, time.time, H.E.get("THREADS_TOKEN")), os.getcwd(); os.chdir(tempfile.mkdtemp())
+c250, al250, s250 = [], [], {}; H.E["THREADS_TOKEN"] = "t"; time.time = lambda: TK("2026-12-28 06:00")
+json.dump([{"id": "1", "until": "2026-12-29", "text": "정정"}, {"id": "2", "until": "2026-12-27", "text": "지남"}, {"id": "3", "until": "2026-12-29", "text": "실패"}], open(H.TH_FIX, "w"))
+H.th_reply = lambda tok, to, x, **k: c250.append(to) or (1 / 0 if to == "3" else "r"); H.alert = lambda s, k, m: al250.append(m)
+with contextlib.redirect_stdout(io.StringIO()): H.th_retry(s250); H.th_retry(s250)
+assert c250 == ["1", "3"] and len(al250) == 1 and "실패" in al250[0], (c250, al250)
+H.th_reply, H.alert, time.time, H.E["THREADS_TOKEN"] = sv250; os.chdir(cwd250)
+print("9-250 OK")

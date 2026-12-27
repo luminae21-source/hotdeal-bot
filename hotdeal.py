@@ -25,6 +25,7 @@ FEEDS = {"ppomppu": "뽐뿌"}  # 뽐뿌 보드 추가: {"rss id": "표시명"}
 RULIWEB_RSS = "https://bbs.ruliweb.com/market/board/1020/rss"  # 루리웹 핫딜예판: RSS + 글 아래 '출처'에 상품 주소 (robots 허용, GitHub 서버 OK 10/5)
 CLIEN_LIST = "https://www.clien.net/service/board/jirum"  # 클리앙 알뜰구매: RSS 없음 -> 목록 HTML, 글 위 '구매링크' (robots: 쿼리 없는 /service/board/ 허용)
 KST = timezone(timedelta(hours=9))
+TH_FIX = "th_fix.json"  # Threads 정정 댓글 [{id: 글 id, until: 이 날까지, text}]
 SEEN, POSTS = "seen.json", "posts.json"  # posts.json: 채널에 게시된 딜 -> build_site.py가 웹사이트로 만듦
 SEEN_COLD = E.get("COLD_START") == "true"  # seen.json(Actions 캐시)을 못 받으면 실행을 건너뜀(10/23 16:22 KST 캐시 받기가 85%에서 멈춤 -> 빈 seen으로 골드박스·간식 또 게시). 캐시가 다 지워졌을 때만 Run workflow의 cold_start로 처음부터
 toss_ev = lambda e: isinstance(e, dict) and bool(e.get("shelf") and e.get("name")) and str(e.get("at", "")) >= TOSS_EV_CH_FROM and toss_share(str(e.get("url") or ""))  # 진우 토스 예약(쉐어링크) = 사이트 at 날짜 00시부터 진열
@@ -8655,14 +8656,14 @@ def review(where, text, lines, facts="", dup=False, names=(), ai=True, hook="", 
             a = ai_review(RV_PROMPT + f"\n\n{ctx['line']}\n\n원본 사실:\n{facts or '(글에 적힌 상품명·가격 그대로)'}\n\n글 전체:\n{text}\n\n멘트 줄:\n" + "\n".join(f"- {l}" for l in lines)
                           + ("\n\n코드 검사에 걸린 줄(꼭 고치거나 빼기):\n" + "\n".join(f"- {l} — {r}" for l, r in bad.items()) if bad else "")
                           + ("\n\n그대로 둘 말(오늘 행사 코너 — 빼거나 바꾸지 말 것): " + " · ".join(keep) if keep else ""))
-            fix = {norm(x["line"]).removeprefix("- "): norm(x["new"]) for x in a.get("fix") or [] if isinstance(x, dict) and isinstance(x.get("line"), str) and isinstance(x.get("new"), str)}
+            fix = {norm(x["line"]).removeprefix("- "): norm(x["new"]).removeprefix("- ") for x in a.get("fix") or [] if isinstance(x, dict) and isinstance(x.get("line"), str) and isinstance(x.get("new"), str)}
         except Exception as e:  # 실패 = 코드 검사만
             print("review 코드 검사만", where, clip(repr(e), 80))
     nums, ch, why = lambda x: set(re.findall(r"\d[\d,.]*", x)), {}, collections.Counter()  # why = 뺀 이유 종류(로그 — 줄 글자 X)
     kp = lambda x: {re.sub(r"\s", "", w) for w in re.findall("|".join([PRICE_COND, *map(re.escape, keep)]), x)}
     for l in lines:
         n = fix.get(l, l)
-        if n != l and lock and lock.search(l) and l not in bad:  # 12/26 '3천 원 더 내면 넓어요' -> '덜 내고 넓어요'로 뒤집힘: 숫자·비교 줄 = Claude 고침·뺌 버림(코드 검사에 걸린 줄만 예전대로)
+        if n != l and lock and (lock.search(l) or th_len(n) > th_len(l)) and l not in bad:  # 12/26 '3천 원 더 내면 넓어요' -> '덜 내고 넓어요'로 뒤집힘: 숫자·비교·질문 줄 = Claude 고침·뺌 버림 · 12/28 더 길어진 고침도 버림(500자 넘으면 글 끝이 잘림) · 코드 검사에 걸린 줄만 예전대로
             n, why["잠근 줄"] = l, why["잠근 줄"] + 1
         if n and n != l and kp(l) - kp(n):  # 10/31 16:45 Cowork: 옛 줄의 가격 조건(와우가·쿠폰가…)·지킬 말(행사 이름·'오늘 밤 12시까지')이 빠진 고침 = 버림(옛 줄 그대로) · 줄 통째로 뺌 = 그대로
             n, why["지킬 말"] = l, why["지킬 말"] + 1
@@ -11934,6 +11935,16 @@ def th_retry(seen):
         except Exception as e:
             alert(seen, f"alert_thab2_{v['id']}", f"⚠️ Threads 링크 댓글 2번째도 실패: {err_brief(e)}\n링크 없는 딜 글이 남았어요 — 직접 첫 댓글로 달거나 글을 지워 주세요\n{v['text']}")
 
+    for v in load(TH_FIX, []):  # 12/28 진우 '수정 필요한 건 수정하자': 나간 글의 틀린 문장 = 내 댓글로 정정 1번(Threads API는 본문 수정이 없음)
+        k = f"thfix_{v['id']}"
+        if k in seen or time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600)) > v["until"]:  # until = seen이 지워진 뒤 또 달지 않게
+            continue
+        seen[k] = time.time()  # 실패해도 다시 X(시간 초과 뒤 게시 = 두 번 달림)
+        try:
+            print("th 정정 댓글", v["id"], th_reply(tok, v["id"], v["text"]))
+        except Exception as e:
+            alert(seen, f"alert_{k}", f"⚠️ Threads 정정 댓글 실패: {err_brief(e)}\n직접 달아 주세요\n{v['text']}")
+
 
 def th_landed(tok, text, since):
     """실패로 끝난 글이 사실 올라갔는지(시간 초과 뒤 게시 — 10/25 리뷰: 다시 올리면 두 번): 내 최근 글 5개 중 since 뒤·첫 줄(대가성 문구 다음 첫 줄 40자)이 같은 글. 확인 실패 = False(다시 올림)."""
@@ -13298,7 +13309,7 @@ def cur_keep(e):
     return tuple(dict.fromkeys(w for t in ts for w in (*t.split(), tp) if len(w) >= 2)) + (("오늘 밤 12시까지", "오늘만") if ts else ())
 
 
-CUR_LOCK = re.compile(r"\d|보다|더\s|덜|비싸|비싼|저렴|싼|낮|높|넓|좁|차이")  # 예약 글의 숫자·비교 줄 = 재검토 Claude가 못 바꿈
+CUR_LOCK = re.compile(r"\d|보다|더\s|덜|비싸|비싼|저렴|싼|낮|높|넓|좁|차이|\?")  # 예약 글의 숫자·비교·질문 줄 = 재검토 Claude가 못 바꿈
 CUR_ROW = re.compile(r"\d\ufe0f?\u20e3|🔟")  # 큐레이션 상품 줄(1️⃣ 이름 · 가격)
 
 
