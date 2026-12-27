@@ -8638,7 +8638,7 @@ def rv_bad(l, text, hook, ctx, dup=False, names=()):
 PRICE_COND = r"와우\s*(?:회원\s*)?가|쿠폰\s*(?:적용\s*)?가|회원\s*가|카드\s*(?:할인\s*)?가|첫\s*구매\s*가|멤버십\s*가|정기\s*배송\s*가"  # 가격 조건 — 빼면 누구나 그 가격처럼 보임(10/31 16:20 할로윈 큐레이션 '9,010원 와우가' → '9,010원')
 
 
-def review(where, text, lines, facts="", dup=False, names=(), ai=True, hook="", valid=None, keep=()):
+def review(where, text, lines, facts="", dup=False, names=(), ai=True, hook="", valid=None, keep=(), lock=None):
     """Z-4 재검토(게시 직전 — 예약 글도): 멘트 줄(lines = Claude·Cowork가 쓴 줄)을 코드 검사(rv_bad) + Claude 1번(체크리스트 ①~⑥ · 글 전체·원본 사실·오늘 계절 같이 — 실행마다 RV_MAX번)
     -> {줄: 고친 줄 또는 ''(뺌)} — 안 바뀐 줄은 없음. 고친 줄 = 코드 검사 다시(없던 숫자·너무 김 포함) + 부른 곳 규칙(valid(옛 줄, 새 줄) — 토스 비교·~요·금지어·폭 등), 걸리면 뺌 · 코드 검사에 걸렸는데 못 고침(Claude 실패·상한) = 뺌.
     ai=False·Claude 실패·키 없음·이 종류 RV_MAX번 넘음 = 코드 검사만(글은 나감) · 하루 기록 RUN['rvst'](seen rvst_ — 관리봇 rv_report). 로그엔 줄 글자 X(토스 가격 등 — 개수·이유 종류만)."""
@@ -8662,6 +8662,8 @@ def review(where, text, lines, facts="", dup=False, names=(), ai=True, hook="", 
     kp = lambda x: {re.sub(r"\s", "", w) for w in re.findall("|".join([PRICE_COND, *map(re.escape, keep)]), x)}
     for l in lines:
         n = fix.get(l, l)
+        if n != l and lock and lock.search(l) and l not in bad:  # 12/26 '3천 원 더 내면 넓어요' -> '덜 내고 넓어요'로 뒤집힘: 숫자·비교 줄 = Claude 고침·뺌 버림(코드 검사에 걸린 줄만 예전대로)
+            n, why["잠근 줄"] = l, why["잠근 줄"] + 1
         if n and n != l and kp(l) - kp(n):  # 10/31 16:45 Cowork: 옛 줄의 가격 조건(와우가·쿠폰가…)·지킬 말(행사 이름·'오늘 밤 12시까지')이 빠진 고침 = 버림(옛 줄 그대로) · 줄 통째로 뺌 = 그대로
             n, why["지킬 말"] = l, why["지킬 말"] + 1
         if n != l and n:
@@ -13296,6 +13298,7 @@ def cur_keep(e):
     return tuple(dict.fromkeys(w for t in ts for w in (*t.split(), tp) if len(w) >= 2)) + (("오늘 밤 12시까지", "오늘만") if ts else ())
 
 
+CUR_LOCK = re.compile(r"\d|보다|더\s|덜|비싸|비싼|저렴|싼|낮|높|넓|좁|차이")  # 예약 글의 숫자·비교 줄 = 재검토 Claude가 못 바꿈
 CUR_ROW = re.compile(r"\d\ufe0f?\u20e3|🔟")  # 큐레이션 상품 줄(1️⃣ 이름 · 가격)
 
 
@@ -13303,7 +13306,7 @@ def cur_body(e):
     """큐레이션 본문 재검토(Z-5 — 링크 줄 말고) · 11/5 M: 상품 이름·가격 줄(1️⃣…) = 재검토 X(18:40 Claude가 '(11/4 확인)' 가격 줄 5개를 다 지워 설명만 남음)."""
     ls = e["text"].strip().split("\n")
     kw = cur_keep(e)  # 10/31 행사 코너(할로윈 반짝) = 행사 이름·'오늘 밤 12시까지' 그대로(계절 말로 안 봄)
-    ch = review("cur", e["text"].strip(), [l for l in ls if l.strip() and not re.search(r"https?:|\.kr/", l) and not CUR_ROW.match(l)], names=kw, keep=kw)  # 첫 줄 = 훅(제목 줄 X)
+    ch = review("cur", e["text"].strip(), [l for l in ls if l.strip() and not re.search(r"https?:|\.kr/", l) and not CUR_ROW.match(l)], names=kw, keep=kw, lock=CUR_LOCK)  # 첫 줄 = 훅(제목 줄 X)
     return "\n".join(ch.get(re.sub(r"\s+", " ", l).strip(), l) for l in ls if ch.get(re.sub(r"\s+", " ", l).strip(), True))
 
 
