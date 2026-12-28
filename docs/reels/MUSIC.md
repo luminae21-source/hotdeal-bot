@@ -14,8 +14,8 @@
 | Summer Splash Lofi (12/14 플레이리스트에서 뺌 — 지난 릴스 기록) | Epicsongs | https://pixabay.com/music/folk-lofi-7-summer-splash-background-music-391679/ |
 | Travel I (Acoustic Lofi Folk) (12/21 플레이리스트에서 뺌 — 지난 릴스 기록) | JerzyGórecki | https://pixabay.com/music/acoustic-group-travel-i-background-film-music-acoustic-calm-music-guitar-lofi-folk-422787/ |
 | Sunny (12/21 플레이리스트에서 뺌 — 지난 릴스 기록) | Chill_Background_Music | https://pixabay.com/music/lofi-sunny-495047/ |
-| Cozy Cafe Moments (Soft Chillhop) | DesiFreeMusic | https://pixabay.com/music/pop-cozy-cafe-moments-soft-chillhop-1-449125/ |
-| Happy Upbeat | DELOSound | https://pixabay.com/music/lofi-happy-upbeat-456257/ |
+| Cozy Cafe Moments (Soft Chillhop) (12/28 플레이리스트에서 뺌 — 지난 릴스 기록) | DesiFreeMusic | https://pixabay.com/music/pop-cozy-cafe-moments-soft-chillhop-1-449125/ |
+| Happy Upbeat (12/28 플레이리스트에서 뺌 — 지난 릴스 기록) | DELOSound | https://pixabay.com/music/lofi-happy-upbeat-456257/ |
 | Joyful Happy Upbeat Background Music | alex-morgan | https://pixabay.com/music/pop-joyful-happy-upbeat-background-music-587376/ |
 | Coffee's Cold (Upbeat) | vibemode | https://pixabay.com/music/rock-upbeat-coffeex27s-cold-545907/ |
 | Sunny Snow (12/5 플레이리스트에서 뺌 — 지난 릴스 기록) | Turning_Pages | https://pixabay.com/music/lofi-sunny-snow-448295/ |
@@ -27,6 +27,8 @@
 | Dance / House Beat | beatwaves | https://pixabay.com/music/upbeat-dance-house-beat-266446/ |
 | Pop Instrumental | beatwaves | https://pixabay.com/music/beats-pop-instrumental-262959/ |
 | Project Night 5 | VarsYNemo | https://pixabay.com/music/beats-project-night-5-380239/ |
+| Untitled Song of September's | VarsYNemo | https://pixabay.com/music/upbeat-untitled-song-of-septemberx27s-617985/ |
+| Senhorita | beatwaves | https://pixabay.com/music/upbeat-senhorita-198709/ |
 
 **라이선스: Pixabay Content License** (https://pixabay.com/service/license-summary/)
 - 상업 이용 가능 · 출처 표기 의무 없음(캡션에 🎵 곡명 (Pixabay)는 예의로 적음) · 영상에 넣어 쓰는 건 허용

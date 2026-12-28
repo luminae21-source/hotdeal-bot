@@ -1,19 +1,5 @@
 [
  {
-  "name": "Cozy Cafe Moments (Soft Chillhop) — DesiFreeMusic",
-  "page": "https://pixabay.com/music/pop-cozy-cafe-moments-soft-chillhop-1-449125/",
-  "url": "https://cdn.pixabay.com/download/audio/2025/12/15/audio_6bd5da81d1.mp3?filename=desifreemusic-cozy-cafe-moments-soft-chillhop-1-449125.mp3",
-  "fid": "CQACAgQAAxkDAAIM2GsohVpL2KdXXfZCP4sDBbLcUxIzAALVCwACE3tFU1KzNNFiGKb8PQQ",
-  "sent": 1
- },
- {
-  "name": "Happy Upbeat — DELOSound",
-  "page": "https://pixabay.com/music/lofi-happy-upbeat-456257/",
-  "url": "https://cdn.pixabay.com/download/audio/2025/12/24/audio_256b7a69f1.mp3?filename=delosound-happy-upbeat-456257.mp3",
-  "fid": "CQACAgQAAxkDAAIM2WsohVu85362-A4R3HG1qbi5iMcJAAJgCwACBTyUU5qNhKxLPSp4PQQ",
-  "sent": 1
- },
- {
   "name": "Joyful Happy Upbeat Background Music — alex-morgan",
   "page": "https://pixabay.com/music/pop-joyful-happy-upbeat-background-music-587376/",
   "url": "https://cdn.pixabay.com/download/audio/2026/08/17/audio_095df599a7.mp3?filename=alex-morgan-joyful-happy-upbeat-background-music-587376.mp3",
@@ -68,5 +54,15 @@
   "url": "https://cdn.pixabay.com/download/audio/2025/07/25/audio_fd97daecfb.mp3?filename=varsynemo-project-night-5-380239.mp3",
   "fid": "CQACAgQAAxkDAAIM4WsohWNoZoTQRmZFcwpHKC-MUkElAAKYDAACU5NMUQElEAg7x-oQPQQ",
   "sent": 1
+ },
+ {
+  "name": "Untitled Song of September's — VarsYNemo",
+  "page": "https://pixabay.com/music/upbeat-untitled-song-of-septemberx27s-617985/",
+  "url": "https://cdn.pixabay.com/download/audio/2026/10/09/audio_f190e7ed03.mp3?filename=varsynemo-untitled-song-of-septemberx27s-617985.mp3"
+ },
+ {
+  "name": "Senhorita — beatwaves",
+  "page": "https://pixabay.com/music/upbeat-senhorita-198709/",
+  "url": "https://cdn.pixabay.com/download/audio/2024/03/27/audio_3a60bb7e86.mp3?filename=beatwaves-senhorita-198709.mp3"
  }
 ]
