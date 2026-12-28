@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-12-23 10:37",
+ "updated": "2026-12-28 10:21",
  "promos": [
   {
    "id": "au-b3dc3889ae14",
@@ -51,6 +51,23 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261223_0003920547",
    "chk": "2026-12-23 10:37",
+   "kw": null
+  },
+  {
+   "id": "au-8484797c8a1f",
+   "mall": "coupang",
+   "mall_name": "쿠팡",
+   "sub": null,
+   "name": "쿠팡트래블 연말결산 세일",
+   "start": "2026-12-28",
+   "end": "2027-01-03",
+   "pre": null,
+   "benefit": "숙박 1박 3만4000원~, 이용권 7100원~",
+   "tag": null,
+   "url": null,
+   "cta": null,
+   "src": "https://www.newsis.com/view/NISX20261228_0003925448",
+   "chk": "2026-12-28 10:21",
    "kw": null
   }
  ]
