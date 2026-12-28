@@ -1,9 +1,9 @@
 {
- "date": "2026-12-28",
- "updated": "2026-12-28 06:33 봇",
+ "date": "2026-12-29",
+ "updated": "2026-12-29 06:31 봇",
  "items": [
   {
-   "fact": "서울 아침 영하 1도 · 비 올 확률 63%",
+   "fact": "서울 아침 영하 6도",
    "kind": "weather",
    "src": "https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&timezone=Asia%2FSeoul&daily=temperature_2m_min&hourly=temperature_2m",
    "fit": [
@@ -14,7 +14,13 @@
    ]
   },
   {
-   "fact": "연말(12/31)까지 3일",
+   "fact": "연말(12/31)까지 2일",
+   "kind": "cal",
+   "src": "",
+   "fit": []
+  },
+  {
+   "fact": "트래블 연말결산 세일 1/3까지",
    "kind": "cal",
    "src": "",
    "fit": []
