@@ -1,8 +1,8 @@
 {
- "at": "2026-12-29 07:00",
+ "at": "2026-12-30 07:09",
  "n": {
-  "hot": 1697,
-  "wait": 1523,
+  "hot": 1696,
+  "wait": 1524,
   "out": 220,
   "gone": 57
  },
@@ -67,13 +67,13 @@
   "어가찬 국내산 햇 다시멸치, 국물용, 육수용, 1.5kg, 1개"
  ],
  "new": {
-  "2026-12-22": 59,
   "2026-12-23": 0,
   "2026-12-24": 0,
   "2026-12-25": 27,
   "2026-12-26": 0,
   "2026-12-27": 0,
-  "2026-12-28": 0
+  "2026-12-28": 0,
+  "2026-12-29": 29
  },
  "check": [
   "토스 링크 거리 10개 (12:20 DM)"
@@ -571,7 +571,7 @@
    "tgt": "20,660원",
    "chk": "11/25 14시",
    "stdy": true,
-   "last": "2026-10-24",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/j93A2UOu"
   },
   {
@@ -1426,7 +1426,7 @@
    "tgt": "23,900원",
    "chk": "11/25 9시",
    "stdy": true,
-   "last": "2026-12-25",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/tUkjLtim"
   },
   {
@@ -2272,7 +2272,7 @@
    "tgt": "11,400원",
    "chk": "11/19 19시",
    "stdy": true,
-   "last": "2026-12-25",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/v1PSEIYe"
   },
   {
@@ -2308,7 +2308,7 @@
    "tgt": "16,100원",
    "chk": "11/25 14시",
    "stdy": true,
-   "last": "2026-12-25",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/vMbCfVgc"
   },
   {
@@ -13108,7 +13108,7 @@
    "tgt": "12,810원",
    "chk": "11/21 22시",
    "stdy": false,
-   "last": "2026-12-22",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/f1ASpgA"
   },
   {
@@ -14379,15 +14379,6 @@
    "stdy": false,
    "last": "2026-11-23",
    "url": "https://toss.shopping/_m/z3R27mtf"
-  },
-  {
-   "n": "한일전자 헤어 드라이기, PD H4300, 2300W, 블랙, 1개",
-   "st": "hot",
-   "tgt": "29,300원",
-   "chk": "",
-   "stdy": false,
-   "last": "2026-11-23",
-   "url": "https://toss.shopping/_m/lZFVnoB2"
   },
   {
    "n": "테비 토퍼 동결건조 간식, 열빙어, 300g, 1개",
@@ -17455,7 +17446,7 @@
    "tgt": "11,400원",
    "chk": "11/17 11시",
    "stdy": true,
-   "last": "2026-12-10",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/rW9hb6Gy"
   },
   {
@@ -18787,7 +18778,7 @@
    "tgt": "26,140원",
    "chk": "11/17 16시",
    "stdy": true,
-   "last": "2026-12-11",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/ZW1r03S4"
   },
   {
@@ -19651,7 +19642,7 @@
    "tgt": "14,839원",
    "chk": "11/23 9시",
    "stdy": true,
-   "last": "2026-12-18",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/zYXFx47e"
   },
   {
@@ -22850,12 +22841,12 @@
    "url": "https://toss.shopping/_m/JLxESICo"
   },
   {
-   "n": "일상미당 구운란, 대란, 30구, 2세트",
+   "n": "일상미당 구운란 대란 30구 2세트",
    "st": "wait",
    "tgt": "17,260원",
    "chk": "11/17 11시",
    "stdy": false,
-   "last": "2026-11-09",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/LTT2KdVD"
   },
   {
@@ -26423,6 +26414,15 @@
    "url": "https://toss.shopping/_m/nMOmdCzb"
   },
   {
+   "n": "한일전자 헤어 드라이기 PD H4300 2300W 블랙 1개",
+   "st": "wait",
+   "tgt": "29,300원",
+   "chk": "",
+   "stdy": false,
+   "last": "2026-12-29",
+   "url": "https://toss.shopping/_m/lZFVnoB2"
+  },
+  {
    "n": "몸통 건오징어, 3-4미, 180g 내외, 1개",
    "st": "wait",
    "tgt": "7,400원",
@@ -28300,7 +28300,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-25",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/XS2cZ70e"
   },
   {
@@ -28381,7 +28381,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-25",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/togfgTKn"
   },
   {
@@ -28498,7 +28498,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-25",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/xj2arDi1"
   },
   {
@@ -28516,7 +28516,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-15",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/Z3jzAFKs"
   },
   {
@@ -28642,7 +28642,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-15",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/9jl756Ap"
   },
   {
@@ -28660,7 +28660,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-25",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/zNbDyGQg"
   },
   {
@@ -28678,7 +28678,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-25",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/byJILaUo"
   },
   {
@@ -29038,7 +29038,7 @@
    "tgt": "",
    "chk": "",
    "stdy": false,
-   "last": "2026-12-19",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/RgBbhdxc"
   },
   {
@@ -29137,7 +29137,7 @@
    "tgt": "11,900원",
    "chk": "11/20 11시",
    "stdy": true,
-   "last": "2026-12-20",
+   "last": "2026-12-29",
    "url": "https://toss.shopping/_m/njTdAAK9"
   },
   {

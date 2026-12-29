@@ -1,11 +1,36 @@
 {
  "google": {
-  "at": "2026-12-30 06:14",
+  "at": "2026-12-30 07:09",
   "items": [
    {
+    "t": "kia 타이거즈",
+    "n": "1000+",
+    "news": "5년 전 LG 필승조로 꽃피웠던 50홀드 좌완, 17년 선수 생활 마침표…\"돌아보면 좋은 기억이 훨씬 더…"
+   },
+   {
+    "t": "브리스틀 시티 대 스토크 시티",
+    "n": "200+",
+    "news": "Bristol City vs Stoke City: Championship stats &…"
+   },
+   {
+    "t": "everton vs man city",
+    "n": "1000+",
+    "news": "Premier League LIVE: Match stats, score updates & live text…"
+   },
+   {
+    "t": "원자력 잠수함",
+    "n": "200+",
+    "news": "李 “원잠 건조” 발언 이틀만에… 정부, ‘우라늄 덩어리’ 도입 추진"
+   },
+   {
+    "t": "스완지 시티 대 qpr",
+    "n": "200+",
+    "news": "Swansea City 2-2 Queens Park Rangers: Harvey Vale denies…"
+   },
+   {
     "t": "생계",
-    "n": "500+",
-    "news": "사회보장정보시스템 연도전환 실시…일부 서비스 제한"
+    "n": "1000+",
+    "news": "안동시, '찾아가는 복지 안내 서비스' 올해 일정 마무리"
    },
    {
     "t": "mbc 방송연예대상",
@@ -14,43 +39,18 @@
    },
    {
     "t": "프리미어리그",
-    "n": "500+",
-    "news": "EPL 러브콜 받는 오현규…유망주들은 ’혹한기’"
+    "n": "1000+",
+    "news": "이럴 수가! '대안이 없다' EPL 17위 맨유…'경고 누적 위기' 브루노 페르난데스, 선덜랜드전 선발…"
    },
    {
     "t": "헐 시티 대 리즈 유나이티드",
+    "n": "1000+",
+    "news": "Hull City 0-4 Leeds United: Daniel Farke's side brush aside…"
+   },
+   {
+    "t": "토트넘",
     "n": "500+",
-    "news": "Hull City vs Leeds United: Premier League preview, team…"
-   },
-   {
-    "t": "epl",
-    "n": "200+",
-    "news": "Everton vs Manchester City Confirmed Lineups"
-   },
-   {
-    "t": "토트넘 대 브라이턴",
-    "n": "10000+",
-    "news": "\"더 뛰고 더 슈팅하고 더 드리블하라!\" '1022억 토트넘 공격수' 명단 제외→데제르비의 공개 질책…"
-   },
-   {
-    "t": "임현주",
-    "n": "100+",
-    "news": "'얌체 퇴사 논란' 임현주, MBC 결별 후 첫 '방송' 복귀…손내민 모교"
-   },
-   {
-    "t": "설현",
-    "n": "200+",
-    "news": "‘천천히 강렬하게’ 김설현, 화제성 1위…‘민희’로 음원 차트까지 점령"
-   },
-   {
-    "t": "ai",
-    "n": "200+",
-    "news": "Google says attacker stole code of Gemini AI models in…"
-   },
-   {
-    "t": "종합 부동산 세",
-    "n": "500+",
-    "news": "2027년 넘기면 양도세 수억원 '껑충'…현직 세무사의 조언"
+    "news": "EPL 러브콜 받는 오현규…유망주들은 ’혹한기’"
    }
   ]
  },
