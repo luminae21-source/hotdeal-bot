@@ -1,14 +1,14 @@
 {
-"at": "2026-12-30 14:31",
-"posts": 8845,
-"site": 2399,
+"at": "2026-12-30 14:45",
+"posts": 8846,
+"site": 2400,
 "mall": {
-"coupang": 2325,
+"coupang": 2326,
 "toss": 19,
 "naver": 55
 },
 "cat": {
-"food": 337,
+"food": 338,
 "season": 209,
 "heat": 193,
 "coffee": 119,
@@ -104,10 +104,10 @@
 }
 },
 "2026-12-30": {
-"site": 2399,
+"site": 2400,
 "sitemap": 1706,
 "mall": {
-"coupang": 2325,
+"coupang": 2326,
 "toss": 19,
 "naver": 55
 }
