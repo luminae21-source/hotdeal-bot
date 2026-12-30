@@ -1,6 +1,6 @@
 {
  "note": "봇 자동(cp_events — 11/23) · 손으로 고치지 말 것: 같은 행사는 promos.json이 이김",
- "updated": "2026-12-29 09:50",
+ "updated": "2026-12-31 08:32",
  "promos": [
   {
    "id": "au-b3dc3889ae14",
@@ -51,6 +51,23 @@
    "cta": null,
    "src": "https://www.newsis.com/view/NISX20261228_0003925448",
    "chk": "2026-12-28 10:21",
+   "kw": null
+  },
+  {
+   "id": "au-7973df334e41",
+   "mall": "gmarket",
+   "mall_name": "G마켓",
+   "sub": null,
+   "name": "월첫세일",
+   "start": "2027-01-01",
+   "end": "2027-01-05",
+   "pre": null,
+   "benefit": "7% 할인쿠폰 3종, 최대 3만원 할인",
+   "tag": null,
+   "url": "https://www.gmarket.co.kr",
+   "cta": null,
+   "src": "https://www.newsis.com/view/NISX20261231_0003930455",
+   "chk": "2026-12-31 08:32",
    "kw": null
   }
  ]
