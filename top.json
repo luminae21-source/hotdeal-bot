@@ -1,12 +1,11 @@
-{"d": "2026-12-31", "at": "2026-12-31 05:01", "days": 14, "rule": "Threads 개별 글 조회(v48, 없으면 views) 상위 20% + 답글(우리 링크 댓글 빼고) 상위 20%(1개↑), 상품(토스 = 상품 id·이름, 그 밖 = 링크)별 · 최고 조회 순", "posts": 48, "items": [
+{"d": "2027-01-01", "at": "2027-01-01 05:00", "days": 14, "rule": "Threads 개별 글 조회(v48, 없으면 views) 상위 20% + 답글(우리 링크 댓글 빼고) 상위 20%(1개↑), 상품(토스 = 상품 id·이름, 그 밖 = 링크)별 · 최고 조회 순", "posts": 43, "items": [
 {"key": "tname:육개장사발면6개김치사발면6개12개1세트", "name": "육개장 사발면6개+김치 사발면6개 12개 1세트", "url": "https://toss.shopping/_m/zNbDyGQg", "mall": "toss", "best": 28, "replies": 2, "n": 1, "last": "2026-12-25 10:38"},
 {"key": "tname:농심신라면5개너구리5개짜파게티5개오징어짬뽕5개1박스", "name": "농심 신라면 5개 + 너구리 5개 + 짜파게티 5개 + 오징어짬뽕 5개 1박스", "url": "https://toss.shopping/_m/BpQ1UP4u", "mall": "toss", "best": 28, "replies": 0, "n": 1, "last": "2026-12-19 01:08"},
+{"key": "tname:셰프애찬청양맵짤이225g2개", "name": "셰프애찬 청양 맵짤이 225g 2개", "url": "https://toss.shopping/_m/rW9hb6Gy", "mall": "toss", "best": 24, "replies": 0, "n": 1, "last": "2026-12-29 16:03"},
 {"key": "tname:인기과자14종올인원세트1개", "name": "인기과자 14종 올인원 세트 1개", "url": "https://toss.shopping/_m/zQOJHbdq", "mall": "toss", "best": 22, "replies": 0, "n": 1, "last": "2026-12-25 16:49"},
 {"key": "tname:현대농산국내산찹쌀5kg1개", "name": "현대농산 국내산 찹쌀 5kg 1개", "url": "https://toss.shopping/_m/vMbCfVgc", "mall": "toss", "best": 20, "replies": 2, "n": 1, "last": "2026-12-18 16:07"},
 {"key": "tname:찬란영양가득안심반숙란60구1세트", "name": "찬란 영양가득 안심 반숙란 60구 1세트", "url": "https://toss.shopping/_m/ZKNglyWw", "mall": "toss", "best": 20, "replies": 0, "n": 1, "last": "2026-12-25 16:06"},
-{"key": "tname:셰프애찬청양맵짤이225g2개", "name": "셰프애찬 청양 맵짤이 225g 2개", "url": "https://toss.shopping/_m/rW9hb6Gy", "mall": "toss", "best": 20, "replies": 0, "n": 1, "last": "2026-12-29 16:03"},
+{"key": "tname:일상미당구운란대란30구2세트", "name": "일상미당 구운란 대란 30구 2세트", "url": "https://toss.shopping/_m/LTT2KdVD", "mall": "toss", "best": 17, "replies": 0, "n": 1, "last": "2026-12-29 13:12"},
 {"key": "tname:현대농산국내산백미5kg1개", "name": "현대농산 국내산 백미 5kg 1개", "url": "https://toss.shopping/_m/XS2cZ70e", "mall": "toss", "best": 16, "replies": 4, "n": 1, "last": "2026-12-25 14:26"},
-{"key": "tname:일상미당구운란대란30구2세트", "name": "일상미당 구운란 대란 30구 2세트", "url": "https://toss.shopping/_m/LTT2KdVD", "mall": "toss", "best": 16, "replies": 0, "n": 1, "last": "2026-12-29 13:12"},
-{"key": "tname:담양농협죽향쌀상등급10kg1개", "name": "담양농협 죽향쌀 상등급 10kg 1개", "url": "https://toss.shopping/_m/HxRNxqhj", "mall": "toss", "best": 15, "replies": 0, "n": 1, "last": "2026-12-17 14:01"},
 {"key": "tname:맛꾼메추리알장조림1kg2개", "name": "맛꾼 메추리알 장조림 1kg 2개", "url": "https://toss.shopping/_m/hcANsJd3", "mall": "toss", "best": 15, "replies": 0, "n": 1, "last": "2026-12-25 15:09"},
 {"key": "tname:햇밤고구마한입3kg1개", "name": "햇 밤고구마 한입 3kg 1개", "url": "https://toss.shopping/_m/L15c5qD4", "mall": "toss", "best": 7, "replies": 2, "n": 1, "last": "2026-12-19 15:11"}]}
