@@ -1,4 +1,26 @@
 {
 "d": "2027-01-01",
-"items": []
+"items": [
+{
+"name": "패션",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "mix"
+},
+{
+"name": "생활",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "mix"
+},
+{
+"name": "화장품",
+"mall": "coupang",
+"n": 5,
+"slot": "",
+"k": "mix"
+}
+]
 }
