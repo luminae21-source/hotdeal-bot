@@ -1,4 +1,19 @@
 {
 "d": "2027-01-02",
-"items": []
+"items": [
+{
+"name": "식품",
+"mall": "coupang",
+"n": 5,
+"slot": "",
+"k": "mix"
+},
+{
+"name": "겨울 난방",
+"mall": "coupang",
+"n": 3,
+"slot": "",
+"k": "mix"
+}
+]
 }
