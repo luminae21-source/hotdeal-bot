@@ -1,9 +1,9 @@
 {
-"at": "2027-01-01 17:07",
-"posts": 8904,
-"site": 2410,
+"at": "2027-01-01 17:18",
+"posts": 8909,
+"site": 2414,
 "mall": {
-"coupang": 2355,
+"coupang": 2359,
 "naver": 55
 },
 "cat": {
@@ -18,7 +18,7 @@
 "beauty": 263,
 "laundry": 110,
 "home": 152,
-"pet": 51,
+"pet": 55,
 "snack": 114,
 "car": 38,
 "etc": 4
@@ -26,7 +26,7 @@
 "missing": 0,
 "missing_names": [],
 "cp_fail": 211,
-"sitemap": 1699,
+"sitemap": 1700,
 "days": {
 "2026-12-24": {
 "site": 2328,
@@ -103,10 +103,10 @@
 }
 },
 "2027-01-01": {
-"site": 2410,
-"sitemap": 1699,
+"site": 2414,
+"sitemap": 1700,
 "mall": {
-"coupang": 2355,
+"coupang": 2359,
 "naver": 55
 }
 }
@@ -143,7 +143,14 @@
 "n": 3,
 "slot": "",
 "k": "new"
+},
+{
+"name": "반려동물",
+"mall": "coupang",
+"n": 5,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 4 · 기존 상품 구성 0"
+"nset_n": "새 구성 5 · 기존 상품 구성 0"
 }
