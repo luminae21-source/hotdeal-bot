@@ -1,15 +1,15 @@
 {
-"at": "2027-01-02 14:36",
-"posts": 8938,
-"site": 2431,
+"at": "2027-01-02 14:50",
+"posts": 8939,
+"site": 2432,
 "mall": {
-"coupang": 2376,
+"coupang": 2377,
 "naver": 55
 },
 "cat": {
 "food": 326,
 "heat": 199,
-"life": 406,
+"life": 407,
 "kitchen": 249,
 "beauty": 263,
 "fashion": 95,
@@ -101,10 +101,10 @@
 }
 },
 "2027-01-02": {
-"site": 2431,
+"site": 2432,
 "sitemap": 1707,
 "mall": {
-"coupang": 2376,
+"coupang": 2377,
 "naver": 55
 }
 }
