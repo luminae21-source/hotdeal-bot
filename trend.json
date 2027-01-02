@@ -1,21 +1,26 @@
 {
  "google": {
-  "at": "2027-01-03 03:07",
+  "at": "2027-01-03 04:04",
   "items": [
+   {
+    "t": "브라이턴 & 호브 앨비언 fc 대 맨유",
+    "n": "5000+",
+    "news": "Match Summary"
+   },
    {
     "t": "리버풀",
     "n": "200+",
-    "news": "‘0-2→5-2’ 리버풀, 10명 빌라 꺾고 EPL 첫 ‘원정 3골 차 역전승’"
+    "news": "프리미어리그: 소보슬라이, EPL 3경기 연속 도움 기록"
    },
    {
     "t": "세리에 a",
-    "n": "100+",
+    "n": "200+",
     "news": "토리노, 베네치아에 2-1 승리…세리에A 17라운드"
    },
    {
     "t": "thứ hạng của brighton gặp man utd",
     "n": "1000+",
-    "news": "Ngoại hạng Anh: Man Utd không thắng 13 trận sân khách đầu…"
+    "news": "Dorgu kiến tạo lần đầu từ tháng 11, Man United hòa Brighton…"
    },
    {
     "t": "liverpool vs coventry",
@@ -30,7 +35,7 @@
    {
     "t": "arsenal vs ipswich town",
     "n": "500+",
-    "news": "Arsenal v Ipswich Town, Liverpool v Coventry City, and…"
+    "news": "Arsenal 2-0 Ipswich Town, Liverpool 2-1 Coventry City, and…"
    },
    {
     "t": "선덜랜드 대 헐 시티",
@@ -43,14 +48,9 @@
     "news": "日 톱배우 아야세 하루카, 11세 연하 아이돌 제시와 결혼 [공식]"
    },
    {
-    "t": "fotmob",
-    "n": "100+",
-    "news": "CF Montréal, forward Alexis Sánchez agree to mutual…"
-   },
-   {
-    "t": "아스널 대 입스위치",
-    "n": "5000+",
-    "news": "아스널, 11경기 만에 무실점…입스위치에 2-0 승리"
+    "t": "라치오",
+    "n": "200+",
+    "news": "The surprise contenders in Europe's top leagues"
    }
   ]
  },
