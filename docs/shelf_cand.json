@@ -6782,57 +6782,17 @@
   ]
  },
  "침대패드": {
-  "at": "2027-01-02 16:29",
+  "at": "2027-01-03 00:03",
   "tag": "잠 안 오는 밤 2026",
   "unit": "1개",
   "items": [
    {
     "rank": 1,
-    "productId": 8489228699,
-    "productName": "보넬라 먼지없는 알러지케어 침대패드 고정밴드, 아이보리",
-    "productPrice": 28900,
-    "productImage": "https://ads-partners.coupang.com/image1/-BWQo3_I9Wib5vKy-N8E9LZ1fGD5CpaeNrB3qiUbzeXv2aHYCr2xCndOU5Is_P5Klx00AIKASFLykRhpWCothf8g_8Hvh99CHwJ4q3GCIRT3_BiQ5BXRVSr8GCHFzrEiJbypMKnbMR_OqaJltCV2a-E8K-i8X6KviP0G_tgW7Pk82f6WRDkv7k4SIYYN8FQ7eHFnZg5Q61hN28JA2NkdZ8-_C-4fOggGQsA8qCc0XvCqDZqtMLYu8l0oq7lMIMFlXxPC_cggLZdcYhP_rDH7wfNQYGlOolALPpclA1FQAKcDTzpqUVWXorQJWNT__T9kK3yuwep6CmN8cq_I9gIRQ6cSAigUGJua_NBOVWzXx5QVTATCOn-Y1udco2YZt-xBMJZxmwHz98xQgSp2uMcpA38b5bm66ClPnUZBocS_GUXk2Ri6vxJm4BR-bURhV_ACY_bp5-CKcv0kl7GION63slI3gTv-Wbfa_gzRltgGj_sPuGfAR0BTAuXRR6rmyi_Y6WvNWuyYPjX9fq1FdK2dMiMyhrNo0yI=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=8489228699&itemId=24570303076&vendorItemId=91582300079&traceid=V0-153-819384476adf8d1d&clickBeacon=35d1bb10-067e-11f2-99ad-3b340c4341ef%7E3&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=1&slot=1",
-    "categoryName": "홈인테리어",
-    "keyword": "침대패드",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 28900,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 2,
-    "productId": 8489228699,
-    "productName": "보넬라 먼지없는 알러지케어 침대패드 고정밴드, 그레이",
-    "productPrice": 28900,
-    "productImage": "https://ads-partners.coupang.com/image1/oGjF8wCTGA3dTNkfoHcKlI8mIhKvcSkNrmozgPYbbH1IGvCnCXPHYTItIHzr8yOGgOqO95RR1zlqew67EAyjt40-EAxrgEgS5kpHmt633mzgJUMMjo0Eapx_2OKGhwNBpVZL3dyGCEEetiNOUSeUy4OnMKxPeRZUaIOBSMclFXFXs1iJNWCJIY3qBmgdFRFuSMW0gfY6A5mTBFKvrP2YxNEwRlfS1JIt8tG7cEL0Vk0aq0t6FUtqgMmjNNR8MBbNtti1_4l65qABjLV9ObIdRvrKPIjfMtoU3FJNrmzGZpfpZR_XZpI567tecR7UbDL0Hz3_YtFMaqNvxcrPobUN8b2f2_3O6lji-QxVRLVz9YGpzJOit07EFsODI5DWDC2SToDmN_5q3QXQaUrtlfJuaK8aOI9WVZqrDh6K-USzyv2EIlR_AFLMVWclFqcXfG78_P3GImG3kJYAqL42EhG755m9MRxbxGWrq_iXYQ925i5C70wPYCzd8BCD1Rbn97FUQdy7NXWj3YePPdXVrlsQf-59TpGt_f8=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=8489228699&itemId=24570303074&vendorItemId=91582300074&traceid=V0-153-819384476adf8d1d&clickBeacon=35d1bb10-067e-11f2-abd3-b496221ef643%7E3&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=1&slot=2",
-    "categoryName": "홈인테리어",
-    "keyword": "침대패드",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 28900,
-    "parse_ok": true,
-    "ban": [],
-    "effect": []
-   },
-   {
-    "rank": 3,
     "productId": 7680511720,
     "productName": "프랑떼 호텔식 고밀도 극세사 겨울 웜패드 침대패드, 차콜그레이",
     "productPrice": 54900,
-    "productImage": "https://ads-partners.coupang.com/image1/2NxODgcrXIalpTx_2GY-a_UqtXx-C6DQ5j1KzTs3DRgmmDpP_J-WruvB_Hz300MAJaNxImiqaj1G-dZHZL5ZO6C7i0W6E6Febjo19gQpcBFSNoxOw3-eDh2DryvdI5u00Jt8XmS2kIq7ynKcpnrI087_7zlROmKGpkOVcKuiiOcV5gcI9SJuNoX-4L-AaDcoW9Xd5XVrjdPC_4WAZH6eK28gNkOKr70gLf8lRQ_6fIqWAd9EWZhfyLSSofWZLp34vVf090xnfYjd32AS7GJYNO2pw9fmJxoJVLca-6mz1eaH0Gjf1SBCTQcazL7-6GoPW34fkO93Ep0WrADCSBO0ZlZZCWDOkueDC1Nx5s8RxnpYFvm_S2NYe6uQP4XMxuWaw0WxppNsDb24J1-eHBmP6aBH6yw47hh6CuSRNwLKhDiorJi3YQNZkdt5PYFolAy2CPJpyA62oSRgcfHa8apgUnm0kF5RazRmBnh7WqQVWVPvol62x4GIHdqy1r5TBcKnlo0BPdsZW0OMswcjxpfMZdU7N6C8odqQ",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=7680511720&itemId=26648500337&vendorItemId=95996434059&traceid=V0-153-b62d0284b63d35ce&clickBeacon=35d1bb10-067e-11f2-8042-525507cc8f99%7E3&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=1&slot=3",
+    "productImage": "https://ads-partners.coupang.com/image1/ng8QDLhyY65gK5aTns3j22E82Xb93Gc81La1iIxbXnYXOkUxHCTCQxBxnUs8aGNVuC2T4HrbRX4xyB9FSDZCZEy7ppWJPmUGDGnnTsPOHiPjE4DeI1ymmJqwXyaGT29k4WRukyessrilbR2bbqgBbSezxl7EMDymgFkIIHfQigDHHP9u_G_tM_8lRLJYl9xO4DDJpwdphnh9533i35hZyXZHp0CtVyVGgzpmN673NFQnXS76kyzf5D05HJJRdmkXfYR_uUxGcoFKbTeh1OOXQhUzEhdtZJW97of_SrwB3kz8iCikN9VBmROFH9yHQFK1_f2wfaH5Qr986ruu6tdah0SG_gYlP7IOeHZvAX62N_JsG4rCOXzvgwj9LvuLx6QuwHiOtV572QDmWw_DcC9pp7c5Vh7GnjkSsZYsfCwNnQdv5sB_7q-HkcTDxPQi22rzow8Tjb1gTayTJneibPjjk1UYmog42IfGvy5hfLdjyZyVWec_8kxXtx0pqJAxOesM2nmJ9Nr-eS4nnI2A-IgQ2SPNQ6ovkOw=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=7680511720&itemId=26648500337&vendorItemId=95996434059&traceid=V0-153-b62d0284b63d35ce&clickBeacon=9b5521e0-06bd-11f2-8cc3-248d38c1f921%7E3&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=1&slot=1",
     "categoryName": "홈인테리어",
     "keyword": "침대패드",
     "isRocket": true,
@@ -6847,12 +6807,12 @@
     "effect": []
    },
    {
-    "rank": 4,
-    "productId": 126289261,
-    "productName": "보몽드 극세사 뉴쏘울 누빔패드, 크림베이지",
-    "productPrice": 17900,
-    "productImage": "https://ads-partners.coupang.com/image1/CEYi1yPMzrLl4DT4CGHyepGpVJ3HJ8WON6gDrNaU513HqCOBj9U0kc7dorj3zvrilg7eQMEapWWq9ChAQI_eja_tIQMeKkKR8Rjn4jpTm8Kb1RQmHOVlJM6C0SHabyTgBj0qsIOYUOM9qEBdOWA__gPzhChJ8Y3nKMETXd966jIKHgPi8PIseBIqcJdhhbt7FAD54LE-TEI2WVSBC6GosCPAEJzA3Qqprs0bFSIoQ4RTEUvLAIviAXLwhO80QId5zb5169HOF2Uw0YdBV_HiVxw_QyoYYlK9eZYJqj7jXpK5V6XddcIpEXkWNQflkyECFEuvzfrRbWJwOfj0Q4lo51tcZqyXFeWmw7FQpC2H5n7hyIhnBw20hNHPtDrXp7PGuz9Ky5zmF1dCRWKPKWUeABSOmYzG66l-88odUapTj0V_MCZFfem2HVmKWxYcS2YZJEsGaAiy0SMOYxYLqoiukuDVp3wxPm1THBTEUYsGEFPqRljhUOHOU7ubCUBdUypcqUEOxqUWJ1y9ignW7ZQ2bXp77cPChw==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=126289261&itemId=24263119924&vendorItemId=91279813129&traceid=V0-153-76b4a3a51215e1a6&clickBeacon=35d1bb10-067e-11f2-aec0-70e0be94f257%7E3&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=1&slot=4",
+    "rank": 2,
+    "productId": 9378579295,
+    "productName": "마이라이크 알러지케어 먼지없는 누빔 침대패드 워싱 고정밴드형, 화이트",
+    "productPrice": 30900,
+    "productImage": "https://ads-partners.coupang.com/image1/p_k1UJaXe2kboqBAp6BzPTao2tgC3U4F5C-I2r71_O20raIXv4qOAua8y39FcxKligKqS2IDMSIW9_1DKW5MPuitRRZVKdvOWtWqjaKHjNxSyWV8-6D026Qgo2mRNdmcvN7j3IOHfe1Eze_4V4PF-PM1VWFBATQvWYP3ldHSk6iZq0U_uFXSKhCaiDYMxnsQaCnwNbQmfijDQJuaTQAR21ZZNt0pUiyVCvWNT8jpMi1fzO51w2cnQNMlyi8oqOIguFhLiqdcw-vRbBStylzYmYxT936pyQKtS6YXNhFDqssXCD1vbRxUlqxuKyl7OBrWOUd8BbFegG4TbT-sqt7O3SwOP5CHc4gajzvJL4zpcVw1J5TFULQlHJOCXg6zJRetV8-OmpK-6PEbSy4Bq9dZmOftm_l1ye3VMHPUgMr35Y3G41XdDswYbH5xjyqPu_qhwbWThdtNEIP8HMehWK322tB-8jUEygy9gdIv46PYIbGH1ACUGPmhMTWMn2PUjumo7cJrUwBGoCtnwSW1p9bFm6W63blVAgaO",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9378579295&itemId=27825410777&vendorItemId=94533109371&traceid=V0-153-a5d08ea918616766&clickBeacon=9b5521e0-06bd-11f2-a9ee-e1f68ddd9cc9%7E3&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=1&slot=2",
     "categoryName": "홈인테리어",
     "keyword": "침대패드",
     "isRocket": true,
@@ -6861,18 +6821,58 @@
      "n": 1,
      "u": "개"
     },
-    "unit_price": 17900,
+    "unit_price": 30900,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
+    "rank": 3,
+    "productId": 9091474180,
+    "productName": "코팅블루 먼지없는 알러지케어 고정밴드 누빔 침대패드, 01.화이트",
+    "productPrice": 22800,
+    "productImage": "https://ads-partners.coupang.com/image1/nhnGDziFo1SXJ-yDnr4wQc3DxBQmSlG1AS6uZCmnP-BMqHLPjCBh7EldhiUT65E-3ign-rqbRSF7FpGOfWN01LKWb-uIOpd68atl-ZBy7j4dsC-amqQHMns79uXaXVrTZzFqN1TWb2FxVeWgyHcojWZwUAx6KFNHlTTnsCs--HHIZ8NbRoIGz0gdmJTruNIbInBW1x71KNerkAvo1Mv014DB7aBfDegnpK3G-KonXcFNw9cONmlOa-yYOpe-IaxIa8AMnPAmt0bSh7H-5KZHSQuq9Ti544ExIGsbNbeVtquX_Wczf7GpKPP84GlDdI5dV-5NtF9mkw3pP0BFkSRMULwHVh2-kOb_lkWiBJHFtzE8A1v6Pqk3ixdkAiPMhBocVCFQ42YSHrZp6cPF2lkkUDyY6iT56BqVrmYD3STHIalgWiNjkscld6roIgG8HXx5pj8d8GgiNcGNuvQeQHkCH_52_n_DBMEotErjL4xcGR2y-bXqn-rskYyhIe47Z5TTgL3_g31ujbimUdU8bULFq7fLzKJLzboZYw==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9091474180&itemId=26718197851&vendorItemId=93689787031&traceid=V0-153-6a605c3cc9963b48&clickBeacon=9b5521e0-06bd-11f2-8b4e-873a7c492384%7E3&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=1&slot=3",
+    "categoryName": "홈인테리어",
+    "keyword": "침대패드",
+    "isRocket": false,
+    "isFreeShipping": true,
+    "total": {
+     "n": 1,
+     "u": "개"
+    },
+    "unit_price": 22800,
+    "parse_ok": true,
+    "ban": [],
+    "effect": []
+   },
+   {
+    "rank": 4,
+    "productId": 9091474180,
+    "productName": "코팅블루 먼지없는 알러지케어 고정밴드 누빔 침대패드, 03.챠콜",
+    "productPrice": 27800,
+    "productImage": "https://ads-partners.coupang.com/image1/xZ4V9H5SJoNCzTU8xVSOiv149Jn84JWUri7ZKLmNmNiys0eP1fYFbJcAY2A11WACkx9dhrDAtFIPzbsWAcJhhAsiHvPXDnA1hhSVaeZmu2hbtzZKt7-USS62CWmw0CsGUEAp6Cq2VfG3Vf7LPDcTHnPOQJgkx2CeDYuEs3R215pAfizc7X4FkTMoP9SOkEKQ5crJwQk-bncbDrG1d_I2DEy_i98vyDF2M5p4up99NPUFfpzwCF5qCvAzqQot6rXqZjey_av5mTUoG3DVsR0_tJYmTg0bb4TLjXxKTxxgsqCSOoNPUvXZN7yIdWZK8yGOaY4wuvjqGIP1-5HQyq4BNNGL7D6Fd-tao7ujofLm65--kBNIpQieOj5XDXS--LVlVI4u3U-CGXGt4QreY-Scz0E3phT6vdry8s0ZR91pLoazzW8wKRmxFbstqhzlUq21YEGmAYV8Q67j8izCFaDpgDsLOKlckbs7UXq8v24cvwm0kZU8g_1793GUZ8iN1KPSirgdt9q3Nm0sblZhjHf8gzfgfgXKt_E=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9091474180&itemId=26718197918&vendorItemId=93689787045&traceid=V0-153-6a605c3cc9963b48&clickBeacon=9b5521e0-06bd-11f2-b1e0-83cc1159068c%7E3&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=1&slot=4",
+    "categoryName": "홈인테리어",
+    "keyword": "침대패드",
+    "isRocket": false,
+    "isFreeShipping": true,
+    "total": {
+     "n": 1,
+     "u": "개"
+    },
+    "unit_price": 27800,
     "parse_ok": true,
     "ban": [],
     "effect": []
    },
    {
     "rank": 5,
-    "productId": 7680511720,
-    "productName": "프랑떼 호텔식 고밀도 극세사 겨울 웜패드 침대패드, 차콜그레이",
-    "productPrice": 59900,
-    "productImage": "https://ads-partners.coupang.com/image1/Z_mbAhw9A0-ElAWJZ-DYYlivtPgwDTmVdOdnsQgVIil1v9np0d3GqHUhYtE-h0ohBegzlX0MKfwILiLfbC7iqkTw3NSmLV3Pf1EL4vz27kc8_cKddx6y8hbXCUiPPe-93Ln5IOR67EfQYGejq8-_z8AcDO6HSDloIFu853wocHZpOu7w4hCeWugvzhezAv5oxoZ7cxyiZSDy7lZtHJ2zbK8ZLJBYD9uEHBnt2LMlh6paFWook27llyCKtnQpetQHDQAgyT1iLos1SVHjPyK8v_ckxWw5BQjCMZGuYqVcfwy3syHfb-bwDkREkMhBmT5BPpU0HNEmD7Jjn4kBeTs7bv6bEYuJFSA_NpVmBpsNMdQbrr0S-Rw9hU3hBkdf_yk2CfZy--5n7kpbQZOSpgKF7-Zbiw1otCkjeLW0Fj23oaHhw7FMcFu2B0t5LyBe7Qj3hQMkHr_4I8OfWwRR_uy6QiwOuGizDF9fMGqK_O_k7DutwKDpOlkT5AuD9eazvMULbFnwBpFfePFFJubRdC9yuszlTpIXzaLc",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=7680511720&itemId=26648582205&vendorItemId=95996434060&traceid=V0-153-b62d0284b63d35ce&clickBeacon=35d1bb10-067e-11f2-97e2-c5d812ebe267%7E3&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=1&slot=5",
+    "productId": 9031954863,
+    "productName": "아라홈 사계절용 매트리스 패드, 그레이",
+    "productPrice": 11800,
+    "productImage": "https://ads-partners.coupang.com/image1/mxuaN43J2B9EHNfqm8uLh-bGtQH7OAq0RyCs-RAZD3NZxHKw-ggplZRea-IeS4bZS9KY8ntHL0kOVhLJH6r5XrBQJCMu9oCUv7F3vQAtv6_7McUqpepNI6VIaNnkUqx5H_VpRturBok0_mebk_jK42yphDF6GaXGhStGv0ujYavMRXt7q-r68o2Mef3eK7liXSIA8fp85Y01Q6g0C-5Y34yMnXYzFsg-s7LSRvieICboNzIy2dDuZuoGIhqIwRBb3D_5dWF_4csTrxvsR2ihVxtWoGxcJN6-1_3WnKzXSbe_hOZSK_bX5cJXRpeP6h4vL8UKrI31ivAHjJr0WRNUdH-InyKjC5LjA-GwWqeoTswy-YCGYpgqg0xxhzB06wrv7TSATV9SJY9ZiVEg9qxe8Tzja5c_AITIkHgcEQZw9hfa8Ctauu7fWTvUzVcrSfa6J8hUBx9rhvS38zp0E3Aqc_TPKegXxd3whGz5NZF3SAlbyRnqex5xrYqJPzyQhf4eYAK0wi_RBuZUNz786I20hNHE0-PZyyk=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9031954863&itemId=26493753041&vendorItemId=93468580654&traceid=V0-153-6acf0e48bb650d97&clickBeacon=9b5521e0-06bd-11f2-9d71-bc568d95a740%7E3&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=1&slot=5",
     "categoryName": "홈인테리어",
     "keyword": "침대패드",
     "isRocket": true,
@@ -6881,7 +6881,7 @@
      "n": 1,
      "u": "개"
     },
-    "unit_price": 59900,
+    "unit_price": 11800,
     "parse_ok": true,
     "ban": [],
     "effect": []
@@ -6891,8 +6891,8 @@
     "productId": 6614665201,
     "productName": "코멧 홈 누빔 매트리스 패드",
     "productPrice": 10520,
-    "productImage": "https://ads-partners.coupang.com/image1/ucbC7xLVAqmbzPrZuc0IuDY-XpCOPpXE0ETZBO90YbHlNT2H98VGLVvHoh3DkD9YrL4UtJUC7GaYanJlgyRz5UXBB2J6ZROUTG5IWYly8zat8p6Gwu9w0iKDjuNIN_JXuRG_NIepMd_0QLcw2mRgO9KU4nE8LL-kCF8DckO2g4aE6R9tYZuhF0yiLY78WaWjB-tCaBLyshWlS7K-yqn0hGwYBY3LjllQk4nFw52naJwkm5HWCP6amUBWGVieumvbwSYRHnM6i5fNRkOV_bUPonfgRLGJJ1YzVj89HM8be48AdmaiuSYYnhI2D74rgHFN3YjAf7-D9hUB5xA9lqMw67NiJCZj6218pu_JwFaj_5lFeygL1bvv_gMbzERq6qF636POX0YoRGEeq8PdEiTrptVtDuTV5ph5spm2nwv-aqQyYZjcMrO3EiDIyqMEnLkR6QZBHvKoXqeLG8kRNylD1yJEwjNQVJTkH8uCc7B6yMtp71ViDZr-xm_wAL3F-wWG7glQn_4LkchiQdr-apKbcGI=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=6614665201&itemId=16187593892&vendorItemId=83382811417&traceid=V0-153-22e43594c04d78cf&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=0&slot=6",
+    "productImage": "https://ads-partners.coupang.com/image1/vraMXdkYHoso3mEUvv0wLQHUT4Mddfa5xBzgAMZNg_vT4G65et4lQMZa3S47CvSKP-wsiJJ_iLclzK87sR_XxKK87qN96_ozUl3tb1thYNUpNp2haCkdcCyFsDojtGg9o_Gsz9kJrstBf1nuTaU8GANUQwK1P6iqK9gHPXIqwBHmbrurkVylpR72l28CNH1BWkN-z7rwEXJvQtG-dJj8JDtcrBLIZXGQVYZ_HCaAIw9IJzT5rKPcKlUFEAN196GyyMlzO3aRmBZ5TXKgFs3ebv-8it6GbVCo9VC6oNUGpHreW-ugxzYvf4W7ObL-7gcHAJk4noiq0UbTOLmDZrN_GV2Th4_rw3_w8LKvO1ISEJ3MflLUZnO1oIGk0796Z1PfWo8q2y4N4qKNmERDX0K3hWKVhtRYft7R9LEdK2Zh3sWFWdEIGLs6PsdKVx6nxLmEgC4NL5WtBkaJQQ-h9VO2dylS52VVXlNCqMg5s7IN5TxyiYwZULLqYXT0eDMDnees4jCK2ugmfg4RqJN40Ybr4Q==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=6614665201&itemId=16187593892&vendorItemId=83382811417&traceid=V0-153-22e43594c04d78cf&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=0&slot=6",
     "categoryName": "가구/홈인테리어",
     "keyword": "침대패드",
     "isRocket": true,
@@ -6908,11 +6908,33 @@
    },
    {
     "rank": 7,
+    "productId": 7206855867,
+    "productName": "숙면에 눕다 고정밴드 알러지케어 진드기방지 누빔 항균 침대패드 SS Q 슈퍼싱글 퀸",
+    "productPrice": 22900,
+    "productImage": "https://ads-partners.coupang.com/image1/n3lsUnuO5ycvzLYln247hoH8WdsDF0Q5Eweten0biBCMcyrVZ7vApx74A7guLPeO5-auxL_FmL5KXpA9fvtrUX0tQVI9BAmpCaLVNy5iwazFRNonOOur_NvLABJgaHOxZlEYMr-2mgYuccY85o4yAoIrEThpDnQj61MRQNRG7S8Xtj_SxUc0CFeTNWzL-oxRGB4XAfunave0o3vHhTWwzlOBEhz8dtQiZV2qHWZIYbQQTI4dSUzdGsE144XNCe2-9UxfpZZDIYe6lPASMmGkrmvMoyj5VXRj-jzl1U1ojnGQviHKysi8uVQqqvwIDTTkiqi0aoQC-OYfGMVp51RrmteUyrWIEdCsfvMnE4uQh4_edYUmXNxRSMnSdN-XpOyN7zVsAohGM786ssFNqqID7cRSsUqqFALi1b1hC5fxw3ATmdjMuxiNyG1CC_NJ2Xs6pe5WIRcB09YBCjrn0cRRCQDlsYBA7nuFM165h7mkSK8lIUwtFZy5e57n32P_GaoalB59GnsJsEZSYMPvR4lFohzSsqidcBZIxDDnH9-2NjmvVtw=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=7206855867&itemId=20031213887&vendorItemId=88064134264&traceid=V0-153-0cb3f59872b1a4e7&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=0&slot=7",
+    "categoryName": "가구/홈인테리어",
+    "keyword": "침대패드",
+    "isRocket": true,
+    "isFreeShipping": false,
+    "total": {
+     "n": 1,
+     "u": "개"
+    },
+    "unit_price": 22900,
+    "parse_ok": true,
+    "ban": [],
+    "effect": [
+     "숙면"
+    ]
+   },
+   {
+    "rank": 8,
     "productId": 9746340074,
     "productName": "Roomxyd 양면 누빔 침대패드 워싱면+극세사 매트리스 커버  이불 패드 스프레드",
     "productPrice": 19800,
-    "productImage": "https://ads-partners.coupang.com/image1/p1l7sLznR2K0PwAbp1-ePoWgCAPvotmXF80KnVsNWySCqWZelD9wlGZzwUn4DyIEGBd46w-eWSx0pmOfc24N9xZwhF3ST03kxhTY-f8XgD4sNdyeoLpM4yw4_npna0yefuJ0-ahwNHwCh7A-K2mQlqca5FLotYbZpmOgN96nJ_9fKzohtwweb3iqE3hJddTB3HFPIStZ3qn0nYc_55XIlfEC_exvjLln4YkgRjLqMyc27ief7Wd_I_tToliQJjIrdHzfMVCAIh0A115Kx6j63wwMIg3sDf5WRuITAPG4Q28Brziy_5HBkGtwSBLhY9QC6Q9buhGKWCJCk30XDF5Hf8iHfnKu_4PUtzPtfxN9kERUaHya7ZJpyF1nfK1LM0Ri3YxZCYpcdjLbI2sdHhIJ-DA_2OwKccq3VK3oTG4Eu9YA2SC840q_jA8bphaef1shXxbBEi6uMGPz8_Q_i62G5H4HGTlTl7AByg8NSXMf1evtDfKWYEcFqr7jy_dMwa5_NTx-o3wRJtV8u92_QqPQvnwOKIPyHYwPGp6AtL1XDEBFGw==",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9746340074&itemId=29177950861&vendorItemId=96190043601&traceid=V0-153-f774c3cdce11d2f2&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=0&slot=7",
+    "productImage": "https://ads-partners.coupang.com/image1/fQO7-ncF5nnKX374fUhL396PHiykIPa5ZVTWbhprOo0YFDOjjiTjy1f3OVFOwaKD9VHpRbakJ2UYgppxg-TIKe50EwIhG9RMBYyM3PAB_dHTVCg6hZEZySwudWNaR9gJGO8GM4S97EV76Ki6_V_0pSH_-gmKzQn4-2auf4XdYZahWcaaATuiT5np9RvAfCUaxBprw9-ZwdErUre5YqJ-ldaPp7-GNgpqjQxFOUhc9Q5KEEWTRJtQnKmVQsbKB69aRbyXOVC7__q4GX3rTKs8rbgTZx8XxNmYzCOf6u6efUES7xZPtfTRS0vOso7EQzbio9c46qCUIMTYRZey4Yi7ujJ3XGhaUMGjeRODANCfbgyq6pronXCX3narFXwEjs5is9c4gORTg0PzHAriG72HirX8WuieXajudS56WJ5NkqLB0rd19dcyyqGmX1DnbPghQjhKIMgSjeuYt5tDbpXVUQNtNcuk6HJ1wflCFLPBUOjbmGXc7zoLqdUCqIYnV6OmqRJPBRshNBWQsmNumGlyFbn7wCj0thvau44J5ej1Ygu9RA==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9746340074&itemId=29177950861&vendorItemId=96190043601&traceid=V0-153-f774c3cdce11d2f2&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=0&slot=8",
     "categoryName": "가구/홈인테리어",
     "keyword": "침대패드",
     "isRocket": false,
@@ -6924,34 +6946,12 @@
     "effect": []
    },
    {
-    "rank": 8,
-    "productId": 7206855867,
-    "productName": "숙면에 눕다 고정밴드 알러지케어 진드기방지 누빔 항균 침대패드 SS Q 슈퍼싱글 퀸",
-    "productPrice": 22900,
-    "productImage": "https://ads-partners.coupang.com/image1/lp8DbVBoHCrOMkCWlqaWMPXPGGnwAv5HkX5mPLm45R4UKKpSwVMndnDdMYFgiJoxMKVsWuMioYz1tAXpzPRzzSKPkXrGzZD4tRAeXiOiCZdK_gfa2AsDvwNQ06ZqmMKMY8kyinPiF8dCdMTdEtB4VPyc608JjWRR_n6GJFS0keMioHltAuR3vZ2isK5-65MZ1Rvrz81St9DfPU0OYRjWpgEbzssEtM0QqPxnoW9M_g6qlsT5ENeHVWFwuxLyhNxUSnOLnK--qQKhvdUPEb4ixKzr-_mcP2tOuczvE9kRElzWtZgWLumozHNHaujp9uffARzXDUfu4FejustIZYAWV2ZxX1cBHdPhgpqW3LxnpajHp7oll3KEgv-teeSl6pzNv20YfsakEnIAyahD7hVpFMnUU2f-7iZuqa23YW5Erig2nUyZm_lHevZL_lBj1du96s4O2DHr-QXicG5CNM_ZxSuXRcnHNBg8z9RiRyXw1a4evlBfJh87q3XrncotLeeK-AL7RSXQ-LcyQ0QJ6D5s1TRGPLuJguXsTnMYiiGIBOEbICcA",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=7206855867&itemId=20031213887&vendorItemId=88064134264&traceid=V0-153-0cb3f59872b1a4e7&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=0&slot=8",
-    "categoryName": "가구/홈인테리어",
-    "keyword": "침대패드",
-    "isRocket": true,
-    "isFreeShipping": false,
-    "total": {
-     "n": 1,
-     "u": "개"
-    },
-    "unit_price": 22900,
-    "parse_ok": true,
-    "ban": [],
-    "effect": [
-     "숙면"
-    ]
-   },
-   {
     "rank": 9,
-    "productId": 9731658013,
-    "productName": "침대패드 항균 사계절 누빔 논슬립 고정밴딩",
-    "productPrice": 20250,
-    "productImage": "https://ads-partners.coupang.com/image1/0bTwMIi0W5MYhNlQ0WywtzcCe-Lw_58ke50yzwIDZsTp3wjLNnzBnRjZuCZf50ZoJOVoGubk-_J8diL5-n_4D65kdMazmF-OBeeUcScKZJ3K9SDsGDyExX3C3iByCeK3-THP1U8PxlJDPyFmS8A_jXuhKMuhM7cqdTF0d73NdlpoLgKBTkNja2A2tce_OwRFoIGP8PXv-jamERyQ7DrZ-qdoTvH3GaofqcyA9DN5iIxQ7qAonZaQrFyu5HxyWHa82KROAgvPBke5bV2eTanjhqamIoZFQhZpQvwzCbZsfTxqePsJkhSOGlKv0EtCyiCywquNfX5dV__O5_F0WJOEDmK1aBrshYCUyg-7vdoOlEe4OKkuaXTXCsEP7XX7gCOVsp64AJh4nA7fwXGoQEnyFV_rtDOcuqRcFUv9NCKqfPsb9wEcpTvXhmz-DnLHelA6UbN0feYJjPWVenQ6n74E5vTKHFzcRQoPgKCEDcsRfcx9ck3WK2nK1xwQazq4-nRiOjEJIbc1TuXqaLeDDmH8QLhD0jzTgcDWk4zBWMCROdejXsA=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9731658013&itemId=29121637503&vendorItemId=96046247569&traceid=V0-153-359bdb9f31bb0443&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=0&slot=9",
+    "productId": 9091022686,
+    "productName": "이블랑 국내 제조 아르떼 알러지케어 일반형 침대패드",
+    "productPrice": 19710,
+    "productImage": "https://ads-partners.coupang.com/image1/gCryNu2whYzlXZlIgOflRneJ-DV4puDrJzT-ZrowNuIM4ZcWLc-6OARY-GZrPazEG4dfqRuud1R-CZNZ9ppOMN31y-IVSc5fHyoAz8kAIq5g20x0IReZsbqEiAmNXGPm8_zYB4xB1sQuhO181QywMBZVQ8M463d7YAbRM1frJ_H1m7yuq13GmEhn60btmyQcSRmB9Io2UN87G5XLHsq7QFuW_npNwm9GR_dWN_-XrPwvkxlvRGawVXnkezA0kap9AFNJk2uCge4APzbnCTkA8G0who_kmTR5zj8k5nZ5xxBdvcA0B64EAa9l9TRmhr8CZgCK-fl1qeCt0rCpB-OKjWRfUBHypjx7kXX_QnvjFrll4W8wsIvLmbdsiGyalrFqS1pF2VgiqjhPsFAJpnfNvghq4lTfQMtz3HMFxX5f2NAlD2u1KDhOTRbk67dToMW4akJ2v97ZkKuuekH-bcSPd6mli_LhYwqkN2nPBMGphByl5I5P_DyhYzsoINzwXcJCr5UNXTR-dePei-8=",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=9091022686&itemId=26716218305&vendorItemId=93687846314&traceid=V0-153-aab06c10b632ccf2&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=0&slot=9",
     "categoryName": "가구/홈인테리어",
     "keyword": "침대패드",
     "isRocket": true,
@@ -6960,18 +6960,18 @@
      "n": 1,
      "u": "개"
     },
-    "unit_price": 20250,
+    "unit_price": 19710,
     "parse_ok": true,
     "ban": [],
     "effect": []
    },
    {
     "rank": 10,
-    "productId": 7206855867,
-    "productName": "숙면에 눕다 고정밴드 알러지케어 진드기방지 누빔 항균 침대패드 SS Q 슈퍼싱글 퀸",
+    "productId": 8489228699,
+    "productName": "보넬라 먼지없는 알러지케어 침대패드 고정밴드",
     "productPrice": 22900,
-    "productImage": "https://ads-partners.coupang.com/image1/dnDKuo5c_8TS93M1dhoOrZzyRm1VWWyFUkWw7JLDrbkyCz2-BXJSWD-f9RrHBi6w7-8wGZL8GhSsBZgWFuFFu-ixF2cIRlguhHNz6wzE4oUAWCMORI4lxAPGjykLPPvR-cWAgVknwz0AKr09JRwDcroCegzl3iPvgIItyTPg2CQdUQqr48WJH2RtaWe-ZyBjSY8ZrmTXDqLEVeGbIQ1QxZm0xfLv2FAlHSW4UfvePAf1FyYdk3PWrHtmDfDP9HL__1eLsoY6rDUagwjBM74mV1ZoW1MVTfP5aoGr6v-IJC2REOq9QakY5xqJuS2pIHTH2LIyCfnQ0uEmF14MRkjVoj32NbouOy2mkL2MnvYHfjDbEj6j_JPdQXYIv-kvBJiFRR_em0nJA6PwbB83PuwI2J_tX4avowlRKZ6cCCwNxSo17wki17EddUqDbnuXyYoNy-H7DYh2kmedpAsGJARl2AQstTPZEM80SDvddK08ATF7b7KjPiWzlrh1OObg5PV1zis2bpiyyA25I2yh8W9ILGgSQk7fcGEuHJHpCVOedJ8BZ_M=",
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=7206855867&itemId=18228052717&vendorItemId=88064134223&traceid=V0-153-0cb3f59872b1a4e7&requestid=20270102162913945234089523&token=31850C%7CMIXED&pt=0&slot=10",
+    "productImage": "https://ads-partners.coupang.com/image1/8arqjeE5kJJG1G-a8TAEIHAs4ffGGKtTApbleI6IBZyHvca79ljENYGBmINKINP6GXNJ7erR2u7AM50AFFxH7K3Ebo5KPEhJqtwp449hPsoEI3d4QsXro_NQQaX826A9rEgA5hdvRSXYUegcpxn95fGT-NNH9nXxwaaIuyyZXd9kOpqzBMWJYq74eqeAhCJDqFTKd2SEYhNIP98yvJsFsxA-PSkGfXnfmbGND16O0aODinQQTtPIdHNBjeh6MfVMtf0uagClAL27Oh7CImvJMUaEXu0GgLM4AFX9Kh2HudTUWSeQfnHkZePXEitRlFOtLlt1b97Q5Jvi5xWYZlfyfXZ02c2s5CdkvvKnw4ml6ug-0-H6Zcqt4s4aQlcjY2baS6gSiEVaIsQYYHkQ_RQQ6fv4ehlJfun-BVZwNYJhRo31EoW_-b5cE8GvqABuA1oKGIBpir3GAwd2djliOEXX2dlTtWxgSR2urKf4yH2LEOBV2tW1PxaVXuKxgMGOn0sW6erdsbr9hj_gKV3rG7ZCgqj8zq7PjXV1E8kzthv78roJbBR4kw==",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9806756&pageKey=8489228699&itemId=24602387481&vendorItemId=91582300065&traceid=V0-153-819384476adf8d1d&requestid=20270103000302629302177978&token=31850C%7CMIXED&pt=0&slot=10",
     "categoryName": "가구/홈인테리어",
     "keyword": "침대패드",
     "isRocket": true,
@@ -6983,9 +6983,7 @@
     "unit_price": 22900,
     "parse_ok": true,
     "ban": [],
-    "effect": [
-     "숙면"
-    ]
+    "effect": []
    }
   ]
  },
