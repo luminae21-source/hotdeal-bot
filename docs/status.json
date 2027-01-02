@@ -1,9 +1,9 @@
 {
-"at": "2027-01-02 15:33",
-"posts": 8943,
-"site": 2435,
+"at": "2027-01-02 15:46",
+"posts": 8945,
+"site": 2437,
 "mall": {
-"coupang": 2380,
+"coupang": 2382,
 "naver": 55
 },
 "cat": {
@@ -15,12 +15,12 @@
 "fashion": 95,
 "season": 214,
 "coffee": 119,
-"digital": 81,
+"digital": 82,
 "laundry": 110,
 "home": 156,
 "pet": 55,
 "snack": 115,
-"car": 38,
+"car": 39,
 "etc": 5
 },
 "missing": 0,
@@ -101,10 +101,10 @@
 }
 },
 "2027-01-02": {
-"site": 2435,
+"site": 2437,
 "sitemap": 1708,
 "mall": {
-"coupang": 2380,
+"coupang": 2382,
 "naver": 55
 }
 }
@@ -154,7 +154,14 @@
 "n": 5,
 "slot": "",
 "k": "mix"
+},
+{
+"name": "자동차",
+"mall": "coupang",
+"n": 4,
+"slot": "",
+"k": "mix"
 }
 ],
-"nset_n": "새 구성 6 · 기존 상품 구성 0"
+"nset_n": "새 구성 7 · 기존 상품 구성 0"
 }
