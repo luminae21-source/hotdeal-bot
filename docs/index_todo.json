@@ -559,11 +559,6 @@
 "added": "2027-01-01"
 },
 {
-"url": "https://hotdealpick.kr/p/8909.html",
-"kind": "deal",
-"added": "2027-01-01"
-},
-{
 "url": "https://hotdealpick.kr/p/8910.html",
 "kind": "deal",
 "added": "2027-01-01"
@@ -720,6 +715,11 @@
 },
 {
 "url": "https://hotdealpick.kr/p/8755.html",
+"kind": "deal",
+"added": "2027-01-02"
+},
+{
+"url": "https://hotdealpick.kr/p/8949.html",
 "kind": "deal",
 "added": "2027-01-02"
 }
