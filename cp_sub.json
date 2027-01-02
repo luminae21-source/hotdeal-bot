@@ -11899,7 +11899,8 @@
  },
  "https://www.coupang.com/vp/products/8323957108?itemId=24028119774": {
   "b": "https://link.coupang.com/a/jYAvNNThE4",
-  "site": "https://link.coupang.com/a/jYABcbwz4S"
+  "site": "https://link.coupang.com/a/jYABcbwz4S",
+  "threads": "https://link.coupang.com/a/jYHDO493WS"
  },
  "https://www.coupang.com/vp/products/9813757842?itemId=29391087533": {
   "b": "https://link.coupang.com/a/jYAvOhpzbM",
@@ -11907,7 +11908,8 @@
  },
  "https://www.coupang.com/vp/products/9183482617?itemId=27086329604": {
   "b": "https://link.coupang.com/a/jYAvNW2vim",
-  "site": "https://link.coupang.com/a/jYABcmsuXI"
+  "site": "https://link.coupang.com/a/jYABcmsuXI",
+  "threads": "https://link.coupang.com/a/jYHDOZUQp2"
  },
  "https://www.coupang.com/vp/products/9039184892?itemId=26519737262": {
   "b": "https://link.coupang.com/a/jYAvNSsuYe",
@@ -11915,7 +11917,8 @@
  },
  "https://www.coupang.com/vp/products/9853192470?itemId=29513295918": {
   "b": "https://link.coupang.com/a/jYAvOkjBXE",
-  "site": "https://link.coupang.com/a/jYABctYvw4"
+  "site": "https://link.coupang.com/a/jYABctYvw4",
+  "threads": "https://link.coupang.com/a/jYHDOU31YO"
  },
  "https://www.coupang.com/vp/products/9811934537?itemId=29384967897": {
   "b": "https://link.coupang.com/a/jYAvOcmQjQ",
@@ -11964,5 +11967,17 @@
  "https://www.coupang.com/vp/products/8926408328?itemId=26090856399": {
   "b": "https://link.coupang.com/a/jYEzV1bXs5",
   "site": "https://link.coupang.com/a/jYEAM0CPD2"
+ },
+ "https://www.coupang.com/vp/products/9785928877?itemId=18190917370": {
+  "b": "https://link.coupang.com/a/jYHB53EKWW",
+  "site": "https://link.coupang.com/a/jYHFKWRikm"
+ },
+ "https://www.coupang.com/vp/products/286011206?itemId=28221938543": {
+  "b": "https://link.coupang.com/a/jYHB5R5f5w",
+  "site": "https://link.coupang.com/a/jYHFK2Xjfo"
+ },
+ "https://www.coupang.com/vp/products/9314438155?itemId=29258280739": {
+  "b": "https://link.coupang.com/a/jYHB5WIQ68",
+  "site": "https://link.coupang.com/a/jYHFK7T1aK"
  }
 }
